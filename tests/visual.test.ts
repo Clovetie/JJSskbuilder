@@ -9,7 +9,7 @@ import path from "node:path";
 import { validateSkills } from "../lib/validate";
 import { simulateSkill } from "../lib/simulate";
 import { BLOCK_MAP, blockSummary, colorCss } from "../lib/blocks";
-import { ANIMS, ANIM_CATALOG, VISUAL_EFFECTS, VISUAL_RGB } from "../lib/gamedata";
+import { ANIMS, ANIM_CATALOG, ATTACK_TYPES, VISUAL_EFFECTS, VISUAL_RGB } from "../lib/gamedata";
 import type { Character, ParsedSkill } from "../lib/types";
 
 const CHAR_DIR = path.join(process.cwd(), "characters");
@@ -66,7 +66,9 @@ test("W_ANIM_NO_PREVIEW / W_ANIM_BAD_PREVIEW: trim window required and sane", ()
   const inverted = issuesOf([{ K_NAME: "ANIM", ANIM_USE: [1, 5], PREVIEW: [1.3, 0.5] }]);
   assert.ok(inverted.some((i) => i.code === "W_ANIM_BAD_PREVIEW"));
   const good = issuesOf([{ K_NAME: "ANIM", ANIM_USE: [1, 5], PREVIEW: [0, 1.33] }]);
-  assert.ok(!good.some((i) => i.code.startsWith("W_ANIM")));
+  assert.ok(!good.some((i) => ["W_ANIM_NO_PREVIEW", "W_ANIM_BAD_PREVIEW", "W_ANIM_BAD_SPEED"].includes(i.code)));
+  // …but a lone ANIM at the end of a move DOES trip the cut rule
+  assert.ok(good.some((i) => i.code === "W_ANIM_CUT"));
 });
 
 test("W_ANIM_BAD_SPEED: SPEED ≤ 0 warns; E_ANIM_NO_USE still errors", () => {
@@ -181,4 +183,38 @@ test("every roster melee has a hit-confirm glow on the damage frame", () => {
     const issues = validateSkills(c.skills).issues.filter((i) => i.severity === "error");
     assert.deepEqual(issues, [], `${file}: ${issues.map((i) => i.code).join(", ")}`);
   }
+});
+
+test("W_ANIM_CUT: a trailing WAIT suppresses the cut warning", () => {
+  const padded = issuesOf([
+    { K_NAME: "ANIM", ANIM_USE: [1, 5], PREVIEW: [0, 1.33] },
+    { K_NAME: "WAIT", TIME: 1.4 },
+  ]);
+  assert.ok(!padded.some((i) => i.code === "W_ANIM_CUT"));
+});
+
+test("W_BAD_ATTACK_TYPE: only Melee/Bullet/Explosion/Swarm/Domain exist", () => {
+  const bad = issuesOf([
+    { K_NAME: "HITBOX", SIZE: "1, 1, 1", DAMAGE: 1, STUN: 0.3, "ATTACK TYPE": "Projectile" },
+  ]);
+  assert.ok(bad.some((i) => i.code === "W_BAD_ATTACK_TYPE" && i.severity === "warning"));
+  const ok = issuesOf([
+    { K_NAME: "HITBOX", SIZE: "1, 1, 1", DAMAGE: 1, STUN: 0.3, "ATTACK TYPE": "Bullet" },
+  ]);
+  assert.ok(!ok.some((i) => i.code === "W_BAD_ATTACK_TYPE"));
+});
+
+test("VISUAL_EFFECTS is the game's full 47-effect list", () => {
+  assert.equal(VISUAL_EFFECTS.length, 47);
+  // names that do NOT exist in the game (the old subset poisoned exports)
+  for (const dead of ["Explosion", "Spark", "Lightning", "Aura", "Smoke", "Wind", "Shockwave"]) {
+    assert.ok(!VISUAL_EFFECTS.includes(dead), `${dead} must not be a known effect`);
+  }
+  for (const real of ["Burst", "Sparks", "Weak Lightning", "Circle Glow", "Glow", "Black Flash", "Melee Trail", "Flames"]) {
+    assert.ok(VISUAL_EFFECTS.includes(real), `${real} must be a known effect`);
+  }
+});
+
+test("ATTACK_TYPES is the real 5-value enum", () => {
+  assert.deepEqual([...ATTACK_TYPES], ["Melee", "Bullet", "Explosion", "Swarm", "Domain"]);
 });

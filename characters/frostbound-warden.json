@@ -67,6 +67,10 @@
           "ID": 8595975878,
           "SPEED": 1.05,
           "VOLUME": 1
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.3
         }
       ],
       "req": [],
@@ -127,6 +131,64 @@
           "ID": 8595975458,
           "SPEED": 0.95,
           "VOLUME": 1
+        }
+      ],
+      "req": [],
+      "prop": []
+    },
+    {
+      "name": "Rime Hook",
+      "slot": "MELEE",
+      "line": [
+        {
+          "K_NAME": "SFX",
+          "ID": 4571259077,
+          "SPEED": 0.98,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.12
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "5, 5, 5",
+          "POSITION": "0, 0, 3",
+          "DAMAGE": 3.5,
+          "STUN": 0.5,
+          "ATTACK TYPE": "Melee"
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Glow",
+          "COLOR": "180, 230, 255",
+          "ALT COLOR": "120, 190, 255",
+          "OPACITY": 0,
+          "ALT OPACITY": 1,
+          "SIZE": 0.95,
+          "TIME": 0.25,
+          "LAST HIT": 1,
+          "LIMB": "Humanoid Root Part"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Frost",
+          "VALUE": 1,
+          "TIME": 30,
+          "ADD/REMOVE": "Add",
+          "LAST HIT": 1
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 8595975458,
+          "SPEED": 1.05,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "VELO",
+          "FORCE": "0, 0, 16",
+          "TIME": 0.12,
+          "LAST HIT": false
         }
       ],
       "req": [],
@@ -224,7 +286,7 @@
           "TIME": 1.2,
           "DAMAGE": 8,
           "SIZE": "2, 2, 6",
-          "ATTACK TYPE": "Projectile",
+          "ATTACK TYPE": "Bullet",
           "POSITION": "0, 0, 4"
         },
         {
@@ -259,7 +321,7 @@
             "TIME": 1.4,
             "DAMAGE": 15,
             "SIZE": "4, 4, 10",
-            "ATTACK TYPE": "Projectile",
+            "ATTACK TYPE": "Bullet",
             "POSITION": "0, 0, 4"
           },
           {
@@ -276,6 +338,9 @@
             "VOLUME": 1
           }
         ]
+      },
+      "extra": {
+        "TOOL TIP": "Fast ice shard — Shatters for bonus damage at 5 Frost"
       }
     },
     {
@@ -339,6 +404,10 @@
           "ALT COLOR": "200, 240, 255",
           "TIME": 0.8,
           "AMOUNT": 1.4
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.5
         }
       ],
       "req": [],
@@ -371,6 +440,9 @@
             "VOLUME": 1
           }
         ]
+      },
+      "extra": {
+        "TOOL TIP": "Freezing nova around you — Permafrost at 5 Frost"
       }
     },
     {
@@ -430,7 +502,7 @@
           },
           {
             "K_NAME": "VISUAL",
-            "EFFECT": "Spark",
+            "EFFECT": "Sparks",
             "COLOR": "230, 250, 255",
             "TIME": 0.5,
             "LAST HIT": 0.5
@@ -441,6 +513,9 @@
             "VOLUME": 1
           }
         ]
+      },
+      "extra": {
+        "TOOL TIP": "Parry a melee hit and riposte with Rime Riposte"
       }
     },
     {
@@ -519,6 +594,10 @@
           "K_NAME": "SFX",
           "ID": 91186117342,
           "VOLUME": 1
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.5
         }
       ],
       "req": [],
@@ -539,7 +618,7 @@
         },
         {
           "K_NAME": "VISUAL",
-          "EFFECT": "Aura",
+          "EFFECT": "Circle Glow",
           "COLOR": "200, 240, 255",
           "ALT COLOR": "140, 210, 255",
           "TIME": 1.2,

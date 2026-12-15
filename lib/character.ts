@@ -5,7 +5,7 @@
 import { encodeFromSkills } from "./klvu";
 import { simulateSkill } from "./simulate";
 import { validateSkills } from "./validate";
-import type { Character, Issue, SimOptions, SimResult, ValidationReport } from "./types";
+import { branchLine, type Character, type Issue, type SimOptions, type SimResult, type ValidationReport } from "./types";
 
 export interface CharacterSimulation {
   name: string;
@@ -33,8 +33,8 @@ export interface CharacterBuild {
   code?: string;
 }
 
-const err = (code: string, message: string): Issue => ({ severity: "error", code, message });
-const warn = (code: string, message: string): Issue => ({ severity: "warning", code, message });
+const err = (code: string, message: string, extra: Partial<Issue> = {}): Issue => ({ severity: "error", code, message, ...extra });
+const warn = (code: string, message: string, extra: Partial<Issue> = {}): Issue => ({ severity: "warning", code, message, ...extra });
 
 /** Validate + simulate + (when clean) encode a whole character. */
 export function buildCharacter(character: Character, opts: SimOptions = {}): CharacterBuild {
@@ -57,13 +57,27 @@ export function buildCharacter(character: Character, opts: SimOptions = {}): Cha
   const hasHitbox = character.skills.some(
     (s) =>
       s.line.some((n) => n.K_NAME === "HITBOX") ||
-      Object.values(s.branches ?? {}).some((b) => b.some((n) => n.K_NAME === "HITBOX"))
+      Object.values(s.branches ?? {}).some((b) => branchLine(b).some((n) => n.K_NAME === "HITBOX"))
   );
   if (!hasHitbox) issues.push(warn("C_NO_COMBAT", "No HITBOX anywhere — the character cannot deal damage"));
 
   const slots = new Set(character.skills.map((s) => s.slot));
   if (!slots.has("MELEE") && !slots.has("SKILL")) {
     issues.push(warn("C_NO_ATTACKS", "Neither MELEE nor SKILL slots defined — only special/awakening moves exist"));
+  }
+
+  // The game's M1 chain reads exactly 4 MELEE entries, top-down.
+  const meleeCount = character.skills.filter((s) => s.slot === "MELEE").length;
+  if (meleeCount !== 4) {
+    issues.push(
+      warn(
+        "W_MELEE_COUNT",
+        meleeCount === 0
+          ? "No MELEE entries — the base character's M1 chain stays unchanged"
+          : `Got ${meleeCount} MELEE entries — the game's M1 chain reads exactly 4, top-down (you are missing M1 #${meleeCount + 1})`,
+        { hint: "Add light hits for slots 1–3 and a ragdoll finisher for slot 4" }
+      )
+    );
   }
 
   const simulations: CharacterSimulation[] = character.skills.map((skill) => ({

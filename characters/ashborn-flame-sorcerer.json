@@ -66,6 +66,10 @@
           "K_NAME": "SFX",
           "ID": 8595975878,
           "VOLUME": 1
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.3
         }
       ],
       "req": [],
@@ -124,6 +128,64 @@
         {
           "K_NAME": "VELO",
           "FORCE": "0, 0, 18",
+          "TIME": 0.12,
+          "LAST HIT": false
+        }
+      ],
+      "req": [],
+      "prop": []
+    },
+    {
+      "name": "Ash Hook",
+      "slot": "MELEE",
+      "line": [
+        {
+          "K_NAME": "SFX",
+          "ID": 4571259077,
+          "SPEED": 0.98,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.12
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "5, 5, 5",
+          "POSITION": "0, 0, 3",
+          "DAMAGE": 3.5,
+          "STUN": 0.5,
+          "ATTACK TYPE": "Melee"
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Glow",
+          "COLOR": "255, 120, 40",
+          "ALT COLOR": "255, 60, 10",
+          "OPACITY": 0,
+          "ALT OPACITY": 1,
+          "SIZE": 0.95,
+          "TIME": 0.25,
+          "LAST HIT": 1,
+          "LIMB": "Humanoid Root Part"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Flames",
+          "VALUE": 1,
+          "TIME": 30,
+          "ADD/REMOVE": "Add",
+          "LAST HIT": 1
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 8595975458,
+          "SPEED": 1.05,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "VELO",
+          "FORCE": "0, 0, 16",
           "TIME": 0.12,
           "LAST HIT": false
         }
@@ -209,7 +271,7 @@
           },
           {
             "K_NAME": "VISUAL",
-            "EFFECT": "Spark",
+            "EFFECT": "Sparks",
             "COLOR": "255, 170, 70",
             "TIME": 0.5,
             "LAST HIT": 0.5
@@ -264,7 +326,7 @@
           "TIME": 1.2,
           "DAMAGE": 9,
           "SIZE": "3, 3, 8",
-          "ATTACK TYPE": "Projectile",
+          "ATTACK TYPE": "Bullet",
           "POSITION": "0, 0, 4"
         },
         {
@@ -299,7 +361,7 @@
             "TIME": 1.6,
             "DAMAGE": 24,
             "SIZE": "6, 6, 14",
-            "ATTACK TYPE": "Projectile",
+            "ATTACK TYPE": "Bullet",
             "POSITION": "0, 0, 4"
           },
           {
@@ -344,7 +406,7 @@
             "TIME": 1.4,
             "DAMAGE": 16,
             "SIZE": "5, 5, 12",
-            "ATTACK TYPE": "Projectile",
+            "ATTACK TYPE": "Bullet",
             "POSITION": "0, 0, 4"
           },
           {
@@ -370,6 +432,9 @@
             "VOLUME": 1
           }
         ]
+      },
+      "extra": {
+        "TOOL TIP": "Hurl a cinder lance — Empowered at 5 Flames, Infernal at 10"
       }
     },
     {
@@ -428,11 +493,15 @@
         },
         {
           "K_NAME": "VISUAL",
-          "EFFECT": "Explosion",
+          "EFFECT": "Burst",
           "COLOR": "255, 140, 50",
           "ALT COLOR": "255, 60, 10",
           "TIME": 0.8,
           "AMOUNT": 1.5
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.5
         }
       ],
       "req": [],
@@ -480,6 +549,9 @@
             "VOLUME": 1
           }
         ]
+      },
+      "extra": {
+        "TOOL TIP": "Point-blown nova that detonates every brand on the target"
       }
     },
     {
@@ -564,6 +636,9 @@
             "VOLUME": 1
           }
         ]
+      },
+      "extra": {
+        "TOOL TIP": "Lunge through the target with a burning slash"
       }
     },
     {
@@ -643,6 +718,10 @@
           "K_NAME": "SFX",
           "ID": 91186117342,
           "VOLUME": 1
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.5
         }
       ],
       "req": [],
@@ -663,7 +742,7 @@
         },
         {
           "K_NAME": "VISUAL",
-          "EFFECT": "Aura",
+          "EFFECT": "Flames",
           "COLOR": "255, 80, 20",
           "ALT COLOR": "255, 200, 90",
           "TIME": 1.2,
@@ -697,7 +776,7 @@
         },
         {
           "K_NAME": "VISUAL",
-          "EFFECT": "Explosion",
+          "EFFECT": "Burst",
           "COLOR": "255, 60, 10",
           "ALT COLOR": "255, 170, 60",
           "TIME": 1,

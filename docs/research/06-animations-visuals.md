@@ -45,8 +45,26 @@ ANIM [set, index]  →  WAIT 0.12–0.25s  →  HITBOX  →  impact SFX
 | `LOOPED` | Stances, barrages, charging poses **only**; single strikes must be off |
 | `TARGET` | `-1` = the user (the normal case) |
 
+### Animation cancel: pad the end with a WAIT
+
 If the move ends before the animation does, the animation is **cancelled with
-no fadeout** — never let a timeline end mid-swing.
+no fadeout** — a half-swing snap that reads as jank. The game stops the anim
+the instant the timeline runs out of nodes, so **give the animation time to
+finish**: append a trailing `WAIT` whose `TIME` covers the animation's end.
+
+```jsonc
+// …last hit, glow, SFX, then:
+{ "K_NAME": "WAIT", "TIME": 0.45 }   // = animEnd − timelineEnd, rounded up to 0.05
+```
+
+How to compute it: `animEnd = position_of_ANIM + (PREVIEW[1] − PREVIEW[0])`,
+`timelineEnd = sum of WAITs + 0.01 × other nodes`, pad = `animEnd − timelineEnd`
+rounded **up** to the 0.05 s floor. The validator does this for you —
+`W_ANIM_CUT` fires whenever a line (main or branch) ends mid-animation and its
+hint carries the exact `WAIT ≥ X` to append. Roster rule: **zero `W_ANIM_CUT`
+on every character** (see `characters/*.json` — each affected timeline ends
+with the computed wait). Note the pad is cosmetic: it keeps the *user's*
+animation alive, so it does not need to be covered by the victim's stun.
 
 ### Mixing sets
 Each `ANIM` node resolves independently, so you can splice Gojo punches,
@@ -60,7 +78,7 @@ the same character unless you *want* a style switch, and blend with
 
 | Field | Meaning |
 | --- | --- |
-| `EFFECT` | Native name, **exact spelling/capitalization** — a misspelled effect spawns nothing. 47 exist; verified subset in `lib/gamedata.ts → VISUAL_EFFECTS`, served at `GET /api/blocks → gamedata.visualEffects`. |
+| `EFFECT` | Native name, **exact spelling/capitalization** — a misspelled effect spawns nothing. The game ships **exactly 47**; the full list lives in `lib/gamedata.ts → VISUAL_EFFECTS` (served at `GET /api/blocks → gamedata.visualEffects`), cross-verified against pythonshenanigans + tuke10. There is **no `Explosion`/`Spark`/`Lightning`/`Aura`/`Smoke`/`Wind`/`Shockwave`** — use `Burst`/`Sparks`/`Weak Lightning`/`Circle Glow`/`Wind Streak`/`360 Wind`/`Clash`. |
 | `SIZE` / `ALT SIZE` | **Multipliers, not Vector3.** Final size = `SIZE × ALT SIZE`. To grow from 25 → 2 use `ALT SIZE = 0.08`. |
 | `COLOR` / `ALT COLOR` | `"r, g, b"` 0–255; `ALT COLOR` is what it fades **into** over `TIME`. |
 | `OPACITY` / `ALT OPACITY` | `0` = fully visible → `1` = transparent. Fade a flash out with `OPACITY 0 → ALT OPACITY 1`. |
@@ -106,6 +124,9 @@ What the studio now enforces / provides:
 | `W_VISUAL_NO_LIFETIME` / `W_VISUAL_ZERO_SIZE` | validator | invisible effects |
 | `W_ANIM_NO_PREVIEW` / `W_ANIM_BAD_PREVIEW` | validator | anim with no trim window (can't time hits) or inverted window |
 | `W_ANIM_BAD_SPEED` / `W_ANIM_BAD_USE` | validator | SPEED ≤ 0 · bad `[set, index]` |
+| `W_ANIM_CUT` | validator | line ends mid-animation → hint carries the trailing `WAIT ≥ X` to append |
+| `W_MELEE_COUNT` | validator (character) | M1 chain ≠ exactly 4 `MELEE` entries (the game reads 4, top-down) |
+| `W_BAD_ATTACK_TYPE` | validator | `ATTACK TYPE`/`ATTACK TYPE2` outside the real 5 (`Melee/Bullet/Explosion/Swarm/Domain`) |
 | `GET /api/blocks` | API | `gamedata.visualEffects`, `gamedata.anims` (+ `VISUAL_RGB`, `ANIM_CATALOG` in `lib/gamedata.ts`) |
 | Timeline swatch + richer summaries | studio | VISUAL rows show a color dot; ANIM rows show `[set, index] window ×speed` |
 | Preview canvas | studio | renders each VISUAL with the **authored COLOR** (falls back to effect default) |

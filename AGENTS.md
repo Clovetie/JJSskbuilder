@@ -78,6 +78,28 @@ order in the line decides which variant fires; Cinder Slam also carries a
 `GET /api/characters/ashborn-flame-sorcerer?tags=Flames=5`
 and watch `simulations[].sim.events` show `check Flames >=5 → PASS`.
 
+### Game-shape rules (what the exporter must emit — verified on real codes)
+
+These are the export bugs that make the game silently drop content while the
+editor looks fine. The codec (`lib/klvu.ts`) enforces all of them; keep the
+character files compliant:
+
+1. **Branches**: body key is **`Branch` (singular)**, values are
+   **`{Line, Req}` objects** — never `Branches`/bare arrays (see
+   `docs/research/02-klvu-code-format.md`).
+2. **Exactly 4 `MELEE` entries per character**, no `KEY` on them — the game
+   reads the chain top-down: M1, M1, M1, ragdoll finisher. `W_MELEE_COUNT`
+   fires otherwise.
+3. **Animation cancel**: a timeline that ends mid-animation gets its anim
+   hard-cut with no fadeout. Append a trailing `WAIT` covering
+   `animEnd − timelineEnd` (rounded up to 0.05) — `W_ANIM_CUT`'s hint gives
+   the exact number. Roster rule: zero `W_ANIM_CUT`.
+4. **Real values only**: `ATTACK TYPE` ∈ `Melee/Bullet/Explosion/Swarm/Domain`
+   (no `"Projectile"` → use `Bullet`); `EFFECT` ∈ the 47 native names
+   (`lib/gamedata.ts → VISUAL_EFFECTS` — no `Explosion/Spark/Lightning/Aura`).
+5. **Entry fields**: SKILL gets entry-level `TOOL TIP`; SPECIAL/CHASE get
+   `COOLDOWN`; MELEE gets neither `KEY` nor `COOLDOWN`.
+
 ### Tag semantics (TAG node — 8 boxes)
 
 | Field | Meaning |
@@ -144,6 +166,9 @@ curl -s $STUDIO/api/skills/encode -H 'content-type: application/json' \
 | `W_VISUAL_UNKNOWN_EFFECT` | warning | Effect not in the verified list — misspellings spawn nothing. |
 | `W_VISUAL_NO_LIFETIME` / `W_VISUAL_ZERO_SIZE` | warning | Invisible effect — check TIME and SIZE (a multiplier, 1 = normal). |
 | `W_ANIM_NO_PREVIEW` / `W_ANIM_BAD_PREVIEW` / `W_ANIM_BAD_SPEED` | warning | No/inverted trim window or SPEED ≤ 0 — you can't time hits without PREVIEW. |
+| `W_ANIM_CUT` | warning | Line ends mid-animation (anim hard-cuts, no fadeout) — append the trailing `WAIT ≥ X` from the hint. |
+| `W_MELEE_COUNT` | warning (character) | M1 chain ≠ exactly 4 `MELEE` entries — the game reads 4, top-down. |
+| `W_BAD_ATTACK_TYPE` | warning | `ATTACK TYPE`/`ATTACK TYPE2` outside the real 5 (`Melee/Bullet/Explosion/Swarm/Domain`). |
 | `E_BRANCH_MISSING` / `E_BRANCH_EMPTY` | error | Fix the branch label (exact match) or add the branch. |
 | `E_BAD_PREFIX` / `E_BAD_MAGIC` / `E_TRUNCATED` | error | KLUv code corrupted or truncated when copied. |
 | `E_TAG_NO_NAME` / `E_TAG_BAD_CHECK` | error | TAG node needs a name; `CHECK` must be `"true"` or e.g. `">=5"`. |

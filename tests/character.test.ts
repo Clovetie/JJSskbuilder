@@ -14,6 +14,7 @@ import { decodeToSkills } from "../lib/klvu";
 import type { Character, ParsedSkill } from "../lib/types";
 
 const DEMO_PATH = path.join(process.cwd(), "characters", "ashborn-flame-sorcerer.json");
+const ROSTERS = path.join(process.cwd(), "characters");
 
 function loadDemo(): Character {
   return JSON.parse(fs.readFileSync(DEMO_PATH, "utf8")) as Character;
@@ -247,4 +248,66 @@ test("Volt Strider Ride the Storm cycles Mode 0 → 1 → 2 → 0", () => {
   const build = buildCharacter(c);
   assert.equal(build.ok, true, JSON.stringify(build.issues.filter((i) => i.severity === "error"), null, 2));
   assert.ok(build.code?.startsWith("KLUv/"));
+});
+
+// ── Task 5: game-fidelity rules ─────────────────────────────────────────
+
+test("W_MELEE_COUNT: the M1 chain reads exactly 4 MELEE entries, top-down", () => {
+  const three = loadDemo();
+  three.skills = three.skills.filter((s) => s.slot === "MELEE").slice(0, 3);
+  const issues3 = buildCharacter(three, {}).issues;
+  assert.ok(issues3.some((i) => i.code === "W_MELEE_COUNT" && i.severity === "warning"));
+
+  const four = loadDemo();
+  four.skills = four.skills.filter((s) => s.slot === "MELEE").slice(0, 4);
+  const issues4 = buildCharacter(four, {}).issues;
+  assert.ok(!issues4.some((i) => i.code === "W_MELEE_COUNT"));
+});
+
+test("roster ships exactly 4 M1s per character, finisher last", () => {
+  for (const f of ["ashborn-flame-sorcerer", "frostbound-warden", "volt-strider"]) {
+    const c = JSON.parse(fs.readFileSync(path.join(ROSTERS, `${f}.json`), "utf-8")) as Character;
+    const melees = c.skills.filter((s) => s.slot === "MELEE");
+    assert.equal(melees.length, 4, `${f} must ship exactly 4 M1s`);
+    // first three are light hits; the4th is the ragdoll/downslam finisher
+    for (const m of melees.slice(0, 3)) {
+      assert.ok(!m.line.some((n) => n.RAGDOLL || n.DRAINED), `${f}/${m.name} must not finish`);
+    }
+    const last = melees[3];
+    assert.ok(
+      last.line.some((n) => n.RAGDOLL || n.DRAINED),
+      `${f}/${last.name} must be the finisher (RAGDOLL or DRAINED)`
+    );
+  }
+});
+
+test("roster timelines are fully padded — no W_ANIM_CUT anywhere", () => {
+  for (const f of ["ashborn-flame-sorcerer", "frostbound-warden", "volt-strider"]) {
+    const c = JSON.parse(fs.readFileSync(path.join(ROSTERS, `${f}.json`), "utf-8")) as Character;
+    const { issues } = validateSkills(c.skills);
+    assert.ok(
+      !issues.some((i) => i.code === "W_ANIM_CUT"),
+      `${f}: ${issues.filter((i) => i.code === "W_ANIM_CUT").map((i) => i.skill).join(", ")}`
+    );
+  }
+});
+
+test("roster exports use only real game values (47 effects, 5 attack types)", () => {
+  const deadEffects = ["Explosion", "Spark", "Lightning", "Aura", "Smoke", "Wind", "Shockwave"];
+  const walk = (o: unknown): any[] =>
+    Array.isArray(o) ? o.flatMap(walk) : o && typeof o === "object" ? [o, ...Object.values(o).flatMap(walk)] : [];
+  for (const f of ["ashborn-flame-sorcerer", "frostbound-warden", "volt-strider"]) {
+    const c = JSON.parse(fs.readFileSync(path.join(ROSTERS, `${f}.json`), "utf-8")) as Character;
+    for (const node of walk(c.skills)) {
+      if (typeof node.EFFECT === "string") {
+        assert.ok(!deadEffects.includes(node.EFFECT), `${f}: dead effect "${node.EFFECT}"`);
+      }
+      if (typeof node["ATTACK TYPE"] === "string") {
+        assert.ok(
+          ["Melee", "Bullet", "Explosion", "Swarm", "Domain"].includes(node["ATTACK TYPE"]),
+          `${f}: bad ATTACK TYPE "${node["ATTACK TYPE"]}"`
+        );
+      }
+    }
+  }
 });

@@ -34,15 +34,41 @@ The decompressed JSON is an **array of skill entries**:
 ]
 ```
 
+### Per-slot entry schemas (verified against real game exports)
+
+| Slot | Entry fields (besides `DATA`) | Notes |
+| --- | --- | --- |
+| `SKILL` | `NAME`, `K_NAME`, `KEY` (1–8), `COOLDOWN`, `ADD`, `TOOL TIP` | `TOOL TIP` is **entry-level** (not in `DATA`); may be `""`. |
+| `SPECIAL` | `NAME`, `K_NAME`, `COOLDOWN` | `COOLDOWN` is required — the game shows it on the R key. |
+| `AWAKENING` | `NAME`, `K_NAME`, `DURATION`, `DELAY`, `COLOR?` | `COLOR` = `"255,255,255 0,0,0"` bar gradient. |
+| `MELEE` | `NAME`, `K_NAME` **only** | **No `KEY`, no `COOLDOWN`.** The M1 chain reads the MELEE entries **top-down, exactly 4** — entry #1 = M1…entry #4 = finisher. |
+| `CHASE` | `NAME`, `K_NAME`, `COOLDOWN` | Q+W dash replacement. |
+
+A missing `DATA` on the first entry is tolerated by the game; `TOOL TIP: ""` on
+skills is common. Duplicate `KEY`s appear in the wild (lenient validation).
+
 ### `DATA` — the skill body (stringified JSON)
 
 ```jsonc
 {
   "Line": [ /* ordered blocks, fire top-down */ ],
   "Req":  [ /* start conditions  */ ],
-  "Prop": [ /* misc properties   */ ]
+  "Prop": [ /* misc properties   */ ],
+  "Branch": {                    // ← SINGULAR key; absent when the skill has no branches
+    "empowered": { "Line": [ /* blocks */ ], "Req": [ /* conditions */ ] },
+    "movehit":   { "Line": [], "Req": [] }
+  }
 }
 ```
+
+**Branch shape is the #1 export bug:** the game reads `Branch` (singular) whose
+values are **`{Line, Req}` objects**. Writing `Branches` (plural) or bare
+`Block[]` arrays makes the game drop every branch silently — empowered variants,
+hit-confirm finishers and mode-cycles all vanish in-game while the editor still
+looks fine. Verified against tuke10's branch template, pythonshenanigans'
+`character.py`/`tools.py`, and libjjs. (The editor's own JSON files may use the
+legacy bare-array form — `branchLine()` in `lib/types.ts` accepts both; the
+**encoder always emits the game shape**.)
 
 Each block inside `Line` carries its node kind in **`K_NAME`** plus its fields:
 

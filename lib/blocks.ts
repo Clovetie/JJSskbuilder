@@ -2,7 +2,7 @@
 // Field keys are the EXACT JSON keys the game writes. Counts and semantics
 // come from the community block survey — see docs/research/03-block-reference.md.
 
-import { VISUAL_EFFECTS } from "./gamedata";
+import { ATTACK_TYPES, VISUAL_EFFECTS } from "./gamedata";
 
 export type FieldType = "number" | "string" | "bool" | "vec3" | "enum" | "json";
 
@@ -42,10 +42,23 @@ export const BLOCKS: BlockDef[] = [
       V("POSITION", "Center relative to HumanoidRootPart", "0, 0, 3"),
       N("DAMAGE", "Damage dealt", 5),
       N("STUN", "Stun seconds applied to the victim", 0.45),
-      { key: "ATTACK TYPE", type: "enum", options: ["Melee", "Explosion", "Domain", "Projectile"], def: "Melee", doc: "Damage category" },
+      { key: "ATTACK TYPE", type: "enum", options: [...ATTACK_TYPES], def: "Melee", doc: "Melee | Bullet | Explosion | Swarm | Domain — counters key off this" },
       S("BRANCH", "Branch to trigger on hit (hit-confirm)", ""),
       B("LAST HIT", "Geometry resolves relative to last opponent hit", false),
       N("PREVIEW", "Unused visual hint (kept for parity)", 0),
+      // Game field set (from real exports) — no defs, so nothing is injected
+      // unless you set it; see docs/research/03-block-reference.md.
+      B("BLOCKABLE", "Hitbox can be blocked from the front", undefined),
+      B("360 BLOCK", "Blockable regardless of orientation", undefined),
+      B("CANCEL ENEMY", "Cancels the hit target(s)", undefined),
+      B("CLEAR KNOCKBACK", "Clears target velocity + ragdoll", undefined),
+      B("HIT RAGDOLL", "Hitbox can hit ragdolls", undefined),
+      B("STUN ANIM", "Play a generic stun animation on hit", undefined),
+      B("IGNORE WAKEUP", "Ignore wakeup stun immunity (disable for accurate M1s)", undefined),
+      N("DEBREE", "0 = off; 2 = default debris fidelity (2 avoids lag)", undefined),
+      S("BRANCH FINISHER", "Branch to run if the hit was fatal", ""),
+      V("ROTATION", "Hitbox yaw/pitch/roll relative to the player", undefined),
+      S("PROJECTILE TAG", "Attach to the projectile carrying this tag", ""),
     ],
   },
   {
@@ -121,6 +134,11 @@ export const BLOCKS: BlockDef[] = [
       N("TIME", "Seconds the state lasts", 0.5),
       B("CANCEL ON END", "Revert state when TIME elapses", true),
       B("DISABLE BURST", "Disable burst movement", false),
+      // Seen in real exports (routing on state application/end — verify in-game)
+      S("BRANCH", "Branch routed when CHECK fires", ""),
+      B("CHECK", "Enable the BRANCH routing", undefined),
+      S("STATE TAG", "Label for cancel/lookup", ""),
+      N("LAST HIT", "0 = off; apply relative to last hit", undefined),
     ],
   },
   {
@@ -164,7 +182,7 @@ export const BLOCKS: BlockDef[] = [
       N("TIME", "Lifetime seconds", 1.5),
       N("DAMAGE", "Damage on contact", 8),
       S("SIZE", "'x, y, z'", "3, 3, 3"),
-      { key: "ATTACK TYPE", type: "enum", options: ["Melee", "Explosion", "Domain", "Projectile"], def: "Projectile", doc: "Damage category" },
+      { key: "ATTACK TYPE", type: "enum", options: [...ATTACK_TYPES], def: "Bullet", doc: "Hitbox damage category (projectiles use Bullet)" },
       B("CANCEL PROJECTILE", "Despawn prior tagged projectile", false),
       V("POSITION", "Spawn offset from user", "0, 0, 3"),
     ],
@@ -174,7 +192,10 @@ export const BLOCKS: BlockDef[] = [
     category: "Combat",
     doc: "Opens a parry window that cancels enemy hits of ATTACK TYPE2, then can trigger a riposte BRANCH.",
     fields: [
-      { key: "ATTACK TYPE2", type: "enum", options: ["Melee", "Explosion", "Domain", "Projectile"], def: "Melee", doc: "Which incoming hits are negated" },
+      { key: "ATTACK TYPE2", type: "string", def: "Melee", doc: "Which incoming hits are negated — one of the 5 types, comma-list allowed (\"Melee,Domain\")" },
+      B("REFLECT", "Reflect the negated hit", undefined),
+      B("CONTINUE", "Keep the timeline running after the window", undefined),
+      S("BRANCH TARGET", "Force hit targets into this branch", ""),
       N("TIME", "Parry window seconds", 0.85),
       N("STUN", "Stun applied to the attacker on parry", 1.3),
       B("CANCEL ENEMY", "Cancel the enemy's attack", true),
@@ -290,6 +311,37 @@ export const BLOCKS: BlockDef[] = [
     category: "Utility",
     doc: "Changes the user's HP by AMOUNT.",
     fields: [N("AMOUNT", "HP delta (negative = damage)", 0), B("FLIP", "Invert gate", false)],
+  },
+  {
+    name: "PARTICLE",
+    category: "Feedback",
+    doc: "Roblox ParticleEmitter on a limb — the community-preferred VFX layer (pair with 1–2 native VISUALs). Duration 0 = single burst via EMIT COUNT; Duration > 0 = steady stream at RATE. COLOR is a colorsequence: space-separated 'r,g,b' triples.",
+    fields: [
+      N("EMIT COUNT", "Particles per burst (Duration must be 0)", undefined),
+      N("DURATION", "Seconds the emitter stays enabled (0 = burst)", undefined),
+      N("RATE", "Particles per second (only when Duration > 0)", undefined),
+      S("COLOR", "Colorsequence 'r,g,b r,g,b …'", "255, 255, 255"),
+      S("TEXTURE", "Roblox texture/flipbook asset id", ""),
+      V("POSITION", "Offset in the limb's frame", undefined),
+      S("LIMB", "Limb to attach to — 'Humanoid Root Part' = whole body", "Humanoid Root Part"),
+      N("LAST HIT", "0 = off; 1 = on enemies hit within 1s; -1 = self", undefined),
+      S("PROJECTILE TAG", "Ride the projectile carrying this tag", ""),
+      N("BRIGHTNESS", "Particle brightness", undefined),
+      N("LIGHT EMISSION", "How much it glows, 0–1", undefined),
+      S("LIFETIME", "min, max seconds each particle lives", "0.5, 1"),
+      S("SPEED", "min, max studs/second", "0, 0"),
+      B("LOCK TO PART", "Particles move with the limb", undefined),
+      B("RUN ON SERVER", "Server-side emit (laggy — auras/weapons only)", undefined),
+    ],
+  },
+  {
+    name: "HPGIB",
+    category: "Utility",
+    doc: "HP change that can gib (explode) the target when lethal — HP with a kill flag. AMOUNT is the HP delta.",
+    fields: [
+      N("AMOUNT", "HP delta (negative = damage)", 0),
+      B("CAN KILL", "Allow the damage to be lethal", undefined),
+    ],
   },
   {
     name: "DOMAIN",

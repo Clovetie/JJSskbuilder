@@ -41,15 +41,25 @@ the studio.
 
    Add `"tags": "Flames=5"` to seed the simulator's tag store (preview
    unlocked/empowered paths).
-3. **Iterate** until `ok: true` and `report.issues` has no `E_*` entries.
+3. **Iterate** until `ok: true`, `report.issues` has no `E_*` entries, and
+   the game-fidelity warnings are clear (`W_ANIM_CUT`, `W_MELEE_COUNT`).
 4. **Polish pass** (animations + visuals — see
    `docs/research/06-animations-visuals.md`):
+   - **exactly 4 `MELEE` entries**, top-down: light, light, light,
+     ragdoll/downslam finisher (no `KEY` on them — the game reads the array);
    - every attack has `ANIM → WAIT → HITBOX` with the WAIT tuned to the
      impact frame inside `PREVIEW` (timestamps in `lib/gamedata.ts → ANIMS`);
+   - **no timeline ends mid-animation** — append the trailing `WAIT` from
+     `W_ANIM_CUT`'s hint so the swing finishes instead of hard-cutting;
    - hit-confirm `Glow` (`SIZE 0.95`, `LAST HIT 1`, fades via
      `ALT OPACITY`) on melee finishers, colored from `VISUAL_RGB`;
    - `VISUAL + HITBOX + impact SFX` share one frame; colors are valid
-     `"r, g, b"` triples (the validator enforces this).
+     `"r, g, b"` triples (the validator enforces this);
+   - **real game values only**: `EFFECT` from the 47-name list (no
+     `Explosion/Spark/Lightning/Aura`), `ATTACK TYPE` from
+     `Melee/Bullet/Explosion/Swarm/Domain` (projectiles = `Bullet`);
+   - `SKILL` slots carry an entry-level `"TOOL TIP"` (one line, says what the
+     move does — the in-game hover text).
 5. **Commit** the file as `characters/<slug>.json`.
 6. Anyone can then open it: `GET /api/characters` (list) or
    `GET /api/characters/<slug>` (full build report), or load it in the studio

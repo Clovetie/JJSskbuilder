@@ -3,7 +3,7 @@
 // See docs/research/02-klvu-code-format.md for the format spec.
 
 import { zstdCompressSync, zstdDecompressSync } from "node:zlib";
-import { KluvError, type KluvDoc, type ParsedSkill, type SkillBody, type SkillEntry, type SlotType } from "./types";
+import { KluvError, type KluvDoc, type ParsedSkill, type SkillBody, type SkillBranch, type SkillEntry, type SlotType } from "./types";
 
 const MAGIC = Buffer.from([0x28, 0xb5, 0x2f, 0xfd]);
 const SLOT_TYPES: SlotType[] = ["SKILL", "SPECIAL", "AWAKENING", "MELEE", "CHASE"];
@@ -95,7 +95,8 @@ export function parseEntry(entry: SkillEntry): ParsedSkill {
     line: body.Line,
     req: Array.isArray(body.Req) ? body.Req : [],
     prop: Array.isArray(body.Prop) ? body.Prop : [],
-    branches: (body.Branches as Record<string, never> | undefined) ?? undefined,
+    // The game's key is `Branch`; older studio exports used `Branches`.
+    branches: ((body.Branch ?? body.Branches) as Record<string, SkillBranch> | undefined) ?? undefined,
     extra: Object.keys(extra).length ? extra : undefined,
   };
 }
@@ -103,7 +104,16 @@ export function parseEntry(entry: SkillEntry): ParsedSkill {
 /** ParsedSkill → game entry (DATA re-stringified; quirk: empty Req/Prop → []). */
 export function buildEntry(skill: ParsedSkill): SkillEntry {
   const body: SkillBody = { Line: skill.line, Req: skill.req, Prop: skill.prop };
-  if (skill.branches && Object.keys(skill.branches).length) body.Branches = skill.branches;
+  if (skill.branches && Object.keys(skill.branches).length) {
+    // Always write the GAME shape: key "Branch", values { Line, Req }.
+    // (Verified against game/template exports — see docs/research/02.)
+    body.Branch = Object.fromEntries(
+      Object.entries(skill.branches).map(([label, b]) => [
+        label,
+        Array.isArray(b) ? { Line: b, Req: [] } : b,
+      ])
+    );
+  }
   const entry: SkillEntry = {
     NAME: skill.name,
     K_NAME: skill.slot,
@@ -114,6 +124,12 @@ export function buildEntry(skill: ParsedSkill): SkillEntry {
     entry.KEY = skill.key ?? 1;
     entry.COOLDOWN = skill.cooldown ?? 5;
     if (skill.add !== undefined) entry.ADD = skill.add;
+    // Real game exports always carry a TOOL TIP on skills (blank is fine).
+    if (entry["TOOL TIP"] === undefined) entry["TOOL TIP"] = "";
+  }
+  if (skill.slot === "SPECIAL" || skill.slot === "CHASE") {
+    // Real exports always carry COOLDOWN on special/chase entries.
+    if (entry.COOLDOWN === undefined) entry.COOLDOWN = skill.cooldown ?? 0;
   }
   if (skill.slot === "AWAKENING") {
     entry.DURATION = skill.duration ?? 0;

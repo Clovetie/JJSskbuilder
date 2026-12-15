@@ -3,7 +3,7 @@
 // buffer, WAITs stall, HITBOXes deal damage, VELO displaces, LOOP repeats.
 // It is a MODEL of JJS, not the game — final truth is an in-game test.
 
-import type { Block, ParsedSkill, SimEvent, SimOptions, SimResult } from "./types";
+import { branchLine, type Block, type ParsedSkill, type SimEvent, type SimOptions, type SimResult } from "./types";
 import { applyTagMutation, evalTagCheck, formatCheck, parseTagCheck } from "./tags";
 
 const BUFFER = 0.01;
@@ -169,7 +169,7 @@ export function simulateSkill(skill: ParsedSkill, opts: SimOptions = {}): SimRes
           );
           if (skill.branches && node.BRANCH && skill.branches[String(node.BRANCH)] && depth < 4) {
             notes.push(`Branch "${node.BRANCH}" taken at ${start.toFixed(2)}s (inlined)`);
-            walk(skill.branches[String(node.BRANCH)], depth + 1);
+            walk(branchLine(skill.branches[String(node.BRANCH)]), depth + 1);
             // A taken branch replaces the rest of the default line.
             return;
           }
@@ -251,7 +251,7 @@ export function simulateSkill(skill: ParsedSkill, opts: SimOptions = {}): SimRes
               const target = String(node.BRANCH ?? "").trim();
               if (target && skill.branches?.[target] && depth < 4) {
                 notes.push(`Tag check passed — branch "${target}" at ${start.toFixed(2)}s (inlined)`);
-                walk(skill.branches[target], depth + 1);
+                walk(branchLine(skill.branches[target]), depth + 1);
               } else if (target) {
                 notes.push(`Tag check passed but branch "${target}" was not found — cast ends`);
               }

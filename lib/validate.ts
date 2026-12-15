@@ -3,9 +3,9 @@
 // Validates the default line AND every named branch of a skill.
 
 import { BLOCK_MAP } from "./blocks";
-import { VISUAL_EFFECTS } from "./gamedata";
+import { ATTACK_TYPES, VISUAL_EFFECTS } from "./gamedata";
 import { parseTagCheck } from "./tags";
-import type { Block, Issue, ParsedSkill, ValidationReport } from "./types";
+import { branchLine, type Block, type Issue, type ParsedSkill, type ValidationReport } from "./types";
 
 /** True when v is a valid "r, g, b" triple with each channel 0–255. */
 function isRgb(v: unknown): boolean {
@@ -80,6 +80,8 @@ export function validateSkills(skills: ParsedSkill[]): ValidationReport {
     let lastHitT = -1;
     let lastHitStun = 0;
     let lastHitIdx = -1;
+    /** Latest moment any ANIM in this line is still playing (cut check). */
+    let animEnd = 0;
     const where = branchLabel ? `branch "${branchLabel}" · ` : "";
 
     line.forEach((node, idx) => {
@@ -94,6 +96,28 @@ export function validateSkills(skills: ParsedSkill[]): ValidationReport {
           skill: sName,
           node: idx,
         });
+      }
+
+      // Attack types: the game only knows Melee/Bullet/Explosion/Swarm/Domain.
+      const validTypes: string[] = [...ATTACK_TYPES];
+      const at = node["ATTACK TYPE"];
+      if (typeof at === "string" && at && !validTypes.includes(at)) {
+        warn("W_BAD_ATTACK_TYPE", `${where}${k} ATTACK TYPE "${at}" is not one of ${validTypes.join("/")} — counters will not match it`, {
+          skill: sName,
+          node: idx,
+          hint: 'Projectiles use "Bullet"',
+        });
+      }
+      const at2 = node["ATTACK TYPE2"];
+      if (typeof at2 === "string" && at2) {
+        for (const part of at2.split(",").map((s) => s.trim()).filter(Boolean)) {
+          if (!validTypes.includes(part)) {
+            warn("W_BAD_ATTACK_TYPE", `${where}${k} ATTACK TYPE2 "${part}" is not one of ${validTypes.join("/")}`, {
+              skill: sName,
+              node: idx,
+            });
+          }
+        }
       }
 
       switch (k) {
@@ -171,6 +195,9 @@ export function validateSkills(skills: ParsedSkill[]): ValidationReport {
           }
           if (node.SPEED !== undefined && num(node.SPEED, 1) <= 0) {
             warn("W_ANIM_BAD_SPEED", `${where}ANIM SPEED ${node.SPEED} ≤ 0 — animation will not play`, { skill: sName, node: idx });
+          }
+          if (Array.isArray(pv) && pv.length >= 2 && num(pv[1], 0) > num(pv[0], 0)) {
+            animEnd = Math.max(animEnd, t + (num(pv[1], 0) - num(pv[0], 0)));
           }
           t += 0.01;
           break;
@@ -314,6 +341,20 @@ export function validateSkills(skills: ParsedSkill[]): ValidationReport {
         });
       }
     }
+    // The move ending mid-animation cancels the anim with no fadeout —
+    // pad the end with a WAIT if you want the animation to finish.
+    if (animEnd > t + 1e-6) {
+      const suggested = Math.ceil((animEnd - t) * 20) / 20; // round up to 0.05s
+      warn(
+        "W_ANIM_CUT",
+        `${where}move ends ${(animEnd - t).toFixed(2)}s before its animation finishes — the animation will be cancelled without fadeout`,
+        {
+          skill: sName,
+          node: Math.max(0, line.length - 1),
+          hint: `Add a trailing WAIT ≥ ${suggested}s`,
+        }
+      );
+    }
     return [hasSfx, t];
   };
 
@@ -351,7 +392,8 @@ export function validateSkills(skills: ParsedSkill[]): ValidationReport {
       info("I_NO_SFX", "Timeline has no SFX — moves feel flat without audio feedback", { skill: sName });
     }
 
-    for (const [bName, bLine] of Object.entries(skill.branches ?? {})) {
+    for (const [bName, bRaw] of Object.entries(skill.branches ?? {})) {
+      const bLine = branchLine(bRaw);
       if (!bLine.length) {
         err("E_EMPTY_BRANCH", `Branch "${bName}" is empty`, { skill: sName });
         continue;

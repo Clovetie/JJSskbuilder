@@ -15,10 +15,30 @@ export interface SkillBody {
   Line: Block[];
   Req: unknown[];
   Prop: unknown[];
-  /** Named sub-timelines targeted by BRANCH nodes (layout assumed — verify
-   *  against a real Character Block export; unknown keys pass through). */
-  Branches?: Record<string, Block[]>;
+  /** Named sub-timelines targeted by BRANCH nodes. The game's key is
+   *  `Branch` (singular) and each value is `{ Line, Req }` — verified
+   *  against game/template exports. We accept the legacy `Branches` key
+   *  and bare-array values when reading; we always WRITE the game shape. */
+  Branch?: Record<string, SkillBranch>;
+  /** Legacy key from earlier studio exports — still read on decode. */
+  Branches?: Record<string, SkillBranch>;
   [key: string]: unknown;
+}
+
+/** A branch as stored in a skill body: game shape `{Line, Req}` or the
+ *  studio's legacy bare `Block[]`. Use branchLine()/branchReq() to read. */
+export type SkillBranch = Block[] | { Line: Block[]; Req?: unknown[]; Prop?: unknown[] };
+
+/** The nodes of a branch, whichever shape it is stored in. */
+export function branchLine(b: SkillBranch | undefined): Block[] {
+  if (!b) return [];
+  return Array.isArray(b) ? b : Array.isArray(b.Line) ? b.Line : [];
+}
+
+/** The start-condition list of a branch (empty for legacy bare arrays). */
+export function branchReq(b: SkillBranch | undefined): unknown[] {
+  if (!b || Array.isArray(b)) return [];
+  return Array.isArray(b.Req) ? b.Req : [];
 }
 
 /** One entry of the decoded outer JSON array (a KLUv code's top level). */
@@ -50,7 +70,7 @@ export interface ParsedSkill {
   line: Block[];
   req: unknown[];
   prop: unknown[];
-  branches?: Record<string, Block[]>;
+  branches?: Record<string, SkillBranch>;
   /** Untouched entry fields (icon, tooltip, …) preserved for export. */
   extra?: Record<string, unknown>;
 }

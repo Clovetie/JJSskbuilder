@@ -58,6 +58,10 @@
           "K_NAME": "SFX",
           "ID": 8595975878,
           "VOLUME": 1
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.3
         }
       ],
       "req": [],
@@ -172,7 +176,7 @@
           },
           {
             "K_NAME": "VISUAL",
-            "EFFECT": "Lightning",
+            "EFFECT": "Weak Lightning",
             "COLOR": "255, 240, 120",
             "ALT COLOR": "255, 255, 200",
             "TIME": 0.6,
@@ -184,6 +188,9 @@
             "VOLUME": 1
           }
         ]
+      },
+      "extra": {
+        "TOOL TIP": "Charged straight — Surge Knuckle while Mode ≥ 1"
       }
     },
     {
@@ -234,11 +241,15 @@
         },
         {
           "K_NAME": "VISUAL",
-          "EFFECT": "Lightning",
+          "EFFECT": "Weak Lightning",
           "COLOR": "255, 235, 130",
           "ALT COLOR": "200, 245, 255",
           "TIME": 0.8,
           "AMOUNT": 1.5
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.5
         }
       ],
       "req": [],
@@ -259,7 +270,7 @@
           },
           {
             "K_NAME": "VISUAL",
-            "EFFECT": "Explosion",
+            "EFFECT": "Burst",
             "COLOR": "255, 230, 80",
             "ALT COLOR": "255, 255, 190",
             "TIME": 1,
@@ -278,6 +289,9 @@
             "VOLUME": 1
           }
         ]
+      },
+      "extra": {
+        "TOOL TIP": "Lightning strike zone — Storm Locus while Mode ≥ 1"
       }
     },
     {
@@ -312,12 +326,12 @@
           "TIME": 1.1,
           "DAMAGE": 7,
           "SIZE": "2, 2, 7",
-          "ATTACK TYPE": "Projectile",
+          "ATTACK TYPE": "Bullet",
           "POSITION": "0, 0, 4"
         },
         {
           "K_NAME": "VISUAL",
-          "EFFECT": "Lightning",
+          "EFFECT": "Weak Lightning",
           "COLOR": "255, 245, 160",
           "TIME": 0.5,
           "LAST HIT": 0.5
@@ -338,7 +352,7 @@
             "TIME": 1.5,
             "DAMAGE": 15,
             "SIZE": "4, 4, 12",
-            "ATTACK TYPE": "Projectile",
+            "ATTACK TYPE": "Bullet",
             "POSITION": "0, 0, 4"
           },
           {
@@ -365,6 +379,9 @@
             "VOLUME": 1
           }
         ]
+      },
+      "extra": {
+        "TOOL TIP": "Spends a full charge (Mode 2) in one beam, then resets"
       }
     },
     {
@@ -432,7 +449,7 @@
           },
           {
             "K_NAME": "VISUAL",
-            "EFFECT": "Spark",
+            "EFFECT": "Sparks",
             "COLOR": "255, 240, 140",
             "ALT COLOR": "255, 255, 220",
             "TIME": 0.6
@@ -459,7 +476,7 @@
           },
           {
             "K_NAME": "VISUAL",
-            "EFFECT": "Lightning",
+            "EFFECT": "Weak Lightning",
             "COLOR": "255, 235, 120",
             "ALT COLOR": "255, 255, 210",
             "TIME": 0.7,
@@ -487,7 +504,7 @@
           },
           {
             "K_NAME": "VISUAL",
-            "EFFECT": "Explosion",
+            "EFFECT": "Burst",
             "COLOR": "255, 245, 150",
             "ALT COLOR": "255, 255, 230",
             "TIME": 0.8,
@@ -515,7 +532,7 @@
         },
         {
           "K_NAME": "VISUAL",
-          "EFFECT": "Aura",
+          "EFFECT": "Circle Glow",
           "COLOR": "120, 200, 255",
           "ALT COLOR": "255, 245, 160",
           "TIME": 1.2,
@@ -549,7 +566,7 @@
         },
         {
           "K_NAME": "VISUAL",
-          "EFFECT": "Lightning",
+          "EFFECT": "Weak Lightning",
           "COLOR": "255, 240, 130",
           "ALT COLOR": "180, 230, 255",
           "TIME": 1,
@@ -589,6 +606,106 @@
           "DAMAGE": 4,
           "STUN": 0.3,
           "ATTACK TYPE": "Melee"
+        }
+      ],
+      "req": [],
+      "prop": []
+    },
+    {
+      "name": "Arc Hook",
+      "slot": "MELEE",
+      "line": [
+        {
+          "K_NAME": "SFX",
+          "ID": 4571259077,
+          "SPEED": 0.98,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.12
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "5, 5, 5",
+          "POSITION": "0, 0, 3",
+          "DAMAGE": 3.5,
+          "STUN": 0.5,
+          "ATTACK TYPE": "Melee"
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Glow",
+          "COLOR": "255, 235, 120",
+          "ALT COLOR": "255, 255, 200",
+          "OPACITY": 0,
+          "ALT OPACITY": 1,
+          "SIZE": 0.95,
+          "TIME": 0.25,
+          "LAST HIT": 1,
+          "LIMB": "Humanoid Root Part"
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 8595975458,
+          "SPEED": 1.05,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "VELO",
+          "FORCE": "0, 0, 16",
+          "TIME": 0.12,
+          "LAST HIT": false
+        }
+      ],
+      "req": [],
+      "prop": []
+    },
+    {
+      "name": "Storm Slam",
+      "slot": "MELEE",
+      "line": [
+        {
+          "K_NAME": "SFX",
+          "ID": 4571259077,
+          "SPEED": 1.05,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.14
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "6, 6, 6",
+          "POSITION": "0, -1, 4",
+          "DAMAGE": 5,
+          "STUN": 0.8,
+          "ATTACK TYPE": "Melee"
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Glow",
+          "COLOR": "255, 235, 120",
+          "ALT COLOR": "255, 255, 200",
+          "OPACITY": 0,
+          "ALT OPACITY": 1,
+          "SIZE": 0.95,
+          "TIME": 0.25,
+          "LAST HIT": 1,
+          "LIMB": "Humanoid Root Part"
+        },
+        {
+          "K_NAME": "VELO",
+          "FORCE": "0, -24, 10",
+          "TIME": 0.25,
+          "RAGDOLL": true,
+          "LAST HIT": true
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 3778609188,
+          "VOLUME": 1
         }
       ],
       "req": [],

@@ -26,33 +26,64 @@ export const SOUND_IDS: SoundId[] = [
   { id: 138158731526545, name: "Community example SFX", category: "Attack" },
 ];
 
-/** Native VISUAL effect names confirmed by community sources (game ships 47 —
- *  subset verified). The EFFECT field is case-sensitive; a misspelled name
- *  silently spawns nothing. Sources: jjsskillbuilder.com VFX tab, scribd
- *  JJS Skill-Builder tutorial, r/JJSSkillBuilder. */
+/** The game's HITBOX `ATTACK TYPE` values (counters key off these — an
+ *  invalid value silently breaks counter interactions). Verified against
+ *  pythonshenanigans' AttackType literal and tuke10's node reference. */
+export const ATTACK_TYPES = ["Melee", "Bullet", "Explosion", "Swarm", "Domain"] as const;
+
+/** All 47 native VISUAL effect names — the complete in-game picker list.
+ *  Cross-verified: pythonshenanigans' `Effects` literal (47) × tuke10's
+ *  picker transcription. EFFECT is case-sensitive; a misspelled name
+ *  silently spawns nothing. There is NO "Explosion"/"Spark"/"Aura" —
+ *  use Burst/Sparks/Circle Glow instead. */
 export const VISUAL_EFFECTS: string[] = [
-  "Black Flash",
-  "Slash",
-  "Glow",
-  "Explosion",
-  "Spark",
-  "Smoke",
-  "Aura",
-  "Ring",
-  "Blood",
-  "Lightning",
-  "Wind",
-  "Shockwave",
-  "Shine",
-  "Clash",
-  "Field of View",
-  "Screen Color",
-  "Dismantle",
-  "Mass Hit",
-  "Mesh",
+  "Cancel",
   "Overlay",
+  "Shake Light",
+  "Clash",
+  "Melee Trail",
+  "Beams",
+  "Wind Streak",
+  "Star",
+  "Mesh",
+  "Light",
   "Billboard",
+  "Wind Expand",
+  "360 Wind",
+  "Whirl Slash",
   "Camera",
+  "Beam",
+  "Circle Glow",
+  "Flames",
+  "Distortion",
+  "Star Outline",
+  "Afterimage2",
+  "Field of View",
+  "Cleave",
+  "Cylinder",
+  "Black Flash",
+  "Energy Sparks",
+  "Blood",
+  "Cursed Energy",
+  "Block",
+  "Ring",
+  "Sparks",
+  "Mass Hit",
+  "Burst",
+  "Wedge",
+  "Shake Heavy",
+  "Slash",
+  "Dismantle",
+  "Afterimage",
+  "Rough Energy",
+  "Screen Color",
+  "Sphere",
+  "Weak Lightning",
+  "Wind Ring",
+  "Shine",
+  "Shake Medium",
+  "Visibility",
+  "Glow",
 ];
 
 /** Signature RGB palettes from community guides — paste straight into
@@ -69,7 +100,7 @@ export const VISUAL_RGB: { name: string; rgb: string; use: string }[] = [
 
 export const STATES = ["IFrame", "SpeedMultiplier", "Stun", "NoDash", "NoBlock", "NoM1"];
 
-export const ATTACK_TYPES = ["Melee", "Explosion", "Domain", "Projectile"];
+
 
 /** Base characters used as the root of a moveset. */
 export const BASES = [
