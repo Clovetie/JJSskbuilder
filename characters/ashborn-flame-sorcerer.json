@@ -2,8 +2,8 @@
   "name": "Ashborn, the Flame Sorcerer",
   "base": "Custom / Any",
   "author": "arena-agent",
-  "description": "A pressure fighter who brands the opponent with the Flames tag on every hit. Once the opponent carries 5 stacks, each move's opening TAG CHECK routes into its empowered branch. Awakening floods the target straight to 5.",
-  "mechanic": "Tag 'Flames' (TIME 30) stacks +1 per melee hit and +1..+3 per skill on LAST HIT. Every attack starts with CHECK '>=5' → BRANCH 'Empowered …'. A passing check replaces the normal path (community variant pattern). Awakening SETs Flames to 5 for an instant unlock.",
+  "description": "A pressure fighter who brands the opponent with the Flames tag on every hit. At 5 stacks each move routes into its empowered branch; at 10 stacks Ember Lance ascends again into the Infernal tier. Cinder Slam's hit-cancel window confirms into a bonus follow-up. Awakening floods the target straight to 5.",
+  "mechanic": "Tag 'Flames' (TIME 30) stacks +1 per hit on LAST HIT. Attacks open with cascading TAG CHECKs — '>=10' → 'Infernal Lance', then '>=5' → 'Empowered …' — each passing check replaces the normal path (community variant pattern). Cinder Slam's HITCNCL branch 'Cinder Confirm' pays out on hit-confirm. Awakening SETs Flames to 5 for an instant unlock.",
   "skills": [
     {
       "name": "Ember Jab",
@@ -47,11 +47,19 @@
         { "K_NAME": "WAIT", "TIME": 0.14 },
         { "K_NAME": "HITBOX", "SIZE": "6, 6, 6", "POSITION": "0, -1, 4", "DAMAGE": 5, "STUN": 0.8, "ATTACK TYPE": "Melee" },
         { "K_NAME": "TAG", "TAG": "Flames", "VALUE": 1, "TIME": 30, "ADD/REMOVE": "Add", "LAST HIT": 1 },
+        { "K_NAME": "HITCNCL", "TIME": 0.45, "FLIP": true, "ENDLAG": 0.25, "BRANCH": "Cinder Confirm" },
         { "K_NAME": "VELO", "FORCE": "0, -24, 10", "TIME": 0.25, "RAGDOLL": true, "LAST HIT": true },
         { "K_NAME": "SFX", "ID": 3778609188, "VOLUME": 1 }
       ],
       "req": [],
-      "prop": []
+      "prop": [],
+      "branches": {
+        "Cinder Confirm": [
+          { "K_NAME": "TAG", "TAG": "Flames", "VALUE": 2, "TIME": 30, "ADD/REMOVE": "Add", "LAST HIT": 1 },
+          { "K_NAME": "VISUAL", "EFFECT": "Spark", "COLOR": "255, 170, 70", "TIME": 0.5, "LAST HIT": 0.5 },
+          { "K_NAME": "SFX", "ID": 9125669515, "VOLUME": 1 }
+        ]
+      }
     },
     {
       "name": "Ember Lance",
@@ -59,6 +67,7 @@
       "key": 1,
       "cooldown": 9,
       "line": [
+        { "K_NAME": "TAG", "TAG": "Flames", "VALUE": 10, "TIME": 0, "CHECK": ">=10", "ADD/REMOVE": "Add", "BRANCH": "Infernal Lance", "LAST HIT": 1 },
         { "K_NAME": "TAG", "TAG": "Flames", "VALUE": 5, "TIME": 0, "CHECK": ">=5", "ADD/REMOVE": "Add", "BRANCH": "Empowered Lance", "LAST HIT": 1 },
         { "K_NAME": "SFX", "ID": 3059775624, "VOLUME": 0.9 },
         { "K_NAME": "WAIT", "TIME": 0.15 },
@@ -69,6 +78,14 @@
       "req": [],
       "prop": [],
       "branches": {
+        "Infernal Lance": [
+          { "K_NAME": "WAIT", "TIME": 0.1 },
+          { "K_NAME": "PROJECTILE", "PROJECTILE TAG": "lance++", "SPEED": 95, "TIME": 1.6, "DAMAGE": 24, "SIZE": "6, 6, 14", "ATTACK TYPE": "Projectile", "POSITION": "0, 0, 4" },
+          { "K_NAME": "TAG", "TAG": "Flames", "VALUE": 2, "TIME": 30, "ADD/REMOVE": "Add", "LAST HIT": 1 },
+          { "K_NAME": "VISUAL", "EFFECT": "Black Flash", "COLOR": "255, 40, 10", "ALT COLOR": "255, 200, 90", "TIME": 1, "LAST HIT": 0.5, "AMOUNT": 2 },
+          { "K_NAME": "STATE", "STATE": "SpeedMultiplier", "VALUE": 1.25, "TIME": 0.4, "CANCEL ON END": true },
+          { "K_NAME": "SFX", "ID": 91186117342, "VOLUME": 1 }
+        ],
         "Empowered Lance": [
           { "K_NAME": "WAIT", "TIME": 0.1 },
           { "K_NAME": "PROJECTILE", "PROJECTILE TAG": "lance+", "SPEED": 85, "TIME": 1.4, "DAMAGE": 16, "SIZE": "5, 5, 12", "ATTACK TYPE": "Projectile", "POSITION": "0, 0, 4" },
@@ -86,6 +103,7 @@
       "line": [
         { "K_NAME": "TAG", "TAG": "Flames", "VALUE": 5, "TIME": 0, "CHECK": ">=5", "ADD/REMOVE": "Add", "BRANCH": "Empowered Nova", "LAST HIT": 1 },
         { "K_NAME": "SFX", "ID": 3059775781, "VOLUME": 0.7 },
+        { "K_NAME": "ANIM", "ANIM_USE": [1, 5], "PREVIEW": [0, 0.6], "SPEED": 1, "TARGET": "-1" },
         { "K_NAME": "WAIT", "TIME": 0.1 },
         { "K_NAME": "HITBOX", "SIZE": "12, 10, 12", "POSITION": "0, 0, 0", "DAMAGE": 12, "STUN": 1, "ATTACK TYPE": "Explosion" },
         { "K_NAME": "TAG", "TAG": "Flames", "VALUE": 2, "TIME": 30, "ADD/REMOVE": "Add", "LAST HIT": 1 },
@@ -135,6 +153,7 @@
       "cooldown": 10,
       "line": [
         { "K_NAME": "SFX", "ID": 4571259077, "SPEED": 0.9, "VOLUME": 1 },
+        { "K_NAME": "ANIM", "ANIM_USE": [1, 5], "PREVIEW": [0, 0.9], "SPEED": 1, "TARGET": "-1" },
         { "K_NAME": "WAIT", "TIME": 0.1 },
         { "K_NAME": "VELO", "FORCE": "0, 0, 60", "TIME": 0.16 },
         { "K_NAME": "WAIT", "TIME": 0.12 },

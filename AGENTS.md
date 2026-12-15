@@ -65,13 +65,17 @@ curl -s $STUDIO/api/characters -H 'content-type: application/json' \
 #    the object as characters/my-fighter.json
 ```
 
-**Reference implementation:** `characters/ashborn-flame-sorcerer.json` — a
-flame fighter whose every hit stacks `Flames` on the opponent
-(`TAG … ADD, LAST HIT: 1`) and whose attacks open with
-`TAG CHECK ">=5" → BRANCH "Empowered …"`. A passing check **replaces the
-normal path** (the community variant pattern), so at 5 stacks every move
-becomes its empowered version; the Awakening `SET`s the tag to 5 outright.
-Replay it with `GET /api/characters/ashborn-flame-sorcerer?tags=Flames=5`
+**Reference roster** (see `characters/README.md`): `ashborn-flame-sorcerer.json` —
+a flame fighter whose every hit stacks `Flames` on the opponent
+(`TAG … ADD, LAST HIT: 1`) and whose attacks open with cascading
+`TAG CHECK ">=10" → "Infernal Lance"`, `">=5" → "Empowered …"` — a passing
+check **replaces the normal path** (the community variant pattern), so tier
+order in the line decides which variant fires; Cinder Slam also carries a
+`HITCNCL` hit-confirm branch. `frostbound-warden.json` freeze-locks: at 5
+`Frost` stacks its finishers Shatter with **no further stacking**.
+`volt-strider.json` cycles a self-tag (`LAST HIT: -1`) through
+`==0/==1/==2` checks whose branches `SET` the next mode. Replay Ashborn with
+`GET /api/characters/ashborn-flame-sorcerer?tags=Flames=5`
 and watch `simulations[].sim.events` show `check Flames >=5 → PASS`.
 
 ### Tag semantics (TAG node — 8 boxes)

@@ -5,6 +5,14 @@ Every `*.json` file here is a **full character**: metadata + a skill document
 them through the build pipeline, and commit them so everyone can open them in
 the studio.
 
+## Roster
+
+| File | Base | Signature mechanic |
+| --- | --- | --- |
+| `ashborn-flame-sorcerer.json` | Hired Killer (Toji) | Stacks `Flames` on the opponent; cascading checks `>=10 → Infernal Lance`, `>=5 → Empowered …`; Cinder Slam's `HITCNCL` hit-confirm branch; Awakening `SET`s Flames 5. |
+| `frostbound-warden.json` | Hired Killer (Toji) | Stacks `Frost` on the opponent; at 5 every finisher becomes a **Shatter that adds no stacks** (freeze-lock); native `COUNTER` → `Rime Riposte`; Awakening `SET`s Frost 5. |
+| `volt-strider.json` | Thunder God (Kashimo) | Self-tag `Mode` cycled by `Ride the Storm` through `==0/==1/==2` checks (SET 1/2/0); skills gate on `Mode >= 1`; `World Spark` requires `== 2` and `SET`s Mode 0 to spend the charge. |
+
 ## File format
 
 ```jsonc

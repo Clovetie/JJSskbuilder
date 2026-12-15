@@ -136,3 +136,115 @@ test("validator checks named branch lines too", () => {
   assert.ok(short, "branch line linted");
   assert.match(short!.message, /branch "Boom"/);
 });
+
+// ── Roster: every committed character must build clean ──────────────────
+
+test("every committed character in characters/ validates with zero errors", () => {
+  const dir = path.join(process.cwd(), "characters");
+  const files = fs.readdirSync(dir).filter((f) => f.endsWith(".json"));
+  assert.ok(files.length >= 3, `expected at least 3 characters, found ${files.length}`);
+  for (const file of files) {
+    const c = JSON.parse(fs.readFileSync(path.join(dir, file), "utf8")) as Character;
+    const build = buildCharacter(c);
+    const errors = build.issues.filter((i) => i.severity === "error");
+    assert.deepEqual(errors, [], `${file}: ${JSON.stringify(errors, null, 2)}`);
+    assert.equal(build.ok, true, `${file}: build not ok`);
+    assert.ok(build.code?.startsWith("KLUv/"), `${file}: exports a code`);
+    assert.equal(build.stats.errors, 0, `${file}: stats.errors`);
+    assert.ok(build.stats.totalDamage > 0, `${file}: deals damage`);
+    assert.ok(build.simulations.length >= 6, `${file}: full kit`);
+  }
+});
+
+// ── Ashborn upgrades: third tier + hit-confirm ──────────────────────────
+
+test("Ashborn Infernal tier at Flames=10 outranks the Empowered tier", () => {
+  const lance = loadDemo().skills.find((s) => s.name === "Ember Lance")!;
+  const infernal = simulateSkill(lance, { tags: { Flames: 10 } });
+  assert.ok(
+    infernal.events.some((e) => e.kind === "TAG" && e.branch === "Infernal Lance" && e.label.includes("PASS")),
+    ">=10 check passes into Infernal Lance"
+  );
+  assert.ok(infernal.events.some((e) => e.kind === "PROJECTILE" && e.damage === 24), "24-dmg infernal projectile");
+  assert.ok(!infernal.events.some((e) => e.kind === "PROJECTILE" && e.damage === 16), "Empowered tier skipped at 10");
+  assert.ok(infernal.totalDamage >= 24, `infernal damage, got ${infernal.totalDamage}`);
+  // ladder intact: at 5 the Empowered tier still fires, at 10 it does not
+  const mid = simulateSkill(lance, { tags: { Flames: 5 } });
+  assert.ok(mid.events.some((e) => e.kind === "PROJECTILE" && e.damage === 16), "Empowered tier at 5");
+  assert.ok(!mid.events.some((e) => e.branch === "Infernal Lance"), "Infernal tier silent at 5");
+});
+
+test("Ashborn Cinder Slam hit-confirm branch is conditional on the hit", () => {
+  const slam = loadDemo().skills.find((s) => s.name === "Cinder Slam")!;
+  const sim = simulateSkill(slam, {});
+  const hc = sim.events.find((e) => e.kind === "HITCNCL");
+  assert.ok(hc, "hit-confirm node simulated");
+  assert.equal(hc!.branch, "Cinder Confirm");
+  assert.ok(
+    sim.notes.some((n) => n.includes("Cinder Confirm") && n.includes("on hit")),
+    `conditional note present: ${JSON.stringify(sim.notes)}`
+  );
+});
+
+// ── Frostbound Warden: freeze-lock shatter ──────────────────────────────
+
+test("Frostbound Warden freezes at Frost=5: Shatter fires without stacking", () => {
+  const c = JSON.parse(
+    fs.readFileSync(path.join(process.cwd(), "characters", "frostbound-warden.json"), "utf8")
+  ) as Character;
+  const bolt = c.skills.find((s) => s.name === "Frostbolt")!;
+
+  const frozen = simulateSkill(bolt, { tags: { Frost: 5 } });
+  assert.ok(
+    frozen.events.some((e) => e.kind === "TAG" && e.branch === "Shatter Bolt" && e.label.includes("PASS")),
+    "Shatter Bolt check passes at 5"
+  );
+  assert.ok(frozen.events.some((e) => e.kind === "PROJECTILE" && e.damage === 15), "shatter projectile fires");
+  assert.ok(!frozen.events.some((e) => e.kind === "PROJECTILE" && e.damage === 8), "normal bolt replaced");
+  assert.equal(frozen.tags.Frost, 5, "freeze-lock: shatter adds no stacks");
+
+  const cold = simulateSkill(bolt, {});
+  assert.ok(!cold.events.some((e) => e.label.includes("PASS")), "check fails unseeded");
+  assert.ok(cold.events.some((e) => e.kind === "PROJECTILE" && e.damage === 8), "normal bolt fires");
+  assert.equal(cold.tags.Frost, 1, "normal path stacks +1");
+
+  const build = buildCharacter(c);
+  assert.equal(build.ok, true, JSON.stringify(build.issues.filter((i) => i.severity === "error"), null, 2));
+  assert.ok(build.code?.startsWith("KLUv/"));
+});
+
+// ── Volt Strider: self-tag mode cycling ─────────────────────────────────
+
+test("Volt Strider Ride the Storm cycles Mode 0 → 1 → 2 → 0", () => {
+  const c = JSON.parse(
+    fs.readFileSync(path.join(process.cwd(), "characters", "volt-strider.json"), "utf8")
+  ) as Character;
+  const ride = c.skills.find((s) => s.name === "Ride the Storm")!;
+
+  const s0 = simulateSkill(ride, { tags: { Mode: 0 } });
+  assert.ok(s0.events.some((e) => e.kind === "TAG" && e.branch === "Charge Up" && e.label.includes("PASS")));
+  assert.equal(s0.tags.Mode, 1, "0 → 1");
+
+  const s1 = simulateSkill(ride, { tags: { Mode: 1 } });
+  assert.ok(s1.events.some((e) => e.kind === "TAG" && e.branch === "Overcharge" && e.label.includes("PASS")));
+  assert.equal(s1.tags.Mode, 2, "1 → 2");
+
+  const s2 = simulateSkill(ride, { tags: { Mode: 2 } });
+  assert.ok(s2.events.some((e) => e.kind === "TAG" && e.branch === "Discharge" && e.label.includes("PASS")));
+  assert.equal(s2.tags.Mode, 0, "2 → 0");
+
+  // skills gate on the self-tag: World Spark spends a full charge
+  const spark = c.skills.find((s) => s.name === "World Spark")!;
+  const charged = simulateSkill(spark, { tags: { Mode: 2 } });
+  assert.ok(charged.events.some((e) => e.kind === "TAG" && e.label.includes("PASS")), "Mode 2 unlocks World Spark");
+  assert.ok(charged.events.some((e) => e.kind === "PROJECTILE" && e.damage === 15), "charged projectile fires");
+  assert.equal(charged.tags.Mode, 0, "World Spark spends the charge");
+
+  const idle = simulateSkill(spark, {});
+  assert.ok(!idle.events.some((e) => e.label.includes("PASS")), "unsealed spark fails the check");
+  assert.ok(!idle.events.some((e) => e.kind === "PROJECTILE" && e.damage === 15), "no charged projectile");
+
+  const build = buildCharacter(c);
+  assert.equal(build.ok, true, JSON.stringify(build.issues.filter((i) => i.severity === "error"), null, 2));
+  assert.ok(build.code?.startsWith("KLUv/"));
+});

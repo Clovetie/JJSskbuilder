@@ -180,7 +180,17 @@ export function simulateSkill(skill: ParsedSkill, opts: SimOptions = {}): SimRes
         }
         case "HITCNCL": {
           t += BUFFER;
-          push(events, { t: start, kind: "HITCNCL", node: i, label: label(node) }, notes);
+          const br = String(node.BRANCH ?? "").trim();
+          push(
+            events,
+            { t: start, kind: "HITCNCL", node: i, label: label(node), branch: br || undefined },
+            notes
+          );
+          if (br) {
+            notes.push(
+              `Hit-cancel window ${num(node.TIME, 0)}s → branch "${br}" fires only ${node.FLIP ? "on hit" : "on miss"} (not simulated without hit state)`
+            );
+          }
           break;
         }
         case "COUNTER": {
