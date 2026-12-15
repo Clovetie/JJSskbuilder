@@ -106,7 +106,7 @@ export const BLOCKS: BlockDef[] = [
     category: "Feedback",
     doc: "Spawns a native JJS VFX at a limb's center (limb frame = effect frame). SIZE/ALT SIZE are multipliers, not vectors (Alt Size 2 on Size 25 ends at 50; to end at 2 from 25 use 0.08). OPACITY: 0 = fully visible → 1 = transparent; ALT OPACITY fades over TIME — use it to fade a hit-flash out. Sync: place right after WAIT next to HITBOX + impact SFX so flash, damage and sound land on one frame.",
     fields: [
-      { key: "EFFECT", type: "enum", options: VISUAL_EFFECTS, def: "Glow", doc: "Native effect name — exact spelling/capitalization (47 in game; subset in gamedata)" },
+      { key: "EFFECT", type: "enum", options: VISUAL_EFFECTS, def: "Glow", doc: "Native effect name — exact spelling/capitalization; the full 47-name game list" },
       N("AMOUNT", "Particle/emitter count multiplier (or mesh id for Mesh)", 1),
       S("COLOR", "'r, g, b' 0–255 — primary color", "255, 255, 255"),
       S("ALT COLOR", "'r, g, b' — color it fades into", "255, 0, 0"),
@@ -193,7 +193,6 @@ export const BLOCKS: BlockDef[] = [
     doc: "Opens a parry window that cancels enemy hits of ATTACK TYPE2, then can trigger a riposte BRANCH.",
     fields: [
       { key: "ATTACK TYPE2", type: "string", def: "Melee", doc: "Which incoming hits are negated — one of the 5 types, comma-list allowed (\"Melee,Domain\")" },
-      B("REFLECT", "Reflect the negated hit", undefined),
       B("CONTINUE", "Keep the timeline running after the window", undefined),
       S("BRANCH TARGET", "Force hit targets into this branch", ""),
       N("TIME", "Parry window seconds", 0.85),
