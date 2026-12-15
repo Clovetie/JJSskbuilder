@@ -11,12 +11,62 @@
       "key": 1,
       "cooldown": 0,
       "line": [
-        { "K_NAME": "SFX", "ID": 4571259077, "SPEED": 1, "VOLUME": 1 },
-        { "K_NAME": "ANIM", "ANIM_USE": [1, 5], "PREVIEW": [0, 0.45], "SPEED": 1, "TARGET": "-1" },
-        { "K_NAME": "WAIT", "TIME": 0.12 },
-        { "K_NAME": "HITBOX", "SIZE": "5, 5, 5", "POSITION": "0, 0, 3", "DAMAGE": 3.5, "STUN": 0.45, "ATTACK TYPE": "Melee" },
-        { "K_NAME": "TAG", "TAG": "Flames", "VALUE": 1, "TIME": 30, "ADD/REMOVE": "Add", "LAST HIT": 1 },
-        { "K_NAME": "SFX", "ID": 8595975878, "VOLUME": 1 }
+        {
+          "K_NAME": "SFX",
+          "ID": 4571259077,
+          "SPEED": 1,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            1,
+            5
+          ],
+          "PREVIEW": [
+            0,
+            0.45
+          ],
+          "SPEED": 1,
+          "TARGET": "-1"
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.12
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "5, 5, 5",
+          "POSITION": "0, 0, 3",
+          "DAMAGE": 3.5,
+          "STUN": 0.45,
+          "ATTACK TYPE": "Melee"
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Glow",
+          "COLOR": "255, 120, 40",
+          "ALT COLOR": "255, 60, 10",
+          "OPACITY": 0,
+          "ALT OPACITY": 1,
+          "SIZE": 0.95,
+          "TIME": 0.25,
+          "LAST HIT": 1,
+          "LIMB": "Humanoid Root Part"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Flames",
+          "VALUE": 1,
+          "TIME": 30,
+          "ADD/REMOVE": "Add",
+          "LAST HIT": 1
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 8595975878,
+          "VOLUME": 1
+        }
       ],
       "req": [],
       "prop": []
@@ -27,12 +77,56 @@
       "key": 1,
       "cooldown": 0,
       "line": [
-        { "K_NAME": "SFX", "ID": 4571259077, "SPEED": 0.95, "VOLUME": 1 },
-        { "K_NAME": "WAIT", "TIME": 0.12 },
-        { "K_NAME": "HITBOX", "SIZE": "5, 5, 5", "POSITION": "0, 0, 3", "DAMAGE": 3.5, "STUN": 0.5, "ATTACK TYPE": "Melee" },
-        { "K_NAME": "TAG", "TAG": "Flames", "VALUE": 1, "TIME": 30, "ADD/REMOVE": "Add", "LAST HIT": 1 },
-        { "K_NAME": "SFX", "ID": 8595975458, "SPEED": 1.1, "VOLUME": 1 },
-        { "K_NAME": "VELO", "FORCE": "0, 0, 18", "TIME": 0.12, "LAST HIT": false }
+        {
+          "K_NAME": "SFX",
+          "ID": 4571259077,
+          "SPEED": 0.95,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.12
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "5, 5, 5",
+          "POSITION": "0, 0, 3",
+          "DAMAGE": 3.5,
+          "STUN": 0.5,
+          "ATTACK TYPE": "Melee"
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Glow",
+          "COLOR": "255, 120, 40",
+          "ALT COLOR": "255, 60, 10",
+          "OPACITY": 0,
+          "ALT OPACITY": 1,
+          "SIZE": 0.95,
+          "TIME": 0.25,
+          "LAST HIT": 1,
+          "LIMB": "Humanoid Root Part"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Flames",
+          "VALUE": 1,
+          "TIME": 30,
+          "ADD/REMOVE": "Add",
+          "LAST HIT": 1
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 8595975458,
+          "SPEED": 1.1,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "VELO",
+          "FORCE": "0, 0, 18",
+          "TIME": 0.12,
+          "LAST HIT": false
+        }
       ],
       "req": [],
       "prop": []
@@ -43,21 +137,88 @@
       "key": 1,
       "cooldown": 0,
       "line": [
-        { "K_NAME": "SFX", "ID": 4571259077, "SPEED": 1.05, "VOLUME": 1 },
-        { "K_NAME": "WAIT", "TIME": 0.14 },
-        { "K_NAME": "HITBOX", "SIZE": "6, 6, 6", "POSITION": "0, -1, 4", "DAMAGE": 5, "STUN": 0.8, "ATTACK TYPE": "Melee" },
-        { "K_NAME": "TAG", "TAG": "Flames", "VALUE": 1, "TIME": 30, "ADD/REMOVE": "Add", "LAST HIT": 1 },
-        { "K_NAME": "HITCNCL", "TIME": 0.45, "FLIP": true, "ENDLAG": 0.25, "BRANCH": "Cinder Confirm" },
-        { "K_NAME": "VELO", "FORCE": "0, -24, 10", "TIME": 0.25, "RAGDOLL": true, "LAST HIT": true },
-        { "K_NAME": "SFX", "ID": 3778609188, "VOLUME": 1 }
+        {
+          "K_NAME": "SFX",
+          "ID": 4571259077,
+          "SPEED": 1.05,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.14
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "6, 6, 6",
+          "POSITION": "0, -1, 4",
+          "DAMAGE": 5,
+          "STUN": 0.8,
+          "ATTACK TYPE": "Melee"
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Glow",
+          "COLOR": "255, 120, 40",
+          "ALT COLOR": "255, 60, 10",
+          "OPACITY": 0,
+          "ALT OPACITY": 1,
+          "SIZE": 0.95,
+          "TIME": 0.25,
+          "LAST HIT": 1,
+          "LIMB": "Humanoid Root Part"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Flames",
+          "VALUE": 1,
+          "TIME": 30,
+          "ADD/REMOVE": "Add",
+          "LAST HIT": 1
+        },
+        {
+          "K_NAME": "HITCNCL",
+          "TIME": 0.45,
+          "FLIP": true,
+          "ENDLAG": 0.25,
+          "BRANCH": "Cinder Confirm"
+        },
+        {
+          "K_NAME": "VELO",
+          "FORCE": "0, -24, 10",
+          "TIME": 0.25,
+          "RAGDOLL": true,
+          "LAST HIT": true
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 3778609188,
+          "VOLUME": 1
+        }
       ],
       "req": [],
       "prop": [],
       "branches": {
         "Cinder Confirm": [
-          { "K_NAME": "TAG", "TAG": "Flames", "VALUE": 2, "TIME": 30, "ADD/REMOVE": "Add", "LAST HIT": 1 },
-          { "K_NAME": "VISUAL", "EFFECT": "Spark", "COLOR": "255, 170, 70", "TIME": 0.5, "LAST HIT": 0.5 },
-          { "K_NAME": "SFX", "ID": 9125669515, "VOLUME": 1 }
+          {
+            "K_NAME": "TAG",
+            "TAG": "Flames",
+            "VALUE": 2,
+            "TIME": 30,
+            "ADD/REMOVE": "Add",
+            "LAST HIT": 1
+          },
+          {
+            "K_NAME": "VISUAL",
+            "EFFECT": "Spark",
+            "COLOR": "255, 170, 70",
+            "TIME": 0.5,
+            "LAST HIT": 0.5
+          },
+          {
+            "K_NAME": "SFX",
+            "ID": 9125669515,
+            "VOLUME": 1
+          }
         ]
       }
     },
@@ -67,31 +228,147 @@
       "key": 1,
       "cooldown": 9,
       "line": [
-        { "K_NAME": "TAG", "TAG": "Flames", "VALUE": 10, "TIME": 0, "CHECK": ">=10", "ADD/REMOVE": "Add", "BRANCH": "Infernal Lance", "LAST HIT": 1 },
-        { "K_NAME": "TAG", "TAG": "Flames", "VALUE": 5, "TIME": 0, "CHECK": ">=5", "ADD/REMOVE": "Add", "BRANCH": "Empowered Lance", "LAST HIT": 1 },
-        { "K_NAME": "SFX", "ID": 3059775624, "VOLUME": 0.9 },
-        { "K_NAME": "WAIT", "TIME": 0.15 },
-        { "K_NAME": "PROJECTILE", "PROJECTILE TAG": "lance", "SPEED": 70, "TIME": 1.2, "DAMAGE": 9, "SIZE": "3, 3, 8", "ATTACK TYPE": "Projectile", "POSITION": "0, 0, 4" },
-        { "K_NAME": "TAG", "TAG": "Flames", "VALUE": 1, "TIME": 30, "ADD/REMOVE": "Add", "LAST HIT": 1 },
-        { "K_NAME": "VISUAL", "EFFECT": "Slash", "COLOR": "255, 120, 40", "ALT COLOR": "255, 60, 10", "TIME": 0.5, "LAST HIT": 0.5 }
+        {
+          "K_NAME": "TAG",
+          "TAG": "Flames",
+          "VALUE": 10,
+          "TIME": 0,
+          "CHECK": ">=10",
+          "ADD/REMOVE": "Add",
+          "BRANCH": "Infernal Lance",
+          "LAST HIT": 1
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Flames",
+          "VALUE": 5,
+          "TIME": 0,
+          "CHECK": ">=5",
+          "ADD/REMOVE": "Add",
+          "BRANCH": "Empowered Lance",
+          "LAST HIT": 1
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 3059775624,
+          "VOLUME": 0.9
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.15
+        },
+        {
+          "K_NAME": "PROJECTILE",
+          "PROJECTILE TAG": "lance",
+          "SPEED": 70,
+          "TIME": 1.2,
+          "DAMAGE": 9,
+          "SIZE": "3, 3, 8",
+          "ATTACK TYPE": "Projectile",
+          "POSITION": "0, 0, 4"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Flames",
+          "VALUE": 1,
+          "TIME": 30,
+          "ADD/REMOVE": "Add",
+          "LAST HIT": 1
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Slash",
+          "COLOR": "255, 120, 40",
+          "ALT COLOR": "255, 60, 10",
+          "TIME": 0.5,
+          "LAST HIT": 0.5
+        }
       ],
       "req": [],
       "prop": [],
       "branches": {
         "Infernal Lance": [
-          { "K_NAME": "WAIT", "TIME": 0.1 },
-          { "K_NAME": "PROJECTILE", "PROJECTILE TAG": "lance++", "SPEED": 95, "TIME": 1.6, "DAMAGE": 24, "SIZE": "6, 6, 14", "ATTACK TYPE": "Projectile", "POSITION": "0, 0, 4" },
-          { "K_NAME": "TAG", "TAG": "Flames", "VALUE": 2, "TIME": 30, "ADD/REMOVE": "Add", "LAST HIT": 1 },
-          { "K_NAME": "VISUAL", "EFFECT": "Black Flash", "COLOR": "255, 40, 10", "ALT COLOR": "255, 200, 90", "TIME": 1, "LAST HIT": 0.5, "AMOUNT": 2 },
-          { "K_NAME": "STATE", "STATE": "SpeedMultiplier", "VALUE": 1.25, "TIME": 0.4, "CANCEL ON END": true },
-          { "K_NAME": "SFX", "ID": 91186117342, "VOLUME": 1 }
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.1
+          },
+          {
+            "K_NAME": "PROJECTILE",
+            "PROJECTILE TAG": "lance++",
+            "SPEED": 95,
+            "TIME": 1.6,
+            "DAMAGE": 24,
+            "SIZE": "6, 6, 14",
+            "ATTACK TYPE": "Projectile",
+            "POSITION": "0, 0, 4"
+          },
+          {
+            "K_NAME": "TAG",
+            "TAG": "Flames",
+            "VALUE": 2,
+            "TIME": 30,
+            "ADD/REMOVE": "Add",
+            "LAST HIT": 1
+          },
+          {
+            "K_NAME": "VISUAL",
+            "EFFECT": "Black Flash",
+            "COLOR": "255, 40, 10",
+            "ALT COLOR": "255, 200, 90",
+            "TIME": 1,
+            "LAST HIT": 0.5,
+            "AMOUNT": 2
+          },
+          {
+            "K_NAME": "STATE",
+            "STATE": "SpeedMultiplier",
+            "VALUE": 1.25,
+            "TIME": 0.4,
+            "CANCEL ON END": true
+          },
+          {
+            "K_NAME": "SFX",
+            "ID": 91186117342,
+            "VOLUME": 1
+          }
         ],
         "Empowered Lance": [
-          { "K_NAME": "WAIT", "TIME": 0.1 },
-          { "K_NAME": "PROJECTILE", "PROJECTILE TAG": "lance+", "SPEED": 85, "TIME": 1.4, "DAMAGE": 16, "SIZE": "5, 5, 12", "ATTACK TYPE": "Projectile", "POSITION": "0, 0, 4" },
-          { "K_NAME": "TAG", "TAG": "Flames", "VALUE": 1, "TIME": 30, "ADD/REMOVE": "Add", "LAST HIT": 1 },
-          { "K_NAME": "VISUAL", "EFFECT": "Black Flash", "COLOR": "255, 60, 20", "ALT COLOR": "255, 160, 60", "TIME": 0.8, "LAST HIT": 0.5, "AMOUNT": 1.5 },
-          { "K_NAME": "SFX", "ID": 91186117342, "VOLUME": 1 }
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.1
+          },
+          {
+            "K_NAME": "PROJECTILE",
+            "PROJECTILE TAG": "lance+",
+            "SPEED": 85,
+            "TIME": 1.4,
+            "DAMAGE": 16,
+            "SIZE": "5, 5, 12",
+            "ATTACK TYPE": "Projectile",
+            "POSITION": "0, 0, 4"
+          },
+          {
+            "K_NAME": "TAG",
+            "TAG": "Flames",
+            "VALUE": 1,
+            "TIME": 30,
+            "ADD/REMOVE": "Add",
+            "LAST HIT": 1
+          },
+          {
+            "K_NAME": "VISUAL",
+            "EFFECT": "Black Flash",
+            "COLOR": "255, 60, 20",
+            "ALT COLOR": "255, 160, 60",
+            "TIME": 0.8,
+            "LAST HIT": 0.5,
+            "AMOUNT": 1.5
+          },
+          {
+            "K_NAME": "SFX",
+            "ID": 91186117342,
+            "VOLUME": 1
+          }
         ]
       }
     },
@@ -101,24 +378,107 @@
       "key": 2,
       "cooldown": 12,
       "line": [
-        { "K_NAME": "TAG", "TAG": "Flames", "VALUE": 5, "TIME": 0, "CHECK": ">=5", "ADD/REMOVE": "Add", "BRANCH": "Empowered Nova", "LAST HIT": 1 },
-        { "K_NAME": "SFX", "ID": 3059775781, "VOLUME": 0.7 },
-        { "K_NAME": "ANIM", "ANIM_USE": [1, 5], "PREVIEW": [0, 0.6], "SPEED": 1, "TARGET": "-1" },
-        { "K_NAME": "WAIT", "TIME": 0.1 },
-        { "K_NAME": "HITBOX", "SIZE": "12, 10, 12", "POSITION": "0, 0, 0", "DAMAGE": 12, "STUN": 1, "ATTACK TYPE": "Explosion" },
-        { "K_NAME": "TAG", "TAG": "Flames", "VALUE": 2, "TIME": 30, "ADD/REMOVE": "Add", "LAST HIT": 1 },
-        { "K_NAME": "VISUAL", "EFFECT": "Explosion", "COLOR": "255, 140, 50", "ALT COLOR": "255, 60, 10", "TIME": 0.8, "AMOUNT": 1.5 }
+        {
+          "K_NAME": "TAG",
+          "TAG": "Flames",
+          "VALUE": 5,
+          "TIME": 0,
+          "CHECK": ">=5",
+          "ADD/REMOVE": "Add",
+          "BRANCH": "Empowered Nova",
+          "LAST HIT": 1
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 3059775781,
+          "VOLUME": 0.7
+        },
+        {
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            1,
+            5
+          ],
+          "PREVIEW": [
+            0,
+            0.6
+          ],
+          "SPEED": 1,
+          "TARGET": "-1"
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.1
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "12, 10, 12",
+          "POSITION": "0, 0, 0",
+          "DAMAGE": 12,
+          "STUN": 1,
+          "ATTACK TYPE": "Explosion"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Flames",
+          "VALUE": 2,
+          "TIME": 30,
+          "ADD/REMOVE": "Add",
+          "LAST HIT": 1
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Explosion",
+          "COLOR": "255, 140, 50",
+          "ALT COLOR": "255, 60, 10",
+          "TIME": 0.8,
+          "AMOUNT": 1.5
+        }
       ],
       "req": [],
       "prop": [],
       "branches": {
         "Empowered Nova": [
-          { "K_NAME": "WAIT", "TIME": 0.05 },
-          { "K_NAME": "HITBOX", "SIZE": "16, 12, 16", "POSITION": "0, 0, 0", "DAMAGE": 20, "STUN": 1.4, "ATTACK TYPE": "Explosion" },
-          { "K_NAME": "TAG", "TAG": "Flames", "VALUE": 3, "TIME": 30, "ADD/REMOVE": "Add", "LAST HIT": 1 },
-          { "K_NAME": "VISUAL", "EFFECT": "Black Flash", "COLOR": "255, 60, 10", "ALT COLOR": "255, 180, 80", "TIME": 1, "AMOUNT": 1.8 },
-          { "K_NAME": "STATE", "STATE": "SpeedMultiplier", "VALUE": 1.5, "TIME": 0.6, "CANCEL ON END": true },
-          { "K_NAME": "SFX", "ID": 91186117342, "VOLUME": 1 }
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.05
+          },
+          {
+            "K_NAME": "HITBOX",
+            "SIZE": "16, 12, 16",
+            "POSITION": "0, 0, 0",
+            "DAMAGE": 20,
+            "STUN": 1.4,
+            "ATTACK TYPE": "Explosion"
+          },
+          {
+            "K_NAME": "TAG",
+            "TAG": "Flames",
+            "VALUE": 3,
+            "TIME": 30,
+            "ADD/REMOVE": "Add",
+            "LAST HIT": 1
+          },
+          {
+            "K_NAME": "VISUAL",
+            "EFFECT": "Black Flash",
+            "COLOR": "255, 60, 10",
+            "ALT COLOR": "255, 180, 80",
+            "TIME": 1,
+            "AMOUNT": 1.8
+          },
+          {
+            "K_NAME": "STATE",
+            "STATE": "SpeedMultiplier",
+            "VALUE": 1.5,
+            "TIME": 0.6,
+            "CANCEL ON END": true
+          },
+          {
+            "K_NAME": "SFX",
+            "ID": 91186117342,
+            "VOLUME": 1
+          }
         ]
       }
     },
@@ -128,22 +488,81 @@
       "key": 3,
       "cooldown": 7,
       "line": [
-        { "K_NAME": "TAG", "TAG": "Flames", "VALUE": 5, "TIME": 0, "CHECK": ">=5", "ADD/REMOVE": "Add", "BRANCH": "Empowered Step", "LAST HIT": 1 },
-        { "K_NAME": "SFX", "ID": 4909206080, "VOLUME": 0.9 },
-        { "K_NAME": "VELO", "FORCE": "0, 0, 55", "TIME": 0.15 },
-        { "K_NAME": "WAIT", "TIME": 0.12 },
-        { "K_NAME": "HITBOX", "SIZE": "5, 5, 7", "POSITION": "0, 0, 4", "DAMAGE": 6, "STUN": 0.6, "ATTACK TYPE": "Melee" },
-        { "K_NAME": "TAG", "TAG": "Flames", "VALUE": 1, "TIME": 30, "ADD/REMOVE": "Add", "LAST HIT": 1 }
+        {
+          "K_NAME": "TAG",
+          "TAG": "Flames",
+          "VALUE": 5,
+          "TIME": 0,
+          "CHECK": ">=5",
+          "ADD/REMOVE": "Add",
+          "BRANCH": "Empowered Step",
+          "LAST HIT": 1
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 4909206080,
+          "VOLUME": 0.9
+        },
+        {
+          "K_NAME": "VELO",
+          "FORCE": "0, 0, 55",
+          "TIME": 0.15
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.12
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "5, 5, 7",
+          "POSITION": "0, 0, 4",
+          "DAMAGE": 6,
+          "STUN": 0.6,
+          "ATTACK TYPE": "Melee"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Flames",
+          "VALUE": 1,
+          "TIME": 30,
+          "ADD/REMOVE": "Add",
+          "LAST HIT": 1
+        }
       ],
       "req": [],
       "prop": [],
       "branches": {
         "Empowered Step": [
-          { "K_NAME": "VELO", "FORCE": "0, 0, 70", "TIME": 0.18 },
-          { "K_NAME": "WAIT", "TIME": 0.08 },
-          { "K_NAME": "HITBOX", "SIZE": "7, 7, 9", "POSITION": "0, 0, 4", "DAMAGE": 12, "STUN": 0.9, "ATTACK TYPE": "Melee" },
-          { "K_NAME": "TAG", "TAG": "Flames", "VALUE": 2, "TIME": 30, "ADD/REMOVE": "Add", "LAST HIT": 1 },
-          { "K_NAME": "SFX", "ID": 3778609188, "VOLUME": 1 }
+          {
+            "K_NAME": "VELO",
+            "FORCE": "0, 0, 70",
+            "TIME": 0.18
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.08
+          },
+          {
+            "K_NAME": "HITBOX",
+            "SIZE": "7, 7, 9",
+            "POSITION": "0, 0, 4",
+            "DAMAGE": 12,
+            "STUN": 0.9,
+            "ATTACK TYPE": "Melee"
+          },
+          {
+            "K_NAME": "TAG",
+            "TAG": "Flames",
+            "VALUE": 2,
+            "TIME": 30,
+            "ADD/REMOVE": "Add",
+            "LAST HIT": 1
+          },
+          {
+            "K_NAME": "SFX",
+            "ID": 3778609188,
+            "VOLUME": 1
+          }
         ]
       }
     },
@@ -152,17 +571,79 @@
       "slot": "SPECIAL",
       "cooldown": 10,
       "line": [
-        { "K_NAME": "SFX", "ID": 4571259077, "SPEED": 0.9, "VOLUME": 1 },
-        { "K_NAME": "ANIM", "ANIM_USE": [1, 5], "PREVIEW": [0, 0.9], "SPEED": 1, "TARGET": "-1" },
-        { "K_NAME": "WAIT", "TIME": 0.1 },
-        { "K_NAME": "VELO", "FORCE": "0, 0, 60", "TIME": 0.16 },
-        { "K_NAME": "WAIT", "TIME": 0.12 },
-        { "K_NAME": "HITBOX", "SIZE": "6, 6, 8", "POSITION": "0, 0, 4", "DAMAGE": 8, "STUN": 0.7, "ATTACK TYPE": "Melee" },
-        { "K_NAME": "TAG", "TAG": "Flames", "VALUE": 1, "TIME": 30, "ADD/REMOVE": "Add", "LAST HIT": 1 },
-        { "K_NAME": "WAIT", "TIME": 0.15 },
-        { "K_NAME": "HITBOX", "SIZE": "7, 7, 8", "POSITION": "0, 0, 4", "DAMAGE": 10, "STUN": 1, "ATTACK TYPE": "Melee" },
-        { "K_NAME": "TAG", "TAG": "Flames", "VALUE": 1, "TIME": 30, "ADD/REMOVE": "Add", "LAST HIT": 1 },
-        { "K_NAME": "SFX", "ID": 91186117342, "VOLUME": 1 }
+        {
+          "K_NAME": "SFX",
+          "ID": 4571259077,
+          "SPEED": 0.9,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            1,
+            5
+          ],
+          "PREVIEW": [
+            0,
+            0.9
+          ],
+          "SPEED": 1,
+          "TARGET": "-1"
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.1
+        },
+        {
+          "K_NAME": "VELO",
+          "FORCE": "0, 0, 60",
+          "TIME": 0.16
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.12
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "6, 6, 8",
+          "POSITION": "0, 0, 4",
+          "DAMAGE": 8,
+          "STUN": 0.7,
+          "ATTACK TYPE": "Melee"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Flames",
+          "VALUE": 1,
+          "TIME": 30,
+          "ADD/REMOVE": "Add",
+          "LAST HIT": 1
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.15
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "7, 7, 8",
+          "POSITION": "0, 0, 4",
+          "DAMAGE": 10,
+          "STUN": 1,
+          "ATTACK TYPE": "Melee"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Flames",
+          "VALUE": 1,
+          "TIME": 30,
+          "ADD/REMOVE": "Add",
+          "LAST HIT": 1
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 91186117342,
+          "VOLUME": 1
+        }
       ],
       "req": [],
       "prop": []
@@ -173,14 +654,60 @@
       "duration": 0,
       "delay": 0,
       "line": [
-        { "K_NAME": "STATE", "STATE": "IFrame", "VALUE": 1, "TIME": 1.5, "CANCEL ON END": true },
-        { "K_NAME": "VISUAL", "EFFECT": "Aura", "COLOR": "255, 80, 20", "ALT COLOR": "255, 200, 90", "TIME": 1.2, "AMOUNT": 2 },
-        { "K_NAME": "WAIT", "TIME": 0.4 },
-        { "K_NAME": "SFX", "ID": 3059775781, "VOLUME": 1 },
-        { "K_NAME": "HITBOX", "SIZE": "14, 12, 14", "POSITION": "0, 0, 0", "DAMAGE": 25, "STUN": 1.5, "ATTACK TYPE": "Explosion" },
-        { "K_NAME": "TAG", "TAG": "Flames", "VALUE": 5, "TIME": 30, "SET": true, "ADD/REMOVE": "Add", "LAST HIT": 1 },
-        { "K_NAME": "VISUAL", "EFFECT": "Explosion", "COLOR": "255, 60, 10", "ALT COLOR": "255, 170, 60", "TIME": 1, "AMOUNT": 2 },
-        { "K_NAME": "SFX", "ID": 91186117342, "VOLUME": 1 }
+        {
+          "K_NAME": "STATE",
+          "STATE": "IFrame",
+          "VALUE": 1,
+          "TIME": 1.5,
+          "CANCEL ON END": true
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Aura",
+          "COLOR": "255, 80, 20",
+          "ALT COLOR": "255, 200, 90",
+          "TIME": 1.2,
+          "AMOUNT": 2
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.4
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 3059775781,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "14, 12, 14",
+          "POSITION": "0, 0, 0",
+          "DAMAGE": 25,
+          "STUN": 1.5,
+          "ATTACK TYPE": "Explosion"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Flames",
+          "VALUE": 5,
+          "TIME": 30,
+          "SET": true,
+          "ADD/REMOVE": "Add",
+          "LAST HIT": 1
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Explosion",
+          "COLOR": "255, 60, 10",
+          "ALT COLOR": "255, 170, 60",
+          "TIME": 1,
+          "AMOUNT": 2
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 91186117342,
+          "VOLUME": 1
+        }
       ],
       "req": [],
       "prop": []
@@ -189,11 +716,36 @@
       "name": "Ash Dash",
       "slot": "CHASE",
       "line": [
-        { "K_NAME": "SFX", "ID": 4909206080, "VOLUME": 0.8 },
-        { "K_NAME": "VELO", "FORCE": "0, 0, 50", "TIME": 0.1 },
-        { "K_NAME": "WAIT", "TIME": 0.08 },
-        { "K_NAME": "HITBOX", "SIZE": "4, 5, 6", "POSITION": "0, 0, 3", "DAMAGE": 4, "STUN": 0.3, "ATTACK TYPE": "Melee" },
-        { "K_NAME": "TAG", "TAG": "Flames", "VALUE": 1, "TIME": 30, "ADD/REMOVE": "Add", "LAST HIT": 1 }
+        {
+          "K_NAME": "SFX",
+          "ID": 4909206080,
+          "VOLUME": 0.8
+        },
+        {
+          "K_NAME": "VELO",
+          "FORCE": "0, 0, 50",
+          "TIME": 0.1
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.08
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "4, 5, 6",
+          "POSITION": "0, 0, 3",
+          "DAMAGE": 4,
+          "STUN": 0.3,
+          "ATTACK TYPE": "Melee"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Flames",
+          "VALUE": 1,
+          "TIME": 30,
+          "ADD/REMOVE": "Add",
+          "LAST HIT": 1
+        }
       ],
       "req": [],
       "prop": []

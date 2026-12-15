@@ -2,6 +2,8 @@
 // Field keys are the EXACT JSON keys the game writes. Counts and semantics
 // come from the community block survey — see docs/research/03-block-reference.md.
 
+import { VISUAL_EFFECTS } from "./gamedata";
+
 export type FieldType = "number" | "string" | "bool" | "vec3" | "enum" | "json";
 
 export interface FieldDef {
@@ -49,13 +51,14 @@ export const BLOCKS: BlockDef[] = [
   {
     name: "ANIM",
     category: "Feedback",
-    doc: "Plays a character animation. ANIM_USE = [set, index]; PREVIEW = [start, end] timestamps of the animation — line waits/hitboxes up to these.",
+    doc: "Plays a character animation. ANIM_USE = [set, index]; PREVIEW = [start, end] trim window — put a WAIT after this node so the HITBOX lands on the impact frame inside that window. SPEED 1.25 = rapid M1s, 0.75 = heavy; FADE IN 0.08–0.15 blends chained anims; LOOPED only for stances/barrages.",
     fields: [
-      { key: "ANIM_USE", type: "json", def: [1, 5], doc: "[animation set, index] — see gamedata ANIM table" },
-      { key: "PREVIEW", type: "json", def: [0, 0.5], doc: "[start, end] animation seconds" },
-      N("SPEED", "Playback speed multiplier", 1),
-      B("LOOPED", "Loop the animation", false),
-      N("FADE IN", "Fade-in seconds", 0),
+      { key: "ANIM_USE", type: "json", def: [1, 5], doc: "[animation set, index] — set = origin character oldest→newest; see gamedata ANIMS / ANIM_CATALOG" },
+      { key: "PREVIEW", type: "json", def: [0, 0.5], doc: "[start, end] seconds of the animation you keep — time WAIT/HITBOX to the impact frame inside it" },
+      N("SPEED", "Playback speed multiplier (1.25 rapid, 0.75 heavy)", 1),
+      B("LOOPED", "Loop until the next ANIM node (stances/barrages only)", false),
+      N("FADE IN", "Blend-in seconds from the previous anim (0.08–0.15 for chains)", 0),
+      N("FADE OUT", "Blend-out seconds into the next anim (0.08–0.15 for chains)", 0),
       S("TARGET", "-1 = the user", "-1"),
     ],
   },
@@ -88,15 +91,24 @@ export const BLOCKS: BlockDef[] = [
   {
     name: "VISUAL",
     category: "Feedback",
-    doc: "Spawns a native JJS VFX. Size fields are multipliers, not vectors. Use LAST HIT for hit-confirmation flashes.",
+    doc: "Spawns a native JJS VFX at a limb's center (limb frame = effect frame). SIZE/ALT SIZE are multipliers, not vectors (Alt Size 2 on Size 25 ends at 50; to end at 2 from 25 use 0.08). OPACITY: 0 = fully visible → 1 = transparent; ALT OPACITY fades over TIME — use it to fade a hit-flash out. Sync: place right after WAIT next to HITBOX + impact SFX so flash, damage and sound land on one frame.",
     fields: [
-      { key: "EFFECT", type: "enum", options: ["Black Flash", "Slash", "Glow", "Explosion", "Spark", "Smoke", "Aura", "Ring"], def: "Glow", doc: "Native effect name (47 in game — subset listed)" },
-      N("AMOUNT", "Particle/emitter count multiplier", 1),
-      S("COLOR", "'r, g, b' 0–255", "255, 255, 255"),
-      S("ALT COLOR", "'r, g, b' 0–255", "255, 0, 0"),
+      { key: "EFFECT", type: "enum", options: VISUAL_EFFECTS, def: "Glow", doc: "Native effect name — exact spelling/capitalization (47 in game; subset in gamedata)" },
+      N("AMOUNT", "Particle/emitter count multiplier (or mesh id for Mesh)", 1),
+      S("COLOR", "'r, g, b' 0–255 — primary color", "255, 255, 255"),
+      S("ALT COLOR", "'r, g, b' — color it fades into", "255, 0, 0"),
+      N("OPACITY", "0 = fully visible → 1 = transparent", 0),
+      N("ALT OPACITY", "Opacity it fades to over TIME (1 = fully gone)", 0),
+      N("SIZE", "Size multiplier (NOT a Vector3)", 1),
+      N("ALT SIZE", "Multiplier it grows/shrinks to over TIME (final = SIZE × ALT SIZE)", 1),
+      V("POSITION", "Offset in the limb's frame — hand tip ≈ '0, -1, 0.15', in front of body ≈ '0, 0, 2'", "0, 0, 0"),
       N("TIME", "Effect lifetime seconds", 1),
-      N("LAST HIT", "0 = off; else resolve relative to last hit", 0),
-      S("TARGET", "-1 = the user", "-1"),
+      N("LAST HIT", "0 = off; 1 = spawn on enemies hit within 1s; -1 = the user (glow hit-confirm)", 0),
+      S("LIMB", "Limb the effect attaches to — 'Humanoid Root Part' = whole body", "Humanoid Root Part"),
+      S("VISUAL TAG", "Label matched by CANCEL visuals", ""),
+      S("PROJECTILE TAG", "Follow the projectile with this tag instead", ""),
+      S("TEXTURE", "Decal/mesh texture id (Mesh / Overlay / Billboard only)", ""),
+      B("CANCEL", "Cancel visuals matching VISUAL TAG", false),
     ],
   },
   {
@@ -297,6 +309,19 @@ export const BLOCK_MAP: Record<string, BlockDef> = Object.fromEntries(BLOCKS.map
 
 export const BLOCK_NAMES: string[] = BLOCKS.map((b) => b.name);
 
+/** Parse a "r, g, b" (0–255) string to a CSS hex/rgb() for swatches. */
+export function colorCss(v: unknown): string {
+  if (typeof v !== "string") return "";
+  const parts = v.split(",").map((s) => parseInt(s.trim(), 10));
+  if (parts.length !== 3 || parts.some((n) => !Number.isFinite(n) || n < 0 || n > 255)) return "";
+  return `rgb(${parts[0]}, ${parts[1]}, ${parts[2]})`;
+}
+
+function num0(v: unknown): number {
+  const n = typeof v === "number" ? v : parseFloat(String(v ?? ""));
+  return Number.isFinite(n) ? n : 0;
+}
+
 export function blockSummary(name: string, fields: Record<string, unknown>): string {
   switch (name) {
     case "WAIT":
@@ -307,10 +332,20 @@ export function blockSummary(name: string, fields: Record<string, unknown>): str
       return `id ${fields.ID ?? "?"}`;
     case "VELO":
       return `${fields.FORCE ?? ""} · ${fields.TIME ?? ""}s`;
-    case "ANIM":
-      return `anim [${(fields.ANIM_USE as number[] | undefined)?.join(", ") ?? "?"}]`;
-    case "VISUAL":
-      return `${fields.EFFECT ?? ""}`;
+    case "ANIM": {
+      const use = (fields.ANIM_USE as number[] | undefined)?.join(", ") ?? "?";
+      const pv = fields.PREVIEW as number[] | undefined;
+      const win = Array.isArray(pv) && pv.length >= 2 ? ` ${pv[0]}–${pv[1]}s` : "";
+      const speed = num0(fields.SPEED) !== 1 ? ` ×${fields.SPEED}` : "";
+      return `anim [${use}]${win}${speed}`;
+    }
+    case "VISUAL": {
+      const effect = String(fields.EFFECT ?? "");
+      const time = fields.TIME !== undefined ? ` · ${fields.TIME}s` : "";
+      const css = colorCss(fields.COLOR);
+      const hit = num0(fields["LAST HIT"]) ? ` · last-hit ${fields["LAST HIT"]}` : "";
+      return `${effect}${time}${hit}${css ? ` ${css}` : ""}`;
+    }
     case "STATE":
       return `${fields.STATE ?? ""} ${fields.VALUE ?? ""} · ${fields.TIME ?? ""}s`;
     case "BRANCH":

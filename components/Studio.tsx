@@ -6,7 +6,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import PreviewCanvas from "./PreviewCanvas";
-import { BLOCKS, BLOCK_MAP, blockSummary, type FieldDef } from "@/lib/blocks";
+import { BLOCKS, BLOCK_MAP, blockSummary, colorCss, type FieldDef } from "@/lib/blocks";
 import { PRESETS, clonePreset } from "@/lib/presets";
 import { validateSkills } from "@/lib/validate";
 import { simulateSkill } from "@/lib/simulate";
@@ -513,6 +513,13 @@ export default function Studio() {
               >
                 <span className="idx">{i + 1}</span>
                 <span className={`kind k-${def?.category ?? "Utility"}`}>{node.K_NAME}</span>
+                {node.K_NAME === "VISUAL" && colorCss(node.COLOR) && (
+                  <span
+                    className="swatch"
+                    style={{ background: colorCss(node.COLOR), boxShadow: `0 0 6px ${colorCss(node.COLOR)}` }}
+                    title={`COLOR ${String(node.COLOR)}`}
+                  />
+                )}
                 <span className="summary">{blockSummary(node.K_NAME, node)}</span>
                 <span className="ops">
                   <button className="icon-btn" title="Move up" onClick={(e) => { e.stopPropagation(); moveBlock(i, -1); }}>

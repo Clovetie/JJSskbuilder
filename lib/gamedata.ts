@@ -26,7 +26,10 @@ export const SOUND_IDS: SoundId[] = [
   { id: 138158731526545, name: "Community example SFX", category: "Attack" },
 ];
 
-/** Native VISUAL effect names seen in community exports (game ships 47). */
+/** Native VISUAL effect names confirmed by community sources (game ships 47 —
+ *  subset verified). The EFFECT field is case-sensitive; a misspelled name
+ *  silently spawns nothing. Sources: jjsskillbuilder.com VFX tab, scribd
+ *  JJS Skill-Builder tutorial, r/JJSSkillBuilder. */
 export const VISUAL_EFFECTS: string[] = [
   "Black Flash",
   "Slash",
@@ -40,6 +43,28 @@ export const VISUAL_EFFECTS: string[] = [
   "Lightning",
   "Wind",
   "Shockwave",
+  "Shine",
+  "Clash",
+  "Field of View",
+  "Screen Color",
+  "Dismantle",
+  "Mass Hit",
+  "Mesh",
+  "Overlay",
+  "Billboard",
+  "Camera",
+];
+
+/** Signature RGB palettes from community guides — paste straight into
+ *  COLOR / ALT COLOR ("r, g, b", 0–255 each). */
+export const VISUAL_RGB: { name: string; rgb: string; use: string }[] = [
+  { name: "Black Flash crimson", rgb: "220, 20, 40", use: "Black Flash / impact frames" },
+  { name: "Lapse Blue", rgb: "40, 160, 255", use: "Gojo / ice / pull effects" },
+  { name: "Hollow Purple", rgb: "168, 85, 247", use: "cursed-energy orbs" },
+  { name: "Jackpot emerald", rgb: "34, 211, 128", use: "Hakari / heal / luck" },
+  { name: "Ember orange", rgb: "255, 120, 40", use: "fire / flame kits" },
+  { name: "Frost cyan", rgb: "180, 230, 255", use: "ice / freeze kits" },
+  { name: "Storm yellow", rgb: "255, 235, 120", use: "lightning / speed kits" },
 ];
 
 export const STATES = ["IFrame", "SpeedMultiplier", "Stun", "NoDash", "NoBlock", "NoM1"];
@@ -65,10 +90,41 @@ export const BASES = [
 ];
 
 /** Sample animations: [set, index] + preview window (seconds).
- *  ANIM_USE[0] = ordinal of the animation's origin character (oldest → newest). */
+ *  ANIM_USE[0] = ordinal of the animation's origin character (oldest → newest).
+ *  Impact-frame timestamps verified against tuke10.github.io's animation
+ *  index (set = character order Gojo=1, Yuji=2, Hakari=3, …). For the full
+ *  515-entry catalog with Roblox asset IDs, see ANIM_CATALOG below. */
 export const ANIMS: { use: [number, number]; preview: [number, number]; note: string }[] = [
-  { use: [1, 5], preview: [0, 0.56], note: "Basic strike (community example)" },
-  { use: [1, 5], preview: [3.95, 5.36], note: "Fever Breaker Axe Kick window" },
+  // Gojo (set 1)
+  { use: [1, 5], preview: [1.49, 5.04], note: "Rapid Punches barrage window (spin kick precedes at 0–1.14)" },
+  { use: [1, 5], preview: [6, 6.69], note: "Rapid Punches finisher punch" },
+  { use: [1, 10], preview: [0, 1.33], note: "Twofold Kick — full duration" },
+  { use: [1, 13], preview: [0, 0.33], note: "Default M1 melee swing (sets 1,13–16 all ≈0.33s)" },
+  { use: [1, 17], preview: [0, 0.33], note: "Default melee up (launcher)" },
+  { use: [1, 18], preview: [0, 0.5], note: "Default melee down (axe kick)" },
+  { use: [1, 19], preview: [0, 1.5], note: "Default chase / front dash" },
+  // Yuji (set 2)
+  { use: [2, 1], preview: [0, 1.14], note: "Cursed Strikes dash opener (barrage 1.8–4.01)" },
+  { use: [2, 3], preview: [0, 0.8], note: "Crushing Blow initial slam (suplex finisher 2.88–4.73)" },
+  { use: [2, 8], preview: [0, 0.99], note: "Manji Kick counter stance (kick starts 1.09)" },
+  { use: [2, 20], preview: [0, 0.33], note: "Yuji M1 melee (sets 2,20–23)" },
+  // Hakari (set 3)
+  { use: [3, 2], preview: [0, 0.88], note: "Energy Surge leaping right hook" },
+  { use: [3, 3], preview: [3.95, 5.36], note: "Fever Breaker axe kick window" },
+  { use: [3, 10], preview: [0, 1.16], note: "Rough Energy wind-up uppercut" },
+  // Later sets (Brute Force / Dreams)
+  { use: [8, 2], preview: [0, 1.13], note: "Brute Force big right hook" },
+  { use: [8, 5], preview: [0, 1.04], note: "Dreams 3-punch combo" },
+  // Generic fallbacks
   { use: [1, 0], preview: [0, 0.4], note: "Generic windup" },
   { use: [1, 1], preview: [0, 0.6], note: "Generic hit follow-through" },
 ];
+
+/** Full animation catalog (515 native IDs, searchable, with ANIM_USE
+ *  coordinates + Roblox asset IDs). Not bundled — fetch when you need a
+ *  specific character's moves. */
+export const ANIM_CATALOG = {
+  url: "https://jjsskillbuilder.com/animation-ids",
+  count: 515,
+  timestamps: "https://tuke10.github.io/",
+};

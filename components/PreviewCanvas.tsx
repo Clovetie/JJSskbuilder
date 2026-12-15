@@ -201,7 +201,8 @@ export default function PreviewCanvas({ sim }: Props) {
       if (ev.kind === "VISUAL" && active) {
         const span = (ev.end ?? ev.t + 1) - ev.t;
         const p = (t - ev.t) / Math.max(span, 0.001);
-        const color = EFFECT_COLOR[ev.effect ?? ""] ?? "#fb923c";
+        // authored COLOR wins over the per-effect default
+        const color = rgbHex(ev.color) ?? EFFECT_COLOR[ev.effect ?? ""] ?? "#fb923c";
         const target = ev.node >= 0 ? [dxs, dys] : [uxs, uzs];
         const r = 14 + p * 46;
         const grad = ctx.createRadialGradient(target[0], target[1], 2, target[0], target[1], r);
@@ -369,6 +370,14 @@ function hexA(hex: string, a: number): string {
   const g = parseInt(h.slice(2, 4), 16);
   const b = parseInt(h.slice(4, 6), 16);
   return `rgba(${r},${g},${b},${Math.max(0, Math.min(1, a))})`;
+}
+
+/** "255, 120, 40" → "#ff7828" (null when malformed). */
+function rgbHex(v?: string): string | null {
+  if (!v) return null;
+  const p = v.split(",").map((s) => parseInt(s.trim(), 10));
+  if (p.length !== 3 || p.some((n) => !Number.isFinite(n) || n < 0 || n > 255)) return null;
+  return `#${p.map((n) => n.toString(16).padStart(2, "0")).join("")}`;
 }
 
 function badge(ctx: CanvasRenderingContext2D, y: number, text: string, color: string, x: number) {

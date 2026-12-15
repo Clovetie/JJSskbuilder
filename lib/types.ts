@@ -102,6 +102,8 @@ export interface SimEvent {
   size?: [number, number, number];
   force?: [number, number, number];
   effect?: string;
+  /** "r, g, b" source string for VISUAL events (render as a swatch). */
+  color?: string;
   sfx?: number;
   branch?: string;
 }

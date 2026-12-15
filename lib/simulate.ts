@@ -121,6 +121,7 @@ export function simulateSkill(skill: ParsedSkill, opts: SimOptions = {}): SimRes
         case "VISUAL": {
           const time = Math.max(0, num(node.TIME, 1));
           t += BUFFER;
+          const color = typeof node.COLOR === "string" ? node.COLOR : undefined;
           push(
             events,
             {
@@ -130,6 +131,7 @@ export function simulateSkill(skill: ParsedSkill, opts: SimOptions = {}): SimRes
               node: i,
               label: label(node),
               effect: String(node.EFFECT ?? ""),
+              color,
               pos: vec(node.POSITION) ?? undefined,
             },
             notes

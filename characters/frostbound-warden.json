@@ -11,12 +11,63 @@
       "key": 1,
       "cooldown": 0,
       "line": [
-        { "K_NAME": "SFX", "ID": 4571259077, "SPEED": 1.02, "VOLUME": 1 },
-        { "K_NAME": "ANIM", "ANIM_USE": [1, 5], "PREVIEW": [0, 0.45], "SPEED": 1, "TARGET": "-1" },
-        { "K_NAME": "WAIT", "TIME": 0.12 },
-        { "K_NAME": "HITBOX", "SIZE": "5, 5, 5", "POSITION": "0, 0, 3", "DAMAGE": 3.5, "STUN": 0.45, "ATTACK TYPE": "Melee" },
-        { "K_NAME": "TAG", "TAG": "Frost", "VALUE": 1, "TIME": 30, "ADD/REMOVE": "Add", "LAST HIT": 1 },
-        { "K_NAME": "SFX", "ID": 8595975878, "SPEED": 1.05, "VOLUME": 1 }
+        {
+          "K_NAME": "SFX",
+          "ID": 4571259077,
+          "SPEED": 1.02,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            1,
+            5
+          ],
+          "PREVIEW": [
+            0,
+            0.45
+          ],
+          "SPEED": 1,
+          "TARGET": "-1"
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.12
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "5, 5, 5",
+          "POSITION": "0, 0, 3",
+          "DAMAGE": 3.5,
+          "STUN": 0.45,
+          "ATTACK TYPE": "Melee"
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Glow",
+          "COLOR": "180, 230, 255",
+          "ALT COLOR": "120, 190, 255",
+          "OPACITY": 0,
+          "ALT OPACITY": 1,
+          "SIZE": 0.95,
+          "TIME": 0.25,
+          "LAST HIT": 1,
+          "LIMB": "Humanoid Root Part"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Frost",
+          "VALUE": 1,
+          "TIME": 30,
+          "ADD/REMOVE": "Add",
+          "LAST HIT": 1
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 8595975878,
+          "SPEED": 1.05,
+          "VOLUME": 1
+        }
       ],
       "req": [],
       "prop": []
@@ -27,12 +78,56 @@
       "key": 1,
       "cooldown": 0,
       "line": [
-        { "K_NAME": "SFX", "ID": 4571259077, "SPEED": 0.97, "VOLUME": 1 },
-        { "K_NAME": "WAIT", "TIME": 0.12 },
-        { "K_NAME": "HITBOX", "SIZE": "5, 5, 5", "POSITION": "0, 0, 3", "DAMAGE": 3.5, "STUN": 0.5, "ATTACK TYPE": "Melee" },
-        { "K_NAME": "TAG", "TAG": "Frost", "VALUE": 1, "TIME": 30, "ADD/REMOVE": "Add", "LAST HIT": 1 },
-        { "K_NAME": "VELO", "FORCE": "0, 0, 16", "TIME": 0.12, "LAST HIT": false },
-        { "K_NAME": "SFX", "ID": 8595975458, "SPEED": 0.95, "VOLUME": 1 }
+        {
+          "K_NAME": "SFX",
+          "ID": 4571259077,
+          "SPEED": 0.97,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.12
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "5, 5, 5",
+          "POSITION": "0, 0, 3",
+          "DAMAGE": 3.5,
+          "STUN": 0.5,
+          "ATTACK TYPE": "Melee"
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Glow",
+          "COLOR": "180, 230, 255",
+          "ALT COLOR": "120, 190, 255",
+          "OPACITY": 0,
+          "ALT OPACITY": 1,
+          "SIZE": 0.95,
+          "TIME": 0.25,
+          "LAST HIT": 1,
+          "LIMB": "Humanoid Root Part"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Frost",
+          "VALUE": 1,
+          "TIME": 30,
+          "ADD/REMOVE": "Add",
+          "LAST HIT": 1
+        },
+        {
+          "K_NAME": "VELO",
+          "FORCE": "0, 0, 16",
+          "TIME": 0.12,
+          "LAST HIT": false
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 8595975458,
+          "SPEED": 0.95,
+          "VOLUME": 1
+        }
       ],
       "req": [],
       "prop": []
@@ -43,12 +138,56 @@
       "key": 1,
       "cooldown": 0,
       "line": [
-        { "K_NAME": "SFX", "ID": 4571259077, "SPEED": 1.08, "VOLUME": 1 },
-        { "K_NAME": "WAIT", "TIME": 0.14 },
-        { "K_NAME": "HITBOX", "SIZE": "6, 6, 6", "POSITION": "0, -1, 4", "DAMAGE": 5, "STUN": 0.8, "ATTACK TYPE": "Melee" },
-        { "K_NAME": "TAG", "TAG": "Frost", "VALUE": 1, "TIME": 30, "ADD/REMOVE": "Add", "LAST HIT": 1 },
-        { "K_NAME": "VELO", "FORCE": "0, -20, 8", "TIME": 0.22, "RAGDOLL": true, "LAST HIT": true },
-        { "K_NAME": "SFX", "ID": 3778609188, "VOLUME": 1 }
+        {
+          "K_NAME": "SFX",
+          "ID": 4571259077,
+          "SPEED": 1.08,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.14
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "6, 6, 6",
+          "POSITION": "0, -1, 4",
+          "DAMAGE": 5,
+          "STUN": 0.8,
+          "ATTACK TYPE": "Melee"
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Glow",
+          "COLOR": "180, 230, 255",
+          "ALT COLOR": "120, 190, 255",
+          "OPACITY": 0,
+          "ALT OPACITY": 1,
+          "SIZE": 0.95,
+          "TIME": 0.25,
+          "LAST HIT": 1,
+          "LIMB": "Humanoid Root Part"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Frost",
+          "VALUE": 1,
+          "TIME": 30,
+          "ADD/REMOVE": "Add",
+          "LAST HIT": 1
+        },
+        {
+          "K_NAME": "VELO",
+          "FORCE": "0, -20, 8",
+          "TIME": 0.22,
+          "RAGDOLL": true,
+          "LAST HIT": true
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 3778609188,
+          "VOLUME": 1
+        }
       ],
       "req": [],
       "prop": []
@@ -59,21 +198,83 @@
       "key": 1,
       "cooldown": 8,
       "line": [
-        { "K_NAME": "TAG", "TAG": "Frost", "VALUE": 5, "TIME": 0, "CHECK": ">=5", "ADD/REMOVE": "Add", "BRANCH": "Shatter Bolt", "LAST HIT": 1 },
-        { "K_NAME": "SFX", "ID": 411286671, "VOLUME": 0.9 },
-        { "K_NAME": "WAIT", "TIME": 0.15 },
-        { "K_NAME": "PROJECTILE", "PROJECTILE TAG": "frostbolt", "SPEED": 65, "TIME": 1.2, "DAMAGE": 8, "SIZE": "2, 2, 6", "ATTACK TYPE": "Projectile", "POSITION": "0, 0, 4" },
-        { "K_NAME": "TAG", "TAG": "Frost", "VALUE": 1, "TIME": 30, "ADD/REMOVE": "Add", "LAST HIT": 1 },
-        { "K_NAME": "VISUAL", "EFFECT": "Glow", "COLOR": "180, 230, 255", "ALT COLOR": "120, 190, 255", "TIME": 0.5, "LAST HIT": 0.5 }
+        {
+          "K_NAME": "TAG",
+          "TAG": "Frost",
+          "VALUE": 5,
+          "TIME": 0,
+          "CHECK": ">=5",
+          "ADD/REMOVE": "Add",
+          "BRANCH": "Shatter Bolt",
+          "LAST HIT": 1
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 411286671,
+          "VOLUME": 0.9
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.15
+        },
+        {
+          "K_NAME": "PROJECTILE",
+          "PROJECTILE TAG": "frostbolt",
+          "SPEED": 65,
+          "TIME": 1.2,
+          "DAMAGE": 8,
+          "SIZE": "2, 2, 6",
+          "ATTACK TYPE": "Projectile",
+          "POSITION": "0, 0, 4"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Frost",
+          "VALUE": 1,
+          "TIME": 30,
+          "ADD/REMOVE": "Add",
+          "LAST HIT": 1
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Glow",
+          "COLOR": "180, 230, 255",
+          "ALT COLOR": "120, 190, 255",
+          "TIME": 0.5,
+          "LAST HIT": 0.5
+        }
       ],
       "req": [],
       "prop": [],
       "branches": {
         "Shatter Bolt": [
-          { "K_NAME": "WAIT", "TIME": 0.1 },
-          { "K_NAME": "PROJECTILE", "PROJECTILE TAG": "shatter", "SPEED": 80, "TIME": 1.4, "DAMAGE": 15, "SIZE": "4, 4, 10", "ATTACK TYPE": "Projectile", "POSITION": "0, 0, 4" },
-          { "K_NAME": "VISUAL", "EFFECT": "Slash", "COLOR": "230, 250, 255", "ALT COLOR": "150, 220, 255", "TIME": 0.6, "LAST HIT": 0.5 },
-          { "K_NAME": "SFX", "ID": 91186117342, "VOLUME": 1 }
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.1
+          },
+          {
+            "K_NAME": "PROJECTILE",
+            "PROJECTILE TAG": "shatter",
+            "SPEED": 80,
+            "TIME": 1.4,
+            "DAMAGE": 15,
+            "SIZE": "4, 4, 10",
+            "ATTACK TYPE": "Projectile",
+            "POSITION": "0, 0, 4"
+          },
+          {
+            "K_NAME": "VISUAL",
+            "EFFECT": "Slash",
+            "COLOR": "230, 250, 255",
+            "ALT COLOR": "150, 220, 255",
+            "TIME": 0.6,
+            "LAST HIT": 0.5
+          },
+          {
+            "K_NAME": "SFX",
+            "ID": 91186117342,
+            "VOLUME": 1
+          }
         ]
       }
     },
@@ -83,22 +284,92 @@
       "key": 2,
       "cooldown": 12,
       "line": [
-        { "K_NAME": "TAG", "TAG": "Frost", "VALUE": 5, "TIME": 0, "CHECK": ">=5", "ADD/REMOVE": "Add", "BRANCH": "Permafrost", "LAST HIT": 1 },
-        { "K_NAME": "SFX", "ID": 4306994267, "VOLUME": 0.9 },
-        { "K_NAME": "ANIM", "ANIM_USE": [1, 5], "PREVIEW": [0, 0.6], "SPEED": 1, "TARGET": "-1" },
-        { "K_NAME": "WAIT", "TIME": 0.1 },
-        { "K_NAME": "HITBOX", "SIZE": "10, 8, 10", "POSITION": "0, 0, 0", "DAMAGE": 10, "STUN": 1.2, "ATTACK TYPE": "Explosion" },
-        { "K_NAME": "TAG", "TAG": "Frost", "VALUE": 1, "TIME": 30, "ADD/REMOVE": "Add", "LAST HIT": 1 },
-        { "K_NAME": "VISUAL", "EFFECT": "Ring", "COLOR": "150, 220, 255", "ALT COLOR": "200, 240, 255", "TIME": 0.8, "AMOUNT": 1.4 }
+        {
+          "K_NAME": "TAG",
+          "TAG": "Frost",
+          "VALUE": 5,
+          "TIME": 0,
+          "CHECK": ">=5",
+          "ADD/REMOVE": "Add",
+          "BRANCH": "Permafrost",
+          "LAST HIT": 1
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 4306994267,
+          "VOLUME": 0.9
+        },
+        {
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            1,
+            5
+          ],
+          "PREVIEW": [
+            0,
+            0.6
+          ],
+          "SPEED": 1,
+          "TARGET": "-1"
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.1
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "10, 8, 10",
+          "POSITION": "0, 0, 0",
+          "DAMAGE": 10,
+          "STUN": 1.2,
+          "ATTACK TYPE": "Explosion"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Frost",
+          "VALUE": 1,
+          "TIME": 30,
+          "ADD/REMOVE": "Add",
+          "LAST HIT": 1
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Ring",
+          "COLOR": "150, 220, 255",
+          "ALT COLOR": "200, 240, 255",
+          "TIME": 0.8,
+          "AMOUNT": 1.4
+        }
       ],
       "req": [],
       "prop": [],
       "branches": {
         "Permafrost": [
-          { "K_NAME": "WAIT", "TIME": 0.05 },
-          { "K_NAME": "HITBOX", "SIZE": "13, 10, 13", "POSITION": "0, 0, 0", "DAMAGE": 18, "STUN": 1.6, "ATTACK TYPE": "Explosion" },
-          { "K_NAME": "VISUAL", "EFFECT": "Glow", "COLOR": "220, 245, 255", "ALT COLOR": "140, 210, 255", "TIME": 1, "AMOUNT": 1.8 },
-          { "K_NAME": "SFX", "ID": 91186117342, "VOLUME": 1 }
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.05
+          },
+          {
+            "K_NAME": "HITBOX",
+            "SIZE": "13, 10, 13",
+            "POSITION": "0, 0, 0",
+            "DAMAGE": 18,
+            "STUN": 1.6,
+            "ATTACK TYPE": "Explosion"
+          },
+          {
+            "K_NAME": "VISUAL",
+            "EFFECT": "Glow",
+            "COLOR": "220, 245, 255",
+            "ALT COLOR": "140, 210, 255",
+            "TIME": 1,
+            "AMOUNT": 1.8
+          },
+          {
+            "K_NAME": "SFX",
+            "ID": 91186117342,
+            "VOLUME": 1
+          }
         ]
       }
     },
@@ -108,20 +379,67 @@
       "key": 3,
       "cooldown": 14,
       "line": [
-        { "K_NAME": "SFX", "ID": 4306994267, "VOLUME": 1 },
-        { "K_NAME": "STATE", "STATE": "IFrame", "VALUE": 1, "TIME": 0.85, "CANCEL ON END": true },
-        { "K_NAME": "COUNTER", "ATTACK TYPE2": "Melee", "TIME": 0.85, "STUN": 1.3, "CANCEL ENEMY": true, "BRANCH": "Rime Riposte" },
-        { "K_NAME": "WAIT", "TIME": 0.1 }
+        {
+          "K_NAME": "SFX",
+          "ID": 4306994267,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "STATE",
+          "STATE": "IFrame",
+          "VALUE": 1,
+          "TIME": 0.85,
+          "CANCEL ON END": true
+        },
+        {
+          "K_NAME": "COUNTER",
+          "ATTACK TYPE2": "Melee",
+          "TIME": 0.85,
+          "STUN": 1.3,
+          "CANCEL ENEMY": true,
+          "BRANCH": "Rime Riposte"
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.1
+        }
       ],
       "req": [],
       "prop": [],
       "branches": {
         "Rime Riposte": [
-          { "K_NAME": "WAIT", "TIME": 0.2 },
-          { "K_NAME": "HITBOX", "SIZE": "7, 6, 7", "POSITION": "0, 0, 4", "DAMAGE": 11, "STUN": 1, "ATTACK TYPE": "Melee" },
-          { "K_NAME": "TAG", "TAG": "Frost", "VALUE": 1, "TIME": 30, "ADD/REMOVE": "Add", "LAST HIT": 1 },
-          { "K_NAME": "VISUAL", "EFFECT": "Spark", "COLOR": "230, 250, 255", "TIME": 0.5, "LAST HIT": 0.5 },
-          { "K_NAME": "SFX", "ID": 9125669515, "VOLUME": 1 }
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.2
+          },
+          {
+            "K_NAME": "HITBOX",
+            "SIZE": "7, 6, 7",
+            "POSITION": "0, 0, 4",
+            "DAMAGE": 11,
+            "STUN": 1,
+            "ATTACK TYPE": "Melee"
+          },
+          {
+            "K_NAME": "TAG",
+            "TAG": "Frost",
+            "VALUE": 1,
+            "TIME": 30,
+            "ADD/REMOVE": "Add",
+            "LAST HIT": 1
+          },
+          {
+            "K_NAME": "VISUAL",
+            "EFFECT": "Spark",
+            "COLOR": "230, 250, 255",
+            "TIME": 0.5,
+            "LAST HIT": 0.5
+          },
+          {
+            "K_NAME": "SFX",
+            "ID": 9125669515,
+            "VOLUME": 1
+          }
         ]
       }
     },
@@ -130,17 +448,78 @@
       "slot": "SPECIAL",
       "cooldown": 10,
       "line": [
-        { "K_NAME": "SFX", "ID": 4909206080, "VOLUME": 0.9 },
-        { "K_NAME": "ANIM", "ANIM_USE": [1, 5], "PREVIEW": [0, 0.9], "SPEED": 1, "TARGET": "-1" },
-        { "K_NAME": "WAIT", "TIME": 0.1 },
-        { "K_NAME": "VELO", "FORCE": "0, 0, 58", "TIME": 0.15 },
-        { "K_NAME": "WAIT", "TIME": 0.12 },
-        { "K_NAME": "HITBOX", "SIZE": "6, 6, 8", "POSITION": "0, 0, 4", "DAMAGE": 7, "STUN": 0.7, "ATTACK TYPE": "Melee" },
-        { "K_NAME": "TAG", "TAG": "Frost", "VALUE": 1, "TIME": 30, "ADD/REMOVE": "Add", "LAST HIT": 1 },
-        { "K_NAME": "WAIT", "TIME": 0.15 },
-        { "K_NAME": "HITBOX", "SIZE": "7, 7, 8", "POSITION": "0, 0, 4", "DAMAGE": 9, "STUN": 1, "ATTACK TYPE": "Melee" },
-        { "K_NAME": "TAG", "TAG": "Frost", "VALUE": 1, "TIME": 30, "ADD/REMOVE": "Add", "LAST HIT": 1 },
-        { "K_NAME": "SFX", "ID": 91186117342, "VOLUME": 1 }
+        {
+          "K_NAME": "SFX",
+          "ID": 4909206080,
+          "VOLUME": 0.9
+        },
+        {
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            1,
+            5
+          ],
+          "PREVIEW": [
+            0,
+            0.9
+          ],
+          "SPEED": 1,
+          "TARGET": "-1"
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.1
+        },
+        {
+          "K_NAME": "VELO",
+          "FORCE": "0, 0, 58",
+          "TIME": 0.15
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.12
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "6, 6, 8",
+          "POSITION": "0, 0, 4",
+          "DAMAGE": 7,
+          "STUN": 0.7,
+          "ATTACK TYPE": "Melee"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Frost",
+          "VALUE": 1,
+          "TIME": 30,
+          "ADD/REMOVE": "Add",
+          "LAST HIT": 1
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.15
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "7, 7, 8",
+          "POSITION": "0, 0, 4",
+          "DAMAGE": 9,
+          "STUN": 1,
+          "ATTACK TYPE": "Melee"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Frost",
+          "VALUE": 1,
+          "TIME": 30,
+          "ADD/REMOVE": "Add",
+          "LAST HIT": 1
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 91186117342,
+          "VOLUME": 1
+        }
       ],
       "req": [],
       "prop": []
@@ -151,14 +530,60 @@
       "duration": 0,
       "delay": 0,
       "line": [
-        { "K_NAME": "STATE", "STATE": "IFrame", "VALUE": 1, "TIME": 1.5, "CANCEL ON END": true },
-        { "K_NAME": "VISUAL", "EFFECT": "Aura", "COLOR": "200, 240, 255", "ALT COLOR": "140, 210, 255", "TIME": 1.2, "AMOUNT": 2 },
-        { "K_NAME": "WAIT", "TIME": 0.4 },
-        { "K_NAME": "SFX", "ID": 3059775781, "VOLUME": 1 },
-        { "K_NAME": "HITBOX", "SIZE": "12, 10, 12", "POSITION": "0, 0, 0", "DAMAGE": 22, "STUN": 1.5, "ATTACK TYPE": "Explosion" },
-        { "K_NAME": "TAG", "TAG": "Frost", "VALUE": 5, "TIME": 30, "SET": true, "ADD/REMOVE": "Add", "LAST HIT": 1 },
-        { "K_NAME": "VISUAL", "EFFECT": "Ring", "COLOR": "230, 250, 255", "ALT COLOR": "160, 225, 255", "TIME": 1, "AMOUNT": 2 },
-        { "K_NAME": "SFX", "ID": 91186117342, "VOLUME": 1 }
+        {
+          "K_NAME": "STATE",
+          "STATE": "IFrame",
+          "VALUE": 1,
+          "TIME": 1.5,
+          "CANCEL ON END": true
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Aura",
+          "COLOR": "200, 240, 255",
+          "ALT COLOR": "140, 210, 255",
+          "TIME": 1.2,
+          "AMOUNT": 2
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.4
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 3059775781,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "12, 10, 12",
+          "POSITION": "0, 0, 0",
+          "DAMAGE": 22,
+          "STUN": 1.5,
+          "ATTACK TYPE": "Explosion"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Frost",
+          "VALUE": 5,
+          "TIME": 30,
+          "SET": true,
+          "ADD/REMOVE": "Add",
+          "LAST HIT": 1
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Ring",
+          "COLOR": "230, 250, 255",
+          "ALT COLOR": "160, 225, 255",
+          "TIME": 1,
+          "AMOUNT": 2
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 91186117342,
+          "VOLUME": 1
+        }
       ],
       "req": [],
       "prop": []
@@ -167,11 +592,36 @@
       "name": "Ice Slide",
       "slot": "CHASE",
       "line": [
-        { "K_NAME": "SFX", "ID": 4909206080, "VOLUME": 0.8 },
-        { "K_NAME": "VELO", "FORCE": "0, 0, 50", "TIME": 0.1 },
-        { "K_NAME": "WAIT", "TIME": 0.08 },
-        { "K_NAME": "HITBOX", "SIZE": "4, 5, 6", "POSITION": "0, 0, 3", "DAMAGE": 4, "STUN": 0.3, "ATTACK TYPE": "Melee" },
-        { "K_NAME": "TAG", "TAG": "Frost", "VALUE": 1, "TIME": 30, "ADD/REMOVE": "Add", "LAST HIT": 1 }
+        {
+          "K_NAME": "SFX",
+          "ID": 4909206080,
+          "VOLUME": 0.8
+        },
+        {
+          "K_NAME": "VELO",
+          "FORCE": "0, 0, 50",
+          "TIME": 0.1
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.08
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "4, 5, 6",
+          "POSITION": "0, 0, 3",
+          "DAMAGE": 4,
+          "STUN": 0.3,
+          "ATTACK TYPE": "Melee"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Frost",
+          "VALUE": 1,
+          "TIME": 30,
+          "ADD/REMOVE": "Add",
+          "LAST HIT": 1
+        }
       ],
       "req": [],
       "prop": []

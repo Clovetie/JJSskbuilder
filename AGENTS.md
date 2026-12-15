@@ -94,6 +94,25 @@ and watch `simulations[].sim.events` show `check Flames >=5 → PASS`.
 Simulator: seed with `tags: { "Flames": 5 }` (API) or the studio's
 "Pre-set tag stacks" input; `sim.tags` shows the store **after** the cast.
 
+### Animations & visuals (polish pass)
+
+Full guide: **`docs/research/06-animations-visuals.md`** (researched in-game
+semantics + recipes). The short version:
+
+- **ANIM:** `ANIM_USE: [set, index]` (set = origin character oldest→newest),
+  `PREVIEW: [start, end]` = trim window. Calibration loop: `ANIM → WAIT
+  0.12–0.25 → HITBOX + impact SFX`, with the WAIT tuned to the impact-frame
+  timestamp (bundled in `lib/gamedata.ts → ANIMS`; all 515 native IDs at
+  jjsskillbuilder.com/animation-ids). `FADE IN/OUT 0.08–0.15` when chaining;
+  `LOOPED` only for stances; never end a timeline mid-animation.
+- **VISUAL:** effect spawns at the **limb center** (limb frame = effect
+  frame). `SIZE`/`ALT SIZE` are multipliers (final = SIZE × ALT SIZE);
+  `OPACITY 0 → ALT OPACITY 1` fades a flash out; `COLOR`/`ALT COLOR` are
+  `"r, g, b"` fades. Hit-confirm standard: `Glow` + `LIMB: Humanoid Root
+  Part` + `SIZE 0.95` + `LAST HIT 1`, on the same frame as HITBOX + SFX.
+- Palettes and the verified effect list live in `lib/gamedata.ts`
+  (`VISUAL_RGB`, `VISUAL_EFFECTS`) and are served by `GET /api/blocks`.
+
 ### Canonical agent workflow
 
 ```bash
@@ -121,6 +140,10 @@ curl -s $STUDIO/api/skills/encode -H 'content-type: application/json' \
 | `E_WAIT_SHORT` | error | `TIME < 0.05` → raise it. |
 | `E_SFX_NO_ID` | error | SFX needs a positive Roblox audio id. |
 | `E_ANIM_NO_USE` | error | ANIM needs `ANIM_USE: [set, index]`. |
+| `E_VISUAL_NO_EFFECT` / `E_VISUAL_BAD_COLOR` | error | Name a native effect; colors must be `"r, g, b"` 0–255. |
+| `W_VISUAL_UNKNOWN_EFFECT` | warning | Effect not in the verified list — misspellings spawn nothing. |
+| `W_VISUAL_NO_LIFETIME` / `W_VISUAL_ZERO_SIZE` | warning | Invisible effect — check TIME and SIZE (a multiplier, 1 = normal). |
+| `W_ANIM_NO_PREVIEW` / `W_ANIM_BAD_PREVIEW` / `W_ANIM_BAD_SPEED` | warning | No/inverted trim window or SPEED ≤ 0 — you can't time hits without PREVIEW. |
 | `E_BRANCH_MISSING` / `E_BRANCH_EMPTY` | error | Fix the branch label (exact match) or add the branch. |
 | `E_BAD_PREFIX` / `E_BAD_MAGIC` / `E_TRUNCATED` | error | KLUv code corrupted or truncated when copied. |
 | `E_TAG_NO_NAME` / `E_TAG_BAD_CHECK` | error | TAG node needs a name; `CHECK` must be `"true"` or e.g. `">=5"`. |
@@ -141,6 +164,7 @@ The full list is generated from `lib/validate.ts` — treat that file as the sou
 - `t` = seconds from cast; spanning events carry `end`.
 - `WAIT` stalls; every other node costs ~0.01 s.
 - `HITBOX` events include `damage`, `pos`, `size` (studs, relative to the user).
+- `VISUAL` events include `effect` and the authored `color` (`"r, g, b"`).
 - `VELO` events include `force`; the preview integrates them into user displacement.
 - `BRANCH` events note the target; in-skill branches are inlined (see `notes`).
 - It is a **model of JJS, not the game** — always do a final in-game test (private server → Build Mode).

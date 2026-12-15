@@ -42,8 +42,16 @@ the studio.
    Add `"tags": "Flames=5"` to seed the simulator's tag store (preview
    unlocked/empowered paths).
 3. **Iterate** until `ok: true` and `report.issues` has no `E_*` entries.
-4. **Commit** the file as `characters/<slug>.json`.
-5. Anyone can then open it: `GET /api/characters` (list) or
+4. **Polish pass** (animations + visuals — see
+   `docs/research/06-animations-visuals.md`):
+   - every attack has `ANIM → WAIT → HITBOX` with the WAIT tuned to the
+     impact frame inside `PREVIEW` (timestamps in `lib/gamedata.ts → ANIMS`);
+   - hit-confirm `Glow` (`SIZE 0.95`, `LAST HIT 1`, fades via
+     `ALT OPACITY`) on melee finishers, colored from `VISUAL_RGB`;
+   - `VISUAL + HITBOX + impact SFX` share one frame; colors are valid
+     `"r, g, b"` triples (the validator enforces this).
+5. **Commit** the file as `characters/<slug>.json`.
+6. Anyone can then open it: `GET /api/characters` (list) or
    `GET /api/characters/<slug>` (full build report), or load it in the studio
    UI's "Open character…" menu.
 

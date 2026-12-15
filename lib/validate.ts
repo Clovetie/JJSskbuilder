@@ -3,8 +3,20 @@
 // Validates the default line AND every named branch of a skill.
 
 import { BLOCK_MAP } from "./blocks";
+import { VISUAL_EFFECTS } from "./gamedata";
 import { parseTagCheck } from "./tags";
 import type { Block, Issue, ParsedSkill, ValidationReport } from "./types";
+
+/** True when v is a valid "r, g, b" triple with each channel 0–255. */
+function isRgb(v: unknown): boolean {
+  if (typeof v !== "string") return false;
+  const parts = v.split(",");
+  if (parts.length !== 3) return false;
+  return parts.every((p) => {
+    const n = Number(p.trim());
+    return Number.isInteger(n) && n >= 0 && n <= 255;
+  });
+}
 
 function num(v: unknown, fallback = 0): number {
   const n = typeof v === "number" ? v : parseFloat(String(v ?? ""));
@@ -141,6 +153,61 @@ export function validateSkills(skills: ParsedSkill[]): ValidationReport {
           const use = node.ANIM_USE;
           if (!Array.isArray(use) || use.length < 2) {
             err("E_ANIM_NO_USE", `${where}ANIM requires ANIM_USE as [set, index]`, { skill: sName, node: idx });
+          } else if (use.length >= 2 && (num(use[0], -1) < 1 || num(use[1], -1) < 0)) {
+            warn("W_ANIM_BAD_USE", `${where}ANIM_USE [set, index] should be set ≥ 1, index ≥ 0`, { skill: sName, node: idx });
+          }
+          const pv = node.PREVIEW;
+          if (!Array.isArray(pv) || pv.length < 2) {
+            warn("W_ANIM_NO_PREVIEW", `${where}ANIM has no PREVIEW [start, end] — time your WAIT/HITBOX to the impact frame`, {
+              skill: sName,
+              node: idx,
+              hint: "PREVIEW is the trim window of the animation you keep",
+            });
+          } else if (num(pv[1], 0) <= num(pv[0], 0)) {
+            warn("W_ANIM_BAD_PREVIEW", `${where}ANIM PREVIEW [${pv[0]}, ${pv[1]}] ends before it starts`, {
+              skill: sName,
+              node: idx,
+            });
+          }
+          if (node.SPEED !== undefined && num(node.SPEED, 1) <= 0) {
+            warn("W_ANIM_BAD_SPEED", `${where}ANIM SPEED ${node.SPEED} ≤ 0 — animation will not play`, { skill: sName, node: idx });
+          }
+          t += 0.01;
+          break;
+        }
+        case "VISUAL": {
+          const effect = String(node.EFFECT ?? "").trim();
+          if (!effect) {
+            err("E_VISUAL_NO_EFFECT", `${where}VISUAL has no EFFECT — name a native effect (exact spelling)`, {
+              skill: sName,
+              node: idx,
+              hint: "See GET /api/blocks → gamedata.visualEffects",
+            });
+          } else if (!VISUAL_EFFECTS.includes(effect)) {
+            warn("W_VISUAL_UNKNOWN_EFFECT", `${where}VISUAL EFFECT "${effect}" is not in the verified list (47 native, case-sensitive)`, {
+              skill: sName,
+              node: idx,
+              hint: "Misspelled effects spawn nothing — check exact capitalization",
+            });
+          }
+          for (const key of ["COLOR", "ALT COLOR"] as const) {
+            if (node[key] !== undefined && node[key] !== "" && !isRgb(node[key])) {
+              err("E_VISUAL_BAD_COLOR", `${where}VISUAL ${key} "${String(node[key])}" must be "r, g, b" with channels 0–255`, {
+                skill: sName,
+                node: idx,
+                hint: "e.g. \"220, 20, 40\"",
+              });
+            }
+          }
+          if (node.TIME !== undefined && num(node.TIME, 1) <= 0) {
+            warn("W_VISUAL_NO_LIFETIME", `${where}VISUAL TIME ${node.TIME} — effect is invisible or instant`, { skill: sName, node: idx });
+          }
+          const size = num(node.SIZE, 1);
+          if (size <= 0) {
+            warn("W_VISUAL_ZERO_SIZE", `${where}VISUAL SIZE ${size} — nothing renders (SIZE is a multiplier, 1 = normal)`, {
+              skill: sName,
+              node: idx,
+            });
           }
           t += 0.01;
           break;
