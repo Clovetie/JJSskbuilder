@@ -30,6 +30,8 @@ npm run build    # production build (also type-checks)
 | `lib/simulate.ts` | Deterministic timeline simulator (event log, damage, DPS) |
 | `lib/presets.ts` | Four starter builds (M1 chain, Black Flash, Counter, Air Variant) |
 | `lib/blocks.ts` | Block catalog: fields, defaults, docs — powers the editor and `GET /api/blocks` |
+| `characters/` | Agent-built characters — metadata + full slot documents (see `characters/README.md`); listed by `GET /api/characters` |
+| `characters/ashborn-flame-sorcerer.json` | Reference character: stacks a `Flames` tag on the opponent, unlocks empowered moves at 5 stacks |
 
 ## The loop
 

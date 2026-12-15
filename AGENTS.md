@@ -45,6 +45,50 @@ Base path = wherever the app is running (local: `http://localhost:3000`, deploye
 | `/api/skills/simulate` | POST | `{ skill }` | `{ report, sim: { events[], durationSec, totalDamage, dps, notes[] } }` |
 | `/api/skills/encode` | POST | `{ skills }` | `{ code: "KLUv/...", report }` |
 | `/api/skills/decode` | POST | `{ code }` | `{ skills, report }` |
+| `/api/characters` | GET | — | `{ characters: [{ slug, name, base, author, skills }] }` from `characters/*.json` |
+| `/api/characters` | POST | `{ character, tags? }` | Full build: `{ ok, issues, report, simulations[], stats, code }` |
+| `/api/characters/[slug]` | GET | `?tags=Flames=5` | One committed character + live report/sims |
+
+### Making your own character
+
+A character = metadata + `skills`. The unit that ships is a file,
+`characters/<slug>.json` (see `characters/README.md`).
+
+```bash
+# 1. draft → build (validate + simulate every slot + encode)
+curl -s $STUDIO/api/characters -H 'content-type: application/json' \
+  -d '{"character": {"name":"My Fighter","base":"Vessel (Yuji)","author":"me",
+       "skills":[ ... ]}, "tags": "Flames=5"}'
+# → { ok, issues[], simulations[{name,sim}], stats, code: "KLUv/..." }
+
+# 2. iterate until ok:true (no E_* issues), then commit
+#    the object as characters/my-fighter.json
+```
+
+**Reference implementation:** `characters/ashborn-flame-sorcerer.json` — a
+flame fighter whose every hit stacks `Flames` on the opponent
+(`TAG … ADD, LAST HIT: 1`) and whose attacks open with
+`TAG CHECK ">=5" → BRANCH "Empowered …"`. A passing check **replaces the
+normal path** (the community variant pattern), so at 5 stacks every move
+becomes its empowered version; the Awakening `SET`s the tag to 5 outright.
+Replay it with `GET /api/characters/ashborn-flame-sorcerer?tags=Flames=5`
+and watch `simulations[].sim.events` show `check Flames >=5 → PASS`.
+
+### Tag semantics (TAG node — 8 boxes)
+
+| Field | Meaning |
+| --- | --- |
+| `TAG` | Variable name — must match across nodes |
+| `VALUE` | Add amount / set amount / check target |
+| `TIME` | Seconds the tag persists (decay is not scheduled inside one cast by our simulator) |
+| `CHECK` | `""` off · `"true"` = `==VALUE` · or comparison `">=5"`, `"<1"`, `"!=0"` |
+| `ADD/REMOVE` | `"Add"` / `"Remove"` mutation direction |
+| `SET` | Force the value instead of adding |
+| `BRANCH` | Branch fired when a CHECK passes (check replaces the rest of the line) |
+| `LAST HIT` | `-1` = self · `1` = last person you hit |
+
+Simulator: seed with `tags: { "Flames": 5 }` (API) or the studio's
+"Pre-set tag stacks" input; `sim.tags` shows the store **after** the cast.
 
 ### Canonical agent workflow
 
@@ -75,10 +119,15 @@ curl -s $STUDIO/api/skills/encode -H 'content-type: application/json' \
 | `E_ANIM_NO_USE` | error | ANIM needs `ANIM_USE: [set, index]`. |
 | `E_BRANCH_MISSING` / `E_BRANCH_EMPTY` | error | Fix the branch label (exact match) or add the branch. |
 | `E_BAD_PREFIX` / `E_BAD_MAGIC` / `E_TRUNCATED` | error | KLUv code corrupted or truncated when copied. |
+| `E_TAG_NO_NAME` / `E_TAG_BAD_CHECK` | error | TAG node needs a name; `CHECK` must be `"true"` or e.g. `">=5"`. |
+| `E_EMPTY_BRANCH` | error | A named branch has no nodes. |
+| `C_NO_NAME` / `C_EMPTY` | error | Character needs a name and at least one skill. |
 | `W_STUN_GAP` | warning | Stun doesn't reach the next hitbox — the linter gives the exact number. |
 | `W_NO_COOLDOWN` / `W_ZERO_COOLDOWN` | warning | Set a sane cooldown. |
 | `W_HITBOX_NO_DMG` / `W_HITBOX_NO_STUN` / `W_HITBOX_ZERO_SIZE` | warning | Damaging hitbox should hurt, stun and have volume. |
 | `W_UNKNOWN_BLOCK` | warning | Node not in our catalog — passed through untouched (game updates). |
+| `W_TAG_NOOP` | warning | TAG mutates by 0 and has no SET — nothing changes. |
+| `C_NO_COMBAT` / `C_NO_ATTACKS` | warning | Character has no HITBOX / no melee or skill slots. |
 | `I_NO_SFX` | info | Moves feel flat without audio. |
 
 The full list is generated from `lib/validate.ts` — treat that file as the source of truth.

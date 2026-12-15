@@ -112,8 +112,28 @@ export interface SimResult {
   totalDamage: number;
   hits: number;
   dps: number;
+  /** Tag store AFTER the cast (name → value). */
+  tags: Record<string, number>;
   /** Non-fatal simulator notes (unresolved branches, capped loops…). */
   notes: string[];
+}
+
+export interface SimOptions {
+  /** Starting tag store — e.g. { "Flames": 5 } to preview empowered paths. */
+  tags?: Record<string, number>;
+}
+
+/** A full character: metadata + the skill document agents assemble. */
+export interface Character {
+  /** File slug, e.g. "ashborn-flame-sorcerer" (characters/<slug>.json). */
+  slug?: string;
+  name: string;
+  base: string;
+  author?: string;
+  description?: string;
+  /** Human-readable note about the signature mechanic. */
+  mechanic?: string;
+  skills: ParsedSkill[];
 }
 
 export interface Preset {

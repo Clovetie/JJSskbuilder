@@ -10,13 +10,24 @@ import { BLOCKS, BLOCK_MAP, blockSummary, type FieldDef } from "@/lib/blocks";
 import { PRESETS, clonePreset } from "@/lib/presets";
 import { validateSkills } from "@/lib/validate";
 import { simulateSkill } from "@/lib/simulate";
+import { parseTagString } from "@/lib/tagstring";
+import { BASES } from "@/lib/gamedata";
 import type { Block, ParsedSkill, SimResult, SlotType, ValidationReport } from "@/lib/types";
 
 const STORAGE_KEY = "jjs-studio-v1";
 const SLOTS: SlotType[] = ["SKILL", "SPECIAL", "AWAKENING", "MELEE", "CHASE"];
 type Tab = "preview" | "test" | "code";
 
-const emptySim: SimResult = { events: [], durationSec: 0, totalDamage: 0, hits: 0, dps: 0, notes: [] };
+const emptySim: SimResult = { events: [], durationSec: 0, totalDamage: 0, hits: 0, dps: 0, tags: {}, notes: [] };
+
+interface CharMeta {
+  name: string;
+  base: string;
+  author: string;
+  description: string;
+  mechanic: string;
+}
+const EMPTY_META: CharMeta = { name: "", base: "", author: "", description: "", mechanic: "" };
 
 function defaultBlock(name: string): Block {
   const def = BLOCK_MAP[name];
@@ -45,16 +56,30 @@ export default function Studio() {
   const [showJson, setShowJson] = useState(false);
   const [rawEdit, setRawEdit] = useState<string | null>(null);
 
+  // character state
+  const [charMeta, setCharMeta] = useState<CharMeta>(EMPTY_META);
+  const [tagStr, setTagStr] = useState("");
+  const [charList, setCharList] = useState<
+    { slug: string; name: string; base: string; author?: string; skills: number }[] | null
+  >(null);
+
   // hydrate
   useEffect(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
-        const saved = JSON.parse(raw) as { skills?: ParsedSkill[]; activeSkill?: number };
+        const saved = JSON.parse(raw) as {
+          skills?: ParsedSkill[];
+          activeSkill?: number;
+          charMeta?: Partial<CharMeta>;
+          tagStr?: string;
+        };
         if (Array.isArray(saved.skills) && saved.skills.length) {
           setSkills(saved.skills);
           setActiveSkill(Math.min(saved.activeSkill ?? 0, saved.skills.length - 1));
         }
+        if (saved.charMeta) setCharMeta({ ...EMPTY_META, ...saved.charMeta });
+        if (typeof saved.tagStr === "string") setTagStr(saved.tagStr);
       }
     } catch {
       /* ignore corrupt state */
@@ -65,17 +90,18 @@ export default function Studio() {
   useEffect(() => {
     if (!hydrated) return;
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ skills, activeSkill }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ skills, activeSkill, charMeta, tagStr }));
     } catch {
       /* quota */
     }
-  }, [skills, activeSkill, hydrated]);
+  }, [skills, activeSkill, charMeta, tagStr, hydrated]);
 
   const idx = Math.min(activeSkill, Math.max(0, skills.length - 1));
   const skill: ParsedSkill | undefined = skills[idx];
 
+  const tags = useMemo(() => parseTagString(tagStr), [tagStr]);
   const report: ValidationReport = useMemo(() => validateSkills(skills), [skills]);
-  const sim: SimResult = useMemo(() => (skill ? simulateSkill(skill) : emptySim), [skill]);
+  const sim: SimResult = useMemo(() => (skill ? simulateSkill(skill, { tags }) : emptySim), [skill, tags]);
   const errors = report.issues.filter((i) => i.severity === "error");
   const warnings = report.issues.filter((i) => i.severity === "warning");
 
@@ -236,8 +262,54 @@ export default function Studio() {
     }
   };
 
+  const characterJson = () => JSON.stringify({ ...charMeta, skills }, null, 2);
+
+  const loadCharList = async () => {
+    if (charList) return;
+    try {
+      const res = await fetch("/api/characters");
+      const data = (await res.json()) as { characters?: typeof charList };
+      setCharList(data.characters ?? []);
+    } catch {
+      setCharList([]);
+    }
+  };
+
+  const openCharacter = async (slug: string) => {
+    setBusy(true);
+    setCodeStatus({ kind: "", msg: "Opening character…" });
+    try {
+      const res = await fetch(`/api/characters/${slug}`);
+      const data = (await res.json()) as {
+        character?: { name?: string; base?: string; author?: string; description?: string; mechanic?: string; skills?: ParsedSkill[] };
+        report?: { issues?: { severity: string }[] };
+        error?: { message?: string };
+      };
+      if (!data.character?.skills) throw new Error(data.error?.message ?? "Character not found");
+      setSkills(data.character.skills);
+      setCharMeta({
+        name: data.character.name ?? "",
+        base: data.character.base ?? "",
+        author: data.character.author ?? "",
+        description: data.character.description ?? "",
+        mechanic: data.character.mechanic ?? "",
+      });
+      setActiveSkill(0);
+      setActiveBlock(0);
+      const errs = data.report?.issues?.filter((i) => i.severity === "error").length ?? 0;
+      setCodeStatus({
+        kind: errs ? "bad" : "good",
+        msg: `Opened “${data.character.name}” — ${data.character.skills.length} slots, ${errs} validation error(s).`,
+      });
+    } catch (e) {
+      setCodeStatus({ kind: "bad", msg: e instanceof Error ? e.message : "Failed to open character" });
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const downloadJson = () => {
-    const blob = new Blob([JSON.stringify(skills, null, 2)], { type: "application/json" });
+    const blob = new Blob([characterJson()], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = "moveset.json";
@@ -273,6 +345,58 @@ export default function Studio() {
           </div>
         </div>
         <div className="col-body">
+          <label className="field">Character</label>
+          <input
+            type="text"
+            value={charMeta.name}
+            placeholder="Character name (e.g. Ashborn, the Flame Sorcerer)"
+            onChange={(e) => setCharMeta({ ...charMeta, name: e.target.value })}
+            style={{ marginBottom: 6 }}
+          />
+          <div className="meta-grid" style={{ marginTop: 0 }}>
+            <div className="full">
+              <label className="field">Base</label>
+              <select value={charMeta.base} onChange={(e) => setCharMeta({ ...charMeta, base: e.target.value })}>
+                <option value="">Select base…</option>
+                {charMeta.base && !BASES.includes(charMeta.base) && <option value={charMeta.base}>{charMeta.base}</option>}
+                {BASES.map((b) => (
+                  <option key={b} value={b}>
+                    {b}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="full">
+              <label className="field">Author</label>
+              <input
+                type="text"
+                value={charMeta.author}
+                placeholder="your-agent / handle"
+                onChange={(e) => setCharMeta({ ...charMeta, author: e.target.value })}
+              />
+            </div>
+          </div>
+
+          <div style={{ margin: "12px 0 6px" }}>
+            <label className="field">Open committed character</label>
+            <select
+              value=""
+              onFocus={() => void loadCharList()}
+              onChange={(e) => {
+                if (e.target.value) void openCharacter(e.target.value);
+              }}
+              disabled={busy}
+            >
+              <option value="">{charList === null ? "Load list…" : charList.length ? "Choose a character…" : "No characters in characters/"}</option>
+              {charList?.map((c) => (
+                <option key={c.slug} value={c.slug}>
+                  {c.name} · {c.skills} slots
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <label className="field">Skills</label>
           {skills.map((s, i) => (
             <div
               key={i}
@@ -513,13 +637,28 @@ export default function Studio() {
                   ⚠ {n}
                 </div>
               ))}
+              <div className="hint" style={{ marginTop: 6 }}>
+                tag store after cast: <b>{JSON.stringify(sim.tags)}</b>
+                {tagStr ? ` (seeded: ${JSON.stringify(tags)})` : ""}
+              </div>
             </div>
           </>
         )}
 
         {tab === "test" && (
           <div className="col-body">
-            <div className="stat-chips" style={{ padding: "8px 0 12px", borderBottom: "none" }}>
+            <label className="field">Pre-set tag stacks (simulator seed)</label>
+            <input
+              type="text"
+              value={tagStr}
+              placeholder="e.g. Flames=5"
+              onChange={(e) => setTagStr(e.target.value)}
+            />
+            <div className="hint" style={{ marginBottom: 8 }}>
+              Seed the opponent&apos;s tag store before the cast — try <code>Flames=5</code> on Ember Lance, Cinder Nova
+              or Flame Step to watch the CHECK pass into the <b>Empowered …</b> branch.
+            </div>
+            <div className="stat-chips" style={{ padding: "0 0 12px", borderBottom: "none" }}>
               <span className="stat">
                 verdict <b style={{ color: report.ok ? "#34d399" : "#f87171" }}>{report.ok ? "PASS" : "FAIL"}</b>
               </span>
@@ -540,6 +679,12 @@ export default function Studio() {
               </span>
               <span className="stat">
                 dps <b>{report.stats.dps}</b>
+              </span>
+              <span className="stat">
+                tags <b>{Object.keys(tags).length ? JSON.stringify(tags) : "∅"}</b>
+              </span>
+              <span className="stat">
+                after cast <b>{JSON.stringify(sim.tags)}</b>
               </span>
             </div>
 
@@ -608,7 +753,7 @@ export default function Studio() {
               <button className="btn small" onClick={() => void copy(codeText, "KLUv code copied")} disabled={!codeText}>
                 ⧉ Copy code
               </button>
-              <button className="btn small" onClick={() => void copy(JSON.stringify(skills, null, 2), "JSON copied")}>
+              <button className="btn small" onClick={() => void copy(characterJson(), "Character JSON copied")}>
                 ⧉ Copy JSON
               </button>
               <button className="btn small" onClick={downloadJson}>

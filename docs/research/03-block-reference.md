@@ -28,7 +28,7 @@ Field names are the **exact JSON keys** written by the game (`K_NAME` = node kin
 | **LOOP** | 3 | `LOOP BACK` (how many nodes to rewind), `LOOP AMOUNT`, `HOLD` (hold-charged moves while key held). Put a short WAIT at the loop top. |
 | **PROJECTILE** | 30 | `PROJECTILE TAG`, `CANCEL PROJECTILE`, `ID CHECK`, spawn position, `SPEED`, `TIME`, `DAMAGE`, `SIZE`, `ATTACK TYPE`. Traveling slashes/beams/orbs; tags link with other blocks. |
 | **COUNTER** | 9 | `ATTACK TYPE2` (Melee/…), `TIME` (parry window), `STUN`, `CANCEL ENEMY`, `BRANCH`, `REFLECT`. Native parry that negates incoming hits and can trigger a riposte branch. |
-| **TAG** | 8 | `TAG`, `VALUE`, `TIME`, `CHECK`, `ADD/REMOVE` — variable store for cross-branch logic. |
+| **TAG** | 8 | `TAG` (variable name), `VALUE`, `TIME` (persistence), `CHECK` (toggle — fires `BRANCH` on match; comparisons like `>=5` supported), `ADD/REMOVE`, `SET` (force value), `BRANCH`, `LAST HIT` (`-1` = self, `1` = last person hit). Shared-variable system: skills mutate the same named value, other skills `CHECK` it to unlock variants — e.g. Sukuna's chant sequence. A passing check replaces the rest of the default line. |
 | **TELEPORT** | 6 | `POSITION`, `ROTATION`, `LAST HIT`, `PROJECTILE TAG`, relative-from-branch. `LAST HIT` = appear behind the victim. |
 | **GRAB** | 6 | `BODY PART`, `BODY PART2`, `POSITION`, `ROTATION`, `TIME`, `LAST HIT`. |
 | **LOOK** | 8 | `TIME`, `SMOOTHNESS`, `HORIZONTAL ONLY`, `LAST HIT`, relative-from-branch. Camera/face control. |

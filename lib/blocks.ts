@@ -185,13 +185,21 @@ export const BLOCKS: BlockDef[] = [
   {
     name: "TAG",
     category: "Logic",
-    doc: "Read/write a named tag variable for cross-branch logic.",
+    doc: "Shared variable system (8 boxes): mutate the tag (Add/Remove/Set) or CHECK it — a passing check fires BRANCH and replaces the rest of the line (the variant pattern). LAST HIT: -1 = self, 1 = last person you hit.",
     fields: [
-      S("TAG", "Tag name", "flag"),
-      S("VALUE", "Value to store", "1"),
-      N("TIME", "Lifetime seconds", 0),
-      S("CHECK", "Condition to test", ""),
-      { key: "ADD/REMOVE", type: "enum", options: ["Add", "Remove"], def: "Add", doc: "Tag mutation" },
+      S("TAG", "Tag name — must match across nodes", "Flames"),
+      N("VALUE", "Numeric value (add amount / set amount / check target)", 1),
+      N("TIME", "Seconds the tag persists", 30),
+      {
+        key: "CHECK",
+        type: "string",
+        def: "",
+        doc: 'Check mode: "" = off, "true" = ==VALUE, or a comparison like ">=5", "<1"',
+      },
+      { key: "ADD/REMOVE", type: "enum", options: ["Add", "Remove"], def: "Add", doc: "Mutation direction" },
+      B("SET", "Force the value instead of adding", false),
+      S("BRANCH", "Branch to fire when a CHECK passes", ""),
+      N("LAST HIT", "-1 = you, 1 = last person you hit", 1),
     ],
   },
   {

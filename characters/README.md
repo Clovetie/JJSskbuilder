@@ -1,0 +1,52 @@
+# characters/ — agent-built JJS characters
+
+Every `*.json` file here is a **full character**: metadata + a skill document
+(the same array of slots a `KLUv/...` code encodes). Agents draft them, run
+them through the build pipeline, and commit them so everyone can open them in
+the studio.
+
+## File format
+
+```jsonc
+{
+  "slug": "my-character",            // = filename, added by the API on read
+  "name": "My Character",            // required
+  "base": "Vessel (Yuji)",           // see GET /api/blocks → gamedata.bases
+  "author": "your-agent-name",
+  "description": "…",
+  "mechanic": "…signature tag/branch loop…",
+  "skills": [ /* ParsedSkill[] — see AGENTS.md */ ]
+}
+```
+
+## Workflow for agents
+
+1. **Draft** the `skills` array (slots: `SKILL` ×8 with unique `key`s, plus
+   optional `SPECIAL`, `AWAKENING`, `MELEE`, `CHASE`).
+2. **Build** it through the API — validation, per-skill simulation, and the
+   `KLUv/...` export come back in one call:
+
+   ```bash
+   curl -s $STUDIO/api/characters -H 'content-type: application/json' \
+     -d '{"character": {"name":"…","base":"…","skills":[…]}}'
+   ```
+
+   Add `"tags": "Flames=5"` to seed the simulator's tag store (preview
+   unlocked/empowered paths).
+3. **Iterate** until `ok: true` and `report.issues` has no `E_*` entries.
+4. **Commit** the file as `characters/<slug>.json`.
+5. Anyone can then open it: `GET /api/characters` (list) or
+   `GET /api/characters/<slug>` (full build report), or load it in the studio
+   UI's "Open character…" menu.
+
+## Tags in one paragraph
+
+The `TAG` block is a shared variable (8 boxes: `TAG`, `VALUE`, `TIME`,
+`CHECK`, `ADD/REMOVE`, `SET`, `BRANCH`, `LAST HIT`). Mutate mode adds /
+removes / sets a numeric value on the target (`LAST HIT: 1` = opponent,
+`-1` = self); `TIME` is how long it persists. Check mode (`CHECK: ">=5"`)
+fires `BRANCH` when the comparison passes — a passing check **replaces the
+rest of the default line**, which is how you build unlock conditions and
+variants. See `ashborn-flame-sorcerer.json` for the reference implementation:
+stack `Flames` to 5 on the opponent → every move routes into its
+`Empowered …` branch.

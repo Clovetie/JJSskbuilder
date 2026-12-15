@@ -1,7 +1,9 @@
 // Semantic validator for JJS skills — the "test" half of build → test → export.
 // Rule ids are stable (E_*/W_*/I_*) so agents can switch on them.
+// Validates the default line AND every named branch of a skill.
 
 import { BLOCK_MAP } from "./blocks";
+import { parseTagCheck } from "./tags";
 import type { Block, Issue, ParsedSkill, ValidationReport } from "./types";
 
 function num(v: unknown, fallback = 0): number {
@@ -18,9 +20,8 @@ function vec(v: unknown): [number, number, number] | null {
   return null;
 }
 
-/** Collect every label a BRANCH node may legally target.
- *  Definitions only: skill names and branch labels defined in `branches`
- *  maps — usages on BRANCH/HITCNCL/COUNTER nodes are NOT definitions. */
+/** Definitions a BRANCH/HITCNCL/COUNTER/TAG-check node may legally target:
+ *  skill names and branch labels defined in `branches` maps (not usages). */
 function collectTargets(skills: ParsedSkill[]): Set<string> {
   const targets = new Set<string>();
   for (const s of skills) {
@@ -28,18 +29,6 @@ function collectTargets(skills: ParsedSkill[]): Set<string> {
     if (s.branches) for (const b of Object.keys(s.branches)) targets.add(b);
   }
   return targets;
-}
-
-/** Simulated timeline positions (seconds) of hitboxes, for stun-coverage checks. */
-function hitboxTimes(line: Block[]): { idx: number; t: number }[] {
-  const out: { idx: number; t: number }[] = [];
-  let t = 0;
-  line.forEach((node, idx) => {
-    if (node.K_NAME === "WAIT") t += num(node.TIME, 0.25);
-    else t += 0.01;
-    if (node.K_NAME === "HITBOX") out.push({ idx, t });
-  });
-  return out;
 }
 
 export function validateSkills(skills: ParsedSkill[]): ValidationReport {
@@ -60,6 +49,206 @@ export function validateSkills(skills: ParsedSkill[]): ValidationReport {
   let nodes = 0;
   let totalDamage = 0;
   let duration = 0;
+
+  const checkBranchUsage = (raw: unknown, sName: string, idx: number, via: string) => {
+    const br = String(raw ?? "").trim();
+    if (br && !targets.has(br)) {
+      err("E_BRANCH_MISSING", `${via} branch "${br}" does not match any skill or branch label`, {
+        skill: sName,
+        node: idx,
+        hint: "Labels must match character-for-character",
+      });
+    }
+  };
+
+  /** Validate one timeline (main line or a named branch). Returns [hasSfx, duration]. */
+  const validateLine = (line: Block[], sName: string, branchLabel: string | null): [boolean, number] => {
+    let t = 0;
+    let hasSfx = false;
+    let lastHitT = -1;
+    let lastHitStun = 0;
+    let lastHitIdx = -1;
+    const where = branchLabel ? `branch "${branchLabel}" · ` : "";
+
+    line.forEach((node, idx) => {
+      const k = node.K_NAME;
+      if (typeof k !== "string" || !k) {
+        err("E_NO_KNAME", `${where}node ${idx} is missing K_NAME`, { skill: sName, node: idx });
+        return;
+      }
+
+      if (!BLOCK_MAP[k] && k !== "HITBOXGATE") {
+        warn("W_UNKNOWN_BLOCK", `${where}unknown node "${k}" — kept as-is (future game nodes pass through)`, {
+          skill: sName,
+          node: idx,
+        });
+      }
+
+      switch (k) {
+        case "WAIT": {
+          const time = num(node.TIME, NaN);
+          if (!Number.isFinite(time)) {
+            err("E_WAIT_NAN", `${where}WAIT has no numeric TIME`, { skill: sName, node: idx });
+          } else if (time < 0.05) {
+            err("E_WAIT_SHORT", `${where}WAIT TIME ${time}s is below the ~0.05s floor — the timeline may skip it`, {
+              skill: sName,
+              node: idx,
+              hint: "Use 0.05 or more",
+            });
+          }
+          t += Number.isFinite(time) ? time : 0.25;
+          break;
+        }
+        case "HITBOX": {
+          const dmg = num(node.DAMAGE, 0);
+          const stun = num(node.STUN, 0);
+          const size = vec(node.SIZE);
+          if (dmg <= 0) {
+            warn("W_HITBOX_NO_DMG", `${where}HITBOX has no damage (stun-only utility hitbox?)`, { skill: sName, node: idx });
+          }
+          if (size && size.every((x) => x === 0)) {
+            warn("W_HITBOX_ZERO_SIZE", `${where}HITBOX SIZE is 0,0,0 — nothing can be hit`, { skill: sName, node: idx });
+          }
+          if (stun <= 0 && dmg > 0) {
+            warn("W_HITBOX_NO_STUN", `${where}damaging HITBOX with 0 stun — combos will drop`, { skill: sName, node: idx });
+          }
+          if (lastHitT >= 0 && lastHitStun > 0) {
+            const gap = t - lastHitT;
+            if (lastHitStun + 1e-6 < gap) {
+              warn(
+                "W_STUN_GAP",
+                `${where}stun ${lastHitStun}s from node ${lastHitIdx} does not cover the ${gap.toFixed(2)}s gap to this hitbox`,
+                { skill: sName, node: lastHitIdx, hint: `Raise STUN to ≥ ${gap.toFixed(2)}` }
+              );
+            }
+          }
+          totalDamage += dmg;
+          lastHitT = t;
+          lastHitStun = stun;
+          lastHitIdx = idx;
+          t += 0.01;
+          break;
+        }
+        case "SFX": {
+          hasSfx = true;
+          if (!Number.isFinite(num(node.ID, NaN)) || num(node.ID, 0) <= 0) {
+            err("E_SFX_NO_ID", `${where}SFX has no valid ID`, { skill: sName, node: idx });
+          }
+          t += 0.01;
+          break;
+        }
+        case "ANIM": {
+          const use = node.ANIM_USE;
+          if (!Array.isArray(use) || use.length < 2) {
+            err("E_ANIM_NO_USE", `${where}ANIM requires ANIM_USE as [set, index]`, { skill: sName, node: idx });
+          }
+          t += 0.01;
+          break;
+        }
+        case "BRANCH": {
+          const br = String(node.BRANCH ?? "").trim();
+          const random = String(node.RANDOM ?? "").trim();
+          if (!br && !random) {
+            err("E_BRANCH_EMPTY", `${where}BRANCH node has neither BRANCH nor RANDOM target`, { skill: sName, node: idx });
+          } else {
+            const wanted = br ? [br] : random.split(",").map((x) => x.trim()).filter(Boolean);
+            for (const w of wanted) {
+              if (!targets.has(w)) {
+                err("E_BRANCH_MISSING", `${where}branch target "${w}" does not match any skill or branch label`, {
+                  skill: sName,
+                  node: idx,
+                  hint: "Labels must match character-for-character",
+                });
+              }
+            }
+            if (random && random.includes(" ")) {
+              warn("W_BRANCH_SPACES", `${where}RANDOM list contains spaces — use "A,B,C" with no spaces`, {
+                skill: sName,
+                node: idx,
+              });
+            }
+          }
+          t += 0.01;
+          break;
+        }
+        case "HITCNCL": {
+          checkBranchUsage(node.BRANCH, sName, idx, "HITCNCL");
+          t += 0.01;
+          break;
+        }
+        case "COUNTER": {
+          checkBranchUsage(node.BRANCH, sName, idx, "COUNTER");
+          t += 0.01;
+          break;
+        }
+        case "TAG": {
+          const name = String(node.TAG ?? "").trim();
+          const check = parseTagCheck(node.CHECK, node.VALUE);
+          if (!name) {
+            err("E_TAG_NO_NAME", `${where}TAG node has no tag name`, { skill: sName, node: idx });
+          }
+          if (node.CHECK !== undefined && node.CHECK !== "" && node.CHECK !== false && check === null) {
+            err(
+              "E_TAG_BAD_CHECK",
+              `${where}TAG CHECK "${String(node.CHECK)}" is not a valid expression (use "true" or e.g. ">=5")`,
+              { skill: sName, node: idx }
+            );
+          }
+          if (String(node.BRANCH ?? "").trim()) {
+            checkBranchUsage(node.BRANCH, sName, idx, check ? "TAG CHECK" : "TAG");
+          }
+          if (!check) {
+            const value = num(node.VALUE, 0);
+            const set = Boolean(node.SET);
+            if (value === 0 && !set) {
+              warn("W_TAG_NOOP", `${where}TAG mutates by 0 — nothing changes (use SET to force a value)`, {
+                skill: sName,
+                node: idx,
+              });
+            }
+          }
+          t += 0.01;
+          break;
+        }
+        case "VELO": {
+          const f = vec(node.FORCE);
+          if (f && f.every((x) => x === 0)) {
+            warn("W_VELO_ZERO", `${where}VELO FORCE is 0,0,0 — nothing moves`, { skill: sName, node: idx });
+          }
+          t += 0.01;
+          break;
+        }
+        case "LOOP": {
+          const back = num(node["LOOP BACK"], 0);
+          const amount = num(node["LOOP AMOUNT"], 0);
+          if (back <= 0 || amount <= 0) {
+            warn("W_LOOP_NOOP", `${where}LOOP with no iterations (LOOP BACK / LOOP AMOUNT ≤ 0)`, { skill: sName, node: idx });
+          }
+          if (back > idx + 1) {
+            warn("W_LOOP_OVERREACH", `${where}LOOP BACK ${back} reaches before the start of the timeline`, {
+              skill: sName,
+              node: idx,
+            });
+          }
+          t += 0.01;
+          break;
+        }
+        default:
+          t += 0.01;
+      }
+    });
+
+    if (lastHitT >= 0 && lastHitStun > 0) {
+      const gap = t - lastHitT;
+      if (lastHitStun + 1e-6 < gap) {
+        warn("W_STUN_GAP", `${where}final stun ${lastHitStun}s does not cover the ${gap.toFixed(2)}s tail of the move`, {
+          skill: sName,
+          node: lastHitIdx,
+        });
+      }
+    }
+    return [hasSfx, t];
+  };
 
   for (const skill of skills) {
     const sName = skill.name || `[${skill.slot}]`;
@@ -89,170 +278,19 @@ export function validateSkills(skills: ParsedSkill[]): ValidationReport {
       continue;
     }
 
-    let t = 0;
-    let hasSfx = false;
-    let lastHitT = -1;
-    let lastHitStun = 0;
-    let lastHitIdx = -1;
-
-    skill.line.forEach((node, idx) => {
-      const k = node.K_NAME;
-      if (typeof k !== "string" || !k) {
-        err("E_NO_KNAME", `Node ${idx} is missing K_NAME`, { skill: sName, node: idx });
-        return;
-      }
-
-      if (!BLOCK_MAP[k] && k !== "HITBOXGATE") {
-        warn("W_UNKNOWN_BLOCK", `Unknown node "${k}" — kept as-is (future game nodes pass through)`, {
-          skill: sName,
-          node: idx,
-        });
-      }
-
-      switch (k) {
-        case "WAIT": {
-          const time = num(node.TIME, NaN);
-          if (!Number.isFinite(time)) {
-            err("E_WAIT_NAN", "WAIT has no numeric TIME", { skill: sName, node: idx });
-          } else if (time < 0.05) {
-            err("E_WAIT_SHORT", `WAIT TIME ${time}s is below the ~0.05s floor — the timeline may skip it`, {
-              skill: sName,
-              node: idx,
-              hint: "Use 0.05 or more",
-            });
-          }
-          t += Number.isFinite(time) ? time : 0.25;
-          break;
-        }
-        case "HITBOX": {
-          const dmg = num(node.DAMAGE, 0);
-          const stun = num(node.STUN, 0);
-          const size = vec(node.SIZE);
-          if (dmg <= 0) {
-            warn("W_HITBOX_NO_DMG", "HITBOX has no damage (stun-only utility hitbox?)", { skill: sName, node: idx });
-          }
-          if (size && size.every((x) => x === 0)) {
-            warn("W_HITBOX_ZERO_SIZE", "HITBOX SIZE is 0,0,0 — nothing can be hit", { skill: sName, node: idx });
-          }
-          if (stun <= 0 && dmg > 0) {
-            warn("W_HITBOX_NO_STUN", "Damaging HITBOX with 0 stun — combos will drop", { skill: sName, node: idx });
-          }
-          // stun coverage: stun must bridge to the next hitbox
-          if (lastHitT >= 0 && lastHitStun > 0) {
-            const gap = t - lastHitT;
-            if (lastHitStun + 1e-6 < gap) {
-              warn(
-                "W_STUN_GAP",
-                `Stun ${lastHitStun}s from node ${lastHitIdx} does not cover the ${gap.toFixed(2)}s gap to this hitbox`,
-                { skill: sName, node: lastHitIdx, hint: `Raise STUN to ≥ ${gap.toFixed(2)}` }
-              );
-            }
-          }
-          totalDamage += dmg;
-          lastHitT = t;
-          lastHitStun = stun;
-          lastHitIdx = idx;
-          t += 0.01;
-          break;
-        }
-        case "SFX": {
-          hasSfx = true;
-          if (!Number.isFinite(num(node.ID, NaN)) || num(node.ID, 0) <= 0) {
-            err("E_SFX_NO_ID", "SFX has no valid ID", { skill: sName, node: idx });
-          }
-          t += 0.01;
-          break;
-        }
-        case "ANIM": {
-          const use = node.ANIM_USE;
-          if (!Array.isArray(use) || use.length < 2) {
-            err("E_ANIM_NO_USE", "ANIM requires ANIM_USE as [set, index]", { skill: sName, node: idx });
-          }
-          t += 0.01;
-          break;
-        }
-        case "BRANCH": {
-          const br = String(node.BRANCH ?? "").trim();
-          const random = String(node.RANDOM ?? "").trim();
-          if (!br && !random) {
-            err("E_BRANCH_EMPTY", "BRANCH node has neither BRANCH nor RANDOM target", { skill: sName, node: idx });
-          } else {
-            const wanted = br ? [br] : random.split(",").map((x) => x.trim()).filter(Boolean);
-            for (const w of wanted) {
-              if (!targets.has(w)) {
-                err("E_BRANCH_MISSING", `Branch target "${w}" does not match any skill or branch label`, {
-                  skill: sName,
-                  node: idx,
-                  hint: "Labels must match character-for-character",
-                });
-              }
-            }
-            if (random && random.includes(" ")) {
-              warn("W_BRANCH_SPACES", 'RANDOM list contains spaces — use "A,B,C" with no spaces', {
-                skill: sName,
-                node: idx,
-              });
-            }
-          }
-          t += 0.01;
-          break;
-        }
-        case "HITCNCL": {
-          const br = String(node.BRANCH ?? "").trim();
-          if (br && !targets.has(br)) {
-            err("E_BRANCH_MISSING", `HITCNCL branch "${br}" does not exist`, { skill: sName, node: idx });
-          }
-          t += 0.01;
-          break;
-        }
-        case "COUNTER": {
-          const br = String(node.BRANCH ?? "").trim();
-          if (br && !targets.has(br)) {
-            err("E_BRANCH_MISSING", `COUNTER riposte branch "${br}" does not exist`, { skill: sName, node: idx });
-          }
-          t += 0.01;
-          break;
-        }
-        case "VELO": {
-          const f = vec(node.FORCE);
-          if (f && f.every((x) => x === 0)) {
-            warn("W_VELO_ZERO", "VELO FORCE is 0,0,0 — nothing moves", { skill: sName, node: idx });
-          }
-          t += 0.01;
-          break;
-        }
-        case "LOOP": {
-          const back = num(node["LOOP BACK"], 0);
-          const amount = num(node["LOOP AMOUNT"], 0);
-          if (back <= 0 || amount <= 0) {
-            warn("W_LOOP_NOOP", "LOOP with no iterations (LOOP BACK / LOOP AMOUNT ≤ 0)", { skill: sName, node: idx });
-          }
-          if (back > idx + 1) {
-            warn("W_LOOP_OVERREACH", `LOOP BACK ${back} reaches before the start of the timeline`, {
-              skill: sName,
-              node: idx,
-            });
-          }
-          t += 0.01;
-          break;
-        }
-        default:
-          t += 0.01;
-      }
-    });
-
-    duration += t;
+    const [hasSfx, mainDur] = validateLine(skill.line, sName, null);
+    duration += mainDur;
     if (!hasSfx) {
       info("I_NO_SFX", "Timeline has no SFX — moves feel flat without audio feedback", { skill: sName });
     }
-    if (lastHitT >= 0 && lastHitStun > 0) {
-      const gap = t - lastHitT;
-      if (lastHitStun + 1e-6 < gap) {
-        warn("W_STUN_GAP", `Final stun ${lastHitStun}s does not cover the ${gap.toFixed(2)}s tail of the move`, {
-          skill: sName,
-          node: lastHitIdx,
-        });
+
+    for (const [bName, bLine] of Object.entries(skill.branches ?? {})) {
+      if (!bLine.length) {
+        err("E_EMPTY_BRANCH", `Branch "${bName}" is empty`, { skill: sName });
+        continue;
       }
+      nodes += bLine.length;
+      validateLine(bLine, sName, bName);
     }
   }
 

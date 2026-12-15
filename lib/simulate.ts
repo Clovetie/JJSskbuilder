@@ -3,7 +3,8 @@
 // buffer, WAITs stall, HITBOXes deal damage, VELO displaces, LOOP repeats.
 // It is a MODEL of JJS, not the game — final truth is an in-game test.
 
-import type { Block, ParsedSkill, SimEvent, SimResult } from "./types";
+import type { Block, ParsedSkill, SimEvent, SimOptions, SimResult } from "./types";
+import { applyTagMutation, evalTagCheck, formatCheck, parseTagCheck } from "./tags";
 
 const BUFFER = 0.01;
 const MAX_EVENTS = 500;
@@ -64,10 +65,12 @@ function push(events: SimEvent[], ev: SimEvent, notes: string[]): boolean {
   return true;
 }
 
-/** Simulate one skill. Same input → same output (pure, capped). */
-export function simulateSkill(skill: ParsedSkill): SimResult {
+/** Simulate one skill. Same input → same output (pure, capped).
+ *  `opts.tags` seeds the tag store (e.g. { Flames: 5 } to preview unlocks). */
+export function simulateSkill(skill: ParsedSkill, opts: SimOptions = {}): SimResult {
   const events: SimEvent[] = [];
   const notes: string[] = [];
+  const tags: Record<string, number> = { ...(opts.tags ?? {}) };
   let t = 0;
   let totalDamage = 0;
   let hits = 0;
@@ -165,7 +168,10 @@ export function simulateSkill(skill: ParsedSkill): SimResult {
           if (skill.branches && node.BRANCH && skill.branches[String(node.BRANCH)] && depth < 4) {
             notes.push(`Branch "${node.BRANCH}" taken at ${start.toFixed(2)}s (inlined)`);
             walk(skill.branches[String(node.BRANCH)], depth + 1);
-          } else if (!skill.branches || !node.BRANCH) {
+            // A taken branch replaces the rest of the default line.
+            return;
+          }
+          if (!skill.branches || !node.BRANCH) {
             // RANDOM / cross-skill targets are not expanded by this model
           } else {
             notes.push(`Branch "${target}" not present in this skill — not expanded`);
@@ -204,6 +210,81 @@ export function simulateSkill(skill: ParsedSkill): SimResult {
           }
           break;
         }
+        case "TAG": {
+          const name = String(node.TAG ?? "").trim();
+          const value = num(node.VALUE, 0);
+          const time = Math.max(0, num(node.TIME, 0));
+          const mode = String(node["ADD/REMOVE"] ?? "Add") === "Remove" ? "Remove" : "Add";
+          const set = Boolean(node.SET);
+          const lastHit = node["LAST HIT"];
+          const who = lastHit === -1 || lastHit === false ? "self" : "opponent";
+          const check = parseTagCheck(node.CHECK, value);
+          t += BUFFER;
+
+          if (check) {
+            const current = tags[name] ?? 0;
+            const pass = evalTagCheck(check, current);
+            push(
+              events,
+              {
+                t: start,
+                kind: "TAG",
+                node: i,
+                label: `check ${name} ${formatCheck(check)} → ${current} ${pass ? "PASS" : "FAIL"} (${who})`,
+                branch: pass ? String(node.BRANCH ?? "") || undefined : undefined,
+              },
+              notes
+            );
+            if (pass) {
+              const target = String(node.BRANCH ?? "").trim();
+              if (target && skill.branches?.[target] && depth < 4) {
+                notes.push(`Tag check passed — branch "${target}" at ${start.toFixed(2)}s (inlined)`);
+                walk(skill.branches[target], depth + 1);
+              } else if (target) {
+                notes.push(`Tag check passed but branch "${target}" was not found — cast ends`);
+              }
+              // A passing check replaces the rest of the default line
+              // (the community "variant" pattern).
+              return;
+            }
+          } else {
+            const next = applyTagMutation(tags, name, value, mode, set);
+            push(
+              events,
+              {
+                t: start,
+                kind: "TAG",
+                node: i,
+                label: `${name} ${set ? "=" : mode === "Remove" ? "-" : "+"}${value} → ${next} (${who}${
+                  time ? `, ${time}s` : ""
+                })`,
+              },
+              notes
+            );
+          }
+          break;
+        }
+        case "PROJECTILE": {
+          const dmg = num(node.DAMAGE, 0);
+          const time = Math.max(0, num(node.TIME, 1));
+          t += BUFFER;
+          totalDamage += dmg;
+          hits += dmg > 0 ? 1 : 0;
+          push(
+            events,
+            {
+              t: start,
+              end: start + time,
+              kind: "PROJECTILE",
+              node: i,
+              label: label(node),
+              damage: dmg,
+              pos: vec(node.POSITION) ?? undefined,
+            },
+            notes
+          );
+          break;
+        }
         case "SKILL":
         case "SPECIAL": {
           t += BUFFER;
@@ -237,6 +318,7 @@ export function simulateSkill(skill: ParsedSkill): SimResult {
     totalDamage,
     hits,
     dps: t > 0 ? +(totalDamage / t).toFixed(2) : 0,
+    tags,
     notes,
   };
 }
