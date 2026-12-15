@@ -1,0 +1,142 @@
+// KLUv/... codec: base64(zstd(JSON)) ⇄ parsed skills.
+// Compression runs server-side via Node's native zlib (Node ≥ 22.15 ships zstd).
+// See docs/research/02-klvu-code-format.md for the format spec.
+
+import { zstdCompressSync, zstdDecompressSync } from "node:zlib";
+import { KluvError, type KluvDoc, type ParsedSkill, type SkillBody, type SkillEntry, type SlotType } from "./types";
+
+const MAGIC = Buffer.from([0x28, 0xb5, 0x2f, 0xfd]);
+const SLOT_TYPES: SlotType[] = ["SKILL", "SPECIAL", "AWAKENING", "MELEE", "CHASE"];
+
+function isSlot(v: unknown): v is SlotType {
+  return typeof v === "string" && (SLOT_TYPES as string[]).includes(v);
+}
+
+function parseBody(entry: SkillEntry): SkillBody {
+  if (typeof entry.DATA !== "string") {
+    throw new KluvError("E_BAD_DATA", `Skill "${entry.NAME || entry.K_NAME}" has no DATA string`);
+  }
+  let body: SkillBody;
+  try {
+    body = JSON.parse(entry.DATA) as SkillBody;
+  } catch {
+    throw new KluvError("E_BAD_DATA", `Skill "${entry.NAME || entry.K_NAME}" DATA is not valid JSON`);
+  }
+  if (!Array.isArray(body.Line)) {
+    throw new KluvError("E_BAD_DATA", `Skill "${entry.NAME || entry.K_NAME}" has no Line array`);
+  }
+  return body;
+}
+
+/** Decode a full KLUv/... string into the game's outer JSON array. */
+export function decodeCode(code: string): KluvDoc {
+  const trimmed = code.trim();
+  if (!trimmed) throw new KluvError("E_EMPTY_CODE", "Code is empty");
+  if (!trimmed.startsWith("KLUv/")) {
+    throw new KluvError("E_BAD_PREFIX", 'Code must start with "KLUv/" (case-sensitive)');
+  }
+  let buf: Buffer;
+  try {
+    buf = Buffer.from(trimmed, "base64");
+  } catch {
+    throw new KluvError("E_BAD_BASE64", "Code is not valid base64");
+  }
+  if (buf.length < 8 || !buf.subarray(0, 4).equals(MAGIC)) {
+    throw new KluvError(
+      "E_BAD_MAGIC",
+      "Decoded bytes are not a Zstandard frame — the code is corrupted or was truncated when copied"
+    );
+  }
+  let json: string;
+  try {
+    json = zstdDecompressSync(buf).toString("utf8");
+  } catch {
+    throw new KluvError(
+      "E_TRUNCATED",
+      "Zstandard decompression failed — most often a truncated paste (copy the entire code)"
+    );
+  }
+  let doc: unknown;
+  try {
+    doc = JSON.parse(json);
+  } catch {
+    throw new KluvError("E_BAD_JSON", "Decompressed payload is not valid JSON");
+  }
+  if (!Array.isArray(doc)) throw new KluvError("E_BAD_DOC", "Top level must be an array of skill entries");
+  return doc as KluvDoc;
+}
+
+/** Encode the game's outer JSON array back into a KLUv/... string. */
+export function encodeCode(doc: KluvDoc): string {
+  const json = JSON.stringify(doc);
+  const compressed = zstdCompressSync(Buffer.from(json, "utf8"));
+  if (!compressed.subarray(0, 4).equals(MAGIC)) {
+    throw new KluvError("E_ENCODE", "zstd output missing magic header");
+  }
+  return compressed.toString("base64");
+}
+
+/** Entry → editable ParsedSkill (body parsed, unknown fields preserved). */
+export function parseEntry(entry: SkillEntry): ParsedSkill {
+  if (!isSlot(entry.K_NAME)) {
+    throw new KluvError("E_BAD_SLOT", `Unknown slot type "${String(entry.K_NAME)}"`);
+  }
+  const body = parseBody(entry);
+  const { NAME, K_NAME, KEY, COOLDOWN, ADD, DURATION, DELAY, DATA, ...extra } = entry;
+  void DATA;
+  return {
+    name: NAME ?? "",
+    slot: K_NAME,
+    key: KEY,
+    cooldown: COOLDOWN,
+    add: ADD,
+    duration: DURATION,
+    delay: DELAY,
+    line: body.Line,
+    req: Array.isArray(body.Req) ? body.Req : [],
+    prop: Array.isArray(body.Prop) ? body.Prop : [],
+    branches: (body.Branches as Record<string, never> | undefined) ?? undefined,
+    extra: Object.keys(extra).length ? extra : undefined,
+  };
+}
+
+/** ParsedSkill → game entry (DATA re-stringified; quirk: empty Req/Prop → []). */
+export function buildEntry(skill: ParsedSkill): SkillEntry {
+  const body: SkillBody = { Line: skill.line, Req: skill.req, Prop: skill.prop };
+  if (skill.branches && Object.keys(skill.branches).length) body.Branches = skill.branches;
+  const entry: SkillEntry = {
+    NAME: skill.name,
+    K_NAME: skill.slot,
+    ...(skill.extra ?? {}),
+    DATA: JSON.stringify(body),
+  };
+  if (skill.slot === "SKILL") {
+    entry.KEY = skill.key ?? 1;
+    entry.COOLDOWN = skill.cooldown ?? 5;
+    if (skill.add !== undefined) entry.ADD = skill.add;
+  }
+  if (skill.slot === "AWAKENING") {
+    entry.DURATION = skill.duration ?? 0;
+    entry.DELAY = skill.delay ?? 0;
+  }
+  // Roblox quirk: an absent table serializes as []; keep it consistent.
+  if (entry.K_NAME === "SKILL" && entry.ADD === undefined) entry.ADD = false;
+  return entry;
+}
+
+export function skillsToDoc(skills: ParsedSkill[]): KluvDoc {
+  return skills.map(buildEntry);
+}
+
+export function docToSkills(doc: KluvDoc): ParsedSkill[] {
+  return doc.map(parseEntry);
+}
+
+/** High-level convenience used by the API routes. */
+export function decodeToSkills(code: string): ParsedSkill[] {
+  return docToSkills(decodeCode(code));
+}
+
+export function encodeFromSkills(skills: ParsedSkill[]): string {
+  return encodeCode(skillsToDoc(skills));
+}

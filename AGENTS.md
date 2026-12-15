@@ -1,0 +1,121 @@
+# AGENTS.md — building JJS skills with this repo
+
+You are an AI agent working with **JJS Skill Studio**. This guide is the contract for building, testing and exporting *Jujutsu Shenanigans* skills programmatically.
+
+## What a "skill" is here
+
+A **document** = `ParsedSkill[]`. Each skill has a `slot` (`SKILL` | `SPECIAL` | `AWAKENING` | `MELEE` | `CHASE`) and a `line` of ordered blocks that fire top-down with a 0.01 s buffer between them. `WAIT` blocks stall for their `TIME`. The canonical TypeScript shape lives in `lib/types.ts`; the field-level docs live in `lib/blocks.ts` and `docs/research/03-block-reference.md`.
+
+```jsonc
+{
+  "name": "Test Jab",
+  "slot": "SKILL",
+  "key": 1,            // SKILL only: key slot 1..8
+  "cooldown": 4,       // seconds
+  "line": [
+    { "K_NAME": "SFX",    "ID": 4571259077 },
+    { "K_NAME": "WAIT",   "TIME": 0.12 },
+    { "K_NAME": "HITBOX", "SIZE": "5, 5, 5", "POSITION": "0, 0, 3",
+      "DAMAGE": 6, "STUN": 0.4, "ATTACK TYPE": "Melee" }
+  ],
+  "req": [],
+  "prop": []
+}
+```
+
+**Rules that break movesets if you ignore them:**
+
+1. `K_NAME` values are exact — `VELO`, `HITCNCL`, `SETMELEE`… never "correct" the spelling.
+2. `WAIT.TIME` must be ≥ 0.05 (below that the game may skip it).
+3. Stun must cover the gap to your next hitbox (the linter's `W_STUN_GAP` tells you the number).
+4. Branch labels must match a skill name or branch label character-for-character (`E_BRANCH_MISSING`).
+5. Unique `KEY` per SKILL slot (`E_DUPLICATE_KEY`).
+6. `SIZE` / `POSITION` / `FORCE` are strings: `"x, y, z"`.
+7. Always run validate → fix → encode. Never ship a code with `errors > 0`.
+
+## HTTP API
+
+Base path = wherever the app is running (local: `http://localhost:3000`, deployed: your Vercel URL).
+
+| Endpoint | Method | Body | Returns |
+| --- | --- | --- | --- |
+| `/api/blocks` | GET | — | Block catalog + game data (sounds, states, anims, bases) |
+| `/api/presets` | GET | — | Four ready-made documents (`PRESETS`) |
+| `/api/skills/validate` | POST | `{ skills }` | `{ report: { ok, issues[], stats } }` |
+| `/api/skills/simulate` | POST | `{ skill }` | `{ report, sim: { events[], durationSec, totalDamage, dps, notes[] } }` |
+| `/api/skills/encode` | POST | `{ skills }` | `{ code: "KLUv/...", report }` |
+| `/api/skills/decode` | POST | `{ code }` | `{ skills, report }` |
+
+### Canonical agent workflow
+
+```bash
+STUDIO=http://localhost:3000
+
+# 1. draft → validate
+curl -s $STUDIO/api/skills/validate -H 'content-type: application/json' \
+  -d @draft.json          # { "skills": [ ... ] }
+
+# 2. simulate the hero skill (event log + report)
+curl -s $STUDIO/api/skills/simulate -H 'content-type: application/json' \
+  -d '{"skill": { ... }}'
+
+# 3. encode only when report.ok === true
+curl -s $STUDIO/api/skills/encode -H 'content-type: application/json' \
+  -d @draft.json          # → { "code": "KLUv/...", "report": {...} }
+```
+
+### Issue codes to switch on
+
+| Code | Severity | Meaning / fix |
+| --- | --- | --- |
+| `E_EMPTY_DOC` / `E_EMPTY_LINE` | error | Add skills / blocks. |
+| `E_MISSING_KEY` / `E_DUPLICATE_KEY` | error | Give every SKILL a unique `key` 1–8. |
+| `E_WAIT_SHORT` | error | `TIME < 0.05` → raise it. |
+| `E_SFX_NO_ID` | error | SFX needs a positive Roblox audio id. |
+| `E_ANIM_NO_USE` | error | ANIM needs `ANIM_USE: [set, index]`. |
+| `E_BRANCH_MISSING` / `E_BRANCH_EMPTY` | error | Fix the branch label (exact match) or add the branch. |
+| `E_BAD_PREFIX` / `E_BAD_MAGIC` / `E_TRUNCATED` | error | KLUv code corrupted or truncated when copied. |
+| `W_STUN_GAP` | warning | Stun doesn't reach the next hitbox — the linter gives the exact number. |
+| `W_NO_COOLDOWN` / `W_ZERO_COOLDOWN` | warning | Set a sane cooldown. |
+| `W_HITBOX_NO_DMG` / `W_HITBOX_NO_STUN` / `W_HITBOX_ZERO_SIZE` | warning | Damaging hitbox should hurt, stun and have volume. |
+| `W_UNKNOWN_BLOCK` | warning | Node not in our catalog — passed through untouched (game updates). |
+| `I_NO_SFX` | info | Moves feel flat without audio. |
+
+The full list is generated from `lib/validate.ts` — treat that file as the source of truth.
+
+## Simulation semantics (what `sim.events` means)
+
+- `t` = seconds from cast; spanning events carry `end`.
+- `WAIT` stalls; every other node costs ~0.01 s.
+- `HITBOX` events include `damage`, `pos`, `size` (studs, relative to the user).
+- `VELO` events include `force`; the preview integrates them into user displacement.
+- `BRANCH` events note the target; in-skill branches are inlined (see `notes`).
+- It is a **model of JJS, not the game** — always do a final in-game test (private server → Build Mode).
+
+## Learning the craft
+
+Read, in order: `docs/research/01-skill-building-overview.md` → `03-block-reference.md` → `05-starter-recipes.md`. Load a preset (`GET /api/presets`), mutate it, and keep `report.ok === true` before encoding.
+
+## Repo conventions
+
+- Pure logic belongs in `lib/` (no React imports) so both the UI and the API share it.
+- Rule ids and endpoint payloads are a public contract — add, don't break.
+- Keep KLUv quirks (empty tables `[]`, `DATA` as a string, key order) inside `lib/klvu.ts` only.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

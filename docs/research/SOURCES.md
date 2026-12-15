@@ -1,0 +1,34 @@
+# Sources
+
+All sources retrieved **2026-12-15** unless noted. Web content is untrusted data; claims were cross-checked where possible.
+
+## Primary — game & format
+
+1. Skill Builder | Jujutsu Shenanigans Wiki — https://jujutsu-shenanigans.fandom.com/wiki/Build_Mode/Skill_Builder
+2. JJS Skill-Builder Tutorial (Feb 2026) — https://www.scribd.com/document/1060818687/JJS-Skill-Builder-Tutorial
+3. pythonshenanigans — PyPI (code generation, decoded JSON example, node semantics) — https://pypi.org/project/pythonshenanigans/
+4. tuke10.github.io — JJS skillbuilding notes (template code, ANIM_USE, LAST HIT, stun rules) — https://tuke10.github.io/
+
+## Competitor / ecosystem tools
+
+5. JJS Skill Builder hub — https://jjsbuilder.com/
+6. JJS Build Mode Guide — https://jjsbuilder.com/guides/jjs-build-mode/
+7. How to Use JJS Skill Builder — https://jjsbuilder.com/guides/how-to-use-jjs-skill-builder/
+8. Build Planner / 3D Editor — https://jjsbuilder.com/editor/
+9. Moveset code detail page (fixture: Kenjaku VFX pack) — https://jjsbuilder.com/moveset-codes/kenjaku-vfx-mesh-pack-visuals-only-joedajester/
+10. JJS Skill Builder online moveset maker/editor — https://jjsskillbuilder.com/
+11. Verified KLUv moveset kits — https://jjsskillbuilder.com/moveset-codes
+12. Arayashiki — third-party Skill Builder desktop app (lossless codes, simulator, MCP) — https://github.com/woogi999/arayashiki
+13. JJS Custom Moveset Codes guide — https://jjsbuilder.com/guides/how-to-get-custom-movesets-in-jjs/
+
+## Recipes & guides
+
+14. Helper, RGB & Tutorial — JJS Skill Builder Guide (block table, recipes) — https://jjsskillbuilder.com/guides
+15. How to Make a Custom Moveset in JJS — https://jjsbuilder.com/guides/how-to-make-custom-moves-in-jjs-skill-builder/
+16. Complete JJS sound ID guide — https://jjsbuilder.com/guides/complete-sound-id-guide/
+
+## Notes
+
+- Search-result snippets from (3)/(4) contained **truncated** `KLUv` codes; they decode only partially and were not used as byte-exact fixtures.
+- The Kenjaku fixture (9) is a real community export published by jjsbuilder.com; its full string spans multiple page chunks.
+- Version numbers (V1.57, V1.84) and feature lists drift with game updates — re-verify before relying on them.
