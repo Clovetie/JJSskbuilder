@@ -1,0 +1,831 @@
+{
+  "name": "Kairo, the Switchstep Duelist",
+  "base": "Switcher (Todo)",
+  "author": "arena-agent",
+  "description": "A spacing duelist whose Special swaps him behind the victim. Every landed M1 feeds his self-tag Focus; at 4 Focus each skill replaces itself with an empowered Surge that spends the meter — teleport backstrips, a ragdoll flurry, a drive-through palm. Awakening refills Focus to 4 and arms the loop instantly.",
+  "mechanic": "Tag 'Focus' lives on SELF (LAST HIT -1, TIME 60); the 4-M1 chain builds +1 per hit. Each skill opens with CHECK '>=4' → branch '<Skill> Surge' whose first node SETs Focus 0 (the community spend pattern — a passing check replaces the normal line). Awakening SETs Focus to 4.",
+  "skills": [
+    {
+      "name": "Palm Strike",
+      "slot": "MELEE",
+      "line": [
+        {
+          "K_NAME": "SFX",
+          "ID": 4571259077,
+          "SPEED": 1.0,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            1,
+            5
+          ],
+          "PREVIEW": [
+            0,
+            0.45
+          ],
+          "SPEED": 1,
+          "TARGET": "-1"
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.12
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "5, 5, 5",
+          "POSITION": "0, 0, 3",
+          "DAMAGE": 3.5,
+          "STUN": 0.45,
+          "ATTACK TYPE": "Melee"
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Glow",
+          "COLOR": "40, 160, 255",
+          "ALT COLOR": "120, 220, 255",
+          "OPACITY": 0,
+          "ALT OPACITY": 1,
+          "SIZE": 0.95,
+          "TIME": 0.25,
+          "LAST HIT": 1,
+          "LIMB": "Humanoid Root Part"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Focus",
+          "VALUE": 1,
+          "TIME": 60,
+          "ADD/REMOVE": "Add",
+          "LAST HIT": -1
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 8595975458,
+          "SPEED": 1.0,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.3
+        }
+      ],
+      "req": [],
+      "prop": []
+    },
+    {
+      "name": "Switch Hook",
+      "slot": "MELEE",
+      "line": [
+        {
+          "K_NAME": "SFX",
+          "ID": 4571259077,
+          "SPEED": 0.95,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.12
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "5, 5, 5",
+          "POSITION": "0, 0, 3",
+          "DAMAGE": 3.5,
+          "STUN": 0.5,
+          "ATTACK TYPE": "Melee"
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Glow",
+          "COLOR": "40, 160, 255",
+          "ALT COLOR": "120, 220, 255",
+          "OPACITY": 0,
+          "ALT OPACITY": 1,
+          "SIZE": 0.95,
+          "TIME": 0.25,
+          "LAST HIT": 1,
+          "LIMB": "Humanoid Root Part"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Focus",
+          "VALUE": 1,
+          "TIME": 60,
+          "ADD/REMOVE": "Add",
+          "LAST HIT": -1
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 8595975458,
+          "SPEED": 1.1,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "VELO",
+          "FORCE": "0, 0, 18",
+          "TIME": 0.12,
+          "LAST HIT": false
+        }
+      ],
+      "req": [],
+      "prop": []
+    },
+    {
+      "name": "Rift Elbow",
+      "slot": "MELEE",
+      "line": [
+        {
+          "K_NAME": "SFX",
+          "ID": 4571259077,
+          "SPEED": 0.98,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.12
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "5, 5, 5",
+          "POSITION": "0, 0, 3",
+          "DAMAGE": 3.5,
+          "STUN": 0.5,
+          "ATTACK TYPE": "Melee"
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Glow",
+          "COLOR": "40, 160, 255",
+          "ALT COLOR": "120, 220, 255",
+          "OPACITY": 0,
+          "ALT OPACITY": 1,
+          "SIZE": 0.95,
+          "TIME": 0.25,
+          "LAST HIT": 1,
+          "LIMB": "Humanoid Root Part"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Focus",
+          "VALUE": 1,
+          "TIME": 60,
+          "ADD/REMOVE": "Add",
+          "LAST HIT": -1
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 8595975458,
+          "SPEED": 1.05,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "VELO",
+          "FORCE": "0, 0, 16",
+          "TIME": 0.12,
+          "LAST HIT": false
+        }
+      ],
+      "req": [],
+      "prop": []
+    },
+    {
+      "name": "Swap Slam",
+      "slot": "MELEE",
+      "line": [
+        {
+          "K_NAME": "SFX",
+          "ID": 4571259077,
+          "SPEED": 1.05,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.14
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "6, 6, 6",
+          "POSITION": "0, -1, 4",
+          "DAMAGE": 5,
+          "STUN": 0.8,
+          "ATTACK TYPE": "Melee"
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Glow",
+          "COLOR": "40, 160, 255",
+          "ALT COLOR": "120, 220, 255",
+          "OPACITY": 0,
+          "ALT OPACITY": 1,
+          "SIZE": 0.95,
+          "TIME": 0.25,
+          "LAST HIT": 1,
+          "LIMB": "Humanoid Root Part"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Focus",
+          "VALUE": 1,
+          "TIME": 60,
+          "ADD/REMOVE": "Add",
+          "LAST HIT": -1
+        },
+        {
+          "K_NAME": "VELO",
+          "FORCE": "0, -24, 10",
+          "TIME": 0.25,
+          "LAST HIT": false,
+          "RAGDOLL": true,
+          "LAST_HIT": true
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 3778609188,
+          "VOLUME": 1
+        }
+      ],
+      "req": [],
+      "prop": []
+    },
+    {
+      "name": "Switch Jab",
+      "slot": "SKILL",
+      "key": 1,
+      "cooldown": 6,
+      "extra": {
+        "TOOL TIP": "Step-in jab — at 4 Focus, Surge swaps behind the victim"
+      },
+      "line": [
+        {
+          "K_NAME": "TAG",
+          "TAG": "Focus",
+          "VALUE": 4,
+          "TIME": 0,
+          "CHECK": ">=4",
+          "ADD/REMOVE": "Add",
+          "BRANCH": "Jab Surge",
+          "LAST HIT": -1
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 4909206080,
+          "SPEED": 1,
+          "VOLUME": 0.9
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.1
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "5, 5, 5",
+          "POSITION": "0, 0, 3",
+          "DAMAGE": 6,
+          "STUN": 0.5,
+          "ATTACK TYPE": "Melee"
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Glow",
+          "COLOR": "40, 160, 255",
+          "ALT COLOR": "120, 220, 255",
+          "OPACITY": 0,
+          "ALT OPACITY": 1,
+          "SIZE": 0.95,
+          "TIME": 0.25,
+          "LAST HIT": 1,
+          "LIMB": "Humanoid Root Part"
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 8595975878,
+          "SPEED": 1.0,
+          "VOLUME": 1
+        }
+      ],
+      "branches": {
+        "Jab Surge": [
+          {
+            "K_NAME": "TAG",
+            "TAG": "Focus",
+            "VALUE": 0,
+            "TIME": 0,
+            "SET": true,
+            "ADD/REMOVE": "Add",
+            "LAST HIT": -1
+          },
+          {
+            "K_NAME": "TELEPORT",
+            "POSITION": "0, 0, -3",
+            "LAST HIT": true
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.08
+          },
+          {
+            "K_NAME": "HITBOX",
+            "SIZE": "5, 5, 7",
+            "POSITION": "0, 0, 3",
+            "DAMAGE": 8,
+            "STUN": 0.6,
+            "ATTACK TYPE": "Melee"
+          },
+          {
+            "K_NAME": "VISUAL",
+            "EFFECT": "Glow",
+            "COLOR": "40, 160, 255",
+            "ALT COLOR": "120, 220, 255",
+            "OPACITY": 0,
+            "ALT OPACITY": 1,
+            "SIZE": 0.95,
+            "TIME": 0.25,
+            "LAST HIT": 1,
+            "LIMB": "Humanoid Root Part"
+          },
+          {
+            "K_NAME": "VISUAL",
+            "EFFECT": "Slash",
+            "COLOR": "40, 160, 255",
+            "ALT COLOR": "120, 220, 255",
+            "TIME": 0.4,
+            "LAST HIT": 0.5
+          },
+          {
+            "K_NAME": "SFX",
+            "ID": 3778609188,
+            "VOLUME": 1
+          }
+        ]
+      },
+      "req": [],
+      "prop": []
+    },
+    {
+      "name": "Boogie Rush",
+      "slot": "SKILL",
+      "key": 2,
+      "cooldown": 9,
+      "extra": {
+        "TOOL TIP": "Two-hit rushing flurry — Surge adds a ragdoll finisher"
+      },
+      "line": [
+        {
+          "K_NAME": "TAG",
+          "TAG": "Focus",
+          "VALUE": 4,
+          "TIME": 0,
+          "CHECK": ">=4",
+          "ADD/REMOVE": "Add",
+          "BRANCH": "Rush Surge",
+          "LAST HIT": -1
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 4571259077,
+          "SPEED": 0.9,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            1,
+            5
+          ],
+          "PREVIEW": [
+            0,
+            0.8
+          ],
+          "SPEED": 1,
+          "TARGET": "-1"
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.1
+        },
+        {
+          "K_NAME": "VELO",
+          "FORCE": "0, 0, 60",
+          "TIME": 0.16,
+          "LAST HIT": false
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.12
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "6, 6, 8",
+          "POSITION": "0, 0, 4",
+          "DAMAGE": 6,
+          "STUN": 0.5,
+          "ATTACK TYPE": "Melee"
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Glow",
+          "COLOR": "40, 160, 255",
+          "ALT COLOR": "120, 220, 255",
+          "OPACITY": 0,
+          "ALT OPACITY": 1,
+          "SIZE": 0.95,
+          "TIME": 0.25,
+          "LAST HIT": 1,
+          "LIMB": "Humanoid Root Part"
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 8595975878,
+          "SPEED": 1.0,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.15
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "7, 7, 8",
+          "POSITION": "0, 0, 4",
+          "DAMAGE": 6,
+          "STUN": 0.5,
+          "ATTACK TYPE": "Melee"
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Glow",
+          "COLOR": "40, 160, 255",
+          "ALT COLOR": "120, 220, 255",
+          "OPACITY": 0,
+          "ALT OPACITY": 1,
+          "SIZE": 0.95,
+          "TIME": 0.25,
+          "LAST HIT": 1,
+          "LIMB": "Humanoid Root Part"
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 8595975878,
+          "SPEED": 1.1,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.4
+        }
+      ],
+      "branches": {
+        "Rush Surge": [
+          {
+            "K_NAME": "TAG",
+            "TAG": "Focus",
+            "VALUE": 0,
+            "TIME": 0,
+            "SET": true,
+            "ADD/REMOVE": "Add",
+            "LAST HIT": -1
+          },
+          {
+            "K_NAME": "SFX",
+            "ID": 4571259077,
+            "SPEED": 1.05,
+            "VOLUME": 1
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.12
+          },
+          {
+            "K_NAME": "HITBOX",
+            "SIZE": "8, 8, 9",
+            "POSITION": "0, 0, 4",
+            "DAMAGE": 9,
+            "STUN": 0.9,
+            "ATTACK TYPE": "Melee"
+          },
+          {
+            "K_NAME": "VISUAL",
+            "EFFECT": "Glow",
+            "COLOR": "40, 160, 255",
+            "ALT COLOR": "120, 220, 255",
+            "OPACITY": 0,
+            "ALT OPACITY": 1,
+            "SIZE": 0.95,
+            "TIME": 0.25,
+            "LAST HIT": 1,
+            "LIMB": "Humanoid Root Part"
+          },
+          {
+            "K_NAME": "VISUAL",
+            "EFFECT": "Sparks",
+            "COLOR": "40, 160, 255",
+            "TIME": 0.5,
+            "LAST HIT": 0.5
+          },
+          {
+            "K_NAME": "VELO",
+            "FORCE": "0, -18, 8",
+            "TIME": 0.25,
+            "LAST HIT": false,
+            "RAGDOLL": true,
+            "LAST_HIT": true
+          },
+          {
+            "K_NAME": "SFX",
+            "ID": 3778609188,
+            "VOLUME": 1
+          }
+        ]
+      },
+      "req": [],
+      "prop": []
+    },
+    {
+      "name": "Swap Drive",
+      "slot": "SKILL",
+      "key": 3,
+      "cooldown": 8,
+      "extra": {
+        "TOOL TIP": "Dashing palm drive — Surge teleports through the target first"
+      },
+      "line": [
+        {
+          "K_NAME": "TAG",
+          "TAG": "Focus",
+          "VALUE": 4,
+          "TIME": 0,
+          "CHECK": ">=4",
+          "ADD/REMOVE": "Add",
+          "BRANCH": "Drive Surge",
+          "LAST HIT": -1
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 4909206080,
+          "SPEED": 0.95,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.1
+        },
+        {
+          "K_NAME": "VELO",
+          "FORCE": "0, 0, 65",
+          "TIME": 0.15,
+          "LAST HIT": false
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.12
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "5, 6, 7",
+          "POSITION": "0, 0, 4",
+          "DAMAGE": 7,
+          "STUN": 0.55,
+          "ATTACK TYPE": "Melee"
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Glow",
+          "COLOR": "40, 160, 255",
+          "ALT COLOR": "120, 220, 255",
+          "OPACITY": 0,
+          "ALT OPACITY": 1,
+          "SIZE": 0.95,
+          "TIME": 0.25,
+          "LAST HIT": 1,
+          "LIMB": "Humanoid Root Part"
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 8595975878,
+          "SPEED": 1.05,
+          "VOLUME": 1
+        }
+      ],
+      "branches": {
+        "Drive Surge": [
+          {
+            "K_NAME": "TAG",
+            "TAG": "Focus",
+            "VALUE": 0,
+            "TIME": 0,
+            "SET": true,
+            "ADD/REMOVE": "Add",
+            "LAST HIT": -1
+          },
+          {
+            "K_NAME": "TELEPORT",
+            "POSITION": "0, 0, 3",
+            "LAST HIT": true
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.08
+          },
+          {
+            "K_NAME": "HITBOX",
+            "SIZE": "6, 6, 8",
+            "POSITION": "0, 0, 4",
+            "DAMAGE": 9,
+            "STUN": 0.7,
+            "ATTACK TYPE": "Melee"
+          },
+          {
+            "K_NAME": "VISUAL",
+            "EFFECT": "Glow",
+            "COLOR": "40, 160, 255",
+            "ALT COLOR": "120, 220, 255",
+            "OPACITY": 0,
+            "ALT OPACITY": 1,
+            "SIZE": 0.95,
+            "TIME": 0.25,
+            "LAST HIT": 1,
+            "LIMB": "Humanoid Root Part"
+          },
+          {
+            "K_NAME": "VISUAL",
+            "EFFECT": "Wind Streak",
+            "COLOR": "40, 160, 255",
+            "ALT COLOR": "120, 220, 255",
+            "TIME": 0.5,
+            "LAST HIT": 0.5
+          },
+          {
+            "K_NAME": "SFX",
+            "ID": 3778609188,
+            "VOLUME": 1
+          }
+        ]
+      },
+      "req": [],
+      "prop": []
+    },
+    {
+      "name": "Boogie Clap",
+      "slot": "SPECIAL",
+      "cooldown": 7,
+      "line": [
+        {
+          "K_NAME": "SFX",
+          "ID": 91186117342,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.1
+        },
+        {
+          "K_NAME": "TELEPORT",
+          "POSITION": "0, 0, -3",
+          "LAST HIT": true
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.08
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "5, 5, 6",
+          "POSITION": "0, 0, 3",
+          "DAMAGE": 5,
+          "STUN": 0.6,
+          "ATTACK TYPE": "Melee"
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Glow",
+          "COLOR": "40, 160, 255",
+          "ALT COLOR": "120, 220, 255",
+          "OPACITY": 0,
+          "ALT OPACITY": 1,
+          "SIZE": 0.95,
+          "TIME": 0.25,
+          "LAST HIT": 1,
+          "LIMB": "Humanoid Root Part"
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Sparks",
+          "COLOR": "40, 160, 255",
+          "TIME": 0.4,
+          "LAST HIT": 0.5
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 8595975878,
+          "SPEED": 1.1,
+          "VOLUME": 1
+        }
+      ],
+      "req": [],
+      "prop": []
+    },
+    {
+      "name": "Switchpoint Awakening",
+      "slot": "AWAKENING",
+      "duration": 0,
+      "delay": 0,
+      "line": [
+        {
+          "K_NAME": "STATE",
+          "STATE": "IFrame",
+          "VALUE": 1,
+          "TIME": 1.5,
+          "CANCEL ON END": true
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Circle Glow",
+          "COLOR": "40, 160, 255",
+          "ALT COLOR": "120, 220, 255",
+          "TIME": 1.2,
+          "AMOUNT": 2
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.4
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 3059775781,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "14, 12, 14",
+          "POSITION": "0, 0, 0",
+          "DAMAGE": 24,
+          "STUN": 1.5,
+          "ATTACK TYPE": "Explosion"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Focus",
+          "VALUE": 4,
+          "TIME": 60,
+          "SET": true,
+          "ADD/REMOVE": "Add",
+          "LAST HIT": -1
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Wind Expand",
+          "COLOR": "40, 160, 255",
+          "ALT COLOR": "120, 220, 255",
+          "TIME": 1,
+          "AMOUNT": 1.5
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 91186117342,
+          "VOLUME": 1
+        }
+      ],
+      "req": [],
+      "prop": []
+    },
+    {
+      "name": "Switchstep",
+      "slot": "CHASE",
+      "line": [
+        {
+          "K_NAME": "SFX",
+          "ID": 4909206080,
+          "VOLUME": 0.8
+        },
+        {
+          "K_NAME": "VELO",
+          "FORCE": "0, 0, 50",
+          "TIME": 0.1,
+          "LAST HIT": false
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.08
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "4, 5, 6",
+          "POSITION": "0, 0, 3",
+          "DAMAGE": 4,
+          "STUN": 0.3,
+          "ATTACK TYPE": "Melee"
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 8595975878,
+          "SPEED": 1.0,
+          "VOLUME": 1
+        }
+      ],
+      "req": [],
+      "prop": []
+    }
+  ]
+}
