@@ -9,6 +9,11 @@ Research on **JJS skill building** — the custom-move system inside *Jujutsu Sh
 | [03 — Block Reference](./03-block-reference.md) | Every Skill Builder node/block, its fields, defaults, and semantics (WAIT, HITBOX, VELO, BRANCH, …). |
 | [04 — Competitive Analysis](./04-competitive-analysis.md) | The existing websites/tools (jjsbuilder.com, jjsskillbuilder.com, Arayashiki, pythonshenanigans) — what they do, what they lack, and how we beat them. |
 | [05 — Starter Recipes](./05-starter-recipes.md) | Four copy-paste beginner builds (Custom M1, Black Flash, Counter, Air Variant) that ship as presets in the studio. |
+| [06 — Animations & Visuals](./06-animations-visuals.md) | Anim rows/preview windows, the 47 native effects, trails, glows, particles and how to time them. |
+| [07 — Frameworks](./07-frameworks.md) | The eleven real game exports under `tmp/fw/` — what each teaches (M1 chain, modes, use-twice, bar…). |
+| [08 — Blocks Complete](./08-blocks-complete.md) | The full block inventory cross-checked wiki × `lib/blocks.ts` × exports, projectile tag system, M4 routing, conditions/properties/variants. |
+| [09 — Mechanics & Timings](./09-mechanics-timings.md) | Controls & Mechanics behavior layer: counters, damage types, ragdoll, evasion, per-move timing table (applied fixes), vessel rework + hide-prop moveset swap, dash preset. |
+| [10 — Build Mode & Workshop](./10-build-mode-workshop.md) | Host-system layer: Character Block schema (= our export), Connect node, logic-block inventory, notable bugs, and the Workshop distribution path for our codes. |
 | [Sources](./SOURCES.md) | Every URL consulted, with retrieval dates. |
 
 ## TL;DR for agents

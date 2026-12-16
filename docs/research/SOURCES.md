@@ -27,6 +27,8 @@ All sources retrieved **2026-12-15** unless noted. Web content is untrusted data
 14. Helper, RGB & Tutorial — JJS Skill Builder Guide (block table, recipes) — https://jjsskillbuilder.com/guides
 15. How to Make a Custom Moveset in JJS — https://jjsbuilder.com/guides/how-to-make-custom-moves-in-jjs-skill-builder/
 16. Complete JJS sound ID guide — https://jjsbuilder.com/guides/complete-sound-id-guide/
+17. Build Mode (logic blocks, Character Block schema, saves, circuits) — https://jujutsu-shenanigans.fandom.com/wiki/Build_Mode — fully read (chunks 0–4/5), 2026-12-15 → docs 10.
+18. Build Mode/Workshop (moveset publishing & Custom Upload import codes) — https://jujutsu-shenanigans.fandom.com/wiki/Build_Mode/Workshop — fully read, 2026-12-15 → docs 10.
 
 ## Notes
 

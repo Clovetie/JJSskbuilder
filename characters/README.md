@@ -97,6 +97,11 @@ falls through to the inline nodes).
 6. Anyone can then open it: `GET /api/characters` (list) or
    `GET /api/characters/<slug>` (full build report), or load it in the studio
    UI's "Open character…" menu.
+7. **In-game**: paste the `KLUv/...` code into a **Character Block's**
+   clipboard import (Configure → bottom icons) or the **Workshop →
+   Movesets → Custom Upload** box — the code is self-contained (keys,
+   cooldowns, hide-prop pairs all travel inside it; see
+   `docs/research/10-build-mode-workshop.md`).
 
 ## Tags in one paragraph
 
