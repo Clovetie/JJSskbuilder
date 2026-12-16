@@ -15,6 +15,20 @@ the studio.
 | `kairo-switchstep-duelist.json` | Switcher (Todo) | Self-tag `Focus` built by the 4-M1 chain (+1 per landed hit); each skill CHECKs `>=4` and its `… Surge` branch SETs Focus 0 (spend pattern — backstrips, ragdoll flurry, drive-through); Awakening `SET`s Focus 4. |
 | `honored-one.json` | Honored One (Gojo) | Faithful wiki-researched kit: real cooldowns (13/20/15/18) and damage (12.5 pull-kick, 17.25 barrage, 10 twofold), real anim rows `[1,1]–[1,19]` with tuke10 impact windows; self-tag `Six Eyes` (TIME 60) set by the awakening — every skill CHECKs `>=1` → MAX branch (Blue MAX vacuum, Red MAX beam, Hollow Purple, Infinite Void domain) and reverts when the tag lapses. |
 
+**M1 chain (all six characters)** — the four `MELEE` entries follow the
+imported **JJS-accurate M1 framework** (game export `tmp/fw/m1s.txt`, see
+`docs/research/07-frameworks.md`): `Set M1` combo tag → five STATE locks
+(NoM1/NoSprint/NoJump/NoDash/NoBlock) → Melee Trail on both arms → swing
+SFX `4571259077` → damage HITBOX (3/3/4, STUN0.7, `BRANCH Hit` → Victim
+branch) → damageless **block-probe** box (`BRANCH Blocked`) → recovery
+anim, then the M4 finisher routes through `DownSlam / Uppercut / M4`
+branches (DMG4, DEBREE2, ragdoll launches). Damage follows the export:
+**3 / 3 / 4 + 4 finisher**. Each character keeps its own anim rows
+(Vessel `[2,20–23]`, the rest `[1,13–16]`), palette-colored trails and
+flash, a themed impact particle (fire / frost sparks / lightning / sword
+spin / heavy hit / blood) plus every pre-existing branch and tag
+(`Shrine`, `Cinder Confirm`, `Flames` stackers, self-velo, hit-cancel).
+
 ## File format
 
 ```jsonc

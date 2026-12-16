@@ -147,7 +147,11 @@ export function validateSkills(skills: ParsedSkill[]): ValidationReport {
           const dmg = num(node.DAMAGE, 0);
           const stun = num(node.STUN, 0);
           const size = vec(node.SIZE);
-          if (dmg <= 0) {
+          // The real M1 framework ships a second, damageless "block probe"
+          // HITBOX (DMG 0 / STUN -1) whose only job is to route the Blocked
+          // branch — it is not a utility hitbox, so no damage warning.
+          const isRoutingProbe = dmg <= 0 && typeof node.BRANCH === "string" && node.BRANCH.trim() !== "";
+          if (dmg <= 0 && !isRoutingProbe) {
             warn("W_HITBOX_NO_DMG", `${where}HITBOX has no damage (stun-only utility hitbox?)`, { skill: sName, node: idx });
           }
           if (size && size.every((x) => x === 0)) {

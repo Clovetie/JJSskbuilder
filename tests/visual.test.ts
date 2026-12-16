@@ -172,9 +172,20 @@ test("every roster melee has a hit-confirm glow on the damage frame", () => {
     const melees = c.skills.filter((s) => s.slot === "MELEE");
     assert.ok(melees.length >= 2, `${file}: has melees`);
     for (const m of melees) {
-      const hi = m.line.findIndex((n) => n.K_NAME === "HITBOX");
-      assert.ok(hi >= 0, `${file}/${m.name}: has a HITBOX`);
-      const after = m.line.slice(hi + 1, hi + 3);
+      // The real JJS M4 routes through BRANCH nodes (DownSlam/Uppercut/M4),
+      // so the damage timeline may live in a branch — check the line first,
+      // then each branch, and hold the same glow invariant on whichever
+      // timeline actually carries the HITBOX.
+      const brs = (m.branches ?? {}) as Record<string, any[]>;
+      const timelines: any[][] = [
+        m.line,
+        ...(brs.DownSlam ? [brs.DownSlam] : []),
+        ...Object.entries(brs).filter(([k]) => k !== "DownSlam").map(([, b]) => b as any[]),
+      ];
+      const timeline = timelines.find((tl) => tl.some((n) => n.K_NAME === "HITBOX"));
+      assert.ok(timeline, `${file}/${m.name}: has a HITBOX (line or branch)`);
+      const hi = timeline!.findIndex((n) => n.K_NAME === "HITBOX");
+      const after = timeline!.slice(hi + 1, hi + 3);
       const glow = after.find((n) => n.K_NAME === "VISUAL" && n.EFFECT === "Glow");
       assert.ok(glow, `${file}/${m.name}: glow within 2 nodes of the hitbox`);
       assert.equal(glow!["LAST HIT"], 1, `${file}/${m.name}: glow keyed to last hit`);
