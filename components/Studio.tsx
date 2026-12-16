@@ -8,7 +8,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import PreviewCanvas from "./PreviewCanvas";
 import { BLOCKS, BLOCK_MAP, blockSummary, colorCss, type FieldDef } from "@/lib/blocks";
 import { PRESETS, clonePreset } from "@/lib/presets";
-import { validateSkills } from "@/lib/validate";
+import { validateSkills, collectTargets } from "@/lib/validate";
 import { simulateSkill } from "@/lib/simulate";
 import { parseTagString } from "@/lib/tagstring";
 import { BASES } from "@/lib/gamedata";
@@ -46,6 +46,16 @@ export default function Studio() {
   const [skills, setSkills] = useState<ParsedSkill[]>(() => clonePreset("black-flash")?.skills ?? []);
   const [activeSkill, setActiveSkill] = useState(0);
   const [activeBlock, setActiveBlock] = useState<number | null>(0);
+  /** Which timeline is being edited: null = the skill's main Line,
+   *  otherwise the branch label (real imports carry branch maps). */
+  const [activeBranch, setActiveBranch] = useState<string | null>(null);
+
+  // Switching skills returns to that skill's Main timeline.
+  useEffect(() => {
+    setActiveBranch(null);
+    setActiveBlock(0);
+    setRawEdit(null);
+  }, [activeSkill]);
   const [tab, setTab] = useState<Tab>("preview");
   const [hydrated, setHydrated] = useState(false);
 
@@ -146,48 +156,112 @@ export default function Studio() {
     mutate((prev) => prev.map((s, j) => (j === idx ? { ...s, ...patch } : s)));
   };
 
-  /* ---------- block ops ---------- */
-  const addBlock = (name: string) => {
-    const at = skill ? skill.line.length : 0;
+  /* ---------- active timeline: the main Line or a branch ---------- */
+  const branchNames = skill ? Object.keys(skill.branches ?? {}) : [];
+  const effBranch = activeBranch && skill?.branches?.[activeBranch] ? activeBranch : null;
+  const activeLine: Block[] = !skill
+    ? []
+    : effBranch
+      ? (() => {
+          const b = skill.branches![effBranch];
+          return Array.isArray(b) ? b : (b?.Line ?? []);
+        })()
+      : skill.line;
+
+  /** Writes a new node array into whichever timeline is active. */
+  const setActiveLine = (prev: ParsedSkill[], line: Block[]): ParsedSkill[] =>
+    prev.map((s, j) => {
+      if (j !== idx) return s;
+      if (!effBranch) return { ...s, line };
+      const branches = { ...(s.branches ?? {}) };
+      const b = branches[effBranch];
+      branches[effBranch] = Array.isArray(b) ? line : { ...(b ?? { Req: [] }), Line: line };
+      return { ...s, branches };
+    });
+
+  const switchTimeline = (branch: string | null) => {
+    setActiveBranch(branch);
+    setActiveBlock(0);
+    setRawEdit(null);
+  };
+
+  const addBranch = () => {
+    if (!skill) return;
+    const label = window.prompt("New branch label (e.g. jump, finisher):", "")?.trim();
+    if (!label) return;
+    const branches = { ...(skill.branches ?? {}) };
+    if (branches[label]) {
+      switchTimeline(label);
+      return;
+    }
+    branches[label] = { Req: [], Line: [] };
+    mutate((prev) => prev.map((s, j) => (j === idx ? { ...s, branches } : s)));
+    switchTimeline(label);
+  };
+
+  const removeBranch = (label: string) => {
+    if (!skill) return;
+    if (!window.confirm(`Delete branch "${label}" and its nodes? Existing jumps to it will fail validation.`)) return;
+    const branches = { ...(skill.branches ?? {}) };
+    delete branches[label];
+    mutate((prev) => prev.map((s, j) => (j === idx ? { ...s, branches } : s)));
+    if (effBranch === label) switchTimeline(null);
+  };
+
+  const renameBranch = (label: string) => {
+    if (!skill) return;
+    const next = window.prompt("Rename branch:", label)?.trim();
+    if (!next || next === label) return;
+    // Rename updates every jump inside THIS skill (BRANCH / TAG / projectile targets).
+    const fix = (line: Block[]): Block[] =>
+      line.map((n) => {
+        if (n.K_NAME === "BRANCH" && n.BRANCH === label) return { ...n, BRANCH: next };
+        if (n.K_NAME === "TAG" && n.BRANCH === label) return { ...n, BRANCH: next };
+        if (n.K_NAME === "PROJECTILE" && n["BRANCH TARGET"] === label) return { ...n, ["BRANCH TARGET"]: next };
+        return n;
+      });
     mutate((prev) =>
-      prev.map((s, j) => (j === idx ? { ...s, line: [...s.line, defaultBlock(name)] } : s))
+      prev.map((s, j) => {
+        if (j !== idx) return s;
+        const branches: NonNullable<ParsedSkill["branches"]> = {};
+        for (const [k, v] of Object.entries(s.branches ?? {})) {
+          const key = k === label ? next : k;
+          branches[key] = Array.isArray(v) ? fix(v) : { ...(v ?? { Req: [] }), Line: fix(v?.Line ?? []) };
+        }
+        return { ...s, branches, line: fix(s.line) };
+      })
     );
+    switchTimeline(next);
+  };
+
+  /* ---------- block ops (target the active timeline) ---------- */
+  const addBlock = (name: string) => {
+    const at = activeLine.length;
+    mutate((prev) => setActiveLine(prev, [...activeLine, defaultBlock(name)]));
     setActiveBlock(at);
     setRawEdit(null);
   };
 
   const removeBlock = (bi: number) => {
-    mutate((prev) =>
-      prev.map((s, j) => (j === idx ? { ...s, line: s.line.filter((_, k) => k !== bi) } : s))
-    );
+    mutate((prev) => setActiveLine(prev, activeLine.filter((_, k) => k !== bi)));
     setActiveBlock(null);
     setRawEdit(null);
   };
 
   const moveBlock = (bi: number, dir: -1 | 1) => {
     const to = bi + dir;
-    if (to < 0 || !skill || to >= skill.line.length) return;
-    mutate((prev) =>
-      prev.map((s, j) => {
-        if (j !== idx) return s;
-        const line = [...s.line];
-        [line[bi], line[to]] = [line[to], line[bi]];
-        return { ...s, line };
-      })
-    );
+    if (to < 0 || to >= activeLine.length) return;
+    const line = [...activeLine];
+    [line[bi], line[to]] = [line[to], line[bi]];
+    mutate((prev) => setActiveLine(prev, line));
     setActiveBlock(to);
     setRawEdit(null);
   };
 
   const setField = (bi: number, key: string, value: unknown) => {
-    mutate((prev) =>
-      prev.map((s, j) => {
-        if (j !== idx) return s;
-        const line = [...s.line];
-        line[bi] = { ...line[bi], [key]: value };
-        return { ...s, line };
-      })
-    );
+    const line = [...activeLine];
+    line[bi] = { ...line[bi], [key]: value };
+    mutate((prev) => setActiveLine(prev, line));
   };
 
   /* ---------- presets ---------- */
@@ -197,6 +271,7 @@ export default function Studio() {
     setSkills(p.skills);
     setActiveSkill(0);
     setActiveBlock(0);
+    setActiveBranch(null);
     setCodeStatus({ kind: "good", msg: `Loaded preset “${p.name}”` });
   };
 
@@ -241,6 +316,7 @@ export default function Studio() {
       setSkills(data.skills);
       setActiveSkill(0);
       setActiveBlock(0);
+      setActiveBranch(null);
       const errs = data.report?.issues?.filter((i: { severity: string }) => i.severity === "error").length ?? 0;
       setCodeStatus({
         kind: errs ? "bad" : "good",
@@ -327,8 +403,8 @@ export default function Studio() {
   };
 
   if (!skill) return null;
-  const blockDef = activeBlock !== null && skill.line[activeBlock] ? BLOCK_MAP[skill.line[activeBlock].K_NAME] : undefined;
-  const selectedNode = activeBlock !== null ? skill.line[activeBlock] : undefined;
+  const blockDef = activeBlock !== null && activeLine[activeBlock] ? BLOCK_MAP[activeLine[activeBlock].K_NAME] : undefined;
+  const selectedNode = activeBlock !== null ? activeLine[activeBlock] : undefined;
 
   return (
     <div className="studio">
@@ -479,10 +555,56 @@ export default function Studio() {
       {/* ---------- middle: timeline ---------- */}
       <div className="studio-col">
         <div className="col-head">
-          <h2>Timeline — {skill.name || skill.slot}</h2>
-          <span className="hint">{skill.line.length} nodes</span>
+          <h2>
+            Timeline — {skill.name || skill.slot}
+            {effBranch ? <span style={{ color: "#93c5fd" }}> › {effBranch}</span> : null}
+          </h2>
+          <span className="hint">{activeLine.length} nodes</span>
+        </div>
+        <div className="tabs" style={{ padding: "6px 10px", gap: 4, borderBottom: "1px solid #1e293b" }}>
+          <button
+            className={`tab ${effBranch === null ? "active" : ""}`}
+            title="Main Line — the timeline the skill always runs"
+            onClick={() => switchTimeline(null)}
+          >
+            Main
+          </button>
+          {branchNames.map((bname) => {
+            const bl = skill.branches?.[bname];
+            const count = Array.isArray(bl) ? bl.length : (bl?.Line?.length ?? 0);
+            return (
+              <button
+                key={bname}
+                className={`tab ${effBranch === bname ? "active" : ""}`}
+                title={`Branch “${bname}” — ${count} nodes · double-click to rename`}
+                onClick={() => switchTimeline(bname)}
+                onDoubleClick={() => renameBranch(bname)}
+              >
+                {bname}
+                <span
+                  className="badge"
+                  style={{ cursor: "pointer", marginLeft: 4 }}
+                  title={`Delete branch “${bname}”`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    removeBranch(bname);
+                  }}
+                >
+                  ✕
+                </span>
+              </button>
+            );
+          })}
+          <button className="tab" title="Add a branch (jump target)" onClick={addBranch}>
+            + branch
+          </button>
         </div>
         <div className="col-body">
+          <datalist id="jjs-targets">
+            {[...collectTargets(skills)].map((t) => (
+              <option key={t} value={t} />
+            ))}
+          </datalist>
           <label className="field">Add block</label>
           <div className="palette">
             {BLOCKS.map((b) => (
@@ -492,13 +614,16 @@ export default function Studio() {
             ))}
           </div>
 
-          {skill.line.length === 0 && (
+          {activeLine.length === 0 && (
             <div className="issue info">
-              <span className="rule">E_EMPTY_LINE</span> Empty timeline — add a WAIT and a HITBOX to start.
+              <span className="rule">E_EMPTY_LINE</span>{" "}
+              {effBranch
+                ? `Empty branch “${effBranch}” — nodes here run only when something jumps to it.`
+                : "Empty timeline — add a WAIT and a HITBOX to start."}
             </div>
           )}
 
-          {skill.line.map((node, i) => {
+          {activeLine.map((node, i) => {
             const def = BLOCK_MAP[node.K_NAME];
             const issueHere = report.issues.find((x) => x.skill === (skill.name || `[${skill.slot}]`) && x.node === i);
             return (
@@ -561,14 +686,9 @@ export default function Studio() {
                           const parsed = JSON.parse(rawEdit) as Block;
                           if (!parsed.K_NAME) throw new Error("K_NAME is required");
                           const bi = activeBlock!;
-                          mutate((prev) =>
-                            prev.map((s, j) => {
-                              if (j !== idx) return s;
-                              const line = [...s.line];
-                              line[bi] = parsed;
-                              return { ...s, line };
-                            })
-                          );
+                          const line = [...activeLine];
+                          line[bi] = parsed;
+                          mutate((prev) => setActiveLine(prev, line));
                           setRawEdit(null);
                         } catch (e) {
                           setCodeStatus({ kind: "bad", msg: e instanceof Error ? e.message : "Invalid JSON" });
@@ -929,6 +1049,23 @@ function FieldRow({ field, value, onChange }: { field: FieldDef; value: unknown;
           spellCheck={false}
         />
         <div className="hint">{field.doc}</div>
+      </div>
+    );
+  }
+
+  // Jump targets: offer every known skill name + branch label as suggestions.
+  if (field.key === "BRANCH" || field.key === "BRANCH TARGET") {
+    return (
+      <div className="field-row">
+        <label className="field">{field.key}</label>
+        <input
+          list="jjs-targets"
+          type="text"
+          value={String(value ?? field.def ?? "")}
+          placeholder="skill name or branch label"
+          onChange={(e) => onChange(e.target.value)}
+        />
+        <div className="hint">{field.doc || "Suggestions: skill names and branch labels (type or pick)"}</div>
       </div>
     );
   }

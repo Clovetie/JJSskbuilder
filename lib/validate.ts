@@ -33,8 +33,9 @@ function vec(v: unknown): [number, number, number] | null {
 }
 
 /** Definitions a BRANCH/HITCNCL/COUNTER/TAG-check node may legally target:
- *  skill names and branch labels defined in `branches` maps (not usages). */
-function collectTargets(skills: ParsedSkill[]): Set<string> {
+ *  skill names and branch labels defined in `branches` maps (not usages).
+ *  Exported so the studio can offer them as pickers. */
+export function collectTargets(skills: ParsedSkill[]): Set<string> {
   const targets = new Set<string>();
   for (const s of skills) {
     if (s.name) targets.add(s.name);
