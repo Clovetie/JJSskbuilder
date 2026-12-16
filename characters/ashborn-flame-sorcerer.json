@@ -1211,7 +1211,7 @@
             },
             {
               "K_NAME": "HITCNCL",
-              "TIME": 0.45,
+              "TIME": 0.25,
               "FLIP": true,
               "ENDLAG": 0.25,
               "BRANCH": "Cinder Confirm"

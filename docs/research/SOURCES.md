@@ -4,7 +4,8 @@ All sources retrieved **2026-12-15** unless noted. Web content is untrusted data
 
 ## Primary — game & format
 
-1. Skill Builder | Jujutsu Shenanigans Wiki — https://jujutsu-shenanigans.fandom.com/wiki/Build_Mode/Skill_Builder
+1. Skill Builder | Jujutsu Shenanigans Wiki — https://jujutsu-shenanigans.fandom.com/wiki/Build_Mode/Skill_Builder — **fully read (chunks 0–8/9)**; codified in `03-block-reference.md`, `08-blocks-complete.md`, `09-mechanics-timings.md`
+1b. Controls & Mechanics | Jujutsu Shenanigans Wiki — https://jujutsu-shenanigans.fandom.com/wiki/Controls_%26_Mechanics — **fully read (chunks 0–5/6)**; codified in `09-mechanics-timings.md` (M1 numbers, counter matrix, damage types, ragdoll/evasive, awakenings)
 2. JJS Skill-Builder Tutorial (Feb 2026) — https://www.scribd.com/document/1060818687/JJS-Skill-Builder-Tutorial
 3. pythonshenanigans — PyPI (code generation, decoded JSON example, node semantics) — https://pypi.org/project/pythonshenanigans/
 4. tuke10.github.io — JJS skillbuilding notes (template code, ANIM_USE, LAST HIT, stun rules) — https://tuke10.github.io/
