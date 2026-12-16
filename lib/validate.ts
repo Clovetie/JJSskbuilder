@@ -58,7 +58,15 @@ export function validateSkills(skills: ParsedSkill[]): ValidationReport {
   }
 
   const targets = collectTargets(skills);
-  const seenKeys = new Map<number, string>();
+  const seenKeys = new Map<number, { names: string[]; hides: Array<"AWK" | "AWK2" | null> }>();
+  /** Which hide flag a prop object carries (AWK = hide in awakening, AWK2 = hide in base). */
+  const propHide = (prop: unknown): "AWK" | "AWK2" | null => {
+    if (!prop || typeof prop !== "object" || Array.isArray(prop)) return null;
+    const p = prop as Record<string, unknown>;
+    if (p.AWK === true) return "AWK";
+    if (p.AWK2 === true) return "AWK2";
+    return null;
+  };
   let nodes = 0;
   let totalDamage = 0;
   let duration = 0;
@@ -392,11 +400,21 @@ export function validateSkills(skills: ParsedSkill[]): ValidationReport {
         err("E_MISSING_KEY", "SKILL entry has no KEY slot", { skill: sName });
       } else {
         const prev = seenKeys.get(skill.key);
-        if (prev) {
-          // Real exports ship duplicate keys (the game tolerates them) —
-          // advisory so importing a working moveset stays error-free.
-          warn("E_DUPLICATE_KEY", `Key slot ${skill.key} is used by both "${prev}" and "${sName}"`, { skill: sName });
-        } else seenKeys.set(skill.key, sName);
+        const hide = propHide(skill.prop);
+        if (!prev) {
+          seenKeys.set(skill.key, { names: [sName], hides: [hide] });
+        } else {
+          // Awakening moveset swaps ship two entries on one key: the base move
+          // (AWK = hide in awakening) and its replacement (AWK2 = hide in base).
+          // Exactly that complementary pair is legal; anything else stays advisory.
+          const complementary =
+            prev.names.length === 1 && prev.hides[0] !== null && hide !== null && prev.hides[0] !== hide;
+          if (!complementary) {
+            warn("E_DUPLICATE_KEY", `Key slot ${skill.key} is used by both "${prev.names[0]}" and "${sName}"`, { skill: sName });
+          }
+          prev.names.push(sName);
+          prev.hides.push(hide);
+        }
       }
       if (skill.cooldown === undefined) {
         warn("W_NO_COOLDOWN", "Skill has no COOLDOWN (imports usually define one)", { skill: sName });

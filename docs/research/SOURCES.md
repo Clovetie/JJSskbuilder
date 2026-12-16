@@ -19,7 +19,7 @@ All sources retrieved **2026-12-15** unless noted. Web content is untrusted data
 9. Moveset code detail page (fixture: Kenjaku VFX pack) — https://jjsbuilder.com/moveset-codes/kenjaku-vfx-mesh-pack-visuals-only-joedajester/
 10. JJS Skill Builder online moveset maker/editor — https://jjsskillbuilder.com/
 11. Verified KLUv moveset kits — https://jjsskillbuilder.com/moveset-codes
-12. Arayashiki — third-party Skill Builder desktop app (lossless codes, simulator, MCP) — https://github.com/woogi999/arayashiki
+12. Arayashiki — third-party Skill Builder desktop app (lossless codes, simulator, MCP) — https://github.com/woogi999/arayashiki — its `docs/jjs-library/` (fetched 2026-12-15) documents full node-level timelines from real exports: source of the m1-preset dash attack (`accurate-m1s-gon-freeccs.txt` → `chase-base-game-with-blink.md`) and the owner-confirmed Prop keys `AWK`=Hide in Awakening, `AWK2`=Hide in Base, `KEEP`/`REP`/`REP2`/`INV`/`USE`/`USEONDEATH`/`NOSTUN`/`NOCANCEL`/`VAR`/`DMG`/`KNOCK`.
 13. JJS Custom Moveset Codes guide — https://jjsbuilder.com/guides/how-to-get-custom-movesets-in-jjs/
 
 ## Recipes & guides

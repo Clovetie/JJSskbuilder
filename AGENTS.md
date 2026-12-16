@@ -29,7 +29,9 @@ A **document** = `ParsedSkill[]`. Each skill has a `slot` (`SKILL` | `SPECIAL` |
 2. `WAIT.TIME` must be ≥ 0.05 (below that the game may skip it).
 3. Stun must cover the gap to your next hitbox (the linter's `W_STUN_GAP` tells you the number).
 4. Branch labels must match a skill name or branch label character-for-character (`E_BRANCH_MISSING`).
-5. Unique `KEY` per SKILL slot (`E_DUPLICATE_KEY`).
+5. Unique `KEY` per SKILL slot (`E_DUPLICATE_KEY`) — except a complementary
+   awakening pair: one entry with `AWK` (hide in awakening) + one with `AWK2`
+   (hide in base) may share a key; that is how moveset swaps ship.
 6. `SIZE` / `POSITION` / `FORCE` are strings: `"x, y, z"`.
 7. Always run validate → fix → encode. Never ship a code with `errors > 0`.
 
@@ -158,7 +160,7 @@ curl -s $STUDIO/api/skills/encode -H 'content-type: application/json' \
 | Code | Severity | Meaning / fix |
 | --- | --- | --- |
 | `E_EMPTY_DOC` / `E_EMPTY_LINE` | error | Add skills / blocks. |
-| `E_MISSING_KEY` / `E_DUPLICATE_KEY` | error | Give every SKILL a unique `key` 1–8. |
+| `E_MISSING_KEY` / `E_DUPLICATE_KEY` | error | Give every SKILL a unique `key` 1–8 (the AWK/AWK2 hide-pair exception is the only dup allowed). |
 | `E_WAIT_SHORT` | error | `TIME < 0.05` → raise it. |
 | `E_SFX_NO_ID` | error | SFX needs a positive Roblox audio id. |
 | `E_ANIM_NO_USE` | error | ANIM needs `ANIM_USE: [set, index]`. |

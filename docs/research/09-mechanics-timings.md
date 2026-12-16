@@ -74,6 +74,37 @@ offers: ossaamm.github.io for more skill timings.)
 | Great Serpent | **Melee** | Bullet | ✅ fixed |
 | Rabbit Escape / Max Elephant / Shadow Swarm / Divine Dog | Swarm / Explosion / Melee / Bullet | ✓ | already correct |
 
+## Vessel rows applied (Skill_Builder timing table) + moveset swap
+
+The wiki's per-move timing table drove the vessel rework (user's code
+integrated; their bare leading `BRANCH` heads dropped — the prefix
+`TAG … → variant` route already does the job, Slam-style — and their
+`GRAB TIME 1.45` dropped, since the grab bug needs a trailing WAIT of the
+duration which would stall the whole flurry):
+
+| Move | Wiki timing | Shipped |
+| --- | --- | --- |
+| Cursed Strikes | SFX 0.3, dash 0.6, hits **1.0 / 1.15 / 1.47 / 1.73 / 1.9**, full 2.2 | ✅ five hits at those marks + user's stun-kick launch (VELO RAGDOLL 0.4) |
+| Crushing Blow | windup 0.45, first slam **0.6**, grab 1, full **1.2** | ✅ hits 0.6 / 1.2 |
+| Divergent Fist | Black Flash window **exactly 0.36** | ✅ first hit WAIT 0.35 → 0.36 |
+| Manji Kick | SFX 0.02, anim 0.05, **dodge 0.06–0.4**, full 0.5 | ✅ WAIT 0.05 + `COUNTER` 0.34 (≈0.08–0.42) |
+
+**Awakening moveset = hide props** (user's hint; reddit-tested recipe,
+export keys owner-confirmed via arayashiki): base moves get
+`AWK` (hide in awakening) + `KEEP`/`REP`/`REP2`, the same-key twin
+entries `Dismantle / Rush / Open / Malevolent Shrine / Cleave` get
+`AWK2` (hide in base) + the same three — the game switches movesets for
+the awakening's 60 s instead of relying on line routing alone (the
+`TAG` routes and the M1 `Shrine` branches stay as fallback). The
+validator's `E_DUPLICATE_KEY` now allows exactly that complementary
+pair. `King of Curses` sets its tag at t0 (user's fix — routes were dead
+for the first ~3.3 s) and carries `REP2`.
+
+**Dash attack** = the m1 preset's own chase from
+`accurate-m1s-gon-freeccs.txt` applied to all seven `CHASE` entries (see
+`characters/README.md`): gated Air/Base, detector ladder, wiki front-dash
+numbers (4 dmg / 0.75 stun / 6 s cd / `NOSTUN`), per-character trails.
+
 ## The wiki's own tips (chunks 7) — recipes worth keeping
 
 - **Grab makes the victim invulnerable** — bypass with an Add Health node
