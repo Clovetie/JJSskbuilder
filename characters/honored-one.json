@@ -2294,40 +2294,10 @@
           "ATTACK TYPE": "Melee"
         },
         {
-          "K_NAME": "WAIT",
-          "TIME": 0.3
-        },
-        {
-          "K_NAME": "HITBOX",
-          "SIZE": "6, 6, 6",
-          "POSITION": "0, 0, 3",
-          "DAMAGE": 3,
-          "STUN": 0.5,
-          "ATTACK TYPE": "Melee"
-        },
-        {
-          "K_NAME": "WAIT",
-          "TIME": 0.3
-        },
-        {
-          "K_NAME": "HITBOX",
-          "SIZE": "6, 6, 6",
-          "POSITION": "0, 0, 3",
-          "DAMAGE": 3,
-          "STUN": 0.5,
-          "ATTACK TYPE": "Melee"
-        },
-        {
-          "K_NAME": "WAIT",
-          "TIME": 0.3
-        },
-        {
-          "K_NAME": "HITBOX",
-          "SIZE": "6, 6, 6",
-          "POSITION": "0, 0, 3",
-          "DAMAGE": 3,
-          "STUN": 0.5,
-          "ATTACK TYPE": "Melee"
+          "K_NAME": "LOOP",
+          "LOOP BACK": 2,
+          "LOOP AMOUNT": 3,
+          "HOLD": false
         },
         {
           "K_NAME": "ANIM",
@@ -2352,7 +2322,7 @@
           "SIZE": "6, 7, 6",
           "POSITION": "0, 0, 3",
           "DAMAGE": 3,
-          "STUN": 2.1,
+          "STUN": 2.95,
           "ATTACK TYPE": "Melee"
         },
         {
@@ -2382,6 +2352,10 @@
         {
           "K_NAME": "WAIT",
           "TIME": 1.95
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.95
         }
       ],
       "req": [],

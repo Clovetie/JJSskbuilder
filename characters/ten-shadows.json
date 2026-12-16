@@ -2099,7 +2099,8 @@
             "FORCE": "0, -30, 0",
             "TIME": 0.15,
             "RAGDOLL": 1.5,
-            "LAST HIT": true
+            "LAST HIT": true,
+            "TRUE RAGDOLL": true
           },
           {
             "K_NAME": "SFX",
@@ -2164,7 +2165,8 @@
           "SPEED": "20, 30",
           "BODY PART": "Torso",
           "TEXTURE": 9232398267,
-          "ROTATION": "-360, 360"
+          "ROTATION": "-360, 360",
+          "PROJECTILE TAG": "nue"
         },
         {
           "K_NAME": "WAIT",
@@ -2179,6 +2181,14 @@
             "VOLUME": 1
           },
           {
+            "K_NAME": "LOOK",
+            "TIME": 1.2,
+            "SMOOTHNESS": 0.6,
+            "HORIZONTAL ONLY": false,
+            "LAST HIT": 1,
+            "TARGET": "-1"
+          },
+          {
             "K_NAME": "WAIT",
             "TIME": 0.4
           },
@@ -2191,6 +2201,16 @@
             "SIZE": "5, 4, 14",
             "ATTACK TYPE": "Bullet",
             "POSITION": "0, 0, 6"
+          },
+          {
+            "K_NAME": "PARTICLE",
+            "COLOR": "110,200,90 40,110,40",
+            "SIZE": "2",
+            "SPEED": "8, 16",
+            "BODY PART": "Torso",
+            "TEXTURE": 86612156355527,
+            "ROTATION": "-180, 180",
+            "PROJECTILE TAG": "serpent"
           },
           {
             "K_NAME": "TAG",
@@ -2279,9 +2299,24 @@
             "TIME": 0.3
           },
           {
+            "K_NAME": "GRAB",
+            "BODY PART": "RightHand",
+            "BODY PART2": "Head",
+            "POSITION": "0, 2, 2",
+            "ROTATION": "0, 0, 0",
+            "TIME": 0.5,
+            "LAST HIT": 1
+          },
+          {
             "K_NAME": "STATE",
             "STATE": "Stun",
             "TIME": 0.6
+          },
+          {
+            "K_NAME": "SETMELEE",
+            "COMBO": 1,
+            "OFFSET": 0,
+            "LAST HIT": false
           }
         ],
         "Shadow Swarm": [
@@ -2568,6 +2603,13 @@
           "K_NAME": "SFX",
           "ID": 3059775624,
           "VOLUME": 0.8
+        },
+        {
+          "K_NAME": "STATE",
+          "STATE": "SpeedMultiplier",
+          "VALUE": 2,
+          "TIME": 1.5,
+          "CANCEL ON END": true
         },
         {
           "K_NAME": "PARTICLE",

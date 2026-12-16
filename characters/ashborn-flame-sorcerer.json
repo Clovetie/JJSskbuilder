@@ -2018,6 +2018,16 @@
           "POSITION": "0, 0, 4"
         },
         {
+          "K_NAME": "PARTICLE",
+          "COLOR": "255,80,15 255,140,40",
+          "SIZE": "2",
+          "SPEED": "6, 14",
+          "BODY PART": "Torso",
+          "TEXTURE": 105577850551788,
+          "ROTATION": "-360, 360",
+          "PROJECTILE TAG": "lance"
+        },
+        {
           "K_NAME": "TAG",
           "TAG": "Flames",
           "VALUE": 1,

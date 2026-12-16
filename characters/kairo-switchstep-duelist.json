@@ -2396,6 +2396,11 @@
           "ID": 8595975878,
           "SPEED": 1.1,
           "VOLUME": 1
+        },
+        {
+          "K_NAME": "SETCD",
+          "KEY": 1,
+          "COOLDOWN": 0
         }
       ],
       "req": [],
