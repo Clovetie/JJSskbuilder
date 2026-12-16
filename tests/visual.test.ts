@@ -232,3 +232,16 @@ test("VISUAL_EFFECTS is the game's full 47-effect list", () => {
 test("ATTACK_TYPES is the real 5-value enum", () => {
   assert.deepEqual([...ATTACK_TYPES], ["Melee", "Bullet", "Explosion", "Swarm", "Domain"]);
 });
+
+test("W_ANIM_USE_UNK: format-valid but uncataloged ANIM_USE pairs warn (docs12 rec 3)", () => {
+  // Not in the curated ANIMS reference (community codes ship pairs we don't list).
+  const unk = issuesOf([{ K_NAME: "ANIM", ANIM_USE: [2, 99], PREVIEW: [0, 1] }]);
+  assert.ok(unk.some((i) => i.code === "W_ANIM_USE_UNK" && i.severity === "warning"), JSON.stringify(unk));
+  // Cataloged pair stays silent.
+  const known = issuesOf([{ K_NAME: "ANIM", ANIM_USE: [1, 5], PREVIEW: [0, 1] }]);
+  assert.ok(!known.some((i) => i.code === "W_ANIM_USE_UNK"), JSON.stringify(known));
+  // Malformed pairs keep the existing W_ANIM_BAD_USE — no double warn.
+  const bad = issuesOf([{ K_NAME: "ANIM", ANIM_USE: [0, 1], PREVIEW: [0, 1] }]);
+  assert.ok(bad.some((i) => i.code === "W_ANIM_BAD_USE"));
+  assert.ok(!bad.some((i) => i.code === "W_ANIM_USE_UNK"));
+});

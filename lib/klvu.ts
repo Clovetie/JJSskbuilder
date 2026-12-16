@@ -77,6 +77,17 @@ export function encodeCode(doc: KluvDoc): string {
 }
 
 /** Entry → editable ParsedSkill (body parsed, unknown fields preserved). */
+/** Community exports ship placeholder awakening durations (Meguna: 1e44) that
+ *  break timers and previews. Clamp AWAKENING DURATION to [0, 3600] s on
+ *  import; sane values pass through untouched (Dio's Greatest High = 60).
+ *  Non-finite garbage → 0. Docs12 recommendation 4. */
+function clampAwkDuration(v: unknown): number | undefined {
+  if (v === undefined) return undefined;
+  const n = typeof v === "number" ? v : Number.parseFloat(String(v));
+  if (!Number.isFinite(n)) return 0;
+  return Math.min(3600, Math.max(0, n));
+}
+
 export function parseEntry(entry: SkillEntry): ParsedSkill {
   if (!isSlot(entry.K_NAME)) {
     throw new KluvError("E_BAD_SLOT", `Unknown slot type "${String(entry.K_NAME)}"`);
@@ -90,7 +101,7 @@ export function parseEntry(entry: SkillEntry): ParsedSkill {
     key: KEY,
     cooldown: COOLDOWN,
     add: ADD,
-    duration: DURATION,
+    duration: K_NAME === "AWAKENING" ? clampAwkDuration(DURATION) : DURATION,
     delay: DELAY,
     line: body.Line,
     req: Array.isArray(body.Req) ? body.Req : [],

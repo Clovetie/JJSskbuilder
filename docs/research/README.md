@@ -15,6 +15,7 @@ Research on **JJS skill building** — the custom-move system inside *Jujutsu Sh
 | [09 — Mechanics & Timings](./09-mechanics-timings.md) | Controls & Mechanics behavior layer: counters, damage types, ragdoll, evasion, per-move timing table (applied fixes), vessel rework + hide-prop moveset swap, dash preset. |
 | [10 — Build Mode & Workshop](./10-build-mode-workshop.md) | Host-system layer: Character Block schema (= our export), Connect node, logic-block inventory, notable bugs, and the Workshop distribution path for our codes. |
 | [11 — Community Codes](./11-community-codes.md) | Decoding public `KLUv/` libraries with our own lib: hide-pair/USE/FLIP patterns, catalog gaps (HighlightCore, DirectionLock, ANIM sets, HITBOX BRANCH TARGET), community build grammar. |
+| [12 — Dio Brando, decoded](./12-dio-brando-decoded.md) | The 17-entry Depozz kit: SPAWN/DEATH entry semantics (`USEONDEATH`), CHASE Dash, time-stop recipe, updated catalog gaps, and the 8-chunk fetch forensics (single-char corruption symptoms + repair). |
 | [Sources](./SOURCES.md) | Every URL consulted, with retrieval dates. |
 
 ## TL;DR for agents

@@ -77,3 +77,30 @@ test("legacy bare-array Branches input still parses (branchLine helper)", () => 
   assert.equal(branchLine({ Line: [{ K_NAME: "HITBOX" }], Req: [] })[0].K_NAME, "HITBOX");
   assert.deepEqual(branchLine(undefined), []);
 });
+
+test("parseEntry clamps absurd AWAKENING durations (docs12 rec 4)", () => {
+  const body = JSON.stringify({ Line: [{ K_NAME: "WAIT", TIME: 0.1 }], Req: [], Prop: [] });
+  const awk = (duration?: unknown): Parameters<typeof parseEntry>[0] => ({
+    NAME: "Greatest High",
+    K_NAME: "AWAKENING",
+    DELAY: 1,
+    DATA: body,
+    ...(duration !== undefined ? { DURATION: duration as number } : {}),
+  });
+  // Meguna ships 1e44 — breaks timers/previews; clamp to an hour.
+  assert.equal(parseEntry(awk(1e44)).duration, 3600, "1e44 placeholder clamps to 3600");
+  assert.equal(parseEntry(awk(60)).duration, 60, "sane community value (Dio) untouched");
+  assert.equal(parseEntry(awk(-5)).duration, 0, "negative clamps to 0");
+  assert.equal(parseEntry(awk("abc")).duration, 0, "non-finite garbage → 0");
+  assert.equal(parseEntry(awk()).duration, undefined, "absent DURATION stays absent");
+  // Only AWAKENING entries are touched — DURATION is meaningless elsewhere.
+  const skillEntry: Parameters<typeof parseEntry>[0] = {
+    NAME: "X",
+    K_NAME: "SKILL",
+    KEY: 1,
+    COOLDOWN: 1,
+    DURATION: 1e44,
+    DATA: body,
+  };
+  assert.equal(parseEntry(skillEntry).duration, 1e44, "non-awakening slots keep raw DURATION");
+});

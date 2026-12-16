@@ -98,9 +98,7 @@ must touch the pinned test deliberately).
 
 ## Next candidates (fetched, not yet decoded)
 
-- `dio-brando-jjs-moveset-code-depozz` (Depozz · Switcher, 962 copies): 8 skills,
-  custom M1s, Dash, Teleport, spawn/death entries, "Greatest High" awakening with
-  time stop — the code spans 8 page chunks; store before decoding.
+- ~~`dio-brando-jjs-moveset-code-depozz`~~ — **decoded → [12 — Dio Brando, decoded](./12-dio-brando-decoded.md)**.
 - `overdrive-jjs-moveset-code-depozz` (Depozz · Vessel): Dash + Charge special +
   8 skills, 13 chunks.
 - jjsskillbuilder `?preset=` kits — need their client-side data endpoint.
@@ -110,5 +108,7 @@ must touch the pinned test deliberately).
 1. Confirm `HighlightCore` / `DirectionLock` against a game export, then add them
    (and update the pinned47-effect test in the same commit).
 2. HITBOX `BRANCH TARGET` added to `blocks.ts` this pass (docs03 already claimed it).
-3. Consider a warn for out-of-catalog `ANIM_USE` pairs (currently silent).
-4. Clamp absurd awakening durations on import.
+3. ~~Consider a warn for out-of-catalog `ANIM_USE` pairs (currently silent).~~
+   **Shipped with docs 12: `W_ANIM_USE_UNK`.**
+4. ~~Clamp absurd awakening durations on import.~~
+   **Shipped with docs 12: AWAKENING `DURATION` clamped to [0, 3600] in `parseEntry`.**

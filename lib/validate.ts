@@ -3,7 +3,7 @@
 // Validates the default line AND every named branch of a skill.
 
 import { BLOCK_MAP } from "./blocks";
-import { ATTACK_TYPES, VISUAL_EFFECTS } from "./gamedata";
+import { ANIMS, ATTACK_TYPES, VISUAL_EFFECTS } from "./gamedata";
 import { parseTagCheck } from "./tags";
 import { branchLine, type Block, type Issue, type ParsedSkill, type ValidationReport } from "./types";
 
@@ -199,6 +199,18 @@ export function validateSkills(skills: ParsedSkill[]): ValidationReport {
             err("E_ANIM_NO_USE", `${where}ANIM requires ANIM_USE as [set, index]`, { skill: sName, node: idx });
           } else if (use.length >= 2 && (num(use[0], -1) < 1 || num(use[1], -1) < 0)) {
             warn("W_ANIM_BAD_USE", `${where}ANIM_USE [set, index] should be set ≥ 1, index ≥ 0`, { skill: sName, node: idx });
+          } else if (use.length >= 2) {
+            // Membership is advisory: ANIMS is our curated reference, the game
+            // ships 515 ids (docs11/12 saw community pairs we don't list yet).
+            const setNo = num(use[0], -1);
+            const rowNo = num(use[1], -1);
+            if (!ANIMS.some((a) => a.use[0] === setNo && a.use[1] === rowNo)) {
+              warn("W_ANIM_USE_UNK", `${where}ANIM_USE [${setNo}, ${rowNo}] is not in the ANIMS reference catalog`, {
+                skill: sName,
+                node: idx,
+                hint: "May still play in-game — verify against the full 515-id list (jjsskillbuilder.com/animation-ids)",
+              });
+            }
           }
           const pv = node.PREVIEW;
           if (!Array.isArray(pv) || pv.length < 2) {

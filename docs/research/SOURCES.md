@@ -32,6 +32,7 @@ All sources retrieved **2026-12-15** unless noted. Web content is untrusted data
 19. jjsbuilder.com moveset-codes library (267 entries; detail pages carry full KLUv strings) — https://jjsbuilder.com/moveset-codes/ + decoded detail pages `meguna-move-swap-code-azurecontent` and `community-2336f395-2c62-417a-aaf1-a5446fa6a2cf` (yuji black flashes), 2026-12-15 → docs 11.
 20. jjsskillbuilder.com moveset-codes hub (28 kits, structure lines, `?preset=` studio links), preset page `/?preset=custom-m1-combo-starter` (rendered block table), plus companion catalogs `/animation-ids` (515), `/sound-ids` (1717), `/guides` — https://jjsskillbuilder.com/moveset-codes, 2026-12-15 → docs 11.
 21. How to import JJS moveset codes (paste flow, mobile clipboard limits, failure modes) — https://jjsbuilder.com/guides/how-to-import-jjs-moveset-codes/, 2026-12-15 → docs 11.
+22. Dio Brando moveset detail page (full 8-chunk KLUv string, structure description, sound list) — https://jjsbuilder.com/moveset-codes/dio-brando-jjs-moveset-code-depozz/, 2026-12-15 → docs 12.
 
 ## Notes
 
