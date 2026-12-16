@@ -125,11 +125,18 @@ export function validateSkills(skills: ParsedSkill[]): ValidationReport {
           const time = num(node.TIME, NaN);
           if (!Number.isFinite(time)) {
             err("E_WAIT_NAN", `${where}WAIT has no numeric TIME`, { skill: sName, node: idx });
-          } else if (time < 0.05) {
-            err("E_WAIT_SHORT", `${where}WAIT TIME ${time}s is below the ~0.05s floor — the timeline may skip it`, {
+          } else if (time < 0) {
+            err("E_WAIT_SHORT", `${where}WAIT TIME ${time}s is negative`, {
               skill: sName,
               node: idx,
-              hint: "Use 0.05 or more",
+              hint: "Use 0 or more",
+            });
+          } else if (time > 0 && time < 0.05) {
+            // Real game exports use sub-0.05 waits (e.g. 0.025) freely and
+            // the simulator advances through them — advisory only.
+            info("I_WAIT_TINY", `${where}WAIT TIME ${time}s is under a frame at 60fps — game handles it, preview may look instant`, {
+              skill: sName,
+              node: idx,
             });
           }
           t += Number.isFinite(time) ? time : 0.25;
@@ -187,14 +194,16 @@ export function validateSkills(skills: ParsedSkill[]): ValidationReport {
               node: idx,
               hint: "PREVIEW is the trim window of the animation you keep",
             });
-          } else if (num(pv[1], 0) <= num(pv[0], 0)) {
+          } else if (num(pv[1], 0) < num(pv[0], 0) || (num(pv[1], 0) === num(pv[0], 0) && !node.LOOPED)) {
             warn("W_ANIM_BAD_PREVIEW", `${where}ANIM PREVIEW [${pv[0]}, ${pv[1]}] ends before it starts`, {
               skill: sName,
               node: idx,
             });
           }
-          if (node.SPEED !== undefined && num(node.SPEED, 1) <= 0) {
-            warn("W_ANIM_BAD_SPEED", `${where}ANIM SPEED ${node.SPEED} ≤ 0 — animation will not play`, { skill: sName, node: idx });
+          // SPEED 0 is what real game exports ship for LOOPED preview anims
+          // (the game plays them) — only negative speeds are broken.
+          if (node.SPEED !== undefined && num(node.SPEED, 1) < 0) {
+            warn("W_ANIM_BAD_SPEED", `${where}ANIM SPEED ${node.SPEED} is negative — animation will not play`, { skill: sName, node: idx });
           }
           if (Array.isArray(pv) && pv.length >= 2 && num(pv[1], 0) > num(pv[0], 0)) {
             animEnd = Math.max(animEnd, t + (num(pv[1], 0) - num(pv[0], 0)));
@@ -204,13 +213,23 @@ export function validateSkills(skills: ParsedSkill[]): ValidationReport {
         }
         case "VISUAL": {
           const effect = String(node.EFFECT ?? "").trim();
-          if (!effect) {
-            err("E_VISUAL_NO_EFFECT", `${where}VISUAL has no EFFECT — name a native effect (exact spelling)`, {
+          // Real game exports ship two VISUAL shapes: an EFFECT (native
+          // particle) and/or a body-part tween (BODY PART + transform fields,
+          // no EFFECT). A tween-only VISUAL is valid — only a VISUAL with
+          // neither an effect nor any tween content is broken.
+          const TWEEN_KEYS = [
+            "BODY PART", "POSITION", "ROTATION", "SIZE", "OPACITY", "COLOR",
+            "TEXTURE", "ALT COLOR", "ALT OPACITY", "ALT SIZE",
+            "ALT ROTATION", "ALT POSITION", "VISUAL TAG", "PROJECTILE TAG",
+          ];
+          const isTween = TWEEN_KEYS.some((key) => node[key] !== undefined && node[key] !== "");
+          if (!effect && !isTween) {
+            err("E_VISUAL_NO_EFFECT", `${where}VISUAL has no EFFECT and no tween fields — nothing will render`, {
               skill: sName,
               node: idx,
-              hint: "See GET /api/blocks → gamedata.visualEffects",
+              hint: "Name a native effect (see GET /api/blocks → gamedata.visualEffects) or set BODY PART + transform fields",
             });
-          } else if (!VISUAL_EFFECTS.includes(effect)) {
+          } else if (effect && !VISUAL_EFFECTS.includes(effect)) {
             warn("W_VISUAL_UNKNOWN_EFFECT", `${where}VISUAL EFFECT "${effect}" is not in the verified list (47 native, case-sensitive)`, {
               skill: sName,
               node: idx,
@@ -369,7 +388,9 @@ export function validateSkills(skills: ParsedSkill[]): ValidationReport {
       } else {
         const prev = seenKeys.get(skill.key);
         if (prev) {
-          err("E_DUPLICATE_KEY", `Key slot ${skill.key} is used by both "${prev}" and "${sName}"`, { skill: sName });
+          // Real exports ship duplicate keys (the game tolerates them) —
+          // advisory so importing a working moveset stays error-free.
+          warn("E_DUPLICATE_KEY", `Key slot ${skill.key} is used by both "${prev}" and "${sName}"`, { skill: sName });
         } else seenKeys.set(skill.key, sName);
       }
       if (skill.cooldown === undefined) {

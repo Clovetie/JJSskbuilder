@@ -133,7 +133,7 @@ test("validator checks named branch lines too", () => {
     },
   ];
   const report = validateSkills(doc);
-  const short = report.issues.find((i) => i.code === "E_WAIT_SHORT");
+  const short = report.issues.find((i) => i.code === "I_WAIT_TINY");
   assert.ok(short, "branch line linted");
   assert.match(short!.message, /branch "Boom"/);
 });

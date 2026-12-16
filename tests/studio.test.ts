@@ -99,7 +99,7 @@ test("validator catches duplicate keys, short waits, missing branch targets", ()
   assert.equal(report.ok, false);
   const codes = new Set(report.issues.map((i) => i.code));
   assert.ok(codes.has("E_DUPLICATE_KEY"), "duplicate key detected");
-  assert.ok(codes.has("E_WAIT_SHORT"), "short wait detected");
+  assert.ok(codes.has("I_WAIT_TINY"), "sub-frame wait flagged (info, not error — the game runs them)");
   assert.ok(codes.has("E_BRANCH_MISSING"), "missing branch detected");
   assert.ok(codes.has("E_SFX_NO_ID"), "missing sfx id detected");
 });

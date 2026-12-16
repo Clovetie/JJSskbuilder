@@ -71,9 +71,11 @@ test("W_ANIM_NO_PREVIEW / W_ANIM_BAD_PREVIEW: trim window required and sane", ()
   assert.ok(good.some((i) => i.code === "W_ANIM_CUT"));
 });
 
-test("W_ANIM_BAD_SPEED: SPEED ≤ 0 warns; E_ANIM_NO_USE still errors", () => {
-  const slow = issuesOf([{ K_NAME: "ANIM", ANIM_USE: [1, 5], PREVIEW: [0, 1], SPEED: 0 }]);
+test("W_ANIM_BAD_SPEED: negative SPEED warns; SPEED 0 (looped game default) does not; E_ANIM_NO_USE still errors", () => {
+  const slow = issuesOf([{ K_NAME: "ANIM", ANIM_USE: [1, 5], PREVIEW: [0, 1], SPEED: -1 }]);
   assert.ok(slow.some((i) => i.code === "W_ANIM_BAD_SPEED"));
+  const zero = issuesOf([{ K_NAME: "ANIM", ANIM_USE: [1, 5], PREVIEW: [0, 1], SPEED: 0, LOOPED: true }]);
+  assert.ok(!zero.some((i) => i.code === "W_ANIM_BAD_SPEED"), "SPEED 0 is the game's looped default");
   const noUse = issuesOf([{ K_NAME: "ANIM" }]);
   assert.ok(noUse.some((i) => i.code === "E_ANIM_NO_USE" && i.severity === "error"));
 });

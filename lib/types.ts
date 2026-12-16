@@ -14,7 +14,9 @@ export interface Block {
 export interface SkillBody {
   Line: Block[];
   Req: unknown[];
-  Prop: unknown[];
+  /** Game exports carry Prop as an OBJECT ({REP, DMG, USE, INV, …});
+   *  studio-authored bodies historically used an array. Preserve both. */
+  Prop: unknown[] | Record<string, unknown>;
   /** Named sub-timelines targeted by BRANCH nodes. The game's key is
    *  `Branch` (singular) and each value is `{ Line, Req }` — verified
    *  against game/template exports. We accept the legacy `Branches` key
@@ -69,7 +71,9 @@ export interface ParsedSkill {
   delay?: number;
   line: Block[];
   req: unknown[];
-  prop: unknown[];
+  /** Entry's Prop — an object in real game exports ({REP, DMG, …}), an
+   *  array in studio-authored bodies. Round-tripped verbatim. */
+  prop: unknown[] | Record<string, unknown>;
   branches?: Record<string, SkillBranch>;
   /** Untouched entry fields (icon, tooltip, …) preserved for export. */
   extra?: Record<string, unknown>;

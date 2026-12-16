@@ -343,6 +343,14 @@ export const BLOCKS: BlockDef[] = [
     ],
   },
   {
+    name: "ULTGIB",
+    category: "Utility",
+    doc: "Ultimate-gauge change (real exports use AMOUNT, e.g. -15 to spend, -1000 to lock empty).",
+    fields: [
+      N("AMOUNT", "Ultimate gauge delta (negative = spend)", 0),
+    ],
+  },
+  {
     name: "DOMAIN",
     category: "State",
     doc: "Domain-related gate/trigger node.",

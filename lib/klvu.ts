@@ -94,7 +94,10 @@ export function parseEntry(entry: SkillEntry): ParsedSkill {
     delay: DELAY,
     line: body.Line,
     req: Array.isArray(body.Req) ? body.Req : [],
-    prop: Array.isArray(body.Prop) ? body.Prop : [],
+    // Real game exports carry Prop as an object ({REP, DMG, …}); studio
+    // bodies used arrays. Preserve whichever shape arrived — never coerce
+    // an object to [] (that silently dropped melee DMG/REP on import).
+    prop: (body.Prop ?? []) as ParsedSkill["prop"],
     // The game's key is `Branch`; older studio exports used `Branches`.
     branches: ((body.Branch ?? body.Branches) as Record<string, SkillBranch> | undefined) ?? undefined,
     extra: Object.keys(extra).length ? extra : undefined,
@@ -103,7 +106,7 @@ export function parseEntry(entry: SkillEntry): ParsedSkill {
 
 /** ParsedSkill → game entry (DATA re-stringified; quirk: empty Req/Prop → []). */
 export function buildEntry(skill: ParsedSkill): SkillEntry {
-  const body: SkillBody = { Line: skill.line, Req: skill.req, Prop: skill.prop };
+  const body: SkillBody = { Line: skill.line, Req: skill.req, Prop: skill.prop ?? [] };
   if (skill.branches && Object.keys(skill.branches).length) {
     // Always write the GAME shape: key "Branch", values { Line, Req }.
     // (Verified against game/template exports — see docs/research/02.)
