@@ -44,6 +44,7 @@ export const BLOCKS: BlockDef[] = [
       N("STUN", "Stun seconds applied to the victim", 0.45),
       { key: "ATTACK TYPE", type: "enum", options: [...ATTACK_TYPES], def: "Melee", doc: "Melee | Bullet | Explosion | Swarm | Domain — counters key off this" },
       S("BRANCH", "Branch to trigger on hit (hit-confirm)", ""),
+      S("BRANCH TARGET", "Branch forced onto the hit target", ""),
       B("LAST HIT", "Geometry resolves relative to last opponent hit", false),
       N("PREVIEW", "Unused visual hint (kept for parity)", 0),
       // Game field set (from real exports) — no defs, so nothing is injected

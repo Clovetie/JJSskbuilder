@@ -29,6 +29,9 @@ All sources retrieved **2026-12-15** unless noted. Web content is untrusted data
 16. Complete JJS sound ID guide — https://jjsbuilder.com/guides/complete-sound-id-guide/
 17. Build Mode (logic blocks, Character Block schema, saves, circuits) — https://jujutsu-shenanigans.fandom.com/wiki/Build_Mode — fully read (chunks 0–4/5), 2026-12-15 → docs 10.
 18. Build Mode/Workshop (moveset publishing & Custom Upload import codes) — https://jujutsu-shenanigans.fandom.com/wiki/Build_Mode/Workshop — fully read, 2026-12-15 → docs 10.
+19. jjsbuilder.com moveset-codes library (267 entries; detail pages carry full KLUv strings) — https://jjsbuilder.com/moveset-codes/ + decoded detail pages `meguna-move-swap-code-azurecontent` and `community-2336f395-2c62-417a-aaf1-a5446fa6a2cf` (yuji black flashes), 2026-12-15 → docs 11.
+20. jjsskillbuilder.com moveset-codes hub (28 kits, structure lines, `?preset=` studio links), preset page `/?preset=custom-m1-combo-starter` (rendered block table), plus companion catalogs `/animation-ids` (515), `/sound-ids` (1717), `/guides` — https://jjsskillbuilder.com/moveset-codes, 2026-12-15 → docs 11.
+21. How to import JJS moveset codes (paste flow, mobile clipboard limits, failure modes) — https://jjsbuilder.com/guides/how-to-import-jjs-moveset-codes/, 2026-12-15 → docs 11.
 
 ## Notes
 

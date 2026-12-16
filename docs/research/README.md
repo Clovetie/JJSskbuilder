@@ -14,6 +14,7 @@ Research on **JJS skill building** — the custom-move system inside *Jujutsu Sh
 | [08 — Blocks Complete](./08-blocks-complete.md) | The full block inventory cross-checked wiki × `lib/blocks.ts` × exports, projectile tag system, M4 routing, conditions/properties/variants. |
 | [09 — Mechanics & Timings](./09-mechanics-timings.md) | Controls & Mechanics behavior layer: counters, damage types, ragdoll, evasion, per-move timing table (applied fixes), vessel rework + hide-prop moveset swap, dash preset. |
 | [10 — Build Mode & Workshop](./10-build-mode-workshop.md) | Host-system layer: Character Block schema (= our export), Connect node, logic-block inventory, notable bugs, and the Workshop distribution path for our codes. |
+| [11 — Community Codes](./11-community-codes.md) | Decoding public `KLUv/` libraries with our own lib: hide-pair/USE/FLIP patterns, catalog gaps (HighlightCore, DirectionLock, ANIM sets, HITBOX BRANCH TARGET), community build grammar. |
 | [Sources](./SOURCES.md) | Every URL consulted, with retrieval dates. |
 
 ## TL;DR for agents
