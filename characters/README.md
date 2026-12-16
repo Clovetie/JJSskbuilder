@@ -14,8 +14,10 @@ the studio.
 | `volt-strider.json` | Thunder God (Kashimo) | Self-tag `Mode` cycled by `Ride the Storm` through `==0/==1/==2` checks (SET 1/2/0); skills gate on `Mode >= 1`; `World Spark` requires `== 2` and `SET`s Mode 0 to spend the charge. |
 | `kairo-switchstep-duelist.json` | Switcher (Todo) | Self-tag `Focus` built by the 4-M1 chain (+1 per landed hit); each skill CHECKs `>=4` and its `… Surge` branch SETs Focus 0 (spend pattern — backstrips, ragdoll flurry, drive-through); Awakening `SET`s Focus 4. |
 | `honored-one.json` | Honored One (Gojo) | Faithful wiki-researched kit: real cooldowns (13/20/15/18) and damage (12.5 pull-kick, 17.25 barrage, 10 twofold), real anim rows `[1,1]–[1,19]` with tuke10 impact windows; self-tag `Six Eyes` (TIME 60) set by the awakening — every skill CHECKs `>=1` → MAX branch (Blue MAX vacuum, Red MAX beam, Hollow Purple, Infinite Void domain) and reverts when the tag lapses. |
+| `vessel.json` | Vessel (Yuji) | Cursed Strikes slides into a six-punch flurry; Crushing Blow grabs for a double slam; Divergent Fist delays a cursed-energy launch behind its stun-punch; Manji Kick holds a 0.6s counter into a true-ragdoll riposte; Special = Combat Instincts (2s windup feint). Awakening "King of Curses" heals 45 with total i-frames and for 60s every move branches into Sukuna's kit (Dismantle waves, the Open flame arrow, the Rush, Malevolent Shrine, Cleave, Shrine-empowered M1s). |
+| `ten-shadows.json` | Ten Shadows (Megumi) | Wiki-faithful shikigami kit: Rabbit Escape swarms for 14 and suspends (18s), Nue swoops for 16 with a true ragdoll (20s), Toad pulls with a purple-marked tongue (15s, no damage), Divine Dog: Totality bites 6×3 (20s); Lurking Shadow sinks you into shadow for 1.5s (10s). Awakening `Insanity` heals 15 with total i-frames for 60s and every skill CHECKs `>=1` → Max Elephant (35 crush), Great Serpent (29 + Poison tag), Shadow Swarm (6+7+5 clones), Mahoraga ritual (120s). |
 
-**M1 chain (all six characters)** — the four `MELEE` entries follow the
+**M1 chain (all seven characters)** — the four `MELEE` entries follow the
 imported **JJS-accurate M1 framework** (game export `tmp/fw/m1s.txt`, see
 `docs/research/07-frameworks.md`): `Set M1` combo tag → five STATE locks
 (NoM1/NoSprint/NoJump/NoDash/NoBlock) → Melee Trail on both arms → swing
@@ -92,4 +94,3 @@ rest of the default line**, which is how you build unlock conditions and
 variants. See `ashborn-flame-sorcerer.json` for the reference implementation:
 stack `Flames` to 5 on the opponent → every move routes into its
 `Empowered …` branch.
-| [vessel.json](./vessel.json) | Vessel (Yuji) | 14 / 15 / 18 / 20 | 12 / 12 / 10 / 8.5 | Counter stance | Cursed Strikes — slide into a six-punch flurry ending in a stun-kick; Crushing Blow grabs for a double slam whose second bounce ragdolls; Divergent Fist delays a cursed-energy launch behind its stun-punch; Manji Kick holds a 0.6s melee/bullet counter into a true-ragdoll riposte; Special = Combat Instincts (cancel your own windup, 2s). Awakening "King of Curses" heals 45 with total i-frames and for 60s every move is Sukuna's: Dismantle slash waves (17.5), the Open flame arrow (30), the 50-stud Rush (25), the sure-hit Malevolent Shrine domain (2/slash, 12s), Cleave's HP guillotine on Special, and Shrine-empowered M1 slashes that reach 24 studs. |
