@@ -33,6 +33,7 @@ All sources retrieved **2026-12-15** unless noted. Web content is untrusted data
 20. jjsskillbuilder.com moveset-codes hub (28 kits, structure lines, `?preset=` studio links), preset page `/?preset=custom-m1-combo-starter` (rendered block table), plus companion catalogs `/animation-ids` (515), `/sound-ids` (1717), `/guides` — https://jjsskillbuilder.com/moveset-codes, 2026-12-15 → docs 11.
 21. How to import JJS moveset codes (paste flow, mobile clipboard limits, failure modes) — https://jjsbuilder.com/guides/how-to-import-jjs-moveset-codes/, 2026-12-15 → docs 11.
 22. Dio Brando moveset detail page (full 8-chunk KLUv string, structure description, sound list) — https://jjsbuilder.com/moveset-codes/dio-brando-jjs-moveset-code-depozz/, 2026-12-15 → docs 12.
+23. Overdrive moveset detail page (full 13-chunk KLUv string, structure description, creator credit) — https://jjsbuilder.com/moveset-codes/overdrive-jjs-moveset-code-depozz/, 2026-12-15 → docs 13.
 
 ## Notes
 
