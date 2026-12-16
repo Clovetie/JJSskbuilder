@@ -3,7 +3,7 @@
 // buffer, WAITs stall, HITBOXes deal damage, VELO displaces, LOOP repeats.
 // It is a MODEL of JJS, not the game — final truth is an in-game test.
 
-import { branchLine, type Block, type ParsedSkill, type SimEvent, type SimOptions, type SimResult } from "./types";
+import { branchLine, branchReq, type Block, type ParsedSkill, type SimEvent, type SimOptions, type SimResult } from "./types";
 import { applyTagMutation, evalTagCheck, formatCheck, parseTagCheck } from "./tags";
 
 const BUFFER = 0.01;
@@ -168,9 +168,20 @@ export function simulateSkill(skill: ParsedSkill, opts: SimOptions = {}): SimRes
             { t: start, kind: "BRANCH", node: i, label: label(node), branch: target },
             notes
           );
-          if (skill.branches && node.BRANCH && skill.branches[String(node.BRANCH)] && depth < 4) {
-            notes.push(`Branch "${node.BRANCH}" taken at ${start.toFixed(2)}s (inlined)`);
-            walk(branchLine(skill.branches[String(node.BRANCH)]), depth + 1);
+          const bdef = skill.branches ? skill.branches[target] : undefined;
+          const req = branchReq(bdef);
+          if (bdef && req.length) {
+            // Gated route (game entry Req — AIR/JUMP/HP…): the preview has no
+            // player state to evaluate it against, so note it and fall through
+            // to the next route — the neutral/ungated one is what a stationary
+            // preview should play (the game picks routes by vertical movement).
+            const conds = req.map((r) => String((r as Block)?.K_NAME ?? "?")).join(", ");
+            notes.push(`Route "${target}" gated by ${conds} — preview can't evaluate player state; taking the next route`);
+            break;
+          }
+          if (bdef && depth < 4) {
+            notes.push(`Branch "${target}" taken at ${start.toFixed(2)}s (inlined)`);
+            walk(branchLine(bdef), depth + 1);
             // A taken branch replaces the rest of the default line.
             return;
           }

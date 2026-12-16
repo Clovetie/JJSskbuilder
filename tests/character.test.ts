@@ -11,6 +11,7 @@ import { validateSkills } from "../lib/validate";
 import { parseTagCheck, evalTagCheck, applyTagMutation } from "../lib/tags";
 import { parseTagString } from "../lib/tagstring";
 import { decodeToSkills } from "../lib/klvu";
+import { branchLine } from "../lib/types";
 import type { Character, ParsedSkill } from "../lib/types";
 
 const DEMO_PATH = path.join(process.cwd(), "characters", "ashborn-flame-sorcerer.json");
@@ -177,7 +178,9 @@ test("Ashborn Infernal tier at Flames=10 outranks the Empowered tier", () => {
 
 test("Ashborn Cinder Slam hit-confirm branch is conditional on the hit", () => {
   const slam = loadDemo().skills.find((s) => s.name === "Cinder Slam")!;
-  const sim = simulateSkill(slam, {});
+  // Route branches are gated (AIR/JUMP Req), so the neutral preview skips
+  // them — simulate the DownSlam route's timeline directly.
+  const sim = simulateSkill({ ...slam, line: branchLine(slam.branches?.DownSlam) }, {});
   const hc = sim.events.find((e) => e.kind === "HITCNCL");
   assert.ok(hc, "hit-confirm node simulated");
   assert.equal(hc!.branch, "Cinder Confirm");
@@ -274,9 +277,10 @@ test("roster ships exactly 4 M1s per character, finisher last", () => {
       assert.ok(!m.line.some((n) => n.RAGDOLL || n.DRAINED), `${f}/${m.name} must not finish`);
     }
     const last = melees[3];
+    const finisherNodes = [...last.line, ...Object.values(last.branches ?? {}).flatMap(branchLine)];
     assert.ok(
-      last.line.some((n) => n.RAGDOLL || n.DRAINED),
-      `${f}/${last.name} must be the finisher (RAGDOLL or DRAINED)`
+      finisherNodes.some((n) => n.RAGDOLL || n.DRAINED),
+      `${f}/${last.name} must be the finisher (RAGDOLL or DRAINED in line or routes)`
     );
   }
 });

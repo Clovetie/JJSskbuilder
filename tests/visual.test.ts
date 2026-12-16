@@ -10,6 +10,7 @@ import { validateSkills } from "../lib/validate";
 import { simulateSkill } from "../lib/simulate";
 import { BLOCK_MAP, blockSummary, colorCss } from "../lib/blocks";
 import { ANIMS, ANIM_CATALOG, ATTACK_TYPES, VISUAL_EFFECTS, VISUAL_RGB } from "../lib/gamedata";
+import { branchLine } from "../lib/types";
 import type { Character, ParsedSkill } from "../lib/types";
 
 const CHAR_DIR = path.join(process.cwd(), "characters");
@@ -117,7 +118,7 @@ test("VISUAL block exposes the researched field set", () => {
   const def = BLOCK_MAP.VISUAL;
   assert.ok(def, "VISUAL block exists");
   const keys = def.fields.map((f) => f.key);
-  for (const k of ["SIZE", "ALT SIZE", "OPACITY", "ALT OPACITY", "POSITION", "LIMB", "LAST HIT", "VISUAL TAG", "PROJECTILE TAG"]) {
+  for (const k of ["SIZE", "ALT SIZE", "OPACITY", "ALT OPACITY", "POSITION", "BODY PART", "LAST HIT", "VISUAL TAG", "PROJECTILE TAG"]) {
     assert.ok(keys.includes(k), `VISUAL field ${k}`);
   }
   // enum options come from the verified effect list
@@ -176,11 +177,11 @@ test("every roster melee has a hit-confirm glow on the damage frame", () => {
       // so the damage timeline may live in a branch — check the line first,
       // then each branch, and hold the same glow invariant on whichever
       // timeline actually carries the HITBOX.
-      const brs = (m.branches ?? {}) as Record<string, any[]>;
+      const brs = m.branches ?? {};
       const timelines: any[][] = [
         m.line,
-        ...(brs.DownSlam ? [brs.DownSlam] : []),
-        ...Object.entries(brs).filter(([k]) => k !== "DownSlam").map(([, b]) => b as any[]),
+        ...(brs.DownSlam ? [branchLine(brs.DownSlam)] : []),
+        ...Object.entries(brs).filter(([k]) => k !== "DownSlam").map(([, b]) => branchLine(b)),
       ];
       const timeline = timelines.find((tl) => tl.some((n) => n.K_NAME === "HITBOX"));
       assert.ok(timeline, `${file}/${m.name}: has a HITBOX (line or branch)`);
@@ -189,7 +190,7 @@ test("every roster melee has a hit-confirm glow on the damage frame", () => {
       const glow = after.find((n) => n.K_NAME === "VISUAL" && n.EFFECT === "Glow");
       assert.ok(glow, `${file}/${m.name}: glow within 2 nodes of the hitbox`);
       assert.equal(glow!["LAST HIT"], 1, `${file}/${m.name}: glow keyed to last hit`);
-      assert.equal(glow!["LIMB"], "Humanoid Root Part", `${file}/${m.name}: whole-body glow`);
+      assert.equal(glow!["BODY PART"], "HumanoidRootPart", `${file}/${m.name}: whole-body glow`);
       assert.ok(colorCss(String(glow!.COLOR)), `${file}/${m.name}: valid glow color`);
     }
     // and the whole kit still validates clean

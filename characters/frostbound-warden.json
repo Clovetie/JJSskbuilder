@@ -123,7 +123,7 @@
           "SIZE": 0.95,
           "TIME": 0.25,
           "LAST HIT": 1,
-          "LIMB": "Humanoid Root Part"
+          "BODY PART": "HumanoidRootPart"
         },
         {
           "K_NAME": "TAG",
@@ -438,7 +438,7 @@
           "SIZE": 0.95,
           "TIME": 0.25,
           "LAST HIT": 1,
-          "LIMB": "Humanoid Root Part"
+          "BODY PART": "HumanoidRootPart"
         },
         {
           "K_NAME": "TAG",
@@ -757,7 +757,7 @@
           "SIZE": 0.95,
           "TIME": 0.25,
           "LAST HIT": 1,
-          "LIMB": "Humanoid Root Part"
+          "BODY PART": "HumanoidRootPart"
         },
         {
           "K_NAME": "TAG",
@@ -977,277 +977,278 @@
         {
           "K_NAME": "BRANCH",
           "BRANCH": "M4"
-        },
-        {
-          "K_NAME": "VELO",
-          "FORCE": "0, -30, 0",
-          "TIME": 0.1,
-          "RAGDOLL": 1.2,
-          "LAST HIT": true
         }
       ],
       "req": [],
       "prop": [],
       "branches": {
-        "DownSlam": [
-          {
-            "ADD/REMOVE": true,
-            "TIME": 0.7,
-            "TAG": "Set M1",
-            "SET": true,
-            "K_NAME": "TAG",
-            "LAST HIT": -1,
-            "CHECK": false,
-            "VALUE": "4"
-          },
-          {
-            "DISABLE BURST": false,
-            "CANCEL ON END": false,
-            "TIME": 0.34,
-            "K_NAME": "STATE",
-            "LAST HIT": -1,
-            "STATE": "NoM1",
-            "VALUE": 1,
-            "CHECK": false
-          },
-          {
-            "DISABLE BURST": false,
-            "CANCEL ON END": false,
-            "TIME": 0.34,
-            "K_NAME": "STATE",
-            "LAST HIT": -1,
-            "STATE": "NoSprint",
-            "VALUE": 1,
-            "CHECK": false
-          },
-          {
-            "DISABLE BURST": false,
-            "CANCEL ON END": false,
-            "TIME": 0.45,
-            "K_NAME": "STATE",
-            "LAST HIT": -1,
-            "STATE": "NoJump",
-            "VALUE": 1,
-            "CHECK": false
-          },
-          {
-            "DISABLE BURST": false,
-            "CANCEL ON END": false,
-            "TIME": 0.2,
-            "K_NAME": "STATE",
-            "LAST HIT": -1,
-            "STATE": "NoDash",
-            "VALUE": 1,
-            "CHECK": false
-          },
-          {
-            "DISABLE BURST": false,
-            "CANCEL ON END": false,
-            "TIME": 0.3,
-            "K_NAME": "STATE",
-            "LAST HIT": -1,
-            "STATE": "NoBlock",
-            "VALUE": 1,
-            "CHECK": false
-          },
-          {
-            "SIZE": 1,
-            "RELATIVE FROM BRANCH": false,
-            "CAN COLLIDE": false,
-            "OPACITY": 1,
-            "TEXTURE": 0,
-            "ALT SIZE 2": "-1, -1, -1",
-            "ALT COLOR": "255, 255, 255",
-            "COLOR": "170, 220, 255",
-            "CANCEL ON INTERRUPT": false,
-            "AMOUNT": 1,
-            "ALT ROTATION": "0, 0, 0",
-            "POSITION": "0, 0, 0",
-            "EASING DIRECTION": "In",
-            "RUN ON SERVER": false,
-            "ALT POSITION": "0, 0, 0",
-            "ALT SIZE": 1,
-            "TIME": 0.5,
-            "BODY PART": "Right Leg",
-            "SIZE 2": "-1, -1, -1",
-            "CLIENT SIDED": false,
-            "ROTATION": "0, 0, 0",
-            "K_NAME": "VISUAL",
-            "LAST HIT": -1,
-            "EFFECT": "Melee Trail",
-            "EASING STYLE": "Exponential",
-            "ALT OPACITY": 1
-          },
-          {
-            "SIZE": 1,
-            "RELATIVE FROM BRANCH": false,
-            "CAN COLLIDE": false,
-            "OPACITY": 0,
-            "TEXTURE": 0,
-            "ALT SIZE 2": "-1, -1, -1",
-            "ALT COLOR": "255, 255, 255",
-            "COLOR": "170, 220, 255",
-            "CANCEL ON INTERRUPT": false,
-            "AMOUNT": 1,
-            "ALT ROTATION": "0, 0, 0",
-            "POSITION": "0, 0, 0",
-            "EASING DIRECTION": "In",
-            "EASING STYLE": "Linear",
-            "ALT POSITION": "0, 0, 0",
-            "ALT SIZE": 1,
-            "TIME": 0.45,
-            "BODY PART": "Right Leg",
-            "SIZE 2": "-1, -1, -1",
-            "CLIENT SIDED": false,
-            "K_NAME": "VISUAL",
-            "ROTATION": "0, 0, 0",
-            "LAST HIT": -1,
-            "EFFECT": "Melee Trail",
-            "RUN ON SERVER": false,
-            "ALT OPACITY": 100
-          },
-          {
-            "SPEED": 1.6,
-            "PREVIEW": [
-              0,
-              0.5
-            ],
-            "FADE IN": 0.1,
-            "FADE OUT": 0,
-            "LAST HIT": -1,
-            "K_NAME": "ANIM",
-            "LOOPED": false,
-            "ANIM_USE": [
-              1,
-              18
-            ]
-          },
-          {
-            "TIME": 0.2,
-            "K_NAME": "WAIT"
-          },
-          {
-            "END": 5,
-            "FADE OUT": 0,
-            "SPEED": 1.1,
-            "K_NAME": "SFX",
-            "VOLUME": 2,
-            "CLIENT SIDED": false,
-            "LAST HIT": -1,
-            "FADE IN": 0,
-            "ID": 4571259077,
-            "START": 0,
-            "CANCEL": false,
-            "GLOBAL": false
-          },
-          {
-            "DAMAGE": 4,
-            "SINGLE TARGET": false,
-            "CANCEL ENEMY": true,
-            "BLOCKABLE": false,
-            "ATTACK TYPE": "Melee",
-            "PREVIEW": [
-              0,
-              15
-            ],
-            "STUN": 0.9,
-            "DEBREE": 2,
-            "STUN ANIM": false,
-            "POSITION": "0, -4, 4",
-            "IGNORE WAKEUP": true,
-            "HIT RAGDOLL": true,
-            "LINK USER": 0,
-            "BRANCH TARGET": "Down Victim",
-            "360 BLOCK": false,
-            "ROTATION": "0, 0, 0",
-            "SIZE": "8, 8, 8",
-            "HIT USER": false,
-            "K_NAME": "HITBOX",
-            "BRANCH": "Down Hit",
-            "CLEAR KNOCKBACK": false,
-            "CAN KILL": true
-          },
-          {
-            "K_NAME": "VISUAL",
-            "EFFECT": "Glow",
-            "COLOR": "180, 230, 255",
-            "ALT COLOR": "120, 190, 255",
-            "OPACITY": 0,
-            "ALT OPACITY": 1,
-            "SIZE": 0.95,
-            "TIME": 0.25,
-            "LAST HIT": 1,
-            "LIMB": "Humanoid Root Part"
-          },
-          {
-            "K_NAME": "TAG",
-            "TAG": "Frost",
-            "VALUE": 1,
-            "TIME": 30,
-            "ADD/REMOVE": "Add",
-            "LAST HIT": 1
-          },
-          {
-            "K_NAME": "VELO",
-            "FORCE": "0, -20, 8",
-            "TIME": 0.22,
-            "RAGDOLL": true,
-            "LAST HIT": true
-          },
-          {
-            "K_NAME": "SFX",
-            "ID": 3778609188,
-            "VOLUME": 1
-          },
-          {
-            "K_NAME": "VISUAL",
-            "EFFECT": "Energy Sparks",
-            "COLOR": "180, 220, 255",
-            "ALT COLOR": "120, 180, 255",
-            "TIME": 0.2,
-            "LAST HIT": 1
-          },
-          {
-            "DISABLE BURST": false,
-            "CANCEL ON END": true,
-            "TIME": 0.8,
-            "K_NAME": "STATE",
-            "LAST HIT": -1,
-            "STATE": "Stun",
-            "VALUE": 1,
-            "CHECK": false
-          },
-          {
-            "DISABLE BURST": false,
-            "CANCEL ON END": false,
-            "TIME": 1.65,
-            "K_NAME": "STATE",
-            "LAST HIT": -1,
-            "STATE": "NoM1",
-            "VALUE": 1,
-            "CHECK": false
-          },
-          {
-            "SPEED": 0.23,
-            "PREVIEW": [
-              0.3205214865894274,
-              0.5
-            ],
-            "FADE IN": 0.1,
-            "FADE OUT": 0,
-            "LAST HIT": -1,
-            "K_NAME": "ANIM",
-            "LOOPED": false,
-            "ANIM_USE": [
-              1,
-              18
-            ]
-          },
-          {
-            "TIME": 0.8,
-            "K_NAME": "WAIT"
-          }
-        ],
+        "DownSlam": {
+          "Line": [
+            {
+              "ADD/REMOVE": true,
+              "TIME": 0.7,
+              "TAG": "Set M1",
+              "SET": true,
+              "K_NAME": "TAG",
+              "LAST HIT": -1,
+              "CHECK": false,
+              "VALUE": "4"
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.34,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoM1",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.34,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoSprint",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.45,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoJump",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.2,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoDash",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.3,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoBlock",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "SIZE": 1,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 1,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "170, 220, 255",
+              "CANCEL ON INTERRUPT": false,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "RUN ON SERVER": false,
+              "ALT POSITION": "0, 0, 0",
+              "ALT SIZE": 1,
+              "TIME": 0.5,
+              "BODY PART": "Right Leg",
+              "SIZE 2": "-1, -1, -1",
+              "CLIENT SIDED": false,
+              "ROTATION": "0, 0, 0",
+              "K_NAME": "VISUAL",
+              "LAST HIT": -1,
+              "EFFECT": "Melee Trail",
+              "EASING STYLE": "Exponential",
+              "ALT OPACITY": 1
+            },
+            {
+              "SIZE": 1,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "170, 220, 255",
+              "CANCEL ON INTERRUPT": false,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "EASING STYLE": "Linear",
+              "ALT POSITION": "0, 0, 0",
+              "ALT SIZE": 1,
+              "TIME": 0.45,
+              "BODY PART": "Right Leg",
+              "SIZE 2": "-1, -1, -1",
+              "CLIENT SIDED": false,
+              "K_NAME": "VISUAL",
+              "ROTATION": "0, 0, 0",
+              "LAST HIT": -1,
+              "EFFECT": "Melee Trail",
+              "RUN ON SERVER": false,
+              "ALT OPACITY": 100
+            },
+            {
+              "SPEED": 1.6,
+              "PREVIEW": [
+                0,
+                0.5
+              ],
+              "FADE IN": 0.1,
+              "FADE OUT": 0,
+              "LAST HIT": -1,
+              "K_NAME": "ANIM",
+              "LOOPED": false,
+              "ANIM_USE": [
+                1,
+                18
+              ]
+            },
+            {
+              "TIME": 0.2,
+              "K_NAME": "WAIT"
+            },
+            {
+              "END": 5,
+              "FADE OUT": 0,
+              "SPEED": 1.1,
+              "K_NAME": "SFX",
+              "VOLUME": 2,
+              "CLIENT SIDED": false,
+              "LAST HIT": -1,
+              "FADE IN": 0,
+              "ID": 4571259077,
+              "START": 0,
+              "CANCEL": false,
+              "GLOBAL": false
+            },
+            {
+              "DAMAGE": 4,
+              "SINGLE TARGET": false,
+              "CANCEL ENEMY": true,
+              "BLOCKABLE": false,
+              "ATTACK TYPE": "Melee",
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "STUN": 0.9,
+              "DEBREE": 2,
+              "STUN ANIM": false,
+              "POSITION": "0, -4, 4",
+              "IGNORE WAKEUP": true,
+              "HIT RAGDOLL": true,
+              "LINK USER": 0,
+              "BRANCH TARGET": "Down Victim",
+              "360 BLOCK": false,
+              "ROTATION": "0, 0, 0",
+              "SIZE": "8, 8, 8",
+              "HIT USER": false,
+              "K_NAME": "HITBOX",
+              "BRANCH": "Down Hit",
+              "CLEAR KNOCKBACK": false,
+              "CAN KILL": true
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Glow",
+              "COLOR": "180, 230, 255",
+              "ALT COLOR": "120, 190, 255",
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 0.95,
+              "TIME": 0.25,
+              "LAST HIT": 1,
+              "BODY PART": "HumanoidRootPart"
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Frost",
+              "VALUE": 1,
+              "TIME": 30,
+              "ADD/REMOVE": "Add",
+              "LAST HIT": 1
+            },
+            {
+              "K_NAME": "VELO",
+              "FORCE": "0, -20, 8",
+              "TIME": 0.22,
+              "RAGDOLL": true,
+              "LAST HIT": true
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 3778609188,
+              "VOLUME": 1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Energy Sparks",
+              "COLOR": "180, 220, 255",
+              "ALT COLOR": "120, 180, 255",
+              "TIME": 0.2,
+              "LAST HIT": 1
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": true,
+              "TIME": 0.8,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "Stun",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 1.65,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoM1",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "SPEED": 0.23,
+              "PREVIEW": [
+                0.3205214865894274,
+                0.5
+              ],
+              "FADE IN": 0.1,
+              "FADE OUT": 0,
+              "LAST HIT": -1,
+              "K_NAME": "ANIM",
+              "LOOPED": false,
+              "ANIM_USE": [
+                1,
+                18
+              ]
+            },
+            {
+              "TIME": 0.8,
+              "K_NAME": "WAIT"
+            }
+          ],
+          "Req": [
+            {
+              "K_NAME": "AIR",
+              "FLIP": false
+            }
+          ]
+        },
         "Down Victim": [
           {
             "SIZE": 0.91,
@@ -1325,225 +1326,233 @@
             "LAST HIT": -1
           }
         ],
-        "Uppercut": [
-          {
-            "ADD/REMOVE": true,
-            "TIME": 0.7,
-            "TAG": "Set M1",
-            "SET": true,
-            "K_NAME": "TAG",
-            "LAST HIT": -1,
-            "CHECK": false,
-            "VALUE": "4"
-          },
-          {
-            "DISABLE BURST": false,
-            "CANCEL ON END": false,
-            "TIME": 0.34,
-            "K_NAME": "STATE",
-            "LAST HIT": -1,
-            "STATE": "NoM1",
-            "VALUE": 1,
-            "CHECK": false
-          },
-          {
-            "DISABLE BURST": false,
-            "CANCEL ON END": false,
-            "TIME": 0.34,
-            "K_NAME": "STATE",
-            "LAST HIT": -1,
-            "STATE": "NoSprint",
-            "VALUE": 1,
-            "CHECK": false
-          },
-          {
-            "DISABLE BURST": false,
-            "CANCEL ON END": false,
-            "TIME": 0.45,
-            "K_NAME": "STATE",
-            "LAST HIT": -1,
-            "STATE": "NoJump",
-            "VALUE": 1,
-            "CHECK": false
-          },
-          {
-            "DISABLE BURST": false,
-            "CANCEL ON END": false,
-            "TIME": 0.2,
-            "K_NAME": "STATE",
-            "LAST HIT": -1,
-            "STATE": "NoDash",
-            "VALUE": 1,
-            "CHECK": false
-          },
-          {
-            "DISABLE BURST": false,
-            "CANCEL ON END": false,
-            "TIME": 0.3,
-            "K_NAME": "STATE",
-            "LAST HIT": -1,
-            "STATE": "NoBlock",
-            "VALUE": 1,
-            "CHECK": false
-          },
-          {
-            "SIZE": 1,
-            "RELATIVE FROM BRANCH": false,
-            "CAN COLLIDE": false,
-            "OPACITY": 1,
-            "TEXTURE": 0,
-            "ALT SIZE 2": "-1, -1, -1",
-            "ALT COLOR": "255, 255, 255",
-            "COLOR": "170, 220, 255",
-            "CANCEL ON INTERRUPT": false,
-            "AMOUNT": 1,
-            "ALT ROTATION": "0, 0, 0",
-            "POSITION": "0, 0, 0",
-            "EASING DIRECTION": "In",
-            "RUN ON SERVER": false,
-            "ALT POSITION": "0, 0, 0",
-            "ALT SIZE": 1,
-            "TIME": 0.34,
-            "BODY PART": "Right Arm",
-            "SIZE 2": "-1, -1, -1",
-            "CLIENT SIDED": false,
-            "ROTATION": "0, 0, 0",
-            "K_NAME": "VISUAL",
-            "LAST HIT": -1,
-            "EFFECT": "Melee Trail",
-            "EASING STYLE": "Exponential",
-            "ALT OPACITY": 1
-          },
-          {
-            "SIZE": 1,
-            "RELATIVE FROM BRANCH": false,
-            "CAN COLLIDE": false,
-            "OPACITY": 0,
-            "TEXTURE": 0,
-            "ALT SIZE 2": "-1, -1, -1",
-            "ALT COLOR": "255, 255, 255",
-            "COLOR": "170, 220, 255",
-            "CANCEL ON INTERRUPT": false,
-            "AMOUNT": 1,
-            "ALT ROTATION": "0, 0, 0",
-            "POSITION": "0, 0, 0",
-            "EASING DIRECTION": "In",
-            "EASING STYLE": "Linear",
-            "ALT POSITION": "0, 0, 0",
-            "ALT SIZE": 1,
-            "TIME": 0.29,
-            "BODY PART": "Right Arm",
-            "SIZE 2": "-1, -1, -1",
-            "CLIENT SIDED": false,
-            "K_NAME": "VISUAL",
-            "ROTATION": "0, 0, 0",
-            "LAST HIT": -1,
-            "EFFECT": "Melee Trail",
-            "RUN ON SERVER": false,
-            "ALT OPACITY": 100
-          },
-          {
-            "SPEED": 1,
-            "PREVIEW": [
-              0,
-              0.3499999940395355
-            ],
-            "FADE IN": 0.1,
-            "FADE OUT": 0,
-            "LAST HIT": -1,
-            "K_NAME": "ANIM",
-            "LOOPED": false,
-            "ANIM_USE": [
-              1,
-              17
-            ]
-          },
-          {
-            "TIME": 0.2,
-            "K_NAME": "WAIT"
-          },
-          {
-            "END": 5,
-            "FADE OUT": 0,
-            "SPEED": 1.1,
-            "K_NAME": "SFX",
-            "VOLUME": 2,
-            "CLIENT SIDED": false,
-            "LAST HIT": -1,
-            "FADE IN": 0,
-            "ID": 4571259077,
-            "START": 0,
-            "CANCEL": false,
-            "GLOBAL": false
-          },
-          {
-            "DAMAGE": 4,
-            "SINGLE TARGET": false,
-            "CANCEL ENEMY": true,
-            "BLOCKABLE": true,
-            "ATTACK TYPE": "Melee",
-            "PREVIEW": [
-              0,
-              15
-            ],
-            "STUN": 0.75,
-            "DEBREE": 2,
-            "STUN ANIM": false,
-            "POSITION": "0, 0, 4",
-            "IGNORE WAKEUP": true,
-            "HIT RAGDOLL": false,
-            "LINK USER": 0,
-            "BRANCH TARGET": "Up Victim",
-            "360 BLOCK": false,
-            "K_NAME": "HITBOX",
-            "SIZE": "8, 8, 8",
-            "HIT USER": false,
-            "ROTATION": "0, 0, 0",
-            "BRANCH": "Up Hit",
-            "CLEAR KNOCKBACK": false,
-            "CAN KILL": true
-          },
-          {
-            "DISABLE BURST": false,
-            "CANCEL ON END": true,
-            "TIME": 0.7,
-            "K_NAME": "STATE",
-            "LAST HIT": -1,
-            "STATE": "Stun",
-            "VALUE": 1,
-            "CHECK": false
-          },
-          {
-            "DISABLE BURST": false,
-            "CANCEL ON END": false,
-            "TIME": 1.55,
-            "K_NAME": "STATE",
-            "LAST HIT": -1,
-            "STATE": "NoM1",
-            "VALUE": 1,
-            "CHECK": false
-          },
-          {
-            "SPEED": 0.22,
-            "PREVIEW": [
-              0.2014285679982633,
-              0.3499999940395355
-            ],
-            "FADE IN": 0.1,
-            "FADE OUT": 0,
-            "LAST HIT": -1,
-            "K_NAME": "ANIM",
-            "LOOPED": false,
-            "ANIM_USE": [
-              1,
-              17
-            ]
-          },
-          {
-            "TIME": 0.7,
-            "K_NAME": "WAIT"
-          }
-        ],
+        "Uppercut": {
+          "Line": [
+            {
+              "ADD/REMOVE": true,
+              "TIME": 0.7,
+              "TAG": "Set M1",
+              "SET": true,
+              "K_NAME": "TAG",
+              "LAST HIT": -1,
+              "CHECK": false,
+              "VALUE": "4"
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.34,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoM1",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.34,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoSprint",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.45,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoJump",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.2,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoDash",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.3,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoBlock",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "SIZE": 1,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 1,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "170, 220, 255",
+              "CANCEL ON INTERRUPT": false,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "RUN ON SERVER": false,
+              "ALT POSITION": "0, 0, 0",
+              "ALT SIZE": 1,
+              "TIME": 0.34,
+              "BODY PART": "Right Arm",
+              "SIZE 2": "-1, -1, -1",
+              "CLIENT SIDED": false,
+              "ROTATION": "0, 0, 0",
+              "K_NAME": "VISUAL",
+              "LAST HIT": -1,
+              "EFFECT": "Melee Trail",
+              "EASING STYLE": "Exponential",
+              "ALT OPACITY": 1
+            },
+            {
+              "SIZE": 1,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "170, 220, 255",
+              "CANCEL ON INTERRUPT": false,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "EASING STYLE": "Linear",
+              "ALT POSITION": "0, 0, 0",
+              "ALT SIZE": 1,
+              "TIME": 0.29,
+              "BODY PART": "Right Arm",
+              "SIZE 2": "-1, -1, -1",
+              "CLIENT SIDED": false,
+              "K_NAME": "VISUAL",
+              "ROTATION": "0, 0, 0",
+              "LAST HIT": -1,
+              "EFFECT": "Melee Trail",
+              "RUN ON SERVER": false,
+              "ALT OPACITY": 100
+            },
+            {
+              "SPEED": 1,
+              "PREVIEW": [
+                0,
+                0.3499999940395355
+              ],
+              "FADE IN": 0.1,
+              "FADE OUT": 0,
+              "LAST HIT": -1,
+              "K_NAME": "ANIM",
+              "LOOPED": false,
+              "ANIM_USE": [
+                1,
+                17
+              ]
+            },
+            {
+              "TIME": 0.2,
+              "K_NAME": "WAIT"
+            },
+            {
+              "END": 5,
+              "FADE OUT": 0,
+              "SPEED": 1.1,
+              "K_NAME": "SFX",
+              "VOLUME": 2,
+              "CLIENT SIDED": false,
+              "LAST HIT": -1,
+              "FADE IN": 0,
+              "ID": 4571259077,
+              "START": 0,
+              "CANCEL": false,
+              "GLOBAL": false
+            },
+            {
+              "DAMAGE": 4,
+              "SINGLE TARGET": false,
+              "CANCEL ENEMY": true,
+              "BLOCKABLE": true,
+              "ATTACK TYPE": "Melee",
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "STUN": 0.75,
+              "DEBREE": 2,
+              "STUN ANIM": false,
+              "POSITION": "0, 0, 4",
+              "IGNORE WAKEUP": true,
+              "HIT RAGDOLL": false,
+              "LINK USER": 0,
+              "BRANCH TARGET": "Up Victim",
+              "360 BLOCK": false,
+              "K_NAME": "HITBOX",
+              "SIZE": "8, 8, 8",
+              "HIT USER": false,
+              "ROTATION": "0, 0, 0",
+              "BRANCH": "Up Hit",
+              "CLEAR KNOCKBACK": false,
+              "CAN KILL": true
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": true,
+              "TIME": 0.7,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "Stun",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 1.55,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoM1",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "SPEED": 0.22,
+              "PREVIEW": [
+                0.2014285679982633,
+                0.3499999940395355
+              ],
+              "FADE IN": 0.1,
+              "FADE OUT": 0,
+              "LAST HIT": -1,
+              "K_NAME": "ANIM",
+              "LOOPED": false,
+              "ANIM_USE": [
+                1,
+                17
+              ]
+            },
+            {
+              "TIME": 0.7,
+              "K_NAME": "WAIT"
+            }
+          ],
+          "Req": [
+            {
+              "K_NAME": "JUMP",
+              "FLIP": false
+            }
+          ]
+        },
         "Up Victim": [
           {
             "SPEED": 1,
@@ -1927,6 +1936,94 @@
             "ANIM_USE": [
               1,
               16
+            ]
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.15
+          }
+        ],
+        "Down Hit": [
+          {
+            "K_NAME": "STATE",
+            "STATE": "NoM1",
+            "VALUE": 1,
+            "TIME": 0.95,
+            "CANCEL ON END": false
+          },
+          {
+            "K_NAME": "VISUAL",
+            "EFFECT": "Shake Light",
+            "COLOR": "255, 255, 255",
+            "OPACITY": 0,
+            "ALT OPACITY": 0,
+            "TIME": 1,
+            "SIZE": 1,
+            "POSITION": "0, 0, 0",
+            "BODY PART": "HumanoidRootPart",
+            "LAST HIT": -1
+          },
+          {
+            "K_NAME": "SKILL",
+            "MOVE": "Pebble Throw",
+            "SPEED": -1000,
+            "START": 0.5,
+            "ENABLE VARIANTS": true,
+            "HOLD FOR": 0,
+            "CANCEL LAST": false
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.02
+          },
+          {
+            "K_NAME": "SKILL",
+            "MOVE": "Cancel",
+            "SPEED": 1,
+            "START": 0,
+            "ENABLE VARIANTS": true,
+            "HOLD FOR": 0,
+            "CANCEL LAST": false
+          },
+          {
+            "K_NAME": "ANIM",
+            "SPEED": 1.5,
+            "PREVIEW": [
+              0.34,
+              0.5
+            ],
+            "FADE IN": 0.1,
+            "FADE OUT": 0.1,
+            "ANIM_USE": [
+              1,
+              18
+            ]
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.15
+          }
+        ],
+        "Up Hit": [
+          {
+            "K_NAME": "STATE",
+            "STATE": "NoM1",
+            "VALUE": 1,
+            "TIME": 0.95,
+            "CANCEL ON END": false
+          },
+          {
+            "K_NAME": "ANIM",
+            "SPEED": 1,
+            "PREVIEW": [
+              0.2014,
+              0.35
+            ],
+            "FADE IN": 0.1,
+            "FADE OUT": 0,
+            "ANIM_USE": [
+              1,
+              17
             ]
           },
           {
