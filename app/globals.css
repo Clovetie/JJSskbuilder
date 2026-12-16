@@ -542,6 +542,34 @@ canvas {
   text-align: right;
 }
 
+/*3D viewport */
+.viewport3d-wrap {
+  position: relative;
+  height: 380px;
+  background: #0a0e13;
+  border-bottom: 1px solid var(--border);
+}
+.viewport3d-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.v3d-hint {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  font-size: 11px;
+  color: #64748b;
+  pointer-events: none;
+}
+.preview-toggle {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
 /* report */
 .stat-chips {
   display: flex;

@@ -128,6 +128,8 @@ export interface SimEvent {
   effect?: string;
   /** "r, g, b" source string for VISUAL events (render as a swatch). */
   color?: string;
+  /** VISUAL spawned on the enemy hit within 1s (LAST HIT 1) vs the user. */
+  lastHit?: boolean;
   sfx?: number;
   branch?: string;
 }

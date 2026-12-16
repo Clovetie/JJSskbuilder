@@ -133,6 +133,7 @@ export function simulateSkill(skill: ParsedSkill, opts: SimOptions = {}): SimRes
               effect: String(node.EFFECT ?? ""),
               color,
               pos: vec(node.POSITION) ?? undefined,
+              lastHit: node["LAST HIT"] === 1,
             },
             notes
           );

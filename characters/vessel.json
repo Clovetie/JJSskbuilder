@@ -1,0 +1,1671 @@
+{
+  "name": "Vessel",
+  "base": "Vessel (Yuji)",
+  "author": "arena-agent",
+  "description": "\"I'll accept it Mahito. I am you.\" The wiki-faithful Vessel kit: Cursed Strikes slides into a six-punch flurry (12 total), Crushing Blow grabs and slams twice (12), Divergent Fist lands a stun punch with a delayed cursed-energy launch (5+5), and Manji Kick opens a 0.6s bullet counter into a true-ragdoll riposte (8.5). Combat Instincts feints your own windups on a 2s cooldown. The King of Curses awakening faints the vessel — heal 45, total i-frames — and for 60 seconds every move becomes Sukuna's: Dismantle slash waves (17.5), the Open flame arrow (30), the 50-stud Rush (25), the sure-hit Malevolent Shrine domain, Cleave's HP guillotine on Special, and Shrine-empowered M1s that reach 24 studs.",
+  "mechanic": "Self-tag 'King of Curses' (LAST HIT -1, TIME 60) SET by the awakening; every skill, the special, and all four M1s open with CHECK '>=1' → branch 'Dismantle' / 'Rush' / 'Open' / 'Malevolent Shrine' / 'Cleave' / 'Shrine' (a passing check replaces the normal line — the mode-swap pattern). When the tag lapses after 60s the base kit returns automatically.",
+  "skills": [
+    {
+      "name": "Jab",
+      "slot": "MELEE",
+      "line": [
+        {
+          "K_NAME": "TAG",
+          "TAG": "King of Curses",
+          "VALUE": 1,
+          "TIME": 0,
+          "CHECK": ">=1",
+          "ADD/REMOVE": "Add",
+          "BRANCH": "Shrine",
+          "LAST HIT": -1
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 4571259077,
+          "SPEED": 1,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            2,
+            20
+          ],
+          "PREVIEW": [
+            0,
+            0.33
+          ],
+          "SPEED": 1,
+          "TARGET": "-1"
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.12
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "5, 5, 5",
+          "POSITION": "0, 0, 3",
+          "DAMAGE": 3.5,
+          "STUN": 0.45,
+          "ATTACK TYPE": "Melee"
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Glow",
+          "COLOR": "220, 40, 60",
+          "ALT COLOR": "255, 140, 150",
+          "OPACITY": 0,
+          "ALT OPACITY": 1,
+          "SIZE": 0.95,
+          "TIME": 0.25,
+          "LAST HIT": 1,
+          "LIMB": "Humanoid Root Part"
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 8595975458,
+          "SPEED": 1,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.25
+        }
+      ],
+      "req": [],
+      "prop": [],
+      "branches": {
+        "Shrine": [
+          {
+            "K_NAME": "SFX",
+            "ID": 4571259077,
+            "SPEED": 1.1,
+            "VOLUME": 1
+          },
+          {
+            "K_NAME": "ANIM",
+            "ANIM_USE": [
+              2,
+              20
+            ],
+            "PREVIEW": [
+              0,
+              0.33
+            ],
+            "SPEED": 1.25,
+            "TARGET": "-1"
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.12
+          },
+          {
+            "K_NAME": "HITBOX",
+            "SIZE": "8, 6, 20",
+            "POSITION": "0, 0, 11",
+            "DAMAGE": 3.5,
+            "STUN": 0.45,
+            "ATTACK TYPE": "Bullet",
+            "BLOCKABLE": true,
+            "360 BLOCK": true
+          },
+          {
+            "K_NAME": "VISUAL",
+            "EFFECT": "Slash",
+            "COLOR": "220, 40, 60",
+            "ALT COLOR": "255, 140, 150",
+            "TIME": 0.35,
+            "LAST HIT": 1
+          },
+          {
+            "K_NAME": "SFX",
+            "ID": 8595975458,
+            "SPEED": 1,
+            "VOLUME": 1
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.25
+          }
+        ]
+      }
+    },
+    {
+      "name": "Cross",
+      "slot": "MELEE",
+      "line": [
+        {
+          "K_NAME": "TAG",
+          "TAG": "King of Curses",
+          "VALUE": 1,
+          "TIME": 0,
+          "CHECK": ">=1",
+          "ADD/REMOVE": "Add",
+          "BRANCH": "Shrine",
+          "LAST HIT": -1
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 4571259077,
+          "SPEED": 1,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            2,
+            21
+          ],
+          "PREVIEW": [
+            0,
+            0.33
+          ],
+          "SPEED": 1,
+          "TARGET": "-1"
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.12
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "5, 5, 5",
+          "POSITION": "0, 0, 3",
+          "DAMAGE": 3.5,
+          "STUN": 0.45,
+          "ATTACK TYPE": "Melee"
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Glow",
+          "COLOR": "220, 40, 60",
+          "ALT COLOR": "255, 140, 150",
+          "OPACITY": 0,
+          "ALT OPACITY": 1,
+          "SIZE": 0.95,
+          "TIME": 0.25,
+          "LAST HIT": 1,
+          "LIMB": "Humanoid Root Part"
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 8595975458,
+          "SPEED": 1,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.25
+        }
+      ],
+      "req": [],
+      "prop": [],
+      "branches": {
+        "Shrine": [
+          {
+            "K_NAME": "SFX",
+            "ID": 4571259077,
+            "SPEED": 1.1,
+            "VOLUME": 1
+          },
+          {
+            "K_NAME": "ANIM",
+            "ANIM_USE": [
+              2,
+              21
+            ],
+            "PREVIEW": [
+              0,
+              0.33
+            ],
+            "SPEED": 1.25,
+            "TARGET": "-1"
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.12
+          },
+          {
+            "K_NAME": "HITBOX",
+            "SIZE": "8, 6, 20",
+            "POSITION": "0, 0, 11",
+            "DAMAGE": 3.5,
+            "STUN": 0.45,
+            "ATTACK TYPE": "Bullet",
+            "BLOCKABLE": true,
+            "360 BLOCK": true
+          },
+          {
+            "K_NAME": "VISUAL",
+            "EFFECT": "Slash",
+            "COLOR": "220, 40, 60",
+            "ALT COLOR": "255, 140, 150",
+            "TIME": 0.35,
+            "LAST HIT": 1
+          },
+          {
+            "K_NAME": "SFX",
+            "ID": 8595975458,
+            "SPEED": 1,
+            "VOLUME": 1
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.25
+          }
+        ]
+      }
+    },
+    {
+      "name": "Heel Kick",
+      "slot": "MELEE",
+      "line": [
+        {
+          "K_NAME": "TAG",
+          "TAG": "King of Curses",
+          "VALUE": 1,
+          "TIME": 0,
+          "CHECK": ">=1",
+          "ADD/REMOVE": "Add",
+          "BRANCH": "Shrine",
+          "LAST HIT": -1
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 4571259077,
+          "SPEED": 1,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            2,
+            22
+          ],
+          "PREVIEW": [
+            0,
+            0.33
+          ],
+          "SPEED": 1,
+          "TARGET": "-1"
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.12
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "5, 5, 6",
+          "POSITION": "0, 0, 3",
+          "DAMAGE": 3.5,
+          "STUN": 0.45,
+          "ATTACK TYPE": "Melee"
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Glow",
+          "COLOR": "220, 40, 60",
+          "ALT COLOR": "255, 140, 150",
+          "OPACITY": 0,
+          "ALT OPACITY": 1,
+          "SIZE": 0.95,
+          "TIME": 0.25,
+          "LAST HIT": 1,
+          "LIMB": "Humanoid Root Part"
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 8595975458,
+          "SPEED": 1,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.25
+        }
+      ],
+      "req": [],
+      "prop": [],
+      "branches": {
+        "Shrine": [
+          {
+            "K_NAME": "SFX",
+            "ID": 4571259077,
+            "SPEED": 1.1,
+            "VOLUME": 1
+          },
+          {
+            "K_NAME": "ANIM",
+            "ANIM_USE": [
+              2,
+              22
+            ],
+            "PREVIEW": [
+              0,
+              0.33
+            ],
+            "SPEED": 1.25,
+            "TARGET": "-1"
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.12
+          },
+          {
+            "K_NAME": "HITBOX",
+            "SIZE": "8, 6, 20",
+            "POSITION": "0, 0, 11",
+            "DAMAGE": 3.5,
+            "STUN": 0.45,
+            "ATTACK TYPE": "Bullet",
+            "BLOCKABLE": true,
+            "360 BLOCK": true
+          },
+          {
+            "K_NAME": "VISUAL",
+            "EFFECT": "Slash",
+            "COLOR": "220, 40, 60",
+            "ALT COLOR": "255, 140, 150",
+            "TIME": 0.35,
+            "LAST HIT": 1
+          },
+          {
+            "K_NAME": "SFX",
+            "ID": 8595975458,
+            "SPEED": 1,
+            "VOLUME": 1
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.25
+          }
+        ]
+      }
+    },
+    {
+      "name": "Slam",
+      "slot": "MELEE",
+      "line": [
+        {
+          "K_NAME": "TAG",
+          "TAG": "King of Curses",
+          "VALUE": 1,
+          "TIME": 0,
+          "CHECK": ">=1",
+          "ADD/REMOVE": "Add",
+          "BRANCH": "Shrine",
+          "LAST HIT": -1
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 4571259077,
+          "SPEED": 1.05,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            1,
+            18
+          ],
+          "PREVIEW": [
+            0,
+            0.5
+          ],
+          "SPEED": 1,
+          "TARGET": "-1"
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.15
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "6, 6, 6",
+          "POSITION": "0, -1, 4",
+          "DAMAGE": 5,
+          "STUN": 0.8,
+          "ATTACK TYPE": "Melee"
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Glow",
+          "COLOR": "220, 40, 60",
+          "ALT COLOR": "255, 140, 150",
+          "OPACITY": 0,
+          "ALT OPACITY": 1,
+          "SIZE": 0.95,
+          "TIME": 0.25,
+          "LAST HIT": 1,
+          "LIMB": "Humanoid Root Part"
+        },
+        {
+          "K_NAME": "VELO",
+          "FORCE": "0, -30, 12",
+          "TIME": 0.25,
+          "RAGDOLL": true,
+          "LAST HIT": true
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 3778609188,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.35
+        }
+      ],
+      "req": [],
+      "prop": [],
+      "branches": {
+        "Shrine": [
+          {
+            "K_NAME": "SFX",
+            "ID": 4571259077,
+            "SPEED": 1.1,
+            "VOLUME": 1
+          },
+          {
+            "K_NAME": "ANIM",
+            "ANIM_USE": [
+              2,
+              23
+            ],
+            "PREVIEW": [
+              0,
+              0.33
+            ],
+            "SPEED": 1.25,
+            "TARGET": "-1"
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.12
+          },
+          {
+            "K_NAME": "HITBOX",
+            "SIZE": "8, 6, 20",
+            "POSITION": "0, 0, 11",
+            "DAMAGE": 5,
+            "STUN": 0.8,
+            "ATTACK TYPE": "Bullet",
+            "BLOCKABLE": true,
+            "360 BLOCK": true
+          },
+          {
+            "K_NAME": "VISUAL",
+            "EFFECT": "Slash",
+            "COLOR": "220, 40, 60",
+            "ALT COLOR": "255, 140, 150",
+            "TIME": 0.35,
+            "LAST HIT": 1
+          },
+          {
+            "K_NAME": "SFX",
+            "ID": 8595975458,
+            "VOLUME": 1
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.25
+          }
+        ]
+      }
+    },
+    {
+      "name": "Cursed Strikes",
+      "slot": "SKILL",
+      "key": 1,
+      "cooldown": 14,
+      "line": [
+        {
+          "K_NAME": "TAG",
+          "TAG": "King of Curses",
+          "VALUE": 1,
+          "TIME": 0,
+          "CHECK": ">=1",
+          "ADD/REMOVE": "Add",
+          "BRANCH": "Dismantle",
+          "LAST HIT": -1
+        },
+        {
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            2,
+            1
+          ],
+          "PREVIEW": [
+            0,
+            1.14
+          ],
+          "SPEED": 1,
+          "TARGET": "-1"
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 4909206080,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.6
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "6, 7, 6",
+          "POSITION": "0, 0, 3",
+          "DAMAGE": 3.9,
+          "STUN": 1,
+          "ATTACK TYPE": "Melee",
+          "BLOCKABLE": true,
+          "360 BLOCK": true
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Glow",
+          "COLOR": "220, 40, 60",
+          "ALT COLOR": "255, 140, 150",
+          "OPACITY": 0,
+          "ALT OPACITY": 1,
+          "SIZE": 0.95,
+          "TIME": 0.25,
+          "LAST HIT": 1,
+          "LIMB": "Humanoid Root Part"
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 8595975458,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            2,
+            1
+          ],
+          "PREVIEW": [
+            1.8,
+            4.01
+          ],
+          "SPEED": 1.25,
+          "FADE IN": 0.1,
+          "TARGET": "-1"
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.3
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "6, 6, 6",
+          "POSITION": "0, 0, 3",
+          "DAMAGE": 2.55,
+          "STUN": 0.55,
+          "ATTACK TYPE": "Melee"
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.3
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "6, 6, 6",
+          "POSITION": "0, 0, 3",
+          "DAMAGE": 2.55,
+          "STUN": 0.55,
+          "ATTACK TYPE": "Melee"
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 8595975878,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            2,
+            1
+          ],
+          "PREVIEW": [
+            4.9,
+            6.4
+          ],
+          "SPEED": 1,
+          "FADE IN": 0.1,
+          "TARGET": "-1"
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.4
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "6, 7, 6",
+          "POSITION": "0, 0, 4",
+          "DAMAGE": 3,
+          "STUN": 1.3,
+          "ATTACK TYPE": "Melee",
+          "BLOCKABLE": true,
+          "360 BLOCK": true
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Glow",
+          "COLOR": "220, 40, 60",
+          "ALT COLOR": "255, 140, 150",
+          "OPACITY": 0,
+          "ALT OPACITY": 1,
+          "SIZE": 0.95,
+          "TIME": 0.25,
+          "LAST HIT": 1,
+          "LIMB": "Humanoid Root Part"
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 1.2
+        }
+      ],
+      "req": [],
+      "prop": [],
+      "branches": {
+        "Dismantle": [
+          {
+            "K_NAME": "ANIM",
+            "ANIM_USE": [
+              2,
+              11
+            ],
+            "PREVIEW": [
+              0,
+              1.2
+            ],
+            "SPEED": 1,
+            "TARGET": "-1"
+          },
+          {
+            "K_NAME": "SFX",
+            "ID": 4571259077,
+            "SPEED": 1.1,
+            "VOLUME": 1
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.5
+          },
+          {
+            "K_NAME": "VISUAL",
+            "EFFECT": "Dismantle",
+            "COLOR": "200, 30, 40",
+            "ALT COLOR": "80, 10, 20",
+            "TIME": 0.5,
+            "AMOUNT": 2,
+            "POSITION": "0, 0, 5"
+          },
+          {
+            "K_NAME": "PROJECTILE",
+            "PROJECTILE TAG": "dis1",
+            "SPEED": 30,
+            "TIME": 1,
+            "DAMAGE": 8.75,
+            "SIZE": "10, 6, 1",
+            "ATTACK TYPE": "Bullet",
+            "POSITION": "0, 0, 4"
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.15
+          },
+          {
+            "K_NAME": "PROJECTILE",
+            "PROJECTILE TAG": "dis2",
+            "SPEED": 30,
+            "TIME": 1,
+            "DAMAGE": 8.75,
+            "SIZE": "10, 6, 1",
+            "ATTACK TYPE": "Bullet",
+            "POSITION": "0, 0, 4"
+          },
+          {
+            "K_NAME": "SFX",
+            "ID": 8595975878,
+            "VOLUME": 1
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.75
+          }
+        ]
+      },
+      "extra": {
+        "TOOL TIP": "Slide into a six-punch flurry that ends with a stun-kick — King of Curses swaps it for Dismantle waves"
+      }
+    },
+    {
+      "name": "Crushing Blow",
+      "slot": "SKILL",
+      "key": 2,
+      "cooldown": 15,
+      "line": [
+        {
+          "K_NAME": "TAG",
+          "TAG": "King of Curses",
+          "VALUE": 1,
+          "TIME": 0,
+          "CHECK": ">=1",
+          "ADD/REMOVE": "Add",
+          "BRANCH": "Rush",
+          "LAST HIT": -1
+        },
+        {
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            2,
+            3
+          ],
+          "PREVIEW": [
+            0,
+            0.8
+          ],
+          "SPEED": 1,
+          "TARGET": "-1"
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 4571259077,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.45
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "7, 8, 7",
+          "POSITION": "0, 0, 3",
+          "DAMAGE": 6,
+          "STUN": 1.1,
+          "ATTACK TYPE": "Melee"
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Glow",
+          "COLOR": "220, 40, 60",
+          "ALT COLOR": "255, 140, 150",
+          "OPACITY": 0,
+          "ALT OPACITY": 1,
+          "SIZE": 0.95,
+          "TIME": 0.25,
+          "LAST HIT": 1,
+          "LIMB": "Humanoid Root Part"
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 7093763783,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            2,
+            3
+          ],
+          "PREVIEW": [
+            1.07,
+            2.07
+          ],
+          "SPEED": 1,
+          "FADE IN": 0.1,
+          "TARGET": "-1"
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.5
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "7, 6, 7",
+          "POSITION": "0, -1, 3",
+          "DAMAGE": 6,
+          "STUN": 1.1,
+          "ATTACK TYPE": "Melee"
+        },
+        {
+          "K_NAME": "VELO",
+          "FORCE": "0, 38, 6",
+          "TIME": 0.3,
+          "RAGDOLL": true,
+          "LAST HIT": true
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 3778609188,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 1
+        }
+      ],
+      "req": [],
+      "prop": [],
+      "branches": {
+        "Rush": [
+          {
+            "K_NAME": "ANIM",
+            "ANIM_USE": [
+              2,
+              13
+            ],
+            "PREVIEW": [
+              0,
+              1.1
+            ],
+            "SPEED": 1.2,
+            "TARGET": "-1"
+          },
+          {
+            "K_NAME": "SFX",
+            "ID": 4909206080,
+            "VOLUME": 1
+          },
+          {
+            "K_NAME": "VELO",
+            "FORCE": "0, 0, 60",
+            "TIME": 0.2
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.35
+          },
+          {
+            "K_NAME": "HITBOX",
+            "SIZE": "6, 7, 8",
+            "POSITION": "0, 0, 4",
+            "DAMAGE": 5,
+            "STUN": 0.9,
+            "ATTACK TYPE": "Melee"
+          },
+          {
+            "K_NAME": "VISUAL",
+            "EFFECT": "Glow",
+            "COLOR": "220, 40, 60",
+            "ALT COLOR": "255, 140, 150",
+            "OPACITY": 0,
+            "ALT OPACITY": 1,
+            "SIZE": 0.95,
+            "TIME": 0.25,
+            "LAST HIT": 1,
+            "LIMB": "Humanoid Root Part"
+          },
+          {
+            "K_NAME": "SFX",
+            "ID": 8595975458,
+            "VOLUME": 1
+          },
+          {
+            "K_NAME": "ANIM",
+            "ANIM_USE": [
+              2,
+              14
+            ],
+            "PREVIEW": [
+              0,
+              1
+            ],
+            "SPEED": 1,
+            "FADE IN": 0.1,
+            "TARGET": "-1"
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.4
+          },
+          {
+            "K_NAME": "HITBOX",
+            "SIZE": "7, 8, 7",
+            "POSITION": "0, 0, 3",
+            "DAMAGE": 15,
+            "STUN": 1.1,
+            "ATTACK TYPE": "Melee"
+          },
+          {
+            "K_NAME": "VELO",
+            "FORCE": "0, 42, 8",
+            "TIME": 0.3,
+            "RAGDOLL": true,
+            "LAST HIT": true
+          },
+          {
+            "K_NAME": "SFX",
+            "ID": 8595975878,
+            "VOLUME": 1
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.45
+          },
+          {
+            "K_NAME": "HITBOX",
+            "SIZE": "7, 6, 7",
+            "POSITION": "0, -1, 3",
+            "DAMAGE": 5,
+            "STUN": 1,
+            "ATTACK TYPE": "Melee"
+          },
+          {
+            "K_NAME": "VELO",
+            "FORCE": "0, -32, 8",
+            "TIME": 0.25,
+            "RAGDOLL": true,
+            "LAST HIT": true
+          },
+          {
+            "K_NAME": "SFX",
+            "ID": 3778609188,
+            "VOLUME": 1
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.6
+          }
+        ]
+      },
+      "extra": {
+        "TOOL TIP": "Grab and slam twice — the second bounce ragdolls; King of Curses swaps it for the 50-stud Rush"
+      }
+    },
+    {
+      "name": "Divergent Fist",
+      "slot": "SKILL",
+      "key": 3,
+      "cooldown": 18,
+      "line": [
+        {
+          "K_NAME": "TAG",
+          "TAG": "King of Curses",
+          "VALUE": 1,
+          "TIME": 0,
+          "CHECK": ">=1",
+          "ADD/REMOVE": "Add",
+          "BRANCH": "Open",
+          "LAST HIT": -1
+        },
+        {
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            2,
+            4
+          ],
+          "PREVIEW": [
+            0,
+            0.65
+          ],
+          "SPEED": 1,
+          "TARGET": "-1"
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 4571259077,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.35
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "6, 6, 7",
+          "POSITION": "0, 0, 3",
+          "DAMAGE": 5,
+          "STUN": 0.75,
+          "ATTACK TYPE": "Melee"
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Glow",
+          "COLOR": "220, 40, 60",
+          "ALT COLOR": "255, 140, 150",
+          "OPACITY": 0,
+          "ALT OPACITY": 1,
+          "SIZE": 0.95,
+          "TIME": 0.25,
+          "LAST HIT": 1,
+          "LIMB": "Humanoid Root Part"
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 8595975458,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.5
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Cursed Energy",
+          "COLOR": "220, 40, 90",
+          "ALT COLOR": "90, 10, 40",
+          "TIME": 0.4,
+          "AMOUNT": 2,
+          "LAST HIT": 1
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "7, 7, 7",
+          "POSITION": "0, 0, 4",
+          "DAMAGE": 5,
+          "STUN": 0.85,
+          "ATTACK TYPE": "Melee"
+        },
+        {
+          "K_NAME": "VELO",
+          "FORCE": "0, 22, 30",
+          "TIME": 0.3,
+          "RAGDOLL": true,
+          "LAST HIT": true
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 91186117342,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.35
+        }
+      ],
+      "req": [],
+      "prop": [],
+      "branches": {
+        "Open": [
+          {
+            "K_NAME": "ANIM",
+            "ANIM_USE": [
+              2,
+              12
+            ],
+            "PREVIEW": [
+              0,
+              1.4
+            ],
+            "SPEED": 1,
+            "TARGET": "-1"
+          },
+          {
+            "K_NAME": "SFX",
+            "ID": 3059775624,
+            "VOLUME": 1
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.7
+          },
+          {
+            "K_NAME": "VISUAL",
+            "EFFECT": "Flames",
+            "COLOR": "255, 190, 60",
+            "ALT COLOR": "255, 90, 20",
+            "SIZE": 2,
+            "TIME": 0.6,
+            "AMOUNT": 2,
+            "POSITION": "0, 0, 4"
+          },
+          {
+            "K_NAME": "PROJECTILE",
+            "PROJECTILE TAG": "openArrow",
+            "SPEED": 55,
+            "TIME": 1.2,
+            "DAMAGE": 30,
+            "SIZE": "3, 3, 14",
+            "ATTACK TYPE": "Explosion",
+            "POSITION": "0, 0, 5"
+          },
+          {
+            "K_NAME": "VISUAL",
+            "EFFECT": "Flames",
+            "COLOR": "255, 190, 60",
+            "ALT COLOR": "255, 60, 10",
+            "SIZE": 3,
+            "TIME": 0.8,
+            "AMOUNT": 2,
+            "LAST HIT": 1
+          },
+          {
+            "K_NAME": "VELO",
+            "FORCE": "0, 45, 0",
+            "TIME": 0.35,
+            "RAGDOLL": true,
+            "LAST HIT": true
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.75
+          }
+        ]
+      },
+      "extra": {
+        "TOOL TIP": "Stun punch with a delayed cursed-energy launch; King of Curses swaps it for the Open flame arrow"
+      }
+    },
+    {
+      "name": "Manji Kick",
+      "slot": "SKILL",
+      "key": 4,
+      "cooldown": 20,
+      "line": [
+        {
+          "K_NAME": "TAG",
+          "TAG": "King of Curses",
+          "VALUE": 1,
+          "TIME": 0,
+          "CHECK": ">=1",
+          "ADD/REMOVE": "Add",
+          "BRANCH": "Malevolent Shrine",
+          "LAST HIT": -1
+        },
+        {
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            2,
+            8
+          ],
+          "PREVIEW": [
+            0,
+            0.99
+          ],
+          "SPEED": 1,
+          "TARGET": "-1"
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 4306994267,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "COUNTER",
+          "ATTACK TYPE2": "Melee,Bullet",
+          "TIME": 0.6,
+          "STUN": 1.3,
+          "CONTINUE": true,
+          "CANCEL ENEMY": true,
+          "BRANCH": "Riposte"
+        },
+        {
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            2,
+            8
+          ],
+          "PREVIEW": [
+            1.09,
+            1.6
+          ],
+          "SPEED": 1,
+          "FADE IN": 0.1,
+          "TARGET": "-1"
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.35
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "6, 8, 6",
+          "POSITION": "0, 0, 3",
+          "DAMAGE": 8.5,
+          "STUN": 1,
+          "ATTACK TYPE": "Melee",
+          "BLOCKABLE": true
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Glow",
+          "COLOR": "220, 40, 60",
+          "ALT COLOR": "255, 140, 150",
+          "OPACITY": 0,
+          "ALT OPACITY": 1,
+          "SIZE": 0.95,
+          "TIME": 0.25,
+          "LAST HIT": 1,
+          "LIMB": "Humanoid Root Part"
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 8595975458,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.65
+        }
+      ],
+      "req": [],
+      "prop": [],
+      "branches": {
+        "Riposte": [
+          {
+            "K_NAME": "ANIM",
+            "ANIM_USE": [
+              2,
+              9
+            ],
+            "PREVIEW": [
+              0,
+              1.01
+            ],
+            "SPEED": 1.1,
+            "TARGET": "-1"
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.5
+          },
+          {
+            "K_NAME": "HITBOX",
+            "SIZE": "7, 9, 7",
+            "POSITION": "0, 0, 3",
+            "DAMAGE": 8.5,
+            "STUN": 1.1,
+            "ATTACK TYPE": "Melee"
+          },
+          {
+            "K_NAME": "VISUAL",
+            "EFFECT": "Glow",
+            "COLOR": "220, 40, 60",
+            "ALT COLOR": "255, 140, 150",
+            "OPACITY": 0,
+            "ALT OPACITY": 1,
+            "SIZE": 0.95,
+            "TIME": 0.25,
+            "LAST HIT": 1,
+            "LIMB": "Humanoid Root Part"
+          },
+          {
+            "K_NAME": "VELO",
+            "FORCE": "38, 16, 8",
+            "TIME": 0.3,
+            "RAGDOLL": true,
+            "LAST HIT": true
+          },
+          {
+            "K_NAME": "SFX",
+            "ID": 3778609188,
+            "VOLUME": 1
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.6
+          }
+        ],
+        "Malevolent Shrine": [
+          {
+            "K_NAME": "ANIM",
+            "ANIM_USE": [
+              2,
+              15
+            ],
+            "PREVIEW": [
+              0,
+              1.5
+            ],
+            "SPEED": 1,
+            "TARGET": "-1"
+          },
+          {
+            "K_NAME": "SFX",
+            "ID": 3059775781,
+            "VOLUME": 1
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.7
+          },
+          {
+            "K_NAME": "VISUAL",
+            "EFFECT": "Sphere",
+            "COLOR": "15, 5, 10",
+            "ALT COLOR": "70, 10, 25",
+            "SIZE": 8,
+            "TIME": 1.5,
+            "AMOUNT": 2,
+            "POSITION": "0, 0, 0"
+          },
+          {
+            "K_NAME": "VISUAL",
+            "EFFECT": "Screen Color",
+            "AMOUNT": 0.55,
+            "TIME": 1.2
+          },
+          {
+            "K_NAME": "VISUAL",
+            "EFFECT": "Dismantle",
+            "COLOR": "200, 30, 40",
+            "ALT COLOR": "80, 10, 20",
+            "TIME": 0.5,
+            "AMOUNT": 2,
+            "LAST HIT": 1
+          },
+          {
+            "K_NAME": "HITBOX",
+            "SIZE": "24, 18, 24",
+            "POSITION": "0, 0, 0",
+            "DAMAGE": 2,
+            "STUN": 0.5,
+            "ATTACK TYPE": "Domain",
+            "BLOCKABLE": true,
+            "360 BLOCK": true
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.4
+          },
+          {
+            "K_NAME": "HITBOX",
+            "SIZE": "24, 18, 24",
+            "POSITION": "0, 0, 0",
+            "DAMAGE": 2,
+            "STUN": 0.5,
+            "ATTACK TYPE": "Domain",
+            "BLOCKABLE": true,
+            "360 BLOCK": true
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.4
+          },
+          {
+            "K_NAME": "HITBOX",
+            "SIZE": "24, 18, 24",
+            "POSITION": "0, 0, 0",
+            "DAMAGE": 2,
+            "STUN": 0.5,
+            "ATTACK TYPE": "Domain",
+            "BLOCKABLE": true,
+            "360 BLOCK": true
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.4
+          },
+          {
+            "K_NAME": "HITBOX",
+            "SIZE": "24, 18, 24",
+            "POSITION": "0, 0, 0",
+            "DAMAGE": 2,
+            "STUN": 1.1,
+            "ATTACK TYPE": "Domain",
+            "BLOCKABLE": true,
+            "360 BLOCK": true
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 1
+          }
+        ]
+      },
+      "extra": {
+        "TOOL TIP": "0.6s counter stance vs Melee and Bullet — the riposte ragdoll-kicks them aside"
+      }
+    },
+    {
+      "name": "Combat Instincts",
+      "slot": "SPECIAL",
+      "cooldown": 2,
+      "line": [
+        {
+          "K_NAME": "TAG",
+          "TAG": "King of Curses",
+          "VALUE": 1,
+          "TIME": 0,
+          "CHECK": ">=1",
+          "ADD/REMOVE": "Add",
+          "BRANCH": "Cleave",
+          "LAST HIT": -1
+        },
+        {
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            2,
+            19
+          ],
+          "PREVIEW": [
+            0,
+            0.5
+          ],
+          "SPEED": 1.3,
+          "TARGET": "-1"
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 4909206080,
+          "VOLUME": 0.9
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Afterimage2",
+          "COLOR": "255, 255, 255",
+          "ALT COLOR": "180, 60, 70",
+          "TIME": 0.3,
+          "AMOUNT": 1
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.5
+        }
+      ],
+      "req": [],
+      "prop": [],
+      "branches": {
+        "Cleave": [
+          {
+            "K_NAME": "ANIM",
+            "ANIM_USE": [
+              2,
+              10
+            ],
+            "PREVIEW": [
+              0,
+              1.3
+            ],
+            "SPEED": 1,
+            "TARGET": "-1"
+          },
+          {
+            "K_NAME": "SFX",
+            "ID": 4571259077,
+            "SPEED": 0.9,
+            "VOLUME": 1
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.6
+          },
+          {
+            "K_NAME": "HITBOX",
+            "SIZE": "8, 9, 8",
+            "POSITION": "0, 0, 3",
+            "DAMAGE": 15,
+            "STUN": 1.2,
+            "ATTACK TYPE": "Melee"
+          },
+          {
+            "K_NAME": "VISUAL",
+            "EFFECT": "Slash",
+            "COLOR": "200, 30, 40",
+            "ALT COLOR": "80, 10, 20",
+            "TIME": 0.3,
+            "LAST HIT": 1
+          },
+          {
+            "K_NAME": "VISUAL",
+            "EFFECT": "Slash",
+            "COLOR": "200, 30, 40",
+            "ALT COLOR": "80, 10, 20",
+            "TIME": 0.3,
+            "LAST HIT": 0.5
+          },
+          {
+            "K_NAME": "SFX",
+            "ID": 8595975878,
+            "VOLUME": 1
+          },
+          {
+            "K_NAME": "VELO",
+            "FORCE": "0, 30, 14",
+            "TIME": 0.3,
+            "RAGDOLL": true,
+            "LAST HIT": true
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.75
+          }
+        ]
+      },
+      "extra": {
+        "TOOL TIP": "Feint — cancel your own windup on a 2s cooldown; awakened it becomes Cleave's HP guillotine"
+      }
+    },
+    {
+      "name": "King of Curses",
+      "slot": "AWAKENING",
+      "duration": 60,
+      "delay": 0,
+      "line": [
+        {
+          "K_NAME": "STATE",
+          "STATE": "IFrame",
+          "VALUE": 1,
+          "TIME": 2,
+          "CANCEL ON END": true
+        },
+        {
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            2,
+            18
+          ],
+          "PREVIEW": [
+            0,
+            2
+          ],
+          "SPEED": 1,
+          "TARGET": "-1"
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Cursed Energy",
+          "COLOR": "180, 20, 40",
+          "ALT COLOR": "40, 0, 10",
+          "TIME": 1.5,
+          "AMOUNT": 3,
+          "LIMB": "Humanoid Root Part"
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.8
+        },
+        {
+          "K_NAME": "HPGIB",
+          "AMOUNT": 45
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 3059775781,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "King of Curses",
+          "VALUE": 1,
+          "TIME": 60,
+          "SET": true,
+          "ADD/REMOVE": "Add",
+          "LAST HIT": -1
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Shine",
+          "COLOR": "255, 80, 80",
+          "ALT COLOR": "120, 10, 20",
+          "TIME": 0.8,
+          "AMOUNT": 2,
+          "LIMB": "Head"
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 1.2
+        }
+      ],
+      "req": [],
+      "prop": []
+    },
+    {
+      "name": "Pursuit",
+      "slot": "CHASE",
+      "line": [
+        {
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            1,
+            19
+          ],
+          "PREVIEW": [
+            0,
+            1.5
+          ],
+          "SPEED": 1,
+          "TARGET": "-1"
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 4909206080,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "VELO",
+          "FORCE": "0, 0, 55",
+          "TIME": 0.12
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.35
+        },
+        {
+          "K_NAME": "HITBOX",
+          "SIZE": "5, 5, 5",
+          "POSITION": "0, 0, 3",
+          "DAMAGE": 3.5,
+          "STUN": 1.15,
+          "ATTACK TYPE": "Melee"
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Glow",
+          "COLOR": "220, 40, 60",
+          "ALT COLOR": "255, 140, 150",
+          "OPACITY": 0,
+          "ALT OPACITY": 1,
+          "SIZE": 0.95,
+          "TIME": 0.25,
+          "LAST HIT": 1,
+          "LIMB": "Humanoid Root Part"
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 8595975458,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 1.1
+        }
+      ],
+      "req": [],
+      "prop": []
+    }
+  ]
+}

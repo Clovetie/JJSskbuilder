@@ -6,6 +6,13 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import PreviewCanvas from "./PreviewCanvas";
+import dynamic from "next/dynamic";
+
+// three.js viewport — client-only (WebGL), loaded lazily.
+const Viewport3D = dynamic(() => import("./Viewport3D"), {
+  ssr: false,
+  loading: () => <div className="viewport3d-wrap" />,
+});
 import { BLOCKS, BLOCK_MAP, blockSummary, colorCss, type FieldDef } from "@/lib/blocks";
 import { PRESETS, clonePreset } from "@/lib/presets";
 import { validateSkills, collectTargets } from "@/lib/validate";
@@ -57,6 +64,8 @@ export default function Studio() {
     setRawEdit(null);
   }, [activeSkill]);
   const [tab, setTab] = useState<Tab>("preview");
+  /** Preview renderer:3D viewport (default) or the classic2D canvas. */
+  const [preview3d, setPreview3d] = useState(true);
   const [hydrated, setHydrated] = useState(false);
 
   // code tab state
@@ -733,7 +742,26 @@ export default function Studio() {
 
         {tab === "preview" && (
           <>
-            <PreviewCanvas sim={sim} />
+            <div className="preview-toggle">
+              <button
+                className={`btn small ${preview3d ? "primary" : ""}`}
+                onClick={() => setPreview3d(true)}
+                title="Three.js viewport — orbit the fighter, real hitbox geometry"
+              >
+                🧊 3D
+              </button>
+              <button
+                className={`btn small ${!preview3d ? "primary" : ""}`}
+                onClick={() => setPreview3d(false)}
+                title="Classic top-down2D canvas"
+              >
+                ▦ 2D
+              </button>
+              <span className="hint" style={{ marginLeft: 6 }}>
+                {preview3d ? "orbit · zoom · hitboxes at stud scale" : "top-down grid · click to scrub"}
+              </span>
+            </div>
+            {preview3d ? <Viewport3D sim={sim} /> : <PreviewCanvas sim={sim} />}
             <div className="col-body" style={{ paddingTop: 12 }}>
               <label className="field">Event log ({sim.events.length})</label>
               <table className="evtable">

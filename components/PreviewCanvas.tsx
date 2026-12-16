@@ -28,18 +28,36 @@ const KIND_COLOR: Record<string, string> = {
 };
 
 const EFFECT_COLOR: Record<string, string> = {
+  // real47-name list (gamedata.VISUAL_EFFECTS) — exact spelling matters
+  Glow: "#a78bfa",
+  "Circle Glow": "#93c5fd",
+  Burst: "#fb923c",
+  Sparks: "#fde047",
+  "Energy Sparks": "#fde047",
+  "Weak Lightning": "#facc15",
+  "Wind Streak": "#67e8f9",
+  "360 Wind": "#67e8f9",
+  "Wind Ring": "#22d3ee",
+  Ring: "#22d3ee",
+  Cylinder: "#60a5fa",
+  Sphere: "#a78bfa",
+  Beam: "#f472b6",
+  Beams: "#f472b6",
+  Shine: "#fde68a",
+  Distortion: "#cbd5e1",
+  Flames: "#f97316",
   "Black Flash": "#ff2d3f",
   Slash: "#e2e8f0",
-  Glow: "#a78bfa",
-  Explosion: "#fb923c",
-  Spark: "#fde047",
-  Smoke: "#94a3b8",
-  Aura: "#7c5cff",
-  Ring: "#22d3ee",
+  Cleave: "#e2e8f0",
+  Dismantle: "#e2e8f0",
+  "Cursed Energy": "#818cf8",
   Blood: "#dc2626",
-  Lightning: "#facc15",
-  Wind: "#67e8f9",
-  Shockwave: "#f87171",
+  Clash: "#fbbf24",
+  "Mass Hit": "#f87171",
+  "Afterimage2": "#94a3b8",
+  "Screen Color": "#0ea5e9",
+  "Field of View": "#38bdf8",
+  Visibility: "#e2e8f0",
 };
 
 const FIELD_H = 236;
@@ -203,7 +221,9 @@ export default function PreviewCanvas({ sim }: Props) {
         const p = (t - ev.t) / Math.max(span, 0.001);
         // authored COLOR wins over the per-effect default
         const color = rgbHex(ev.color) ?? EFFECT_COLOR[ev.effect ?? ""] ?? "#fb923c";
-        const target = ev.node >= 0 ? [dxs, dys] : [uxs, uzs];
+        // LAST HIT 1 → on the dummy; otherwise the limb frame = user + POSITION offset
+        const [vx, vz] = px(ux + (ev.pos?.[0] ?? 0), uz + (ev.pos?.[2] ?? 0));
+        const target = ev.lastHit ? [dxs, dys] : [vx, vz];
         const r = 14 + p * 46;
         const grad = ctx.createRadialGradient(target[0], target[1], 2, target[0], target[1], r);
         grad.addColorStop(0, hexA(color, 0.75 * (1 - p)));
@@ -242,7 +262,7 @@ export default function PreviewCanvas({ sim }: Props) {
         const span = (ev.end ?? ev.t + 1) - ev.t;
         const p = (t - ev.t) / Math.max(span, 0.001);
         const [sx, sy] = px(ux, uz + p * 12);
-        ctx.fillStyle = "#e879f9";
+        ctx.fillStyle = rgbHex(ev.color) ?? "#e879f9";
         ctx.beginPath();
         ctx.arc(sx, sy, 5, 0, Math.PI * 2);
         ctx.fill();
