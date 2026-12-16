@@ -13,6 +13,7 @@ the studio.
 | `frostbound-warden.json` | Hired Killer (Toji) | Stacks `Frost` on the opponent; at 5 every finisher becomes a **Shatter that adds no stacks** (freeze-lock); native `COUNTER` → `Rime Riposte`; Awakening `SET`s Frost 5. |
 | `volt-strider.json` | Thunder God (Kashimo) | Self-tag `Mode` cycled by `Ride the Storm` through `==0/==1/==2` checks (SET 1/2/0); skills gate on `Mode >= 1`; `World Spark` requires `== 2` and `SET`s Mode 0 to spend the charge. |
 | `kairo-switchstep-duelist.json` | Switcher (Todo) | Self-tag `Focus` built by the 4-M1 chain (+1 per landed hit); each skill CHECKs `>=4` and its `… Surge` branch SETs Focus 0 (spend pattern — backstrips, ragdoll flurry, drive-through); Awakening `SET`s Focus 4. |
+| `honored-one.json` | Honored One (Gojo) | Faithful wiki-researched kit: real cooldowns (13/20/15/18) and damage (12.5 pull-kick, 17.25 barrage, 10 twofold), real anim rows `[1,1]–[1,19]` with tuke10 impact windows; self-tag `Six Eyes` (TIME 60) set by the awakening — every skill CHECKs `>=1` → MAX branch (Blue MAX vacuum, Red MAX beam, Hollow Purple, Infinite Void domain) and reverts when the tag lapses. |
 
 ## File format
 
