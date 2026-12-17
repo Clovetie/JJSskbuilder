@@ -31,6 +31,12 @@ export const SOUND_IDS: SoundId[] = [
  *  pythonshenanigans' AttackType literal and tuke10's node reference. */
 export const ATTACK_TYPES = ["Melee", "Bullet", "Explosion", "Swarm", "Domain"] as const;
 
+/** Ease styles accepted by VISUAL EASING STYLE (game schema EASING_STYLES). */
+export const EASING_STYLES = ["Linear", "Sine", "Quad", "Cubic", "Quart", "Quint", "Exponential", "Circular", "Back", "Bounce", "Elastic"] as const;
+
+/** Ease directions accepted by VISUAL EASING DIRECTION (game schema EASING_DIRECTIONS). */
+export const EASING_DIRECTIONS = ["In", "Out", "InOut"] as const;
+
 /** All 47 native VISUAL effect names — the complete in-game picker list.
  *  Cross-verified: pythonshenanigans' `Effects` literal (47) × tuke10's
  *  picker transcription. EFFECT is case-sensitive; a misspelled name
