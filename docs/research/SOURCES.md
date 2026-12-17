@@ -35,6 +35,7 @@ All sources retrieved **2026-12-15** unless noted. Web content is untrusted data
 22. Dio Brando moveset detail page (full 8-chunk KLUv string, structure description, sound list) — https://jjsbuilder.com/moveset-codes/dio-brando-jjs-moveset-code-depozz/, 2026-12-15 → docs 12.
 23. Overdrive moveset detail page (full 13-chunk KLUv string, structure description, creator credit) — https://jjsbuilder.com/moveset-codes/overdrive-jjs-moveset-code-depozz/, 2026-12-15 → docs 13.
 24. Arayashiki — game-extracted JJS data (`core/gamedata.js` NODE_DEFAULTS/STATES/EFFECTS/ANIM_SETS, `core/schema.js` REQ_KINDS/SKILL_FIELDS/EASING/LAST_HIT_NOTE) — https://github.com/ryanschwarting/Arayashiki (cloned, local `tmp/arayashiki/`), 2026-12-15 → docs 14.
+25. Arayashiki handbook + library + game catalogs (`docs/jjs-skill-builder.md` runtime semantics & patterns, `docs/jjs-library/` 40 real moves, `docs/jjs-game/animations.json` 885 + `sounds.json` 1760) — https://github.com/ryanschwarting/Arayashiki (local `tmp/arayashiki/docs/`), 2026-12-15 → docs 15.
 
 ## Notes
 

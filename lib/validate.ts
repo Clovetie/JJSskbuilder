@@ -107,6 +107,23 @@ export function validateSkills(skills: ParsedSkill[]): ValidationReport {
         });
       }
 
+      // Field-level parity (docs 14/15): BLOCK_MAP mirrors the game's
+      // SkillDefault field table, so anything else is a field the game
+      // ignores (e.g. legacy ANIM TARGET, community "RUN IN SERVER").
+      const fieldSource = BLOCK_MAP[k] ?? (k === "HITBOXGATE" ? BLOCK_MAP.HITBOX : undefined);
+      if (fieldSource) {
+        for (const fk of Object.keys(node)) {
+          if (fk === "K_NAME") continue;
+          if (!fieldSource.fields.some((f) => f.key === fk)) {
+            warn("W_UNKNOWN_FIELD", `${where}node "${k}" field "${fk}" is not in the builder's field set — kept as-is (the game ignores unknown fields)`, {
+              skill: sName,
+              node: idx,
+              hint: "game SkillDefault fields per block — see docs/research/14-game-schema-parity.md",
+            });
+          }
+        }
+      }
+
       // Attack types: the game only knows Melee/Bullet/Explosion/Swarm/Domain.
       const validTypes: string[] = [...ATTACK_TYPES];
       const at = node["ATTACK TYPE"];
@@ -195,8 +212,11 @@ export function validateSkills(skills: ParsedSkill[]): ValidationReport {
         }
         case "ANIM": {
           const use = node.ANIM_USE;
-          if (!Array.isArray(use) || use.length < 2) {
-            err("E_ANIM_NO_USE", `${where}ANIM requires ANIM_USE as [set, index]`, { skill: sName, node: idx });
+          if (typeof use === "string" && use.trim()) {
+            // Name form ("Killbind") — the game resolves it from its own
+            // AnimList; we can't verify names here (handbook §5, docs 15).
+          } else if (!Array.isArray(use) || use.length < 2) {
+            err("E_ANIM_NO_USE", `${where}ANIM requires ANIM_USE as [set, index] or an animation name`, { skill: sName, node: idx });
           } else if (use.length >= 2 && (num(use[0], -1) < 1 || num(use[1], -1) < 0)) {
             warn("W_ANIM_BAD_USE", `${where}ANIM_USE [set, index] should be set ≥ 1, index ≥ 0`, { skill: sName, node: idx });
           } else if (use.length >= 2) {

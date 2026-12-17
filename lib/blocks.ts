@@ -36,7 +36,7 @@ export const BLOCKS: BlockDef[] = [
   {
     name: "HITBOX",
     category: "Combat",
-    doc: "Damaging area. SIZE/POSITION are 'x, y, z' studs relative to the HumanoidRootPart (red box preview). Stun must cover the gap to your next hitbox.",
+    doc: "Damaging area. SIZE/POSITION are 'x, y, z' studs relative to the HumanoidRootPart (red box preview). Stun must cover the gap to your next hitbox. Game defaults: SIZE 6,6,6, POSITION 0,0,4, DAMAGE 1, STUN 1, and BLOCKABLE / CANCEL ENEMY / CAN KILL / IGNORE WAKEUP / SINGLE TARGET on. Detector trick: a 0-damage box with STUN -1 marks LAST HIT without stunning; CAN KILL off leaves them at 1 HP; a second unblockable 0-damage box behind the real one detects blocks (blocked-recoil, docs 15).",
     fields: [
       S("SIZE", "Hitbox dimensions in studs", "5, 5, 5"),
       V("POSITION", "Center relative to HumanoidRootPart", "0, 0, 3"),
@@ -68,7 +68,7 @@ export const BLOCKS: BlockDef[] = [
   {
     name: "ANIM",
     category: "Feedback",
-    doc: "Plays a character animation. ANIM_USE = [set, index]; PREVIEW = [start, end] trim window — put a WAIT after this node so the HITBOX lands on the impact frame inside that window. SPEED 1.25 = rapid M1s, 0.75 = heavy; FADE IN 0.08–0.15 blends chained anims; LOOPED only for stances/barrages.",
+    doc: "Plays a character animation. ANIM_USE = [set, index] (25 sets × ~20 anims, see gamedata ANIMS) or a library name (e.g. \"Killbind\", game-resolved). PREVIEW = [start, end] trim window — put a WAIT after this node so the HITBOX lands on the impact frame inside that window; PREVIEW [0,0] with SPEED 1 cancels the current animation. SPEED 1.25 = rapid M1s, 0.75 = heavy, negative = backwards; FADE IN 0.08–0.15 blends chained anims; LOOPED only for stances/barrages. On LAST HIT it plays while they are stunned.",
     fields: [
       { key: "ANIM_USE", type: "json", def: [1, 5], doc: "[animation set, index] — set = origin character oldest→newest; see gamedata ANIMS / ANIM_CATALOG" },
       { key: "PREVIEW", type: "json", def: [0, 0.5], doc: "[start, end] seconds of the animation you keep — time WAIT/HITBOX to the impact frame inside it" },
@@ -76,13 +76,13 @@ export const BLOCKS: BlockDef[] = [
       B("LOOPED", "Loop until the next ANIM node (stances/barrages only)", false),
       N("FADE IN", "Blend-in seconds from the previous anim (0.08–0.15 for chains)", 0),
       N("FADE OUT", "Blend-out seconds into the next anim (0.08–0.15 for chains)", 0),
-      N("LAST HIT", "Activate this node on a target hit (game num, default -1)", undefined),
+      N("LAST HIT", "-1/0 = the user; >0 = activate on a target hit within that many seconds (game num, default -1)", undefined),
     ],
   },
   {
     name: "SFX",
     category: "Feedback",
-    doc: "Plays a Roblox audio asset at this point in the timeline. Verify IDs against a live sound database — dead IDs are silent.",
+    doc: "Plays a Roblox audio asset at this point in the timeline. Verify IDs against a live sound database — dead IDs are silent. VOLUME defaults to 0.5 — most sounds need 2–3; END 500 = to the end of the file; CANCEL stops other sounds with the same ID; GLOBAL drops 3D falloff. FADE OUT is measured against the whole file, so a sound cut by END never fades.",
     fields: [
       { key: "ID", type: "number", def: 4571259077, doc: "Roblox audio asset id" },
       N("SPEED", "Pitch multiplier", 1),
@@ -94,14 +94,14 @@ export const BLOCKS: BlockDef[] = [
       B("CANCEL", "Cancel previous SFX", false),
       B("GLOBAL", "Play for every player anywhere", false),
       B("CLIENT SIDED", "Play only for the target client", false),
-      N("LAST HIT", "Activate this node on a target hit (game num, default -1)", undefined),
+      N("LAST HIT", "-1/0 = the user; >0 = play on a target hit within that many seconds (game num, default -1)", undefined),
       S("PROJECTILE TAG", "Ride the projectile carrying this tag", ""),
     ],
   },
   {
     name: "VELO",
     category: "Movement",
-    doc: "Applies force over TIME to the user or LAST HIT target. Knockback ≈ TIME 0.2; base dash ≈ '0, 0, 50' for 0.1s.",
+    doc: "Applies force over TIME to the user or LAST HIT target. Axes: x left (-x = right), y up, z forward; a VELO SETS velocity (horizontal always, vertical unless y is exactly 0) and a newer VELO replaces one in progress — tiny FORCE like \"0.001, 0.001, 0.001\" pins in place. Knockback ≈ TIME 0.2; base dash ≈ '0, 0, 50' for 0.1s.",
     fields: [
       V("FORCE", "x, y, z studs/sec force", "0, 0, 20"),
       N("TIME", "Seconds the force applies", 0.2),
@@ -109,7 +109,7 @@ export const BLOCKS: BlockDef[] = [
       N("RAGDOLL", "Seconds the ragdoll lasts (0 = off; -1 cancels; game num)", undefined),
       B("TRUE RAGDOLL", "Ragdoll ignores ragdoll cancel and does not pause mid-air", false),
       B("RELATIVE FROM BRANCH", "Force direction relative to the branch origin", undefined),
-      B("LAST HIT", "Apply to last opponent hit", false),
+      B("LAST HIT", "Apply to the ones hit within the last N seconds (-1/0 = the user)", false),
       B("TRACK", "Track the target", false),
     ],
   },
@@ -128,7 +128,7 @@ export const BLOCKS: BlockDef[] = [
       N("ALT SIZE", "Multiplier it grows/shrinks to over TIME (final = SIZE × ALT SIZE)", 1),
       V("POSITION", "Offset in the limb's frame — hand tip ≈ '0, -1, 0.15', in front of body ≈ '0, 0, 2'", "0, 0, 0"),
       N("TIME", "Effect lifetime seconds", 1),
-      N("LAST HIT", "0 = off; 1 = spawn on enemies hit within 1s; -1 = the user (glow hit-confirm)", 0),
+      N("LAST HIT", "-1/0 = the user; >0 = spawn on enemies hit within that many seconds (glow hit-confirm)", 0),
       S("BODY PART", "Roblox part name the effect attaches to — 'HumanoidRootPart' = whole body (game exports never write a LIMB key)", "HumanoidRootPart"),
       S("VISUAL TAG", "Label matched by CANCEL visuals", ""),
       S("PROJECTILE TAG", "Follow the projectile with this tag instead", ""),
@@ -150,28 +150,28 @@ export const BLOCKS: BlockDef[] = [
   {
     name: "STATE",
     category: "State",
-    doc: "Toggles a gameplay state on the user (i-frame armor, speed, stun, no-dash…). 'Cancel on end' should almost always be true.",
+    doc: "Toggles a gameplay state on the user (i-frame armor, speed, stun, no-dash…) for TIME. CHECK + BRANCH: if that state is active, jump to BRANCH (custom-block pattern). A state carrying a STATE TAG is removed by a STATE Cancel node with the same tag. States can't be interrupted once set — set short TIMEs and top them up along the line.",
     fields: [
       { key: "STATE", type: "enum", options: ["Cancel", "Stun", "IFrame", "NoM1", "NoSprint", "NoJump", "NoDash", "NoBlock", "NoParkour", "NoMass", "NoDeath", "DisableChase", "Block", "DirectionLock", "SpeedMultiplier", "JumpMultiplier", "DamageMultiplier", "HealthMultiplier", "KnockbackMultiplier", "Scale", "CameraMaxZoomDistance", "Wakeup", "Projection", "Bleed", "LastHit", "InSkill", "Ragdoll", "Character"], def: "IFrame", doc: "State to toggle — Character uses a name in VALUE (e.g. \"Vessel\"); InSkill/Ragdoll/Character are condition checks" },
       N("VALUE", "State value (e.g. speed multiplier)", 1),
       N("TIME", "Seconds the state lasts", 0.5),
-      B("CANCEL ON END", "Revert state when TIME elapses", true),
+      B("CANCEL ON END", "Cancel the state when the skill ends (builder tooltip; guides read it as TIME-based — trust the tooltip, verify in-game)", true),
       B("DISABLE BURST", "Disable burst movement", false),
       // Seen in real exports (routing on state application/end — verify in-game)
       S("BRANCH", "Branch routed when CHECK fires", ""),
       B("CHECK", "Enable the BRANCH routing", undefined),
       S("STATE TAG", "Label for cancel/lookup", ""),
-      N("LAST HIT", "0 = off; apply relative to last hit", undefined),
+      N("LAST HIT", "-1/0 = the user; >0 = apply relative to a target hit within N s", undefined),
     ],
   },
   {
     name: "BRANCH",
     category: "Logic",
-    doc: "Triggers a named branch (sub-timeline) or a skill. Labels must match character-for-character or the timeline stalls. RANDOM takes 'A,B,C' with no spaces.",
+    doc: "Gated jump: if the named branch exists and its Req holds, control goes there and does not return; otherwise the line continues to the next node — so a line of BRANCHes picks the first variant whose condition holds. Labels are case-sensitive; a missing branch is a no-op, which makes BRANCH \">Label\" a comment. RANDOM takes 'A,B,C' with no spaces.",
     fields: [
       S("BRANCH", "Target branch/skill label", ""),
       S("RANDOM", "Comma list, no spaces: A,B,C", ""),
-      B("LAST HIT", "Resolve relative to last hit", false),
+      B("LAST HIT", "Run this branch on the one hit within the last N s (your line continues)", false),
     ],
   },
   {
@@ -188,7 +188,7 @@ export const BLOCKS: BlockDef[] = [
   {
     name: "LOOP",
     category: "Logic",
-    doc: "Replays the previous LOOP BACK nodes, LOOP AMOUNT times. Put a short WAIT at the top of the loop. HOLD keeps it while the key is held.",
+    doc: "Replays the previous LOOP BACK nodes, LOOP AMOUNT times (the first pass counts: HITBOX · WAIT 0.05 · LOOP BACK 2 × 9 hits ten times). Put a short WAIT at the top of the loop. HOLD keeps it while the key is held — HOLD loops are unreliable, keep a short WAIT inside.",
     fields: [
       N("LOOP BACK", "How many nodes to rewind", 3),
       N("LOOP AMOUNT", "Iterations", 2),
@@ -198,7 +198,7 @@ export const BLOCKS: BlockDef[] = [
   {
     name: "PROJECTILE",
     category: "Combat",
-    doc: "Fires a traveling projectile (slash, beam, orb) tagged so other blocks can reference it.",
+    doc: "Fires a traveling projectile (slash, beam, orb) tagged so other blocks can reference it. SPEED 0 = a fixed anchor point for tagged effects. ROTATION x positive pitches UP (opposite of VISUAL). BRANCH COLLIDED is the only ground/wall detector and replaces your line — carry the rest of the move in it. FILTER INTERVAL = i-frames between its hits (0 = every tick).",
     fields: [
       S("PROJECTILE TAG", "Tag name for cross-block refs", "p1"),
       N("SPEED", "Travel speed", 60),
@@ -267,7 +267,7 @@ export const BLOCKS: BlockDef[] = [
   {
     name: "TAG",
     category: "Logic",
-    doc: "Shared variable system (8 boxes): mutate the tag (Add/Remove/Set) or CHECK it — a passing check fires BRANCH and replaces the rest of the line (the variant pattern). LAST HIT: -1 = self, 1 = last person you hit.",
+    doc: "Shared variable system (8 boxes): mutate the tag (Add/Remove/Set) or CHECK it — a passing check fires BRANCH and replaces the rest of the line (the variant pattern). LAST HIT: -1/0 = self, >0 = last person you hit within N s. Known bug: a plain SET sometimes doesn't take — the sure way is clear-then-set (SET with TIME 0, then SET the value). TIME default 1 s; 1e38 = forever; an expired tag matches no check.",
     fields: [
       S("TAG", "Tag name — must match across nodes", "Flames"),
       N("VALUE", "Numeric value (add amount / set amount / check target)", 1),
@@ -291,7 +291,7 @@ export const BLOCKS: BlockDef[] = [
     fields: [
       V("POSITION", "Destination studs", "0, 0, 10"),
       V("ROTATION", "Degrees x, y, z", "0, 0, 0"),
-      B("LAST HIT", "Teleport relative to last hit", false),
+      B("LAST HIT", "Teleport relative to the one hit within the last N s (-1/0 = yourself)", false),
       S("PROJECTILE TAG", "Spawn relative to tagged projectile", ""),
       B("RELATIVE FROM BRANCH", "Position relative to the branch origin", undefined),
       B("IGNORE WALLS", "Teleport ignores obstacles (game default true)", undefined),
@@ -300,14 +300,14 @@ export const BLOCKS: BlockDef[] = [
   {
     name: "GRAB",
     category: "Combat",
-    doc: "Grabs a body part of the (last-hit) target and holds/positions it.",
+    doc: "Grabs a body part of the (last-hit) target and holds/positions it. The held can't be hurt for TIME; TIME 0.01 = reposition only; POSITION \"0, 0, 4\" + ROTATION \"0, 180, 0\" holds them in front, facing you.",
     fields: [
       S("BODY PART", "e.g. RightHand", "RightHand"),
       S("BODY PART2", "Second part", ""),
       V("POSITION", "Hold offset", "0, 2, 2"),
       V("ROTATION", "Degrees", "0, 0, 0"),
       N("TIME", "Hold seconds", 0.5),
-      B("LAST HIT", "Grab the last opponent hit", false),
+      B("LAST HIT", "Grab whoever was hit within the last N s (-1/0 = the user; their hit needs STUN != 0)", false),
     ],
   },
   {
@@ -318,7 +318,7 @@ export const BLOCKS: BlockDef[] = [
       N("TIME", "Seconds the look lasts", 0.3),
       N("SMOOTHNESS", "Higher = snappier camera (wiki default 40)", 40),
       B("HORIZONTAL ONLY", "Yaw only", false),
-      N("LAST HIT", "Face the enemy hit within the last X seconds (wiki default -1)", -1),
+      N("LAST HIT", "-1 = the cursor/user; >0 = face the enemy hit within X s (game default -1)", -1),
       S("PROJECTILE TAG", "Look at the projectile carrying this tag", ""),
       B("CAMERA DIRECTION", "Force look where the camera faces rather than the cursor", false),
       B("GROUNDED", "Affects root verticality based on body", undefined),
@@ -328,7 +328,7 @@ export const BLOCKS: BlockDef[] = [
   {
     name: "SKILL",
     category: "Embed",
-    doc: "Embeds a base-game skill inside this timeline. SPEED 0 pauses it; HOLD FOR triggers hold variants (Piercing Blood 2, Earthquake 0.45).",
+    doc: "Embeds a base-game skill inside this timeline. SPEED 0 pauses it; HOLD FOR triggers hold variants (Piercing Blood 2, Earthquake 0.45); START begins partway into the move (e.g. only its impact). MOVE \"Cancel\" does the same as CANCEL LAST.",
     fields: [
       S("MOVE", "Base-game move name", ""),
       N("SPEED", "Playback speed (0 = pause)", 1),
@@ -379,7 +379,7 @@ export const BLOCKS: BlockDef[] = [
       N("TEXTURE", "Roblox texture/flipbook asset id", undefined),
       V("POSITION", "Offset in the limb's frame", undefined),
       S("BODY PART", "Roblox part name to attach to — 'HumanoidRootPart' = whole body (exports use BODY PART, not LIMB)", "HumanoidRootPart"),
-      N("LAST HIT", "0 = off; 1 = on enemies hit within 1s; -1 = self", undefined),
+      N("LAST HIT", "-1/0 = the user; >0 = emit on enemies hit within that many seconds", undefined),
       S("PROJECTILE TAG", "Ride the projectile carrying this tag", ""),
       N("BRIGHTNESS", "Particle brightness", undefined),
       N("LIGHT EMISSION", "How much it glows, 0–1", undefined),

@@ -18,6 +18,7 @@ Research on **JJS skill building** — the custom-move system inside *Jujutsu Sh
 | [12 — Dio Brando, decoded](./12-dio-brando-decoded.md) | The 17-entry Depozz kit: SPAWN/DEATH entry semantics (`USEONDEATH`), CHASE Dash, time-stop recipe, updated catalog gaps, and the 8-chunk fetch forensics (single-char corruption symptoms + repair). |
 | [13 — Overdrive, decoded](./13-overdrive-decoded.md) | The 16-entry Vessel kit (Charge input-combo special, 80 s awakening): missing-char forensics — chunk-law length audit, prefix bisection, brute-force reinsertion — plus validator pass and corpus scoreboard. |
 | [14 — Game-extracted schema parity](./14-game-schema-parity.md) | Arayashiki's binary-extracted `SkillDefault` vs our block catalog: 47-effect confirmation, 12-kind field parity pass (new fields for VISUAL/PARTICLE/PROJECTILE/…, AIM/HOLD/ULT gates), 28 STATES, ANIM_SETS lookup, LAST HIT semantics. |
+| [15 — Handbook semantics & patterns](./15-handbook-semantics-patterns.md) | The Arayashiki handbook cross-check: LAST HIT time-window semantics, name-form ANIM_USE (validator fix), BRANCH fall-through/comments, the pattern compendium (blocked-recoil, detector/probe ladders, clear-then-set…), physics numbers, and the new `W_UNKNOWN_FIELD` (`RUN IN SERVER` mystery). |
 | [Sources](./SOURCES.md) | Every URL consulted, with retrieval dates. |
 
 ## TL;DR for agents
