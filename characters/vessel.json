@@ -178,8 +178,7 @@
                 0,
                 0.33
               ],
-              "SPEED": 1.25,
-              "TARGET": "-1"
+              "SPEED": 1.25
             },
             {
               "K_NAME": "WAIT",
@@ -558,8 +557,7 @@
                 0,
                 0.33
               ],
-              "SPEED": 1.25,
-              "TARGET": "-1"
+              "SPEED": 1.25
             },
             {
               "K_NAME": "WAIT",
@@ -938,8 +936,7 @@
                 0,
                 0.33
               ],
-              "SPEED": 1.25,
-              "TARGET": "-1"
+              "SPEED": 1.25
             },
             {
               "K_NAME": "WAIT",
@@ -1193,8 +1190,7 @@
                 0,
                 0.33
               ],
-              "SPEED": 1.25,
-              "TARGET": "-1"
+              "SPEED": 1.25
             },
             {
               "K_NAME": "WAIT",
@@ -2310,7 +2306,6 @@
           "CHECK": ">=1"
         },
         {
-          "TARGET": "-1",
           "PREVIEW": [
             0,
             1.14
@@ -2359,7 +2354,6 @@
         },
         {
           "SPEED": 1.25,
-          "TARGET": "-1",
           "PREVIEW": [
             1.8,
             4.01
@@ -2372,7 +2366,6 @@
         },
         {
           "SPEED": 1.25,
-          "TARGET": "-1",
           "PREVIEW": [
             1.2768367095869417,
             2.1874489365791794
@@ -2419,7 +2412,6 @@
           "K_NAME": "SFX"
         },
         {
-          "TARGET": "-1",
           "PREVIEW": [
             4.9,
             6.4
@@ -2494,7 +2486,6 @@
           "Line": [
             {
               "SPEED": 1,
-              "TARGET": "-1",
               "FADE OUT": 0,
               "PREVIEW": [
                 0,
@@ -2672,7 +2663,6 @@
       "line": [
         {
           "SPEED": 1,
-          "TARGET": "-1",
           "FADE OUT": 0,
           "PREVIEW": [
             0,
@@ -2843,7 +2833,6 @@
           "CHECK": ">=1"
         },
         {
-          "TARGET": "-1",
           "PREVIEW": [
             0,
             0.8
@@ -2890,7 +2879,6 @@
           "K_NAME": "SFX"
         },
         {
-          "TARGET": "-1",
           "PREVIEW": [
             1.07,
             2.07
@@ -2951,7 +2939,6 @@
           "Line": [
             {
               "SPEED": 1.2,
-              "TARGET": "-1",
               "FADE OUT": 0,
               "PREVIEW": [
                 0,
@@ -3064,7 +3051,6 @@
             },
             {
               "SPEED": 1,
-              "TARGET": "-1",
               "FADE OUT": 0,
               "PREVIEW": [
                 0,
@@ -3204,7 +3190,6 @@
       "line": [
         {
           "SPEED": 1.2,
-          "TARGET": "-1",
           "FADE OUT": 0,
           "PREVIEW": [
             0,
@@ -3317,7 +3302,6 @@
         },
         {
           "SPEED": 1,
-          "TARGET": "-1",
           "FADE OUT": 0,
           "PREVIEW": [
             0,
@@ -3474,7 +3458,6 @@
           "CHECK": ">=1"
         },
         {
-          "TARGET": "-1",
           "PREVIEW": [
             0,
             0.65
@@ -3572,7 +3555,6 @@
           "Line": [
             {
               "SPEED": 1,
-              "TARGET": "-1",
               "FADE OUT": 0,
               "PREVIEW": [
                 0,
@@ -3724,7 +3706,6 @@
       "line": [
         {
           "SPEED": 1,
-          "TARGET": "-1",
           "FADE OUT": 0,
           "PREVIEW": [
             0,
@@ -3887,7 +3868,6 @@
           "CHECK": ">=1"
         },
         {
-          "TARGET": "-1",
           "PREVIEW": [
             0,
             0.99
@@ -3916,7 +3896,6 @@
           "STUN": 1.3
         },
         {
-          "TARGET": "-1",
           "PREVIEW": [
             1.09,
             1.6
@@ -3974,7 +3953,6 @@
           "Line": [
             {
               "SPEED": 1.1,
-              "TARGET": "-1",
               "FADE OUT": 0,
               "PREVIEW": [
                 0,
@@ -4082,7 +4060,6 @@
           "Line": [
             {
               "SPEED": 1,
-              "TARGET": "-1",
               "FADE OUT": 0,
               "PREVIEW": [
                 0,
@@ -4334,7 +4311,6 @@
       "line": [
         {
           "SPEED": 1,
-          "TARGET": "-1",
           "FADE OUT": 0,
           "PREVIEW": [
             0,
@@ -4597,7 +4573,6 @@
         },
         {
           "SPEED": 1.3,
-          "TARGET": "-1",
           "PREVIEW": [
             0,
             0.5
@@ -4636,7 +4611,6 @@
           "Line": [
             {
               "SPEED": 1,
-              "TARGET": "-1",
               "FADE OUT": 0,
               "PREVIEW": [
                 0,
@@ -4797,7 +4771,6 @@
       "line": [
         {
           "SPEED": 1,
-          "TARGET": "-1",
           "FADE OUT": 0,
           "PREVIEW": [
             0,
@@ -4974,7 +4947,6 @@
           "STATE": "IFrame"
         },
         {
-          "TARGET": "-1",
           "PREVIEW": [
             0,
             2

@@ -2282,8 +2282,7 @@
             "TIME": 1.2,
             "SMOOTHNESS": 0.6,
             "HORIZONTAL ONLY": false,
-            "LAST HIT": 1,
-            "TARGET": "-1"
+            "LAST HIT": 1
           },
           {
             "K_NAME": "WAIT",

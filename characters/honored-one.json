@@ -2009,8 +2009,7 @@
             0,
             1.2
           ],
-          "SPEED": 1,
-          "TARGET": "-1"
+          "SPEED": 1
         },
         {
           "K_NAME": "SFX",
@@ -2097,8 +2096,7 @@
               0,
               1.5
             ],
-            "SPEED": 1,
-            "TARGET": "-1"
+            "SPEED": 1
           },
           {
             "K_NAME": "SFX",
@@ -2199,8 +2197,7 @@
             0,
             0.9
           ],
-          "SPEED": 1,
-          "TARGET": "-1"
+          "SPEED": 1
         },
         {
           "K_NAME": "WAIT",
@@ -2250,8 +2247,7 @@
               0,
               1.3
             ],
-            "SPEED": 1,
-            "TARGET": "-1"
+            "SPEED": 1
           },
           {
             "K_NAME": "WAIT",
@@ -2327,8 +2323,7 @@
             0,
             1.14
           ],
-          "SPEED": 1,
-          "TARGET": "-1"
+          "SPEED": 1
         },
         {
           "K_NAME": "SFX",
@@ -2370,8 +2365,7 @@
             5.04
           ],
           "SPEED": 1.25,
-          "FADE IN": 0.1,
-          "TARGET": "-1"
+          "FADE IN": 0.1
         },
         {
           "K_NAME": "SFX",
@@ -2407,8 +2401,7 @@
             6.69
           ],
           "SPEED": 1,
-          "FADE IN": 0.1,
-          "TARGET": "-1"
+          "FADE IN": 0.1
         },
         {
           "K_NAME": "WAIT",
@@ -2469,8 +2462,7 @@
               0,
               1.6
             ],
-            "SPEED": 0.9,
-            "TARGET": "-1"
+            "SPEED": 0.9
           },
           {
             "K_NAME": "WAIT",
@@ -2547,8 +2539,7 @@
             0,
             1.33
           ],
-          "SPEED": 1,
-          "TARGET": "-1"
+          "SPEED": 1
         },
         {
           "K_NAME": "SFX",
@@ -2594,8 +2585,7 @@
             3.43
           ],
           "SPEED": 1,
-          "FADE IN": 0.1,
-          "TARGET": "-1"
+          "FADE IN": 0.1
         },
         {
           "K_NAME": "SFX",
@@ -2640,8 +2630,7 @@
               0,
               1.4
             ],
-            "SPEED": 1,
-            "TARGET": "-1"
+            "SPEED": 1
           },
           {
             "K_NAME": "SFX",
@@ -2712,8 +2701,7 @@
             0,
             0.45
           ],
-          "SPEED": 1,
-          "TARGET": "-1"
+          "SPEED": 1
         },
         {
           "K_NAME": "SFX",
@@ -2807,8 +2795,7 @@
             0,
             1.6
           ],
-          "SPEED": 1,
-          "TARGET": "-1"
+          "SPEED": 1
         },
         {
           "K_NAME": "VISUAL",

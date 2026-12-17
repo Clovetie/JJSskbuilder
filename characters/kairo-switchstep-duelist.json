@@ -1173,9 +1173,8 @@
               "K_NAME": "VELO",
               "FORCE": "0, -24, 10",
               "TIME": 0.25,
-              "LAST HIT": false,
-              "RAGDOLL": true,
-              "LAST_HIT": true
+              "LAST HIT": 1,
+              "RAGDOLL": true
             },
             {
               "K_NAME": "SFX",
@@ -2170,8 +2169,7 @@
             0,
             0.8
           ],
-          "SPEED": 1,
-          "TARGET": "-1"
+          "SPEED": 1
         },
         {
           "K_NAME": "WAIT",
@@ -2300,9 +2298,8 @@
             "K_NAME": "VELO",
             "FORCE": "0, -18, 8",
             "TIME": 0.25,
-            "LAST HIT": false,
-            "RAGDOLL": true,
-            "LAST_HIT": true
+            "LAST HIT": 1,
+            "RAGDOLL": true
           },
           {
             "K_NAME": "SFX",

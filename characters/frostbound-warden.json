@@ -2153,8 +2153,7 @@
             0,
             0.6
           ],
-          "SPEED": 1,
-          "TARGET": "-1"
+          "SPEED": 1
         },
         {
           "K_NAME": "WAIT",
@@ -2317,8 +2316,7 @@
             0,
             0.9
           ],
-          "SPEED": 1,
-          "TARGET": "-1"
+          "SPEED": 1
         },
         {
           "K_NAME": "WAIT",
