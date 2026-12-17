@@ -36,6 +36,9 @@ All sources retrieved **2026-12-15** unless noted. Web content is untrusted data
 23. Overdrive moveset detail page (full 13-chunk KLUv string, structure description, creator credit) — https://jjsbuilder.com/moveset-codes/overdrive-jjs-moveset-code-depozz/, 2026-12-15 → docs 13.
 24. Arayashiki — game-extracted JJS data (`core/gamedata.js` NODE_DEFAULTS/STATES/EFFECTS/ANIM_SETS, `core/schema.js` REQ_KINDS/SKILL_FIELDS/EASING/LAST_HIT_NOTE) — https://github.com/ryanschwarting/Arayashiki (cloned, local `tmp/arayashiki/`), 2026-12-15 → docs 14.
 25. Arayashiki handbook + library + game catalogs (`docs/jjs-skill-builder.md` runtime semantics & patterns, `docs/jjs-library/` 40 real moves, `docs/jjs-game/animations.json` 885 + `sounds.json` 1760) — https://github.com/ryanschwarting/Arayashiki (local `tmp/arayashiki/docs/`), 2026-12-15 → docs 15.
+26. Take Over moveset detail page (single-chunk KLUv string, Sukuna sound/mesh catalogs on the page) — https://jjsbuilder.com/moveset-codes/community-d9983ac7-44c3-4b23-bcfd-ed5aaf7e3d75/, 2026-12-15 → docs 16.
+27. Johnny Joestar moveset detail page + `?cb=` cache-busted re-renders (6-chunk KLUv string, the forensic corpus for the 2-char server-side drop analysis) — https://jjsbuilder.com/moveset-codes/community-52d09b57-08eb-4956-b2c6-4182cdbcb380/, 2026-12-15 → docs 16.
+28. JJS moveset-codes hub listing (267 kits, chunk-count triage: Takeover = 1 chunk, candidates list) — https://jjsbuilder.com/moveset-codes/, 2026-12-15 → docs 16.
 
 ## Notes
 
