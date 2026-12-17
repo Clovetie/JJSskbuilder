@@ -27,7 +27,7 @@ function skill(
 const m1: ParsedSkill[] = [
   skill("M1-1 Straight", "MELEE", [
     block("SFX", { ID: 4571259077, SPEED: 1, VOLUME: 1 }),
-    block("ANIM", { ANIM_USE: [1, 5], PREVIEW: [0, 0.45], SPEED: 1, TARGET: "-1" }),
+    block("ANIM", { ANIM_USE: [1, 5], PREVIEW: [0, 0.45], SPEED: 1 }),
     block("WAIT", { TIME: 0.12 }),
     block("HITBOX", { SIZE: "5, 5, 5", POSITION: "0, 0, 3", DAMAGE: 3.5, STUN: 0.45, "ATTACK TYPE": "Melee" }),
     block("SFX", { ID: 8595975878, SPEED: 1, VOLUME: 1 }),
@@ -64,7 +64,7 @@ const blackFlash: ParsedSkill[] = [
     block("WAIT", { TIME: 0.35 }),
   ], { key: 2, cooldown: 8 }),
   skill("Black Flash", "SKILL", [
-    block("ANIM", { ANIM_USE: [1, 5], PREVIEW: [0, 1.13], SPEED: 1, TARGET: "-1" }),
+    block("ANIM", { ANIM_USE: [1, 5], PREVIEW: [0, 1.13], SPEED: 1 }),
     block("SFX", { ID: 4571259077, SPEED: 0.85, VOLUME: 1 }),
     block("WAIT", { TIME: 0.28 }),
     block("HITBOX", { SIZE: "7, 7, 8", POSITION: "0, 0, 4", DAMAGE: 16, STUN: 1.4, "ATTACK TYPE": "Melee" }),
@@ -107,7 +107,7 @@ const airVariant: ParsedSkill[] = [
   ], { key: 1, cooldown: 9 }),
   skill("Sky Spike", "SKILL", [
     block("AIR", { FLIP: false }),
-    block("ANIM", { ANIM_USE: [1, 1], PREVIEW: [0, 0.6], TARGET: "-1" }),
+    block("ANIM", { ANIM_USE: [1, 1], PREVIEW: [0, 0.6] }),
     block("VELO", { FORCE: "0, -40, 14", TIME: 0.35, "LAST HIT": false }),
     block("WAIT", { TIME: 0.18 }),
     block("HITBOX", { SIZE: "9, 9, 9", POSITION: "0, -3, 4", DAMAGE: 11, STUN: 1.2, "ATTACK TYPE": "Explosion" }),
@@ -116,7 +116,130 @@ const airVariant: ParsedSkill[] = [
   ], { key: 2, cooldown: 11 }),
 ];
 
+/*
+ * ── Use-twice · Double window (docs 15, §6) ─────────────────────────────
+ * prop { VAR: "<tag>" } lets the skill fire again during its cooldown while
+ * the tag lasts; the head CHECK ==1 routes that second press into the Double
+ * branch. Every path ends with CLEAR-THEN-SET of the window tag, so a stale
+ * value can never keep the window open. Lineage: real framework export
+ * fw/usetwice.txt (TOOL TIP "use twice") + the handbook's VAR pattern.
+ */
+const echoWindow = (value: number, time: number) =>
+  block("TAG", {
+    TAG: "EchoReady",
+    VALUE: value,
+    TIME: time,
+    SET: true,
+    "ADD/REMOVE": "Add",
+    "LAST HIT": -1,
+  });
+
+const useTwice: ParsedSkill[] = [
+  skill(
+    "Echo Strike",
+    "SKILL",
+    [
+      // Second press inside 1.5s routes to Echo Double (fires on cooldown).
+      block("TAG", {
+        TAG: "EchoReady",
+        VALUE: 1,
+        TIME: 0,
+        CHECK: "true",
+        "ADD/REMOVE": "Add",
+        BRANCH: "Echo Double",
+        "LAST HIT": -1,
+      }),
+      block("ANIM", { ANIM_USE: [1, 5], PREVIEW: [0, 0.45], SPEED: 1 }),
+      block("SFX", { ID: 4571259077, VOLUME: 1 }),
+      block("WAIT", { TIME: 0.15 }),
+      block("HITBOX", { SIZE: "5, 6, 6", POSITION: "0, 0, 3.5", DAMAGE: 4.5, STUN: 0.9, "ATTACK TYPE": "Melee" }),
+      block("VISUAL", { EFFECT: "Glow", COLOR: "255, 170, 40", "ALT COLOR": "255, 90, 120", OPACITY: 0, "ALT OPACITY": 1, TIME: 0.25, "LAST HIT": -1 }),
+      block("SFX", { ID: 8595975878, VOLUME: 1 }),
+      block("WAIT", { TIME: 0.75 }),
+      echoWindow(0, 0),
+      echoWindow(1, 1.5),
+    ],
+    {
+      key: 1,
+      cooldown: 6,
+      prop: { VAR: "EchoReady" },
+      extra: { "TOOL TIP": "First cast opens a 1.5s window; press again for Echo Double — it fires on cooldown while EchoReady lasts." },
+      branches: {
+        "Echo Double": {
+          Req: [],
+          Line: [
+            block("ANIM", { ANIM_USE: [1, 10], PREVIEW: [0, 1.33], SPEED: 1 }),
+            block("SFX", { ID: 3778609188, VOLUME: 1.3 }),
+            block("WAIT", { TIME: 0.4 }),
+            block("HITBOX", { SIZE: "7, 9, 7", POSITION: "0, 1, 4", DAMAGE: 9, STUN: 1.2, "ATTACK TYPE": "Melee", BLOCKABLE: false }),
+            block("VISUAL", { EFFECT: "Glow", COLOR: "255, 170, 40", "ALT COLOR": "255, 90, 120", OPACITY: 0, "ALT OPACITY": 1, TIME: 0.3, "LAST HIT": -1 }),
+            block("SFX", { ID: 8595975878, VOLUME: 1 }),
+            block("WAIT", { TIME: 1 }),
+            echoWindow(0, 0),
+          ],
+        },
+      },
+    },
+  ),
+];
+
+/*
+ * ── Percentage damage (docs 15, §6) ─────────────────────────────────────
+ * The HITBOX's BRANCH TARGET runs the branch AS THE VICTIM, so its HP gates
+ * read their own health and each rung deals a flat cut that scales against
+ * their max HP — the binary-ladder step toward 20% of current health. The
+ * HP gate lives on the BRANCH DEFINITION (Req): the game jumps to "Rend High"
+ * only while the victim is above 100 HP, else continues to "Rend Low". The
+ * preview cannot evaluate gates and shows the ungated rung.
+ */
+const percentDamage: ParsedSkill[] = [
+  skill(
+    "Sanguine Rend",
+    "SKILL",
+    [
+      block("ANIM", { ANIM_USE: [1, 13], PREVIEW: [0, 1], SPEED: 1 }),
+      block("SFX", { ID: 8595975458, VOLUME: 1 }),
+      block("WAIT", { TIME: 0.3 }),
+      block("HITBOX", { SIZE: "5, 6, 8", POSITION: "0, 0, 4", DAMAGE: 2, STUN: 1.2, "ATTACK TYPE": "Melee", "BRANCH TARGET": "Rend" }),
+      block("VISUAL", { EFFECT: "Glow", COLOR: "255, 170, 40", "ALT COLOR": "255, 90, 120", OPACITY: 0, "ALT OPACITY": 1, TIME: 0.25, "LAST HIT": -1 }),
+      block("WAIT", { TIME: 0.8 }),
+    ],
+    {
+      key: 1,
+      cooldown: 10,
+      extra: { "TOOL TIP": "On hit the victim runs Rend: high-health targets lose 20 HP, low-health targets 10 — flat cuts tuned as % of a health step." },
+      branches: {
+        Rend: {
+          Req: [],
+          Line: [
+            block("BRANCH", { BRANCH: "Rend High" }),
+            block("BRANCH", { BRANCH: "Rend Low" }),
+          ],
+        },
+        "Rend High": { Req: [{ K_NAME: "HP", AMOUNT: 100 }], Line: [block("HPGIB", { AMOUNT: -20 })] },
+        "Rend Low": { Req: [], Line: [block("HPGIB", { AMOUNT: -10 })] },
+      },
+    },
+  ),
+];
+
 export const PRESETS: Preset[] = [
+  {
+    id: "use-twice",
+    name: "Use-twice (Double window)",
+    description:
+      "Press the skill once to open a 1.5s window, press it again during the window for the empowered Echo Double — it fires on cooldown because the skill carries prop VAR EchoReady. Every path clear-then-sets the window tag so it can never go stale. From docs 15 and the real framework export.",
+    difficulty: "Intermediate",
+    skills: useTwice,
+  },
+  {
+    id: "percent-damage",
+    name: "Percentage damage (20% ladder)",
+    description:
+      "A hitbox BRANCH TARGET runs the branch as the victim: HP gates read THEIR health, so the binary ladder deals 20 HP to healthy targets and 10 HP to wounded ones — flat cuts as a step toward 20% of current health. Try it against the dummy's HP bar.",
+    difficulty: "Advanced",
+    skills: percentDamage,
+  },
   {
     id: "m1-starter",
     name: "Custom M1 4-Hit & Downslam",

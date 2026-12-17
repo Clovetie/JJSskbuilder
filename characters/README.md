@@ -16,8 +16,9 @@ the studio.
 | `honored-one.json` | Honored One (Gojo) | Faithful wiki-researched kit: real cooldowns (13/20/15/18) and damage (12.5 pull-kick, 17.25 barrage, 10 twofold), real anim rows `[1,1]–[1,19]` with tuke10 impact windows; self-tag `Six Eyes` (TIME 60) set by the awakening — every skill CHECKs `>=1` → MAX branch (Blue MAX vacuum, Red MAX beam, Hollow Purple, Infinite Void domain) and reverts when the tag lapses. |
 | `vessel.json` | Vessel (Yuji) | Cursed Strikes slides into a five-punch flurry (wiki hits 1.0/1.15/1.47/1.73/1.9) ending in the user's stun-kick launch; Crushing Blow double slam (0.6/1.2); Divergent Fist's Black Flash window at exactly 0.36; Manji Kick holds a 0.06–0.4 counter into a true-ragdoll riposte; Special = Combat Instincts (2s windup feint). Awakening "King of Curses" heals 45 with total i-frames, sets its tag at t0, and for 60s the **moveset swaps via hide props**: the five base moves carry `AWK` (hide in awakening) and same-key/same-slot twin entries (`Dismantle`, `Rush`, `Open`, `Malevolent Shrine`, `Cleave`) carry `AWK2` (hide in base) — both sides keep `KEEP`/`REP`/`REP2` — while the prefix `TAG` routes stay as a fallback and the M1s keep their `Shrine` branches. |
 | `ten-shadows.json` | Ten Shadows (Megumi) | Wiki-faithful shikigami kit: Rabbit Escape swarms for 14 and suspends (18s), Nue swoops for 16 with a true ragdoll (20s), Toad pulls with a purple-marked tongue (15s, no damage), Divine Dog: Totality bites 6×3 (20s); Lurking Shadow sinks you into shadow for 1.5s (10s). Awakening `Insanity` heals 15 with total i-frames for 60s and every skill CHECKs `>=1` → Max Elephant (35 crush), Great Serpent (29 + Poison tag), Shadow Swarm (6+7+5 clones), Mahoraga ritual (120s). |
+| `double-or-nothing.json` | Restless Gambler (Hakari) | **Double Down** use-twice (docs 15): every skill carries `Prop VAR "<Skill>Ready"` and opens with two TAG CHECK prefixes (`Jackpot`, then the ready tag) → its `<Skill> Double` branch; the base line ends with **clear-then-set** of `<Skill>Ready` (`SET TIME 0`, then `1 / TIME 4`), so a second press inside 4 s fires on cooldown into the empowered Double (All-In flurry 12, Jackpot Heel 8 + ragdoll slam, Loaded Coins 12, Double or Nothing 12 unblockable + i-frames) and clears the tag. Rush Gambit lunge (hit-confirm push), Fever Kick launches for air flow, Coin Flip ranged poke, Table Breaker 360° sweep; Wild Card = i-frame backdash. Awakening `Jackpot` heals 30, i-frames 2 s, sets `Jackpot` 60 s — the first prefix then makes **every** press a Double. |
 
-**M1 chain (all seven characters)** — the four `MELEE` entries follow the
+**M1 chain (all eight characters)** — the four `MELEE` entries follow the
 imported **JJS-accurate M1 framework** (game export `tmp/fw/m1s.txt`, see
 `docs/research/07-frameworks.md`): `Set M1` combo tag → five STATE locks
 (NoM1/NoSprint/NoJump/NoDash/NoBlock) → Melee Trail on both arms → swing
@@ -31,7 +32,7 @@ flash, a themed impact particle (fire / frost sparks / lightning / sword
 spin / heavy hit / blood) plus every pre-existing branch and tag
 (`Shrine`, `Cinder Confirm`, `Flames` stackers, self-velo, hit-cancel).
 
-**Dash attack (all seven characters)** — every `CHASE` entry ships the
+**Dash attack (all eight characters)** — every `CHASE` entry ships the
 **same export's chase** (`accurate-m1s-gon-freeccs.txt`, documented in the
 arayashiki jjs-library as *chase-base-game-with-blink*): gated
 `Air`/`Base` branches (AIR req), STATE locks + `VELO 0,0,80` ×0.5 with
