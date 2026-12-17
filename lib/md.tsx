@@ -29,8 +29,14 @@ function inline(text: string, keyBase: string): React.ReactNode[] {
     } else if (tok.startsWith("[")) {
       const mm = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(tok);
       if (mm) {
+        // Relative doc links (./NN-name.md) have no route on the site — on the
+        // /docs page they become same-page section anchors. GitHub keeps
+        // resolving the untouched source markdown to the raw file.
+        let href = mm[2];
+        const relDoc = /^(?:\.\/)?([A-Za-z0-9_-]+\.md)$/.exec(href);
+        if (relDoc) href = "#" + relDoc[1].replace(/\.md$/i, "").toLowerCase();
         out.push(
-          <a key={k} href={mm[2]}>
+          <a key={k} href={href}>
             {mm[1]}
           </a>
         );

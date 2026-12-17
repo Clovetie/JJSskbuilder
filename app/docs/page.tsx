@@ -7,23 +7,27 @@ export const dynamic = "force-static";
 
 const DOCS_DIR = path.join(process.cwd(), "docs", "research");
 
-const ORDER = [
-  "README.md",
-  "01-skill-building-overview.md",
-  "02-klvu-code-format.md",
-  "03-block-reference.md",
-  "04-competitive-analysis.md",
-  "05-starter-recipes.md",
-  "SOURCES.md",
-];
-
 function loadDocs(): { file: string; body: string }[] {
   try {
-    const available = fs.readdirSync(DOCS_DIR);
-    return ORDER.filter((f) => available.includes(f)).map((file) => ({
-      file,
-      body: fs.readFileSync(path.join(DOCS_DIR, file), "utf8"),
-    }));
+    const available = fs.readdirSync(DOCS_DIR).filter((f) => f.endsWith(".md"));
+    // README first, then numeric docs (01…NN) ascending, then SOURCES last;
+    // any stray names sort alphabetically inside the numeric run.
+    const rank = (f: string): [number, number, string] => {
+      if (f === "README.md") return [0, 0, ""];
+      if (f === "SOURCES.md") return [2, 0, ""];
+      const m = /^(\d+)-/.exec(f);
+      return [1, m ? Number(m[1]) : Number.MAX_SAFE_INTEGER, f];
+    };
+    return available
+      .sort((a, b) => {
+        const [ga, na, sa] = rank(a);
+        const [gb, nb, sb] = rank(b);
+        return ga - gb || na - nb || sa.localeCompare(sb);
+      })
+      .map((file) => ({
+        file,
+        body: fs.readFileSync(path.join(DOCS_DIR, file), "utf8"),
+      }));
   } catch {
     return [];
   }
@@ -68,6 +72,13 @@ export default function DocsPage() {
       <p>
         <Link href="/studio">⚡ Open the Studio →</Link>
       </p>
+      {/* ?check=NN scrolls to that doc on load (used by our deploy verification). */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html:
+            "(function(){var m=/[?&]check=(\\d+)/.exec(location.search);if(!m)return;var n=m[1].padStart(2,'0');var el=document.querySelector('section[id^=\"'+n+'-\"]');if(el)el.scrollIntoView();})();",
+        }}
+      />
     </div>
   );
 }
