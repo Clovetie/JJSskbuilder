@@ -84,6 +84,9 @@ export const VISUAL_EFFECTS: string[] = [
   "Rough Energy",
   "Screen Color",
   "Sphere",
+  // Game export evidence (AuthorJJS export ships it); the outdated fandom
+  // effect list predates it — kept so real codes don't warn.
+  "Strong Lightning",
   "Weak Lightning",
   "Wind Ring",
   "Shine",
@@ -104,7 +107,20 @@ export const VISUAL_RGB: { name: string; rgb: string; use: string }[] = [
   { name: "Storm yellow", rgb: "255, 235, 120", use: "lightning / speed kits" },
 ];
 
-export const STATES = ["IFrame", "SpeedMultiplier", "Stun", "NoDash", "NoBlock", "NoM1"];
+/** Full STATE list from the game's Skill Builder (fandom Build Mode/Skill
+ *  Builder page, State node): the first block are applied states, the last
+ *  three are check-only conditions (their Value is a condition, not a
+ *  duration — Character's Value is a character name, e.g. "Vessel"). */
+export const STATES = [
+  // applied states
+  "Cancel", "Stun", "IFrame", "NoM1", "NoSprint", "NoJump", "NoDash",
+  "NoBlock", "NoParkour", "NoMass", "NoDeath", "DisableChase", "Block",
+  "DirectionLock", "SpeedMultiplier", "JumpMultiplier", "DamageMultiplier",
+  "HealthMultiplier", "KnockbackMultiplier", "Scale",
+  "CameraMaxZoomDistance", "Wakeup", "Projection", "Bleed", "LastHit",
+  // check-only conditions
+  "InSkill", "Ragdoll", "Character",
+];
 
 
 

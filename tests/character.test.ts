@@ -296,7 +296,7 @@ test("roster timelines are fully padded — no W_ANIM_CUT anywhere", () => {
   }
 });
 
-test("roster exports use only real game values (47 effects, 5 attack types)", () => {
+test("roster exports use only real game values (48 effects, 5 attack types)", () => {
   const deadEffects = ["Explosion", "Spark", "Lightning", "Aura", "Smoke", "Wind", "Shockwave"];
   const walk = (o: unknown): any[] =>
     Array.isArray(o) ? o.flatMap(walk) : o && typeof o === "object" ? [o, ...Object.values(o).flatMap(walk)] : [];

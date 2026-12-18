@@ -220,8 +220,9 @@ test("W_BAD_ATTACK_TYPE: only Melee/Bullet/Explosion/Swarm/Domain exist", () => 
   assert.ok(!ok.some((i) => i.code === "W_BAD_ATTACK_TYPE"));
 });
 
-test("VISUAL_EFFECTS is the game's full 47-effect list", () => {
-  assert.equal(VISUAL_EFFECTS.length, 47);
+test("VISUAL_EFFECTS is the game's full 48-effect list (47 wiki + Strong Lightning from a game export)", () => {
+  assert.equal(VISUAL_EFFECTS.length, 48);
+  assert.ok(VISUAL_EFFECTS.includes("Strong Lightning"), "game-export evidence");
   // names that do NOT exist in the game (the old subset poisoned exports)
   for (const dead of ["Explosion", "Spark", "Lightning", "Aura", "Smoke", "Wind", "Shockwave"]) {
     assert.ok(!VISUAL_EFFECTS.includes(dead), `${dead} must not be a known effect`);

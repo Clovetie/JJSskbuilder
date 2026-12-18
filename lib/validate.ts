@@ -274,7 +274,7 @@ export function validateSkills(skills: ParsedSkill[]): ValidationReport {
               hint: "Name a native effect (see GET /api/blocks → gamedata.visualEffects) or set BODY PART + transform fields",
             });
           } else if (effect && !VISUAL_EFFECTS.includes(effect)) {
-            warn("W_VISUAL_UNKNOWN_EFFECT", `${where}VISUAL EFFECT "${effect}" is not in our verified list (47 effects, case-sensitive) — kept as-is; real game effects we have not cataloged will also flag here`, {
+            warn("W_VISUAL_UNKNOWN_EFFECT", `${where}VISUAL EFFECT "${effect}" is not in our verified list (48 effects, case-sensitive) — kept as-is; real game effects we have not cataloged will also flag here`, {
               skill: sName,
               node: idx,
               hint: "Misspelled effects spawn nothing — check exact capitalization",
@@ -414,7 +414,7 @@ export function validateSkills(skills: ParsedSkill[]): ValidationReport {
         {
           skill: sName,
           node: Math.max(0, line.length - 1),
-          hint: `Add a trailing WAIT ≥ ${suggested}s`,
+          hint: `Add a trailing WAIT ≥ ${suggested}s — or, if this ANIM is the last node of the line/branch with LOOP off, the game plays it fully anyway (wiki Skill Builder "Current Issues"); the cut only bites when another node follows`,
         }
       );
     }

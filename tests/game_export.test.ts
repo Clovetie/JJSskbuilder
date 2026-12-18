@@ -141,3 +141,28 @@ test("real moveset simulates: main lines and branches produce events", () => {
   const dashSim = simulateSkill(dash);
   assert.ok(dashSim.events.length > 0, "SPECIAL with dispatcher Line simulates");
 });
+
+test("wiki's Mahoraga Death Passive import decodes with zero errors (docs17 corpus)", () => {
+  // The fandom Skill Builder page ships a community import code; it is a
+  // real game-built custom move (SKILL with a BRANCH ping-pong loop and a
+  // BAR-gated kill branch) — our decoder must handle game custom moves, not
+  // just moveset-block exports.
+  const wikiCode = readFileSync(
+    path.join(process.cwd(), "tests/fixtures/mahoraga_death_passive.txt"),
+    "utf-8"
+  ).trim();
+  const skills = decodeToSkills(wikiCode);
+  assert.equal(skills.length, 1);
+  const sk = skills[0];
+  assert.equal(sk.name, "Death Passive");
+  assert.equal(sk.slot, "SKILL");
+  assert.equal(sk.key, 1);
+  assert.deepEqual(Object.keys(sk.branches ?? {}).sort(), ["Burnout", "Check"]);
+  // main line dispatches to Check; Burnout is gated on the awak bar (BAR < 3)
+  assert.equal(sk.line[0].K_NAME, "BRANCH");
+  const burnout = sk.branches!.Burnout as { Req: Array<{ K_NAME: string }> };
+  assert.equal(burnout.Req[0].K_NAME, "BAR");
+  const report = validateSkills(skills);
+  const errors = report.issues.filter((i) => i.severity === "error");
+  assert.equal(errors.length, 0, errors.map((e) => `${e.code}: ${e.message}`).join("\n"));
+});
