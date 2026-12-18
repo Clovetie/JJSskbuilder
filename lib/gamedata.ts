@@ -154,7 +154,7 @@ export const ANIMS: { use: [number, number]; preview: [number, number]; note: st
   { use: [8, 5], preview: [0, 1.04], note: "Dreams 3-punch combo" },
   // Generic fallbacks
   { use: [1, 0], preview: [0, 0.4], note: "Generic windup" },
-  { use: [1, 1], preview: [0, 0.6], note: "Generic hit follow-through" },
+  { use: [1, 1], preview: [0, 0.6], note: "Gojo.HollowPurple — big purple blast cast (game ANIM_SETS truth; NOT a generic follow-through)" },
 ];
 
 /** Full animation catalog (515 native IDs, searchable, with ANIM_USE

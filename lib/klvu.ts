@@ -128,10 +128,21 @@ export function buildEntry(skill: ParsedSkill): SkillEntry {
       ])
     );
   }
+  // `extra` must be a plain object: vessel.json shipped tooltip prose in a
+  // string `extra`, and spreading a string leaks its characters as indexed
+  // keys ("0"…"101") into the exported entry — real game entries never have
+  // those, and the game misbehaves on import. A string extra IS the tool tip.
+  const rawExtra = skill.extra as Record<string, unknown> | string | undefined;
+  const extraObj: Record<string, unknown> =
+    typeof rawExtra === "string"
+      ? { "TOOL TIP": rawExtra }
+      : rawExtra && typeof rawExtra === "object" && !Array.isArray(rawExtra)
+        ? Object.fromEntries(Object.entries(rawExtra).filter(([k]) => !/^\d+$/.test(k)))
+        : {};
   const entry: SkillEntry = {
     NAME: skill.name,
     K_NAME: skill.slot,
-    ...(skill.extra ?? {}),
+    ...extraObj,
     DATA: JSON.stringify(body),
   };
   if (skill.slot === "SKILL") {
@@ -148,6 +159,9 @@ export function buildEntry(skill: ParsedSkill): SkillEntry {
   if (skill.slot === "AWAKENING") {
     entry.DURATION = skill.duration ?? 0;
     entry.DELAY = skill.delay ?? 0;
+    // Real game awakenings always carry COLOR (two RGB triplets, e.g.
+    // "0,255,0 0,128,0"); without it the game's aura falls back oddly.
+    if (entry.COLOR === undefined) entry.COLOR = "255,255,255";
   }
   // Roblox quirk: an absent table serializes as []; keep it consistent.
   if (entry.K_NAME === "SKILL" && entry.ADD === undefined) entry.ADD = false;

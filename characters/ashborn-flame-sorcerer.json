@@ -2256,8 +2256,8 @@
         {
           "K_NAME": "ANIM",
           "ANIM_USE": [
-            1,
-            5
+            22,
+            2
           ],
           "PREVIEW": [
             0,
@@ -2449,8 +2449,8 @@
         {
           "K_NAME": "ANIM",
           "ANIM_USE": [
-            1,
-            5
+            2,
+            13
           ],
           "PREVIEW": [
             0,

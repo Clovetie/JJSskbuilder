@@ -148,8 +148,8 @@
           ],
           "K_NAME": "ANIM",
           "ANIM_USE": [
-            1,
-            13
+            2,
+            20
           ]
         },
         {
@@ -527,8 +527,8 @@
           ],
           "K_NAME": "ANIM",
           "ANIM_USE": [
-            1,
-            14
+            2,
+            21
           ]
         },
         {
@@ -906,8 +906,8 @@
           ],
           "K_NAME": "ANIM",
           "ANIM_USE": [
-            1,
-            15
+            2,
+            22
           ]
         },
         {
@@ -2183,8 +2183,8 @@
               "SPEED": 1,
               "LOOPED": false,
               "ANIM_USE": [
-                1,
-                16
+                2,
+                23
               ]
             },
             {
@@ -2653,7 +2653,9 @@
           ]
         }
       },
-      "extra": "Slide into a six-punch flurry that ends with a stun-kick — King of Curses swaps it for Dismantle waves"
+      "extra": {
+        "TOOL TIP": "Slide into a six-punch flurry that ends with a stun-kick — King of Curses swaps it for Dismantle waves"
+      }
     },
     {
       "name": "Dismantle",
@@ -3180,7 +3182,9 @@
           ]
         }
       },
-      "extra": "Grab and slam twice — the second bounce ragdolls; King of Curses swaps it for the 50-stud Rush"
+      "extra": {
+        "TOOL TIP": "Grab and slam twice — the second bounce ragdolls; King of Curses swaps it for the 50-stud Rush"
+      }
     },
     {
       "name": "Rush",
@@ -3696,7 +3700,9 @@
           ]
         }
       },
-      "extra": "Stun punch with a delayed cursed-energy launch; King of Curses swaps it for the Open flame arrow"
+      "extra": {
+        "TOOL TIP": "Stun punch with a delayed cursed-energy launch; King of Curses swaps it for the Open flame arrow"
+      }
     },
     {
       "name": "Open",
@@ -4301,7 +4307,9 @@
           ]
         }
       },
-      "extra": "0.6s counter stance vs Melee and Bullet — the riposte ragdoll-kicks them aside"
+      "extra": {
+        "TOOL TIP": "0.6s counter stance vs Melee and Bullet — the riposte ragdoll-kicks them aside"
+      }
     },
     {
       "name": "Malevolent Shrine",
@@ -4762,7 +4770,9 @@
           ]
         }
       },
-      "extra": "Feint — cancel your own windup on a 2s cooldown; awakened it becomes Cleave's HP guillotine"
+      "extra": {
+        "TOOL TIP": "Feint — cancel your own windup on a 2s cooldown; awakened it becomes Cleave's HP guillotine"
+      }
     },
     {
       "name": "Cleave",

@@ -65,15 +65,20 @@ test("entry fields survive: KEY, COOLDOWN, ADD, DURATION, DELAY", () => {
 
 test("decode → encode → decode is stable (no data loss or drift)", () => {
   // Documented normalization on first encode: SKILL entries gain a blank
-  // TOOL TIP (jjs tolerates both shapes) — account for it once.
+  // TOOL TIP (jjs tolerates both shapes) and AWAKENING entries gain the
+  // default COLOR triplet (game exports always carry COLOR) — account for
+  // both once.
   const normalize = (skills: ParsedSkill[]) =>
-    skills.map((s) =>
-      s.slot === "SKILL" && s.extra && s.extra["TOOL TIP"] === undefined
-        ? { ...s, extra: { ...s.extra, "TOOL TIP": "" } }
-        : s.slot === "SKILL" && !s.extra
-          ? { ...s, extra: { "TOOL TIP": "" } }
-          : s
-    );
+    skills.map((s) => {
+      let out = s;
+      if (s.slot === "SKILL" && s.extra && s.extra["TOOL TIP"] === undefined)
+        out = { ...s, extra: { ...s.extra, "TOOL TIP": "" } };
+      else if (s.slot === "SKILL" && !s.extra)
+        out = { ...s, extra: { "TOOL TIP": "" } };
+      if (s.slot === "AWAKENING" && (!s.extra || (s.extra as Record<string, unknown>).COLOR === undefined))
+        out = { ...out, extra: { ...((s.extra as Record<string, unknown>) ?? {}), COLOR: "255,255,255" } };
+      return out;
+    });
   const s1 = normalize(decodeToSkills(code));
   const s2 = decodeToSkills(encodeFromSkills(s1));
   assert.equal(JSON.stringify(s1), JSON.stringify(s2), "round-trip must be byte-stable");
@@ -108,6 +113,10 @@ test("decode → encode → decode is stable (no data loss or drift)", () => {
     norm(
       d.map((e) => {
         const { ["TOOL TIP"]: _tip, ...rest } = e as Record<string, unknown>;
+        // First encode injects the default AWAKENING COLOR (game exports
+        // always carry it) — inject the same default on the decode side so
+        // real COLOR values are still compared, not masked.
+        if (rest.K_NAME === "AWAKENING" && rest.COLOR === undefined) rest.COLOR = "255,255,255";
         return rest;
       })
     );

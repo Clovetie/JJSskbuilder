@@ -67,8 +67,8 @@
           ],
           "K_NAME": "ANIM",
           "ANIM_USE": [
-            1,
-            13
+            4,
+            15
           ]
         },
         {
@@ -141,8 +141,8 @@
           ],
           "K_NAME": "ANIM",
           "ANIM_USE": [
-            1,
-            13
+            4,
+            15
           ]
         },
         {
@@ -376,8 +376,8 @@
           ],
           "K_NAME": "ANIM",
           "ANIM_USE": [
-            1,
-            14
+            4,
+            16
           ]
         },
         {
@@ -456,8 +456,8 @@
           ],
           "K_NAME": "ANIM",
           "ANIM_USE": [
-            1,
-            14
+            4,
+            16
           ]
         },
         {
@@ -689,8 +689,8 @@
           ],
           "K_NAME": "ANIM",
           "ANIM_USE": [
-            1,
-            15
+            4,
+            17
           ]
         },
         {
@@ -769,8 +769,8 @@
           ],
           "K_NAME": "ANIM",
           "ANIM_USE": [
-            1,
-            15
+            4,
+            17
           ]
         },
         {
@@ -2035,6 +2035,17 @@
           "VOLUME": 1
         },
         {
+          "PREVIEW": [
+            0,
+            0.86
+          ],
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            4,
+            7
+          ]
+        },
+        {
           "K_NAME": "WAIT",
           "TIME": 0.5
         },
@@ -2234,6 +2245,17 @@
           "VOLUME": 0.9
         },
         {
+          "PREVIEW": [
+            0,
+            0.8
+          ],
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            4,
+            6
+          ]
+        },
+        {
           "K_NAME": "WAIT",
           "TIME": 0.4
         },
@@ -2356,6 +2378,17 @@
           "K_NAME": "SFX",
           "ID": 4909206080,
           "VOLUME": 1
+        },
+        {
+          "PREVIEW": [
+            0,
+            0.6
+          ],
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            4,
+            2
+          ]
         },
         {
           "K_NAME": "WAIT",
@@ -2572,6 +2605,17 @@
           "VOLUME": 1
         },
         {
+          "PREVIEW": [
+            0,
+            1.5
+          ],
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            4,
+            1
+          ]
+        },
+        {
           "K_NAME": "WAIT",
           "TIME": 0.3
         },
@@ -2728,6 +2772,17 @@
           "TIME": 0.9,
           "OPACITY": 0.6,
           "ALT OPACITY": 0
+        },
+        {
+          "PREVIEW": [
+            0,
+            1.5
+          ],
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            4,
+            8
+          ]
         },
         {
           "K_NAME": "WAIT",

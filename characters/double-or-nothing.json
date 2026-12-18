@@ -69,8 +69,8 @@
           ],
           "K_NAME": "ANIM",
           "ANIM_USE": [
-            1,
-            13
+            3,
+            12
           ]
         },
         {
@@ -142,8 +142,8 @@
           ],
           "K_NAME": "ANIM",
           "ANIM_USE": [
-            1,
-            13
+            3,
+            12
           ]
         },
         {
@@ -378,8 +378,8 @@
           ],
           "K_NAME": "ANIM",
           "ANIM_USE": [
-            1,
-            14
+            3,
+            13
           ]
         },
         {
@@ -457,8 +457,8 @@
           ],
           "K_NAME": "ANIM",
           "ANIM_USE": [
-            1,
-            14
+            3,
+            13
           ]
         },
         {
@@ -691,8 +691,8 @@
           ],
           "K_NAME": "ANIM",
           "ANIM_USE": [
-            1,
-            15
+            3,
+            14
           ]
         },
         {
@@ -770,8 +770,8 @@
           ],
           "K_NAME": "ANIM",
           "ANIM_USE": [
-            1,
-            15
+            3,
+            14
           ]
         },
         {
@@ -948,6 +948,18 @@
       "key": 1,
       "cooldown": 0,
       "line": [
+        {
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            3,
+            15
+          ],
+          "PREVIEW": [
+            0,
+            0.05
+          ],
+          "SPEED": 1
+        },
         {
           "K_NAME": "BRANCH",
           "BRANCH": "DownSlam"
@@ -2167,7 +2179,7 @@
             {
               "K_NAME": "ANIM",
               "ANIM_USE": [
-                1,
+                3,
                 5
               ],
               "PREVIEW": [
@@ -2424,8 +2436,8 @@
             {
               "K_NAME": "ANIM",
               "ANIM_USE": [
-                1,
-                18
+                3,
+                3
               ],
               "PREVIEW": [
                 0,
@@ -2526,8 +2538,8 @@
         {
           "K_NAME": "ANIM",
           "ANIM_USE": [
-            8,
-            2
+            3,
+            8
           ],
           "PREVIEW": [
             0,
@@ -2660,8 +2672,8 @@
             {
               "K_NAME": "ANIM",
               "ANIM_USE": [
-                1,
-                10
+                3,
+                6
               ],
               "PREVIEW": [
                 0,
@@ -2788,8 +2800,8 @@
         {
           "K_NAME": "ANIM",
           "ANIM_USE": [
-            8,
-            5
+            3,
+            11
           ],
           "PREVIEW": [
             0,
@@ -2930,8 +2942,8 @@
             {
               "K_NAME": "ANIM",
               "ANIM_USE": [
-                1,
-                10
+                3,
+                9
               ],
               "PREVIEW": [
                 0,
@@ -3016,8 +3028,8 @@
         {
           "K_NAME": "ANIM",
           "ANIM_USE": [
-            2,
-            8
+            3,
+            1
           ],
           "PREVIEW": [
             0,
@@ -3101,6 +3113,18 @@
           "BODY PART": "Head"
         },
         {
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            3,
+            4
+          ],
+          "PREVIEW": [
+            0,
+            1
+          ],
+          "SPEED": 1
+        },
+        {
           "K_NAME": "WAIT",
           "TIME": 0.4
         },
@@ -3144,6 +3168,18 @@
       "name": "Fever Rush",
       "slot": "CHASE",
       "line": [
+        {
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            3,
+            17
+          ],
+          "PREVIEW": [
+            0,
+            0.05
+          ],
+          "SPEED": 1
+        },
         {
           "BRANCH": "Air",
           "K_NAME": "BRANCH"

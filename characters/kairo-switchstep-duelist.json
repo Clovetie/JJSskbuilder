@@ -65,8 +65,8 @@
           ],
           "K_NAME": "ANIM",
           "ANIM_USE": [
-            1,
-            13
+            13,
+            18
           ]
         },
         {
@@ -145,8 +145,8 @@
           ],
           "K_NAME": "ANIM",
           "ANIM_USE": [
-            1,
-            13
+            13,
+            18
           ]
         },
         {
@@ -376,8 +376,8 @@
           ],
           "K_NAME": "ANIM",
           "ANIM_USE": [
-            1,
-            14
+            13,
+            19
           ]
         },
         {
@@ -462,8 +462,8 @@
           ],
           "K_NAME": "ANIM",
           "ANIM_USE": [
-            1,
-            14
+            13,
+            19
           ]
         },
         {
@@ -693,8 +693,8 @@
           ],
           "K_NAME": "ANIM",
           "ANIM_USE": [
-            1,
-            15
+            13,
+            20
           ]
         },
         {
@@ -779,8 +779,8 @@
           ],
           "K_NAME": "ANIM",
           "ANIM_USE": [
-            1,
-            15
+            13,
+            20
           ]
         },
         {
@@ -1100,8 +1100,8 @@
               "K_NAME": "ANIM",
               "LOOPED": false,
               "ANIM_USE": [
-                1,
-                18
+                13,
+                24
               ]
             },
             {
@@ -1220,8 +1220,8 @@
               "K_NAME": "ANIM",
               "LOOPED": false,
               "ANIM_USE": [
-                1,
-                18
+                13,
+                24
               ]
             },
             {
@@ -1443,8 +1443,8 @@
               "K_NAME": "ANIM",
               "LOOPED": false,
               "ANIM_USE": [
-                1,
-                17
+                13,
+                23
               ]
             },
             {
@@ -1524,8 +1524,8 @@
               "K_NAME": "ANIM",
               "LOOPED": false,
               "ANIM_USE": [
-                1,
-                17
+                13,
+                23
               ]
             },
             {
@@ -2046,6 +2046,18 @@
           "VOLUME": 0.9
         },
         {
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            13,
+            14
+          ],
+          "PREVIEW": [
+            0,
+            0.1
+          ],
+          "SPEED": 1
+        },
+        {
           "K_NAME": "WAIT",
           "TIME": 0.1
         },
@@ -2162,7 +2174,7 @@
         {
           "K_NAME": "ANIM",
           "ANIM_USE": [
-            1,
+            13,
             5
           ],
           "PREVIEW": [
@@ -2335,6 +2347,18 @@
           "ID": 4909206080,
           "SPEED": 0.95,
           "VOLUME": 1
+        },
+        {
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            13,
+            10
+          ],
+          "PREVIEW": [
+            0,
+            0.22
+          ],
+          "SPEED": 1
         },
         {
           "K_NAME": "WAIT",
@@ -2671,8 +2695,8 @@
               "SPEED": 1,
               "LOOPED": false,
               "ANIM_USE": [
-                1,
-                19
+                13,
+                22
               ]
             },
             {
@@ -3025,8 +3049,8 @@
               "SPEED": 1,
               "LOOPED": false,
               "ANIM_USE": [
-                1,
-                19
+                13,
+                22
               ]
             },
             {
@@ -3464,8 +3488,8 @@
               "SPEED": 0.5,
               "LOOPED": false,
               "ANIM_USE": [
-                1,
-                19
+                13,
+                22
               ]
             },
             {
@@ -3578,8 +3602,8 @@
               "SPEED": 1,
               "LOOPED": false,
               "ANIM_USE": [
-                1,
-                19
+                13,
+                22
               ]
             },
             {
@@ -3671,8 +3695,8 @@
               "SPEED": 1,
               "LOOPED": false,
               "ANIM_USE": [
-                1,
-                19
+                13,
+                22
               ]
             },
             {
@@ -4281,8 +4305,8 @@
               "SPEED": 1,
               "LOOPED": false,
               "ANIM_USE": [
-                1,
-                19
+                13,
+                22
               ]
             },
             {
