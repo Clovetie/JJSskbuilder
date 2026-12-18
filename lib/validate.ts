@@ -228,7 +228,7 @@ export function validateSkills(skills: ParsedSkill[]): ValidationReport {
               warn("W_ANIM_USE_UNK", `${where}ANIM_USE [${setNo}, ${rowNo}] is not in the ANIMS reference catalog`, {
                 skill: sName,
                 node: idx,
-                hint: "May still play in-game — verify against the full 515-id list (jjsskillbuilder.com/animation-ids)",
+                hint: "May still play in-game — verify against the game's full animation list (jjsskillbuilder.com/animation-ids)",
               });
             }
           }
@@ -246,10 +246,9 @@ export function validateSkills(skills: ParsedSkill[]): ValidationReport {
             });
           }
           // SPEED 0 is what real game exports ship for LOOPED preview anims
-          // (the game plays them) — only negative speeds are broken.
-          if (node.SPEED !== undefined && num(node.SPEED, 1) < 0) {
-            warn("W_ANIM_BAD_SPEED", `${where}ANIM SPEED ${node.SPEED} is negative — animation will not play`, { skill: sName, node: idx });
-          }
+          // (the game plays them). Negative SPEED is also valid: the game
+          // plays the animation reversed (blocks.ts doc; confirmed against a
+          // real game export that ships SPEED -1) — no warning.
           if (Array.isArray(pv) && pv.length >= 2 && num(pv[1], 0) > num(pv[0], 0)) {
             animEnd = Math.max(animEnd, t + (num(pv[1], 0) - num(pv[0], 0)));
           }
@@ -275,7 +274,7 @@ export function validateSkills(skills: ParsedSkill[]): ValidationReport {
               hint: "Name a native effect (see GET /api/blocks → gamedata.visualEffects) or set BODY PART + transform fields",
             });
           } else if (effect && !VISUAL_EFFECTS.includes(effect)) {
-            warn("W_VISUAL_UNKNOWN_EFFECT", `${where}VISUAL EFFECT "${effect}" is not in the verified list (47 native, case-sensitive)`, {
+            warn("W_VISUAL_UNKNOWN_EFFECT", `${where}VISUAL EFFECT "${effect}" is not in our verified list (47 effects, case-sensitive) — kept as-is; real game effects we have not cataloged will also flag here`, {
               skill: sName,
               node: idx,
               hint: "Misspelled effects spawn nothing — check exact capitalization",

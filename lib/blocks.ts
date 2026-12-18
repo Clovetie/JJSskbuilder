@@ -68,7 +68,7 @@ export const BLOCKS: BlockDef[] = [
   {
     name: "ANIM",
     category: "Feedback",
-    doc: "Plays a character animation. ANIM_USE = [set, index] (25 sets × ~20 anims, see gamedata ANIMS) or a library name (e.g. \"Killbind\", game-resolved). PREVIEW = [start, end] trim window — put a WAIT after this node so the HITBOX lands on the impact frame inside that window; PREVIEW [0,0] with SPEED 1 cancels the current animation. SPEED 1.25 = rapid M1s, 0.75 = heavy, negative = backwards; FADE IN 0.08–0.15 blends chained anims; LOOPED only for stances/barrages. On LAST HIT it plays while they are stunned.",
+    doc: "Plays a character animation. ANIM_USE = [set, index] (25+ sets × ~20 anims, see gamedata ANIMS) or a library name (e.g. \"Killbind\", game-resolved). PREVIEW = [start, end] trim window — put a WAIT after this node so the HITBOX lands on the impact frame inside that window; PREVIEW [0,0] with SPEED 1 cancels the current animation. SPEED 1.25 = rapid M1s, 0.75 = heavy, negative = backwards (plays reversed in-game); FADE IN 0.08–0.15 blends chained anims; LOOPED only for stances/barrages. On LAST HIT it plays while they are stunned.",
     fields: [
       { key: "ANIM_USE", type: "json", def: [1, 5], doc: "[animation set, index] — set = origin character oldest→newest; see gamedata ANIMS / ANIM_CATALOG" },
       { key: "PREVIEW", type: "json", def: [0, 0.5], doc: "[start, end] seconds of the animation you keep — time WAIT/HITBOX to the impact frame inside it" },

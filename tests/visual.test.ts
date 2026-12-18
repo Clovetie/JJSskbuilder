@@ -72,9 +72,11 @@ test("W_ANIM_NO_PREVIEW / W_ANIM_BAD_PREVIEW: trim window required and sane", ()
   assert.ok(good.some((i) => i.code === "W_ANIM_CUT"));
 });
 
-test("W_ANIM_BAD_SPEED: negative SPEED warns; SPEED 0 (looped game default) does not; E_ANIM_NO_USE still errors", () => {
-  const slow = issuesOf([{ K_NAME: "ANIM", ANIM_USE: [1, 5], PREVIEW: [0, 1], SPEED: -1 }]);
-  assert.ok(slow.some((i) => i.code === "W_ANIM_BAD_SPEED"));
+test("W_ANIM_BAD_SPEED: negative SPEED does not warn (game plays it reversed); SPEED 0 (looped game default) does not; E_ANIM_NO_USE still errors", () => {
+  // Confirmed against a real game export: SPEED -1 plays the animation
+  // backwards in-game — never flag it (blocks.ts doc says the same).
+  const reversed = issuesOf([{ K_NAME: "ANIM", ANIM_USE: [1, 5], PREVIEW: [0, 1], SPEED: -1 }]);
+  assert.ok(!reversed.some((i) => i.code === "W_ANIM_BAD_SPEED"), "negative SPEED = reversed playback, valid");
   const zero = issuesOf([{ K_NAME: "ANIM", ANIM_USE: [1, 5], PREVIEW: [0, 1], SPEED: 0, LOOPED: true }]);
   assert.ok(!zero.some((i) => i.code === "W_ANIM_BAD_SPEED"), "SPEED 0 is the game's looped default");
   const noUse = issuesOf([{ K_NAME: "ANIM" }]);
