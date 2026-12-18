@@ -268,7 +268,7 @@ test("W_MELEE_COUNT: the M1 chain reads exactly 4 MELEE entries, top-down", () =
 });
 
 test("roster ships exactly 4 M1s per character, finisher last", () => {
-  for (const f of ["ashborn-flame-sorcerer", "frostbound-warden", "volt-strider", "kairo-switchstep-duelist"]) {
+  for (const f of ["ashborn-flame-sorcerer", "frostbound-warden", "volt-strider", "kairo-switchstep-duelist", "authorjjs"]) {
     const c = JSON.parse(fs.readFileSync(path.join(ROSTERS, `${f}.json`), "utf-8")) as Character;
     const melees = c.skills.filter((s) => s.slot === "MELEE");
     assert.equal(melees.length, 4, `${f} must ship exactly 4 M1s`);
@@ -286,7 +286,7 @@ test("roster ships exactly 4 M1s per character, finisher last", () => {
 });
 
 test("roster timelines are fully padded — no W_ANIM_CUT anywhere", () => {
-  for (const f of ["ashborn-flame-sorcerer", "frostbound-warden", "volt-strider", "kairo-switchstep-duelist", "honored-one", "vessel", "ten-shadows"]) {
+  for (const f of ["ashborn-flame-sorcerer", "frostbound-warden", "volt-strider", "kairo-switchstep-duelist", "honored-one", "vessel", "ten-shadows", "authorjjs"]) {
     const c = JSON.parse(fs.readFileSync(path.join(ROSTERS, `${f}.json`), "utf-8")) as Character;
     const { issues } = validateSkills(c.skills);
     assert.ok(
@@ -300,7 +300,7 @@ test("roster exports use only real game values (48 effects, 5 attack types)", ()
   const deadEffects = ["Explosion", "Spark", "Lightning", "Aura", "Smoke", "Wind", "Shockwave"];
   const walk = (o: unknown): any[] =>
     Array.isArray(o) ? o.flatMap(walk) : o && typeof o === "object" ? [o, ...Object.values(o).flatMap(walk)] : [];
-  for (const f of ["ashborn-flame-sorcerer", "frostbound-warden", "volt-strider", "kairo-switchstep-duelist", "honored-one", "vessel", "ten-shadows"]) {
+  for (const f of ["ashborn-flame-sorcerer", "frostbound-warden", "volt-strider", "kairo-switchstep-duelist", "honored-one", "vessel", "ten-shadows", "authorjjs"]) {
     const c = JSON.parse(fs.readFileSync(path.join(ROSTERS, `${f}.json`), "utf-8")) as Character;
     for (const node of walk(c.skills)) {
       if (typeof node.EFFECT === "string") {

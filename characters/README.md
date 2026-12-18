@@ -18,7 +18,9 @@ the studio.
 | `ten-shadows.json` | Ten Shadows (Megumi) | Wiki-faithful shikigami kit: Rabbit Escape swarms for 14 and suspends (18s), Nue swoops for 16 with a true ragdoll (20s), Toad pulls with a purple-marked tongue (15s, no damage), Divine Dog: Totality bites 6×3 (20s); Lurking Shadow sinks you into shadow for 1.5s (10s). Awakening `Insanity` heals 15 with total i-frames for 60s and every skill CHECKs `>=1` → Max Elephant (35 crush), Great Serpent (29 + Poison tag), Shadow Swarm (6+7+5 clones), Mahoraga ritual (120s). |
 | `double-or-nothing.json` | Restless Gambler (Hakari) | **Double Down** use-twice (docs 15): every skill carries `Prop VAR "<Skill>Ready"` and opens with two TAG CHECK prefixes (`Jackpot`, then the ready tag) → its `<Skill> Double` branch; the base line ends with **clear-then-set** of `<Skill>Ready` (`SET TIME 0`, then `1 / TIME 4`), so a second press inside 4 s fires on cooldown into the empowered Double (All-In flurry 12, Jackpot Heel 8 + ragdoll slam, Loaded Coins 12, Double or Nothing 12 unblockable + i-frames) and clears the tag. Rush Gambit lunge (hit-confirm push), Fever Kick launches for air flow, Coin Flip ranged poke, Table Breaker 360° sweep; Wild Card = i-frame backdash. Awakening `Jackpot` heals 30, i-frames 2 s, sets `Jackpot` 60 s — the first prefix then makes **every** press a Double. |
 
-**M1 chain (all eight characters)** — the four `MELEE` entries follow the
+| `authorjjs.json` | Vessel (Yuji) | **The player's own export**, upgraded and registered: four M1s that route into `Shrine` finishers while the `King of Curses` tag is up (set by the 60s awakening), Collapse's SPECIAL-embed three-beat swarm, Capture → aerial dismantle flurry, Inevitable Termination's ×25 hitbox loop, Dismantle's cheap ranged poke, and Pursuit's chase loop ending in a ragdoll branch. |
+
+**M1 chain (all nine characters)** — the four `MELEE` entries follow the
 imported **JJS-accurate M1 framework** (game export `tmp/fw/m1s.txt`, see
 `docs/research/07-frameworks.md`): `Set M1` combo tag → five STATE locks
 (NoM1/NoSprint/NoJump/NoDash/NoBlock) → Melee Trail on both arms → swing
@@ -32,7 +34,7 @@ flash, a themed impact particle (fire / frost sparks / lightning / sword
 spin / heavy hit / blood) plus every pre-existing branch and tag
 (`Shrine`, `Cinder Confirm`, `Flames` stackers, self-velo, hit-cancel).
 
-**Dash attack (all eight characters)** — every `CHASE` entry ships the
+**Dash attack (all nine characters)** — every `CHASE` entry ships the
 **same export's chase** (`accurate-m1s-gon-freeccs.txt`, documented in the
 arayashiki jjs-library as *chase-base-game-with-blink*): gated
 `Air`/`Base` branches (AIR req), STATE locks + `VELO 0,0,80` ×0.5 with

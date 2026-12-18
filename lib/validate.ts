@@ -250,7 +250,10 @@ export function validateSkills(skills: ParsedSkill[]): ValidationReport {
           // plays the animation reversed (blocks.ts doc; confirmed against a
           // real game export that ships SPEED -1) — no warning.
           if (Array.isArray(pv) && pv.length >= 2 && num(pv[1], 0) > num(pv[0], 0)) {
-            animEnd = Math.max(animEnd, t + (num(pv[1], 0) - num(pv[0], 0)));
+            // Only the animation still playing when the move ends can be
+            // cut: a later ANIM node re-triggers and supersedes the earlier
+            // playback, so its finish replaces (not extends) the deadline.
+            animEnd = t + (num(pv[1], 0) - num(pv[0], 0));
           }
           t += 0.01;
           break;
