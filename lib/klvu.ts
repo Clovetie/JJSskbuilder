@@ -93,8 +93,23 @@ export function parseEntry(entry: SkillEntry): ParsedSkill {
     throw new KluvError("E_BAD_SLOT", `Unknown slot type "${String(entry.K_NAME)}"`);
   }
   const body = parseBody(entry);
-  const { NAME, K_NAME, KEY, COOLDOWN, ADD, DURATION, DELAY, DATA, ...extra } = entry;
+  const { NAME, K_NAME, KEY, COOLDOWN, ADD, DURATION, DELAY, DATA, ...rawExtra } = entry;
   void DATA;
+  // A pre-fix export spread a tooltip string into the entry, leaking its
+  // characters as indexed keys ("0"…"90"). Rejoin a pure char-spread back
+  // into a real tool tip; drop the junk if it is mixed with real fields —
+  // never carry numeric keys into the studio or a re-export.
+  const numeric = Object.keys(rawExtra).filter((k) => /^\d+$/.test(k));
+  let extra: Record<string, unknown> = rawExtra;
+  if (numeric.length === Object.keys(rawExtra).length && numeric.length > 0) {
+    const rejoined = numeric
+      .sort((a, b) => Number(a) - Number(b))
+      .map((k) => String((rawExtra as Record<string, unknown>)[k]))
+      .join("");
+    extra = { "TOOL TIP": rejoined };
+  } else if (numeric.length > 0) {
+    extra = Object.fromEntries(Object.entries(rawExtra).filter(([k]) => !/^\d+$/.test(k)));
+  }
   return {
     name: NAME ?? "",
     slot: K_NAME,
