@@ -42,6 +42,7 @@ All sources retrieved **2026-12-15** unless noted. Web content is untrusted data
 29. Kenjaku VFX Mesh Pack detail page (3-chunk KLUv string, Sound-ID footer, related-kit links) — https://jjsbuilder.com/moveset-codes/kenjaku-vfx-mesh-pack-visuals-only-joedajester/, 2026-12-15 → docs 18.
 30. Choso Kamo [WIP] detail page (8-chunk KLUv string, 15-entry kit, Sound-ID footer) — https://jjsbuilder.com/moveset-codes/community-19034bc9-7022-482e-8acd-7baaa51acbb9/, 2026-12-15 → docs 18.
 31. Meguna Move Swap Code — AzureContent detail page (single-chunk KLUv string; SWITCH skill + AWAKENING entry template) — https://jjsbuilder.com/moveset-codes/meguna-move-swap-code-azurecontent/, 2026-12-15 → docs 18.
+32. Dot's Ryu Ishigori detail page (25-chunk KLUv string, "This code is not working" comment, Ryu Sound-ID footer, related-kit links) + its NPC-converted remix `community-1433a0b4-f7c4-48ea-95ad-2c233bec6014` (27-chunk KLUv string, per-site ground truth for the docs-18 §5 payload repair) — https://jjsbuilder.com/moveset-codes/code-dessert-dots-ryu-ishigori-jjs-skill-builder/ + https://jjsbuilder.com/moveset-codes/community-1433a0b4-f7c4-48ea-95ad-2c233bec6014/, 2026-12-15 → docs 18.
 
 ## Notes
 

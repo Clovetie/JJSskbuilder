@@ -1,13 +1,17 @@
-# 18 — Community round 2: Kenjaku, Choso & the Meguna swap, decoded
+# 18 — Community round 2: Kenjaku, Choso, Meguna swap & Dot's Ryu, decoded
 
-Three more public jjsbuilder.com kits fetched, byte-verified, decoded with our
+Four more public jjsbuilder.com kits fetched, byte-verified, decoded with our
 own `decodeCode`, dumped and linted: a **visuals-only asset library** (Kenjaku),
-a **full playable WIP moveset** (Choso), and the **SWITCH/awakening template**
-(Meguna Move Swap). Together they add the entry-schema facts we were missing,
-grow the `RUN IN SERVER` corpus to five kits, and give us three import-lint
-baselines for community code.
+a **full playable WIP moveset** (Choso), the **SWITCH/awakening template**
+(Meguna Move Swap), and a **full playable kit that needed two independent
+repairs before it would decode — a capture-side base64 drop plus published
+payload corruption, the latter repaired against the kit's own NPC-remix twin**
+(Dot's Ryu Ishigori, §5). Together they add the entry-schema facts we were missing, grow
+the `RUN IN SERVER` corpus to five kits (Dot's Ryu contributes none — its nodes
+use only the known `RUN ON SERVER`), and give us four import-lint baselines for
+community code.
 
-Sources: full URLs and retrieval dates in [SOURCES](./SOURCES.md) (rows 29–31).
+Sources: full URLs and retrieval dates in [SOURCES](./SOURCES.md) (rows 29–32).
 All decoding used `lib/klvu.ts` — never a hand decoder. Probes live in
 `tmp/` (gitignored): `zstd_locate.ts` (frame walker + FCS oracle + prefix probe),
 `dump_kit.ts` (entry/branch/event dump), `profile_kit.ts` (per-kind field profile
@@ -29,6 +33,8 @@ charset ⊆ base64, len % 4 == 0   →  structure walk (frame/blocks end exactly
 | Kenjaku VFX pack | 7,336 / 8,000 / 4,244 | 19,580 | 132,439 | **FULL DECODE OK** (after 1 substitution repair) |
 | Choso Kamo WIP | 7,363 / 8,000 ×6 / 4,877 | 60,240 | 603,712 | **FULL DECODE OK** first try |
 | Meguna Move Swap | single chunk | 1,288 | 2,547 | **FULL DECODE OK** first try |
+| Dot's Ryu Ishigori | 7,242 / 8,000 ×22 / 7,466 | 190,708 | 2,341,041 | **FULL DECODE OK** (after 1-char tail-chunk + 12-site payload repairs — §5) |
+| …its NPC remix (ground truth for §5) | 27 chunks: 6,783 head / ≈8,000 middle / 6,470 tail | 213,252 | 2,648,800 | **FULL DECODE OK** (structure only — payload carries its own 15 anomalies) |
 
 FCS gotcha: a 1- or 2-byte FCS field stores `contentSize − 256`
 (`zstd_locate.ts` applies it) — a raw `readUInt16LE` looks like a mismatch
@@ -48,6 +54,19 @@ FCS gotcha: a 1- or 2-byte FCS field stores `contentSize − 256`
   short probe with `Data corruption detected` even though the real copy is fine
   (Choso's probes fail on both tested prefixes while the full decode succeeds).
   Probe verdicts are advisory; the oracle is `FULL DECODE == FCS`.
+- **A green structure walk proves the frame, not the content.** Dot's Ryu
+  walked and FULL DECODE'd cleanly while its payload failed `JSON.parse` at
+  byte 2,245,046 — 12 sites where a `POSITION` value and the quote opening
+  `EASING DIRECTION` were jointly mangled *in the published bytes* (a
+  cache-busted refetch matched our capture). The content oracle is
+  `decodeCode` / `dump_kit`, never the frame walker alone; the repair recipe
+  (sibling-remix ground truth) is §5.
+- **Missing-char hunts stay cheap with batched insertion brute force.**
+  Dot's Ryu's tail chunk was one char short — `len % 4` was still 0, so size
+  checks could not see it — and only the structure walk flagged the frame.
+  `fix_batch.js` (plain-node children, 500 insertions per child; never sync
+  zstd in a loop) found the single missing char at index 5150 of the tail
+  chunk; after inserting it the frame walked and decoded to FCS exactly.
 - `node:zlib` on Node 22.22.3 ships `zstdDecompressSync`/`zstdCompressSync`;
   no system `zstd` CLI, no python `zstandard` in this sandbox.
 
@@ -155,17 +174,122 @@ New data shapes:
 - `TOOL TIP` here is `AWK` on the SWITCH skill — a gate hint, consistent with
   Choso's free-text tips.
 
-## 5. Cross-kit findings
+## 5. Kit D — Dot's Ryu Ishigori ("Dessert…", True Cannon)
+
+`code-dessert-dots-ryu-ishigori-jjs-skill-builder` — credit @imjustadothehe
+(YouTube `ywiXLFKMbic`), updated 2026-12-04, 416 copies, one public comment:
+*"This code is not working."* The page describes it as Dot's dessert-flavored
+Ryu Ishigori moveset — Asking for Desserts, Wanted, Waiting, custom M1s and
+the Words Aren't Neccessary! awakening — on an inferred True Cannon base (the
+creator's required base is unconfirmed). A full playable kit: **20 entries,
+4,961 events** — and the first corpus kit that needed two independent repairs
+before it would decode: a capture-side base64 drop (fixed by brute force) and
+published payload corruption (fixed with the page's own NPC remix as ground
+truth).
+
+### Capture & the two repairs
+
+24 code chunks (`7,242 / 8,000 ×22 / 7,466` = 190,708 b64 chars) plus the
+footer chunk. Two independent defects had to be fixed before `decodeCode`
+would run:
+
+1. **Base64 layer — one missing char** in the tail chunk (index 5150): the
+   structure walk failed on the frame while `len % 4` stayed 0, and a
+   cache-busted refetch showed the site's own text carries the char (our
+   transcription dropped it). Batched insertion brute force (`fix_batch.js`)
+   found it; after the insert, WALK OK + FULL DECODE == FCS (2,341,041).
+2. **Payload layer — 12 mangled spans**, confirmed present in the published
+   bytes by a `?cb=` refetch that matched our capture. Each site jointly
+   corrupts a `POSITION` value and the quote opening the `EASING DIRECTION`
+   key right after it: `0, 0, OX` ×8 (true `0, 0, 0`), `-7X` ×2 (true
+   `-7`), `-4BOX` (true `-400`), and `-10"` (stray quote) — all leaving an
+   invalid `\EASING` escape or an unescaped quote inside the `DATA` string.
+   The frame oracle stayed green throughout; `JSON.parse` failed at byte
+   2,245,046. (The same class of breakage is why the page comment says the
+   code does not work.)
+
+### Ground truth: the NPC remix
+
+The page's related link is a converted copy —
+`community-1433a0b4-f7c4-48ea-95ad-2c233bec6014` ("Dot's ryu ishigori
+converted For boss npcs", True Cannon). Captured with the same recipe: 27
+chunks (6,783 head / ≈8,000 middle / 6,470 tail) = 213,252 b64 chars, FCS
+2,648,800, structure-green — but *not* clean either: its payload carries its
+own **15 anomalies** (13 unescaped-quote `E"EMISSION DIRECTION"` sites from
+the conversion + 2 bad escapes), so it was never a candidate to ship. It is
+nevertheless usable as **per-site** ground truth: at all 12 of the original's
+damaged spans the remix text is intact (its damage sits at different sites —
+the two corruption profiles do not overlap).
+
+Repair recipe (reusable for any "structure-green, payload-broken" kit):
+
+1. Split both payloads at `},{` — node boundaries, which this corruption
+   never touches — and `diff`: each damaged node pairs with its remix twin
+   (the converter re-serialized key order, so compare values, not bytes).
+2. Read the true values off the twin (`OX`→`0, 0, 0`, `-7X`→`0, 0, -7`,
+   `-4BOX`→`0, 0, -400`, `-10"`→`-10`) and restore the dropped `"` before
+   `EASING DIRECTION`. Every fix is anchored on the exact corrupted pattern
+   with an expected occurrence count — a count mismatch aborts the repair.
+3. `JSON.parse` → `JSON.stringify` the outer array (T-level values are only
+   strings + small exact numbers, so the round-trip is lossless) →
+   `zstdCompressSync` → base64 → structure oracle + `decodeCode` +
+   `dump_kit`.
+
+### Kit profile
+
+| K_NAME | Count | Entries |
+|---|---|---|
+| SKILL | 13 | `Output: (spam = 2 shots)` (KEY1/CD12.5, TIP `R = 2 uses`), `Asking for Desserts.` (KEY2/CD11, TIP `R then 2`), `move 1 support` ×2, `Wanted.` (KEY3/CD30, TIP `R then 3`), `Waiting.` (KEY4/CD12, TIP `HIT/R then 4`), `spawn`, `awk check`, `True Cannon` (KEY1/CD16, TIP `HOLD/BURNOUT`), `Dessert` (KEY2/CD18), `No Idea` (KEY3/CD17, TIP `HIT`), `no name yet` (KEY4/CD19, TIP `AIR+LASTHIT`), `domain active` |
+| MELEE | 4 | unnamed ×4 — the custom M1 chain (`NAME`+`K_NAME` only, no KEY/COOLDOWN) |
+| SPECIAL | 1 | `output` (COOLDOWN 35, no KEY/ADD) |
+| AWAKENING | 1 | `Words Aren't Neccessary!` — `DURATION 90`, `DELAY 0`, `COLOR "105,255,255 155,155,255"`, `Req [{AMOUNT:99, K_NAME:"BAR"}]`, `Prop {INV:true}` |
+| CHASE | 1 | `dash` (COOLDOWN 6) |
+
+- The awakening is the corpus's **second `AWAKENING` entry** (after Meguna's
+  `switch`) — same entry-level `DURATION/DELAY/COLOR` triple, confirming the
+  schema on a second author. Skill cooldowns span 11–35 s.
+- Entry-level `Prop` keys: `NOCANCEL, AWK, AWK2, NOSTUN, USE, VAR (""),
+  INV` — the same vocabulary Choso uses. Branch labels are idiosyncratic
+  (`awk2`, `hit awk`, `nothold2`, `inskill`, `domain`, `crazy`, and the
+  empty-ish `/` and `///` targets that lint flags).
+- Events by kind (22 kinds): `VISUAL:2292 PARTICLE:850 SFX:402 WAIT:270
+  ANIM:239 VELO:219 STATE:174 HITBOX:118 TAG:112 BRANCH:50 SKILL:44
+  HPGIB:43 PROJECTILE:41 LOOP:31 SETCD:20 ULTGIB:16 GRAB:15 COUNTER:11
+  TELEPORT:5 SETMELEE:4 LOOK:4 SPECIAL:1`. `profile_kit.ts` novel-field
+  diff: **none** — every field is in `BLOCKS`, and unlike Kenjaku/Choso this
+  kit carries no `RUN IN SERVER`.
+- Lint baseline: **14 errors / 406 warnings** —
+  `E_BRANCH_MISSING×6` (all `hit random` → `nil`), `E_EMPTY_BRANCH×5`
+  (`hit awk`, `""`, `nothold2`, `/`, `///`), `E_WAIT_NAN×2`,
+  `E_VISUAL_BAD_COLOR×1` (`300, 150, 150`); `W_ANIM_USE_UNK×227` — the
+  largest single count in the corpus and a prime ANIM-harvest candidate
+  (finding 4) — `W_ANIM_CUT×76, W_VISUAL_NO_LIFETIME×31,
+  W_VISUAL_ZERO_SIZE×16, W_HITBOX_NO_DMG×14, W_STUN_GAP×13,
+  W_BRANCH_SPACES×6, W_VISUAL_UNKNOWN_EFFECT×5 (HighlightCore×2,
+  HighlightFocus×3 — the known docs-11/Choso gaps), W_ZERO_COOLDOWN×5,
+  W_HITBOX_NO_STUN×5, E_DUPLICATE_KEY×4, W_ANIM_BAD_PREVIEW×3,
+  W_TAG_NOOP×1`.
+- Page footer Sound IDs: Granite Blast Charge `107571923469306`, Granite
+  Blast Fire `126461458989078`, Granite Blast Hit `106260518361457`,
+  Unsatisfied Weave `135700558246306`, Unsatisfied Dash `128456835641035`,
+  Second Helping Startup `122087651309441`, Second Helping Impact
+  `71472197762839`, Granite Blast Fire Hard `135255751694953` (60 total).
+  Related kits on the page: the NPC remix, `jjs-ryu-ishigori`,
+  `balanced-ryu-moveset`, the Kenjaku pack, the Meguna swap, and
+  `community-76e0f262` (IDK Sukuna — next lead).
+
+## 6. Cross-kit findings
 
 1. **`RUN IN SERVER` (PARTICLE) corpus: now 5 kits / 489 nodes** —
    Dio ×99, Overdrive ×278, yuji ×4 (docs 15), **Kenjaku ×34, Choso ×74**
-   (the docs-15 four-kit corpus also includes Meguna, which has zero).
-   It is the *only* field in any of the three new kits outside `BLOCKS`
-   (`profile_kit.ts` novel-field diff: everything else matches). Two more
-   independent community authors emit it, which weighs toward "legacy key the
-   runtime accepts" over one author's typo — still open for an in-game A/B
-   (docs 15, open question 1). It accounts for the validator's
-   `W_UNKNOWN_FIELD` counts exactly (34/74).
+   (the docs-15 four-kit corpus also includes Meguna, which has zero; Dot's
+   Ryu — the fourth new kit — also has none, only the known `RUN ON SERVER`).
+   It is the *only* field in any of the four new kits outside `BLOCKS`
+   (`profile_kit.ts` novel-field diff: everything else matches).
+   Two more independent community authors emit it, which weighs toward
+   "legacy key the runtime accepts" over one author's typo — still open for
+   an in-game A/B (docs 15, open question 1). It accounts for the
+   validator's `W_UNKNOWN_FIELD` counts exactly (34/74).
 2. **Entry schema is richer than our K_NAME=SKILL assumption**: community
    KluvDoc entries use `SKILL / SPECIAL / CHASE / MELEE / AWAKENING` as entry
    kinds; only skills carry `KEY`; `COOLDOWN` appears on 11/15 Choso entries;
@@ -180,25 +304,29 @@ New data shapes:
    | Kenjaku (library) | 6 | 73 | RUN IN SERVER, TAG_NOOP, ZERO_COOLDOWN, DUP_KEY |
    | Choso (playable WIP) | 14 | 239 | ANIM_USE_UNK×86, RUN IN SERVER, ANIM_CUT×32 |
    | Meguna swap (template) | 0 | 6 | ZERO_COOLDOWN, HighlightCore |
+   | Dot's Ryu (repaired, playable) | 14 | 406 | ANIM_USE_UNK×227, ANIM_CUT×76, VISUAL_NO_LIFETIME×31 |
    | (docs 15: Meguna / Overdrive / yuji / Dio) | 0 / 2 / 5 / 16 | — | — |
 
 4. **`W_ANIM_USE_UNK` ×86 on one kit** — Choso uses animation indices far
-   outside our 25-set `ANIM_SETS` catalog (game has ≥26; docs 6/14). Community
-   kits are the best source of *new* ANIM rows: harvest them into
-   `lib/gamedata.ts` when an index shows up repeatedly.
+   outside our 25-set `ANIM_SETS` catalog (game has ≥26; docs 6/14), and
+   Dot's Ryu tops that with **×227** (§5). Community kits are the best
+   source of *new* ANIM rows: harvest them into `lib/gamedata.ts` when an
+   index shows up repeatedly.
 5. **`W_VISUAL_UNKNOWN_EFFECT`** — same story for `VISUAL_EFFECTS` (48 in
    our catalog): Choso ×7 (`HighlightCore` ×6, **`HighlightFocus`** ×1 — the
    latter a gap docs 11 never saw), Meguna swap ×2 (`HighlightCore`, the gap
-   docs 11 logged); any repeated unknown effect name on the hub is a
-   candidate addition.
+   docs 11 logged), Dot's Ryu ×5 (`HighlightFocus` ×3, `HighlightCore` ×2);
+   any repeated unknown effect name on the hub is a candidate addition.
 6. **Merge-in library kits are a first-class community pattern** (Kenjaku):
    duplicated keys, zero cooldowns, dangling branch targets are *by design*,
    not lint debt. Our import guidance should say so.
 
-## 6. Leads still open (hub page 1 of 12, 267 kits)
+## 7. Leads still open (hub page 1 of 12, 267 kits)
 
-- `code-dessert-dots-ryu-ishigori-jjs-skill-builder` + the NPC-converted
-  variant `community-1433a0b4-…` — True Cannon kit, two versions to compare.
+- ~~`code-dessert-dots-ryu-ishigori-jjs-skill-builder` + the NPC-converted
+  variant `community-1433a0b4-…`~~ — **done, §5**: original repaired against
+  the remix (12 payload sites + tail char); remix captured but its own 15
+  payload anomalies were left as-is (documented, not shipped).
 - `community-76e0f262-…` — IDK Sukuna (Vessel).
 - `unlicensed-robot` (UNLICENSED ROBOT) — Puppet Master base.
 - `corvusyt-jjs-vfx-mesh-pack-code` — second VFX pack, direct comparison with
