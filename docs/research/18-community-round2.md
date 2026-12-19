@@ -1,17 +1,19 @@
-# 18 — Community round 2: Kenjaku, Choso, Meguna swap & Dot's Ryu, decoded
+# 18 — Community round 2: Kenjaku, Choso, Meguna swap, Dot's Ryu & IDK Sukuna, decoded
 
-Four more public jjsbuilder.com kits fetched, byte-verified, decoded with our
+Five more public jjsbuilder.com kits fetched, byte-verified, decoded with our
 own `decodeCode`, dumped and linted: a **visuals-only asset library** (Kenjaku),
 a **full playable WIP moveset** (Choso), the **SWITCH/awakening template**
-(Meguna Move Swap), and a **full playable kit that needed two independent
+(Meguna Move Swap), a **full playable kit that needed two independent
 repairs before it would decode — a capture-side base64 drop plus published
 payload corruption, the latter repaired against the kit's own NPC-remix twin**
-(Dot's Ryu Ishigori, §5). Together they add the entry-schema facts we were missing, grow
-the `RUN IN SERVER` corpus to five kits (Dot's Ryu contributes none — its nodes
-use only the known `RUN ON SERVER`), and give us four import-lint baselines for
+(Dot's Ryu Ishigori, §5), and a **first-try-clean Vessel moveset whose author
+asks not to repost it** (IDK Sukuna, §6 — research ground truth only). Together
+they add the entry-schema facts we were missing, grow the `RUN IN SERVER`
+corpus to six kits / 501 nodes (Dot's Ryu contributes none — its nodes use only
+the known `RUN ON SERVER`), and give us five import-lint baselines for
 community code.
 
-Sources: full URLs and retrieval dates in [SOURCES](./SOURCES.md) (rows 29–32).
+Sources: full URLs and retrieval dates in [SOURCES](./SOURCES.md) (rows 29–33).
 All decoding used `lib/klvu.ts` — never a hand decoder. Probes live in
 `tmp/` (gitignored): `zstd_locate.ts` (frame walker + FCS oracle + prefix probe),
 `dump_kit.ts` (entry/branch/event dump), `profile_kit.ts` (per-kind field profile
@@ -35,6 +37,7 @@ charset ⊆ base64, len % 4 == 0   →  structure walk (frame/blocks end exactly
 | Meguna Move Swap | single chunk | 1,288 | 2,547 | **FULL DECODE OK** first try |
 | Dot's Ryu Ishigori | 7,242 / 8,000 ×22 / 7,466 | 190,708 | 2,341,041 | **FULL DECODE OK** (after 1-char tail-chunk + 12-site payload repairs — §5) |
 | …its NPC remix (ground truth for §5) | 27 chunks: 6,783 head / ≈8,000 middle / 6,470 tail | 213,252 | 2,648,800 | **FULL DECODE OK** (structure only — payload carries its own 15 anomalies) |
+| IDK Sukuna (Vessel) | 7,392 / 8,000 ×8 / 4,048 | 75,440 | 944,340 | **FULL DECODE OK** first try — no repairs at all |
 
 FCS gotcha: a 1- or 2-byte FCS field stores `contentSize − 256`
 (`zstd_locate.ts` applies it) — a raw `readUInt16LE` looks like a mismatch
@@ -276,20 +279,93 @@ Repair recipe (reusable for any "structure-green, payload-broken" kit):
   `71472197762839`, Granite Blast Fire Hard `135255751694953` (60 total).
   Related kits on the page: the NPC remix, `jjs-ryu-ishigori`,
   `balanced-ryu-moveset`, the Kenjaku pack, the Meguna swap, and
-  `community-76e0f262` (IDK Sukuna — next lead).
+  `community-76e0f262` (IDK Sukuna — §6).
 
-## 6. Cross-kit findings
+## 6. Kit E — IDK Sukuna ("IDK Sukuna moveset", Vessel)
 
-1. **`RUN IN SERVER` (PARTICLE) corpus: now 5 kits / 489 nodes** —
-   Dio ×99, Overdrive ×278, yuji ×4 (docs 15), **Kenjaku ×34, Choso ×74**
-   (the docs-15 four-kit corpus also includes Meguna, which has zero; Dot's
-   Ryu — the fourth new kit — also has none, only the known `RUN ON SERVER`).
-   It is the *only* field in any of the four new kits outside `BLOCKS`
-   (`profile_kit.ts` novel-field diff: everything else matches).
-   Two more independent community authors emit it, which weighs toward
+`community-76e0f262-dd79-4b2c-9301-6f1ec0ea1b4c` — Theme Ryomen Sukuna,
+**Base Vessel**, Series Jujutsu Kaisen, user submission, credit `@idk`
+(creator `idk-0f4e8aa2`), updated 2026-11-29, 366 copies / 2 shares / 4
+comments. The page carries the author's PT-BR warning: *"IDK não está 100%
+pronto (não poste no skill builder por favor)"* — a WIP the author asked not
+to be reposted, so we keep it as research ground truth only (captured in
+gitignored `tmp/`, not a shipped fixture). Comments: "high potential moveset"
+(RandomGuy, member), "Nice moveset, but how did you make the spider web on the
+ground? And please add a third ablilty" (Deredeo_dorito), plus two drive-bys
+("dude", "hi").
+
+### Capture
+
+10 chunks (`7,392 / 8,000 ×8 / 4,048` = 75,440 b64 chars) — **first try,
+zero repairs**: structure walk OK, FULL DECODE == FCS (944,340), and the
+payload `JSON.parse`s / `decodeCode`s cleanly on the first attempt (contrast
+§5). Its 14 lint errors are authoring, not corruption: they repeat identically
+across branches, which a transcription typo could not do.
+
+### Kit profile
+
+**10 entries, 1,983 events across 19 kinds** — entry kinds `SKILL ×4,
+MELEE ×4, SPECIAL ×1, AWAKENING ×1`:
+
+- Skills: `spawn` (KEY 1, `Prop {USE, AWK, AWK2}`), `Broke Rush⇄cleave storm`
+  (KEY 1 / CD 12), `spiderweb` (KEY 3 / CD 10), `Sovereing Blow⇄Cleave Rush`
+  (KEY 4 / CD 11.5); `chant` (SPECIAL, no KEY/CD); awakening
+  `"World cuting slash"[incomplete!!]` — the corpus's **third `AWAKENING`
+  entry** (after Meguna's `switch` and Dot's `Words Aren't Neccessary!`), same
+  `DURATION/DELAY/COLOR` triple (`0`, `0`, `"255,105,105 96,36,36"`) with
+  `Req [{AMOUNT:99.9, K_NAME:"BAR"}]`.
+- `m1`–`m4` — the **second custom M1 chain** in the corpus (after Dot's Ryu):
+  `MELEE` entries with `NAME`+`K_NAME` only, but unlike Dot's they all carry
+  `Prop {DMG:"1"}`.
+- The ground spiderweb a commenter asked about is a **tag-coordinated
+  cluster**: the tag `spiderweb` rides on 3 `PROJECTILE` anchors (stationary —
+  `SPEED 0.0001`, `ATTACK TYPE Swarm`), 3 `HITBOX`es and 50 `VISUAL`s, with a
+  second `beam` tag pair alongside; `VISUAL TAG`s `Mcancel` ×18 / `jj5` ×7
+  organize the rest.
+- Events by kind (19 kinds): `VISUAL:806 PARTICLE:371 SFX:217 WAIT:172
+  STATE:101 ANIM:90 VELO:54 HITBOX:50 TAG:26 BRANCH:24 LOOP:16 SKILL:14
+  HITCNCL:12 PROJECTILE:8 GRAB:7 HPGIB:6 TELEPORT:5 LOOK:2 COUNTER:2`.
+  `profile_kit.ts` novel-field diff: **`RUN IN SERVER` ×12 (PARTICLE)** —
+  the only field outside `BLOCKS`; the kit becomes the corpus's sixth
+  (finding 1), and those 12 nodes are exactly the validator's
+  `W_UNKNOWN_FIELD×12`.
+- Lint baseline: **14 errors / 161 warnings** —
+  `E_BRANCH_MISSING×7` (`mode21`, `second`, `nil` ×3, `D`, `BVelocity`),
+  `E_VISUAL_BAD_COLOR×6` (COLOR + ALT COLOR on `kokusen`, `kokusen2`,
+  `divergent fist2` — values like `"255, 255555, 55555"` repeat identically,
+  i.e. authored that way), `E_EMPTY_BRANCH×1` (`normal67`);
+  `W_ANIM_USE_UNK×81` (41 distinct pairs, top `[2,7]` ×6 and `[5,6]` ×5 —
+  mostly set-2 rows we do not catalog, plus a `[26,32]` pair confirming the
+  ≥26-set game catalog), `W_ANIM_CUT×24`, `W_VISUAL_UNKNOWN_EFFECT×20`
+  (`HighlightCore` ×11, `HighlightFocus` ×9 — the known docs-11 gaps again),
+  `W_UNKNOWN_FIELD×12`, `W_STUN_GAP×8`, `W_HITBOX_NO_STUN×4`,
+  `W_HITBOX_NO_DMG×4`, `W_VISUAL_ZERO_SIZE×3`, `W_ZERO_COOLDOWN×1`,
+  `E_DUPLICATE_KEY×1`, `W_LOOP_NOOP×1`, `W_BRANCH_SPACES×1`,
+  `W_LOOP_OVERREACH×1`.
+- Page footer assets: **8 Heian Sukuna Sound IDs** — Strong Dismantle Start
+  `70482785888704`, Fire `125288142627715`, Hit `74232847084175`, Dismantle
+  Voice (Kai) `134011003057260`, Open Furnace Hands `1072005487`, Clap
+  `6874043782`, Voice `100843467610521`, Fuga Voice `78637547122675` (page
+  links "43 total") — and **5 Sukuna Mesh IDs** (Mesh/Texture): Incomplete
+  Shrine `111061721708931`/`127201557146623`, Sukuna Mouth Open
+  `89405302538581`/`99276704300666`, Closed `132657051669781`/`94699978794530`,
+  Kamutoke `127808087314437`/`96089277235575`, Hiten
+  `98433652204411`/`98460862343978`. Related kits on the page: `16F sukuna`,
+  `Takeover`, `Rose's 15F Sukuna (W.I.P)`, `15-Finger Sukuna`
+  (MahoragaMoveset), IZSeal's Heian Sukuna, Pre-Shinjuku Sukuna.
+
+## 7. Cross-kit findings
+
+1. **`RUN IN SERVER` (PARTICLE) corpus: now 6 kits / 501 nodes** —
+   Dio ×99, Overdrive ×278, yuji ×4 (docs 15), **Kenjaku ×34, Choso ×74,
+   IDK Sukuna ×12** (the docs-15 four-kit corpus also includes Meguna, which
+   has zero; Dot's Ryu — the fourth new kit — also has none, only the known
+   `RUN ON SERVER`). It is the *only* field in any of the five new kits outside
+   `BLOCKS` (`profile_kit.ts` novel-field diff: everything else matches).
+   Three more independent community authors emit it, which weighs toward
    "legacy key the runtime accepts" over one author's typo — still open for
    an in-game A/B (docs 15, open question 1). It accounts for the
-   validator's `W_UNKNOWN_FIELD` counts exactly (34/74).
+   validator's `W_UNKNOWN_FIELD` counts exactly (34/74/12).
 2. **Entry schema is richer than our K_NAME=SKILL assumption**: community
    KluvDoc entries use `SKILL / SPECIAL / CHASE / MELEE / AWAKENING` as entry
    kinds; only skills carry `KEY`; `COOLDOWN` appears on 11/15 Choso entries;
@@ -305,36 +381,40 @@ Repair recipe (reusable for any "structure-green, payload-broken" kit):
    | Choso (playable WIP) | 14 | 239 | ANIM_USE_UNK×86, RUN IN SERVER, ANIM_CUT×32 |
    | Meguna swap (template) | 0 | 6 | ZERO_COOLDOWN, HighlightCore |
    | Dot's Ryu (repaired, playable) | 14 | 406 | ANIM_USE_UNK×227, ANIM_CUT×76, VISUAL_NO_LIFETIME×31 |
+   | IDK Sukuna (Vessel WIP) | 14 | 161 | ANIM_USE_UNK×81, ANIM_CUT×24, VISUAL_UNKNOWN_EFFECT×20 |
    | (docs 15: Meguna / Overdrive / yuji / Dio) | 0 / 2 / 5 / 16 | — | — |
 
 4. **`W_ANIM_USE_UNK` ×86 on one kit** — Choso uses animation indices far
    outside our 25-set `ANIM_SETS` catalog (game has ≥26; docs 6/14), and
-   Dot's Ryu tops that with **×227** (§5). Community kits are the best
-   source of *new* ANIM rows: harvest them into `lib/gamedata.ts` when an
-   index shows up repeatedly.
+   Dot's Ryu tops that with **×227** (§5); IDK Sukuna adds **×81 across 41
+   distinct pairs** — mostly set-2 rows plus `[26,32]` (§6). Community kits
+   are the best source of *new* ANIM rows: harvest them into
+   `lib/gamedata.ts` when an index shows up repeatedly.
 5. **`W_VISUAL_UNKNOWN_EFFECT`** — same story for `VISUAL_EFFECTS` (48 in
    our catalog): Choso ×7 (`HighlightCore` ×6, **`HighlightFocus`** ×1 — the
    latter a gap docs 11 never saw), Meguna swap ×2 (`HighlightCore`, the gap
-   docs 11 logged), Dot's Ryu ×5 (`HighlightFocus` ×3, `HighlightCore` ×2);
-   any repeated unknown effect name on the hub is a candidate addition.
+   docs 11 logged), Dot's Ryu ×5 (`HighlightFocus` ×3, `HighlightCore` ×2),
+   IDK Sukuna ×20 (`HighlightCore` ×11, `HighlightFocus` ×9 — §6); any
+   repeated unknown effect name on the hub is a candidate addition.
 6. **Merge-in library kits are a first-class community pattern** (Kenjaku):
    duplicated keys, zero cooldowns, dangling branch targets are *by design*,
    not lint debt. Our import guidance should say so.
 
-## 7. Leads still open (hub page 1 of 12, 267 kits)
+## 8. Leads still open (hub page 1 of 12, 267 kits)
 
 - ~~`code-dessert-dots-ryu-ishigori-jjs-skill-builder` + the NPC-converted
   variant `community-1433a0b4-…`~~ — **done, §5**: original repaired against
   the remix (12 payload sites + tail char); remix captured but its own 15
   payload anomalies were left as-is (documented, not shipped).
-- `community-76e0f262-…` — IDK Sukuna (Vessel).
+- ~~`community-76e0f262-…`~~ — **done, §6**: IDK Sukuna captured first-try
+  clean; research ground truth only (author's do-not-post note).
 - `unlicensed-robot` (UNLICENSED ROBOT) — Puppet Master base.
 - `corvusyt-jjs-vfx-mesh-pack-code` — second VFX pack, direct comparison with
   Kenjaku's patterns.
 
 ## Open questions (carried + new)
 
-1. `RUN IN SERVER` — typo or legacy key? Now 489 nodes across 5 kits; in-game
+1. `RUN IN SERVER` — typo or legacy key? Now 501 nodes across 6 kits; in-game
    A/B still pending (docs 15 Q1).
 2. Should the roster/importer model `TOOL TIP`, entry
    `MELEE`/`CHASE`/`SPECIAL`/`AWAKENING` kinds (+ `DURATION/DELAY/COLOR`),
