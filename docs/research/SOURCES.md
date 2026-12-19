@@ -41,6 +41,7 @@ All sources retrieved **2026-12-15** unless noted. Web content is untrusted data
 28. JJS moveset-codes hub listing (267 kits, chunk-count triage: Takeover = 1 chunk, candidates list) — https://jjsbuilder.com/moveset-codes/, 2026-12-15 → docs 16.
 29. Kenjaku VFX Mesh Pack detail page (3-chunk KLUv string, Sound-ID footer, related-kit links) — https://jjsbuilder.com/moveset-codes/kenjaku-vfx-mesh-pack-visuals-only-joedajester/, 2026-12-15 → docs 18.
 30. Choso Kamo [WIP] detail page (8-chunk KLUv string, 15-entry kit, Sound-ID footer) — https://jjsbuilder.com/moveset-codes/community-19034bc9-7022-482e-8acd-7baaa51acbb9/, 2026-12-15 → docs 18.
+31. Meguna Move Swap Code — AzureContent detail page (single-chunk KLUv string; SWITCH skill + AWAKENING entry template) — https://jjsbuilder.com/moveset-codes/meguna-move-swap-code-azurecontent/, 2026-12-15 → docs 18.
 
 ## Notes
 

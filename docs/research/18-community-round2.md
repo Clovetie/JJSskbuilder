@@ -1,12 +1,13 @@
-# 18 — Community round 2: Kenjaku VFX pack & Choso Kamo, decoded
+# 18 — Community round 2: Kenjaku, Choso & the Meguna swap, decoded
 
-Two more public jjsbuilder.com kits fetched, byte-verified, decoded with our own
-`decodeCode`, dumped and linted: a **visuals-only asset library** (Kenjaku) and a
-**full playable WIP moveset** (Choso). Together they add the entry-schema facts we
-were missing, grow the `RUN IN SERVER` corpus to five kits, and give us two
-import-lint baselines for community code.
+Three more public jjsbuilder.com kits fetched, byte-verified, decoded with our
+own `decodeCode`, dumped and linted: a **visuals-only asset library** (Kenjaku),
+a **full playable WIP moveset** (Choso), and the **SWITCH/awakening template**
+(Meguna Move Swap). Together they add the entry-schema facts we were missing,
+grow the `RUN IN SERVER` corpus to five kits, and give us three import-lint
+baselines for community code.
 
-Sources: full URLs and retrieval dates in [SOURCES](./SOURCES.md) (rows 29–30).
+Sources: full URLs and retrieval dates in [SOURCES](./SOURCES.md) (rows 29–31).
 All decoding used `lib/klvu.ts` — never a hand decoder. Probes live in
 `tmp/` (gitignored): `zstd_locate.ts` (frame walker + FCS oracle + prefix probe),
 `dump_kit.ts` (entry/branch/event dump), `profile_kit.ts` (per-kind field profile
@@ -27,12 +28,18 @@ charset ⊆ base64, len % 4 == 0   →  structure walk (frame/blocks end exactly
 |---|---|---|---|---|
 | Kenjaku VFX pack | 7,336 / 8,000 / 4,244 | 19,580 | 132,439 | **FULL DECODE OK** (after 1 substitution repair) |
 | Choso Kamo WIP | 7,363 / 8,000 ×6 / 4,877 | 60,240 | 603,712 | **FULL DECODE OK** first try |
+| Meguna Move Swap | single chunk | 1,288 | 2,547 | **FULL DECODE OK** first try |
+
+FCS gotcha: a 1- or 2-byte FCS field stores `contentSize − 256`
+(`zstd_locate.ts` applies it) — a raw `readUInt16LE` looks like a mismatch
+(2,291 vs 2,547) even on an intact frame.
 
 **Forensics notes:**
 
 - The top decode-failure risk is a transcription typo when copying chunks into
   files (Kenjaku's first attempt failed exactly that way: one substituted base64
-  char at position 2,526 of chunk 2). Recipe: `zstd_locate.ts` frame-walk says
+  char at position 2,526 of the middle chunk (index 1). Recipe:
+  `zstd_locate.ts` frame-walk says
   *complete copy* (substitution, not truncation) → FCS mismatch → prefix probe
   localizes the corrupt block → `cmp` old-vs-fresh refetch of that chunk →
   rewrite only the bad part → decode passes with the untouched parts.
@@ -119,21 +126,52 @@ Entry kinds beyond `SKILL` (all firsts for our corpus of decoded kits):
   `2227416952`, Blood Burst `3739364168`, Flowing Red Scale Startup
   `16773286492`, Rush `3084314259` (site links to 59 Choso sounds total).
 
-## 4. Cross-kit findings
+## 4. Kit C — Meguna Move Swap (AzureContent)
+
+Single-chunk page (1,288 b64 chars → 2,547 bytes), updated 2026-12-04, 327
+copies. A **template kit**, not a full moveset: 5 entries, 13 events, and the
+first `AWAKENING` entry in any of our decoded kits. **Lint: `ok=true` —
+0 errors / 6 warnings** (`W_ZERO_COOLDOWN×3, W_VISUAL_UNKNOWN_EFFECT×2
+(= HighlightCore, known gap since docs 11), E_DUPLICATE_KEY×1`).
+
+| Entry | K_NAME | KEY/CD | Prop / fields | What it demonstrates |
+|---|---|---|---|---|
+| shadows | SKILL | 1 / 0 | `{AWK:true}` | `SKILL` event `MOVE:"Great Serpent"` — the **move-swap** mechanism: override a base move by name |
+| shrine | SKILL | 1 / 0 | `{AWK2:true}` | `MOVE:"Dismantle"` (second swap slot) |
+| 「SWITCH」 | SKILL | 5 / 5 | TIP `AWK` | the awakening-switch skill: BRANCH→`na`, WAIT 0.1, two `ULTGIB` |
+| Unnamed | SKILL | 1 / 0 | `{USE, AWK, NOSTUN, AWK2, NOCANCEL}` | kitchen-sink Prop; `ULTGIB AMOUNT 999` |
+| switch | **AWAKENING** | — | `DURATION 1e+44`, `DELAY 0`, `COLOR "100,0,0 0,0,0"` | awakening entry: its `Line` plays the transition visuals (`VISUAL Cancel` with `VISUAL TAG "wheel"`, then `HighlightCore` fade `100,0,0 → 0,0,0`, TIME 3, Exponential Out) |
+
+New data shapes:
+
+- **Entry kind `AWAKENING`** with entry-level `DURATION`, `DELAY`, `COLOR`
+  (a start/end color pair) — these three keys ride only on the AWAKENING entry.
+  `DURATION 1e+44` is the "effectively infinite" awakening window.
+- **Typed values**: `ULTGIB AMOUNT` appears as
+  `{"m":null,"t":"numeric","v":"-inf"}` / `{"m":null,"t":"numeric","v":"inf"}`
+  alongside the plain-number form (`999`). The `t`/`v` wrapper is how the game
+  stores what JSON cannot (±Infinity) — importer/validator must accept both
+  shapes, and `m` may be a modifier slot (null here).
+- `TOOL TIP` here is `AWK` on the SWITCH skill — a gate hint, consistent with
+  Choso's free-text tips.
+
+## 5. Cross-kit findings
 
 1. **`RUN IN SERVER` (PARTICLE) corpus: now 5 kits / 489 nodes** —
    Dio ×99, Overdrive ×278, yuji ×4 (docs 15), **Kenjaku ×34, Choso ×74**
    (the docs-15 four-kit corpus also includes Meguna, which has zero).
-   It is the *only* field in either kit outside `BLOCKS` (`profile_kit.ts`
-   novel-field diff: everything else matches). Two more independent community
-   authors emit it, which weighs toward "legacy key the runtime accepts"
-   over one author's typo — still open for an in-game A/B (docs 15, open
-   question 1). It accounts for the validator's `W_UNKNOWN_FIELD` counts
-   exactly (34/74).
+   It is the *only* field in any of the three new kits outside `BLOCKS`
+   (`profile_kit.ts` novel-field diff: everything else matches). Two more
+   independent community authors emit it, which weighs toward "legacy key the
+   runtime accepts" over one author's typo — still open for an in-game A/B
+   (docs 15, open question 1). It accounts for the validator's
+   `W_UNKNOWN_FIELD` counts exactly (34/74).
 2. **Entry schema is richer than our K_NAME=SKILL assumption**: community
-   KluvDoc entries use `SKILL / SPECIAL / CHASE / MELEE` as entry kinds; only
-   skills carry `KEY`; `COOLDOWN` appears on 11/15 entries; `TOOL TIP` and
-   `ADD` ride along. Worth mirroring on import so round-trips keep them.
+   KluvDoc entries use `SKILL / SPECIAL / CHASE / MELEE / AWAKENING` as entry
+   kinds; only skills carry `KEY`; `COOLDOWN` appears on 11/15 Choso entries;
+   `TOOL TIP` and `ADD` ride along; `DURATION/DELAY/COLOR` belong to the
+   AWAKENING entry. Worth mirroring on import so round-trips keep them.
+   `ULTGIB.AMOUNT` needs a number | typed-object union.
 3. **Validation profiles for community imports** (all pre-existing categories,
    zero new lint codes needed):
 
@@ -141,23 +179,24 @@ Entry kinds beyond `SKILL` (all firsts for our corpus of decoded kits):
    |---|---|---|---|
    | Kenjaku (library) | 6 | 73 | RUN IN SERVER, TAG_NOOP, ZERO_COOLDOWN, DUP_KEY |
    | Choso (playable WIP) | 14 | 239 | ANIM_USE_UNK×86, RUN IN SERVER, ANIM_CUT×32 |
+   | Meguna swap (template) | 0 | 6 | ZERO_COOLDOWN, HighlightCore |
    | (docs 15: Meguna / Overdrive / yuji / Dio) | 0 / 2 / 5 / 16 | — | — |
 
 4. **`W_ANIM_USE_UNK` ×86 on one kit** — Choso uses animation indices far
    outside our 25-set `ANIM_SETS` catalog (game has ≥26; docs 6/14). Community
    kits are the best source of *new* ANIM rows: harvest them into
    `lib/gamedata.ts` when an index shows up repeatedly.
-5. **`W_VISUAL_UNKNOWN_EFFECT` ×7** — same story for `VISUAL_EFFECTS` (48 in
-   our catalog): any repeated unknown effect name on the hub is a candidate
-   addition.
+5. **`W_VISUAL_UNKNOWN_EFFECT`** — same story for `VISUAL_EFFECTS` (48 in
+   our catalog): Choso ×7 (`HighlightCore` ×6, **`HighlightFocus`** ×1 — the
+   latter a gap docs 11 never saw), Meguna swap ×2 (`HighlightCore`, the gap
+   docs 11 logged); any repeated unknown effect name on the hub is a
+   candidate addition.
 6. **Merge-in library kits are a first-class community pattern** (Kenjaku):
    duplicated keys, zero cooldowns, dangling branch targets are *by design*,
    not lint debt. Our import guidance should say so.
 
-## 5. Leads still open (hub page 1 of 12, 267 kits)
+## 6. Leads still open (hub page 1 of 12, 267 kits)
 
-- `meguna-move-swap-code-azurecontent` — Ten Shadows swap; expected to carry a
-  `SWITCH`-style skill (hub preview).
 - `code-dessert-dots-ryu-ishigori-jjs-skill-builder` + the NPC-converted
   variant `community-1433a0b4-…` — True Cannon kit, two versions to compare.
 - `community-76e0f262-…` — IDK Sukuna (Vessel).
@@ -169,7 +208,9 @@ Entry kinds beyond `SKILL` (all firsts for our corpus of decoded kits):
 
 1. `RUN IN SERVER` — typo or legacy key? Now 489 nodes across 5 kits; in-game
    A/B still pending (docs 15 Q1).
-2. Should the roster/importer model `TOOL TIP`, entry `MELEE`/`CHASE`/`SPECIAL`
-   kinds, and `Prop.VAR`? (Round-trip fidelity vs. schema bloat.)
+2. Should the roster/importer model `TOOL TIP`, entry
+   `MELEE`/`CHASE`/`SPECIAL`/`AWAKENING` kinds (+ `DURATION/DELAY/COLOR`),
+   `Prop.VAR`, and the typed `ULTGIB AMOUNT` union? (Round-trip fidelity vs.
+   schema bloat.)
 3. Are `PLACEHOLDER`-tipped skills a community convention for WIP slots, or
    just this author?
