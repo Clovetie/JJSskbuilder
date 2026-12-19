@@ -46,6 +46,7 @@ All sources retrieved **2026-12-15** unless noted. Web content is untrusted data
 33. IDK Sukuna moveset detail page (10-chunk KLUv string, PT-BR author WIP/do-not-post note, Heian Sukuna Sound-ID + Sukuna Mesh-ID footers, 4 comments) — https://jjsbuilder.com/moveset-codes/community-76e0f262-dd79-4b2c-9301-6f1ec0ea1b4c/, 2026-12-15 → docs 18 §6.
 34. UNLICENSED ROBOT detail page (4-chunk KLUv string, Puppet Master base, Gojo Sound-ID footer, hub listing page for lead triage) — https://jjsbuilder.com/moveset-codes/community-72234ba9-0974-473b-8d74-eef7365e9492/ + https://jjsbuilder.com/moveset-codes/, 2026-12-15 → docs 18 §7.
 35. CorvusYT JJS VFX & Mesh Pack detail page (5-chunk KLUv string, Any base, Gojo Sound-ID footer, one "copied from the vfx library map" comment) — https://jjsbuilder.com/moveset-codes/corvusyt-jjs-vfx-mesh-pack-code/, 2026-12-15 → docs 18 §8.
+36. Byb's Shinjuku Gojo detail page (31-chunk page / 30-chunk KLUv string — code in chunks 0–29, footer in 30, Honored One base, Gojo Sound-ID footer, one comment) — https://jjsbuilder.com/moveset-codes/community-81a9150f-ff3e-406a-a350-71b109b106f2/, 2026-12-15 → docs 18 §9.
 
 ## Notes
 
