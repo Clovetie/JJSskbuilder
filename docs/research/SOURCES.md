@@ -1,0 +1,54 @@
+# Sources
+
+All sources retrieved **2026-12-15** unless noted. Web content is untrusted data; claims were cross-checked where possible.
+
+## Primary — game & format
+
+1. Skill Builder | Jujutsu Shenanigans Wiki — https://jujutsu-shenanigans.fandom.com/wiki/Build_Mode/Skill_Builder — **fully read (chunks 0–8/9)**; codified in `03-block-reference.md`, `08-blocks-complete.md`, `09-mechanics-timings.md`
+1b. Controls & Mechanics | Jujutsu Shenanigans Wiki — https://jujutsu-shenanigans.fandom.com/wiki/Controls_%26_Mechanics — **fully read (chunks 0–5/6)**; codified in `09-mechanics-timings.md` (M1 numbers, counter matrix, damage types, ragdoll/evasive, awakenings)
+2. JJS Skill-Builder Tutorial (Feb 2026) — https://www.scribd.com/document/1060818687/JJS-Skill-Builder-Tutorial
+3. pythonshenanigans — PyPI (code generation, decoded JSON example, node semantics) — https://pypi.org/project/pythonshenanigans/
+4. tuke10.github.io — JJS skillbuilding notes (template code, ANIM_USE, LAST HIT, stun rules) — https://tuke10.github.io/
+
+## Competitor / ecosystem tools
+
+5. JJS Skill Builder hub — https://jjsbuilder.com/
+6. JJS Build Mode Guide — https://jjsbuilder.com/guides/jjs-build-mode/
+7. How to Use JJS Skill Builder — https://jjsbuilder.com/guides/how-to-use-jjs-skill-builder/
+8. Build Planner / 3D Editor — https://jjsbuilder.com/editor/
+9. Moveset code detail page (fixture: Kenjaku VFX pack) — https://jjsbuilder.com/moveset-codes/kenjaku-vfx-mesh-pack-visuals-only-joedajester/
+10. JJS Skill Builder online moveset maker/editor — https://jjsskillbuilder.com/
+11. Verified KLUv moveset kits — https://jjsskillbuilder.com/moveset-codes
+12. Arayashiki — third-party Skill Builder desktop app (lossless codes, simulator, MCP) — https://github.com/woogi999/arayashiki — its `docs/jjs-library/` (fetched 2026-12-15) documents full node-level timelines from real exports: source of the m1-preset dash attack (`accurate-m1s-gon-freeccs.txt` → `chase-base-game-with-blink.md`) and the owner-confirmed Prop keys `AWK`=Hide in Awakening, `AWK2`=Hide in Base, `KEEP`/`REP`/`REP2`/`INV`/`USE`/`USEONDEATH`/`NOSTUN`/`NOCANCEL`/`VAR`/`DMG`/`KNOCK`.
+13. JJS Custom Moveset Codes guide — https://jjsbuilder.com/guides/how-to-get-custom-movesets-in-jjs/
+
+## Recipes & guides
+
+14. Helper, RGB & Tutorial — JJS Skill Builder Guide (block table, recipes) — https://jjsskillbuilder.com/guides
+15. How to Make a Custom Moveset in JJS — https://jjsbuilder.com/guides/how-to-make-custom-moves-in-jjs-skill-builder/
+16. Complete JJS sound ID guide — https://jjsbuilder.com/guides/complete-sound-id-guide/
+17. Build Mode (logic blocks, Character Block schema, saves, circuits) — https://jujutsu-shenanigans.fandom.com/wiki/Build_Mode — fully read (chunks 0–4/5), 2026-12-15 → docs 10.
+18. Build Mode/Workshop (moveset publishing & Custom Upload import codes) — https://jujutsu-shenanigans.fandom.com/wiki/Build_Mode/Workshop — fully read, 2026-12-15 → docs 10.
+19. jjsbuilder.com moveset-codes library (267 entries; detail pages carry full KLUv strings) — https://jjsbuilder.com/moveset-codes/ + decoded detail pages `meguna-move-swap-code-azurecontent` and `community-2336f395-2c62-417a-aaf1-a5446fa6a2cf` (yuji black flashes), 2026-12-15 → docs 11.
+20. jjsskillbuilder.com moveset-codes hub (28 kits, structure lines, `?preset=` studio links), preset page `/?preset=custom-m1-combo-starter` (rendered block table), plus companion catalogs `/animation-ids` (515), `/sound-ids` (1717), `/guides` — https://jjsskillbuilder.com/moveset-codes, 2026-12-15 → docs 11.
+21. How to import JJS moveset codes (paste flow, mobile clipboard limits, failure modes) — https://jjsbuilder.com/guides/how-to-import-jjs-moveset-codes/, 2026-12-15 → docs 11.
+22. Dio Brando moveset detail page (full 8-chunk KLUv string, structure description, sound list) — https://jjsbuilder.com/moveset-codes/dio-brando-jjs-moveset-code-depozz/, 2026-12-15 → docs 12.
+23. Overdrive moveset detail page (full 13-chunk KLUv string, structure description, creator credit) — https://jjsbuilder.com/moveset-codes/overdrive-jjs-moveset-code-depozz/, 2026-12-15 → docs 13.
+24. Arayashiki — game-extracted JJS data (`core/gamedata.js` NODE_DEFAULTS/STATES/EFFECTS/ANIM_SETS, `core/schema.js` REQ_KINDS/SKILL_FIELDS/EASING/LAST_HIT_NOTE) — https://github.com/ryanschwarting/Arayashiki (cloned, local `tmp/arayashiki/`), 2026-12-15 → docs 14.
+25. Arayashiki handbook + library + game catalogs (`docs/jjs-skill-builder.md` runtime semantics & patterns, `docs/jjs-library/` 40 real moves, `docs/jjs-game/animations.json` 885 + `sounds.json` 1760) — https://github.com/ryanschwarting/Arayashiki (local `tmp/arayashiki/docs/`), 2026-12-15 → docs 15.
+26. Take Over moveset detail page (single-chunk KLUv string, Sukuna sound/mesh catalogs on the page) — https://jjsbuilder.com/moveset-codes/community-d9983ac7-44c3-4b23-bcfd-ed5aaf7e3d75/, 2026-12-15 → docs 16.
+27. Johnny Joestar moveset detail page + `?cb=` cache-busted re-renders (6-chunk KLUv string, the forensic corpus for the 2-char server-side drop analysis) — https://jjsbuilder.com/moveset-codes/community-52d09b57-08eb-4956-b2c6-4182cdbcb380/, 2026-12-15 → docs 16.
+28. JJS moveset-codes hub listing (267 kits, chunk-count triage: Takeover = 1 chunk, candidates list) — https://jjsbuilder.com/moveset-codes/, 2026-12-15 → docs 16.
+29. Kenjaku VFX Mesh Pack detail page (3-chunk KLUv string, Sound-ID footer, related-kit links) — https://jjsbuilder.com/moveset-codes/kenjaku-vfx-mesh-pack-visuals-only-joedajester/, 2026-12-15 → docs 18.
+30. Choso Kamo [WIP] detail page (8-chunk KLUv string, 15-entry kit, Sound-ID footer) — https://jjsbuilder.com/moveset-codes/community-19034bc9-7022-482e-8acd-7baaa51acbb9/, 2026-12-15 → docs 18.
+31. Meguna Move Swap Code — AzureContent detail page (single-chunk KLUv string; SWITCH skill + AWAKENING entry template) — https://jjsbuilder.com/moveset-codes/meguna-move-swap-code-azurecontent/, 2026-12-15 → docs 18.
+32. Dot's Ryu Ishigori detail page (25-chunk KLUv string, "This code is not working" comment, Ryu Sound-ID footer, related-kit links) + its NPC-converted remix `community-1433a0b4-f7c4-48ea-95ad-2c233bec6014` (27-chunk KLUv string, per-site ground truth for the docs-18 §5 payload repair) — https://jjsbuilder.com/moveset-codes/code-dessert-dots-ryu-ishigori-jjs-skill-builder/ + https://jjsbuilder.com/moveset-codes/community-1433a0b4-f7c4-48ea-95ad-2c233bec6014/, 2026-12-15 → docs 18.
+33. IDK Sukuna moveset detail page (10-chunk KLUv string, PT-BR author WIP/do-not-post note, Heian Sukuna Sound-ID + Sukuna Mesh-ID footers, 4 comments) — https://jjsbuilder.com/moveset-codes/community-76e0f262-dd79-4b2c-9301-6f1ec0ea1b4c/, 2026-12-15 → docs 18 §6.
+34. UNLICENSED ROBOT detail page (4-chunk KLUv string, Puppet Master base, Gojo Sound-ID footer, hub listing page for lead triage) — https://jjsbuilder.com/moveset-codes/community-72234ba9-0974-473b-8d74-eef7365e9492/ + https://jjsbuilder.com/moveset-codes/, 2026-12-15 → docs 18 §7.
+35. CorvusYT JJS VFX & Mesh Pack detail page (5-chunk KLUv string, Any base, Gojo Sound-ID footer, one "copied from the vfx library map" comment) — https://jjsbuilder.com/moveset-codes/corvusyt-jjs-vfx-mesh-pack-code/, 2026-12-15 → docs 18 §8.
+
+## Notes
+
+- Search-result snippets from (3)/(4) contained **truncated** `KLUv` codes; they decode only partially and were not used as byte-exact fixtures.
+- The Kenjaku fixture (9) is a real community export published by jjsbuilder.com; its full string spans multiple page chunks.
+- Version numbers (V1.57, V1.84) and feature lists drift with game updates — re-verify before relying on them.

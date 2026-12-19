@@ -1,0 +1,6067 @@
+{
+  "name": "AuthorJJS",
+  "base": "Vessel (Yuji)",
+  "author": "arena-agent",
+  "description": "The player's own game export, upgraded and registered as a roster kit: Jab/Cross/Heel Kick/Slam M1s (Shrine finishers while awakened), Collapse's three-beat lightning swarm, Capture's launcher into an aerial dismantle flurry, Inevitable Termination's loop chase, Dismantle's cheap ranged poke, Pursuit's hitbox loop, and the King of Curses awakening.",
+  "mechanic": "King of Curses (awakening, 60s) sets its tag; while the tag is up every M1 routes into its `Shrine` branch (Slash finisher + knockback). Collapse embeds a base-game SPECIAL then dispatches into escalating swarm strikes; Pursuit loops its chase hitbox ×25 and closes on a ragdoll branch; Combat Instincts is the 2s feint.",
+  "skills": [
+    {
+      "name": "Jab",
+      "slot": "MELEE",
+      "line": [
+        {
+          "ADD/REMOVE": "Add",
+          "TIME": 0,
+          "TAG": "King of Curses",
+          "K_NAME": "TAG",
+          "BRANCH": "Shrine",
+          "VALUE": 1,
+          "CHECK": ">=1"
+        },
+        {
+          "TAG": "Set M1",
+          "K_NAME": "TAG",
+          "TIME": 0.7,
+          "VALUE": "1"
+        },
+        {
+          "TIME": 0.34,
+          "K_NAME": "STATE",
+          "STATE": "NoM1"
+        },
+        {
+          "TIME": 0.34,
+          "K_NAME": "STATE",
+          "STATE": "NoSprint"
+        },
+        {
+          "TIME": 0.45,
+          "K_NAME": "STATE",
+          "STATE": "NoJump"
+        },
+        {
+          "TIME": 0.2,
+          "K_NAME": "STATE",
+          "STATE": "NoDash"
+        },
+        {
+          "TIME": 0.3,
+          "K_NAME": "STATE",
+          "STATE": "NoBlock"
+        },
+        {
+          "OPACITY": 1,
+          "ALT OPACITY": 1,
+          "COLOR": "255, 120, 130",
+          "TIME": 0.34,
+          "K_NAME": "VISUAL",
+          "BODY PART": "Right Arm",
+          "EFFECT": "Melee Trail",
+          "EASING STYLE": "Exponential"
+        },
+        {
+          "ALT OPACITY": 100,
+          "COLOR": "255, 120, 130",
+          "TIME": 0.29,
+          "K_NAME": "VISUAL",
+          "BODY PART": "Right Arm",
+          "EFFECT": "Melee Trail"
+        },
+        {
+          "PREVIEW": [
+            0,
+            0.33
+          ],
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            2,
+            20
+          ]
+        },
+        {
+          "TIME": 0.2,
+          "K_NAME": "WAIT"
+        },
+        {
+          "SPEED": 1.1,
+          "VOLUME": 2,
+          "END": 5,
+          "ID": 4571259077,
+          "K_NAME": "SFX"
+        },
+        {
+          "DAMAGE": 3,
+          "SINGLE TARGET": false,
+          "PREVIEW": [
+            0,
+            15
+          ],
+          "STUN": 0.7,
+          "BRANCH TARGET": "Victim",
+          "IGNORE WAKEUP": false,
+          "SIZE": "8, 8, 8",
+          "K_NAME": "HITBOX",
+          "BRANCH": "Hit",
+          "STUN ANIM": true
+        },
+        {
+          "SIZE": "8, 8, 8",
+          "CANCEL ENEMY": false,
+          "BLOCKABLE": false,
+          "PREVIEW": [
+            0,
+            15
+          ],
+          "STUN": -1,
+          "IGNORE WAKEUP": false,
+          "DAMAGE": 0,
+          "CAN KILL": false,
+          "K_NAME": "HITBOX",
+          "BRANCH": "Blocked",
+          "BRANCH TARGET": "nil"
+        },
+        {
+          "SIZE": 0.95,
+          "ALT COLOR": "255, 140, 150",
+          "COLOR": "220, 40, 60",
+          "TIME": 0.25,
+          "K_NAME": "VISUAL",
+          "LAST HIT": 1,
+          "EFFECT": "Glow",
+          "ALT OPACITY": 1,
+          "BODY PART": "HumanoidRootPart"
+        },
+        {
+          "SIZE": "3",
+          "TEXTURE": 16668936898,
+          "SPEED": "0, 0",
+          "COLOR": "130,0,0 90,0,0",
+          "K_NAME": "PARTICLE",
+          "ROTATION": "-360, 360"
+        },
+        {
+          "PREVIEW": [
+            0.20000000596046447,
+            0.3333333432674408
+          ],
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            1,
+            13
+          ]
+        },
+        {
+          "TIME": 0.5,
+          "K_NAME": "WAIT"
+        }
+      ],
+      "req": [],
+      "prop": [],
+      "branches": {
+        "Victim": {
+          "Line": [
+            {
+              "END": 5,
+              "FADE OUT": 0,
+              "SPEED": 1,
+              "K_NAME": "SFX",
+              "VOLUME": 1,
+              "CLIENT SIDED": false,
+              "ID": 8595975878,
+              "FADE IN": 0,
+              "LAST HIT": -1,
+              "START": 0,
+              "CANCEL": false,
+              "GLOBAL": false
+            },
+            {
+              "SIZE": 0.91,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0.8,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 130, 130",
+              "COLOR": "255, 130, 130",
+              "ALT ROTATION": "0, 0, 0",
+              "AMOUNT": 1,
+              "RUN ON SERVER": false,
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "ALT OPACITY": 0.8,
+              "ALT POSITION": "0, 0, 0",
+              "ALT SIZE": 1,
+              "TIME": 0.15,
+              "SIZE 2": "-1, -1, -1",
+              "LAST HIT": -1,
+              "CLIENT SIDED": false,
+              "ROTATION": "0, 0, 0",
+              "K_NAME": "VISUAL",
+              "BODY PART": "HumanoidRootPart",
+              "EFFECT": "Glow",
+              "EASING STYLE": "Linear",
+              "CANCEL ON INTERRUPT": false
+            },
+            {
+              "SIZE": "3",
+              "PART SIZE": "0, 0, 0",
+              "EMIT COUNT": 10,
+              "TEXTURE": 16668936898,
+              "FLIPBOOK SIZE": "0, 0",
+              "ZOFFSET": 0,
+              "LIGHT INFLUENCE": 1,
+              "FLIPBOOK FRAMERATE": "10, 10",
+              "SHAPE": "Box",
+              "RATE": 0,
+              "ROT SPEED": "0, 0",
+              "CLIENT SIDED": false,
+              "LOCK TO PART": false,
+              "SPREAD ANGLE": "0, 0, 0",
+              "FLIPBOOK MODE": "OneShot",
+              "CANCEL": false,
+              "SPEED": "0, 0",
+              "LIGHT EMISSION": 0,
+              "ORIENTATION TYPE": "FacingCamera",
+              "DURATION": 0,
+              "COLOR": "130,0,0 90,0,0",
+              "ACCELERATION": "0, 0, 0",
+              "SQUASH": "0, 0",
+              "POSITION": "0, 0, 0",
+              "DRAG": 0,
+              "EMISSION DIRECTION": "Top",
+              "TRANSPARENCY": "0, 1",
+              "BRIGHTNESS": 1,
+              "SHAPE INOUT": "Outward",
+              "BODY PART": "HumanoidRootPart",
+              "K_NAME": "PARTICLE",
+              "LIFETIME": "0.5, 1",
+              "ROTATION": "-360, 360",
+              "LAST HIT": -1,
+              "SHAPE PARTIAL": 0,
+              "RUN ON SERVER": false,
+              "CANCEL ON INTERRUPT": false
+            },
+            {
+              "RELATIVE FROM BRANCH": true,
+              "TRACK": false,
+              "TIME": 0.2,
+              "TRUE RAGDOLL": false,
+              "FORCE": "0, 0, 8",
+              "RAGDOLL": 0,
+              "K_NAME": "VELO",
+              "LAST HIT": -1,
+              "FADE": false
+            }
+          ],
+          "Req": []
+        },
+        "Shrine": {
+          "Line": [
+            {
+              "END": 500,
+              "FADE OUT": 0,
+              "SPEED": 1.1,
+              "K_NAME": "SFX",
+              "VOLUME": 1,
+              "CLIENT SIDED": false,
+              "ID": 4571259077,
+              "FADE IN": 0,
+              "LAST HIT": -1,
+              "START": 0,
+              "CANCEL": false,
+              "GLOBAL": false
+            },
+            {
+              "SPEED": 1.25,
+              "TARGET": "-1",
+              "FADE OUT": 0,
+              "PREVIEW": [
+                0,
+                0.33
+              ],
+              "FADE IN": 0.1,
+              "LAST HIT": -1,
+              "K_NAME": "ANIM",
+              "LOOPED": false,
+              "ANIM_USE": [
+                2,
+                20
+              ]
+            },
+            {
+              "TIME": 0.12,
+              "K_NAME": "WAIT"
+            },
+            {
+              "SIZE": "8, 6, 20",
+              "SINGLE TARGET": true,
+              "CAN KILL": true,
+              "BLOCKABLE": true,
+              "STUN ANIM": false,
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "STUN": 0.45,
+              "DEBREE": 0,
+              "HIT USER": false,
+              "POSITION": "0, 0, 11",
+              "IGNORE WAKEUP": true,
+              "HIT RAGDOLL": false,
+              "DAMAGE": 3.5,
+              "CLEAR KNOCKBACK": false,
+              "ATTACK TYPE": "Bullet",
+              "K_NAME": "HITBOX",
+              "ROTATION": "0, 0, 0",
+              "360 BLOCK": true,
+              "LINK USER": 0,
+              "CANCEL ENEMY": true
+            },
+            {
+              "SIZE": 1,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 140, 150",
+              "COLOR": "220, 40, 60",
+              "ALT OPACITY": 0,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "RUN ON SERVER": false,
+              "ALT POSITION": "0, 0, 0",
+              "ALT SIZE": 1,
+              "TIME": 0.35,
+              "SIZE 2": "-1, -1, -1",
+              "LAST HIT": 1,
+              "CLIENT SIDED": false,
+              "ROTATION": "0, 0, 0",
+              "K_NAME": "VISUAL",
+              "BODY PART": "HumanoidRootPart",
+              "EFFECT": "Slash",
+              "EASING STYLE": "Linear",
+              "CANCEL ON INTERRUPT": false
+            },
+            {
+              "END": 500,
+              "FADE OUT": 0,
+              "SPEED": 1,
+              "K_NAME": "SFX",
+              "VOLUME": 1,
+              "CLIENT SIDED": false,
+              "ID": 8595975458,
+              "FADE IN": 0,
+              "LAST HIT": -1,
+              "START": 0,
+              "CANCEL": false,
+              "GLOBAL": false
+            },
+            {
+              "TIME": 0.25,
+              "K_NAME": "WAIT"
+            }
+          ],
+          "Req": []
+        },
+        "Hit": {
+          "Line": [
+            {
+              "RELATIVE FROM BRANCH": false,
+              "TRACK": false,
+              "TIME": 0.2,
+              "TRUE RAGDOLL": false,
+              "FORCE": "0, 0, 8",
+              "RAGDOLL": 0,
+              "K_NAME": "VELO",
+              "LAST HIT": -1,
+              "FADE": false
+            },
+            {
+              "FADE IN": 0.1,
+              "PREVIEW": [
+                0.20000000596046447,
+                0.3333333432674408
+              ],
+              "FADE OUT": 0,
+              "K_NAME": "ANIM",
+              "LAST HIT": -1,
+              "SPEED": 1,
+              "LOOPED": false,
+              "ANIM_USE": [
+                2,
+                20
+              ]
+            },
+            {
+              "TIME": 0.15,
+              "K_NAME": "WAIT"
+            }
+          ],
+          "Req": []
+        },
+        "Blocked": {
+          "Line": [
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.24,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoM1",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.24,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoSprint",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.35,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoJump",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.2,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoBlock",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "PREVIEW": [
+                0.20000000596046447,
+                0.3333333432674408
+              ],
+              "FADE IN": 0.1,
+              "FADE OUT": 0,
+              "LAST HIT": -1,
+              "SPEED": 0.5,
+              "LOOPED": false,
+              "ANIM_USE": [
+                2,
+                20
+              ]
+            },
+            {
+              "TIME": 0.15,
+              "K_NAME": "WAIT"
+            }
+          ],
+          "Req": []
+        }
+      }
+    },
+    {
+      "name": "Cross",
+      "slot": "MELEE",
+      "line": [
+        {
+          "K_NAME": "TAG",
+          "TAG": "King of Curses",
+          "VALUE": 1,
+          "TIME": 0,
+          "CHECK": ">=1",
+          "ADD/REMOVE": "Add",
+          "BRANCH": "Shrine",
+          "LAST HIT": -1
+        },
+        {
+          "TAG": "Set M1",
+          "K_NAME": "TAG",
+          "TIME": 0.7,
+          "VALUE": "2"
+        },
+        {
+          "TIME": 0.34,
+          "K_NAME": "STATE",
+          "STATE": "NoM1"
+        },
+        {
+          "TIME": 0.34,
+          "K_NAME": "STATE",
+          "STATE": "NoSprint"
+        },
+        {
+          "TIME": 0.45,
+          "K_NAME": "STATE",
+          "STATE": "NoJump"
+        },
+        {
+          "TIME": 0.2,
+          "K_NAME": "STATE",
+          "STATE": "NoDash"
+        },
+        {
+          "TIME": 0.3,
+          "K_NAME": "STATE",
+          "STATE": "NoBlock"
+        },
+        {
+          "OPACITY": 1,
+          "ALT OPACITY": 1,
+          "TIME": 0.34,
+          "K_NAME": "VISUAL",
+          "BODY PART": "Left Arm",
+          "EFFECT": "Melee Trail",
+          "EASING STYLE": "Exponential",
+          "COLOR": "255, 120, 130"
+        },
+        {
+          "ALT OPACITY": 100,
+          "TIME": 0.29,
+          "K_NAME": "VISUAL",
+          "BODY PART": "Left Arm",
+          "EFFECT": "Melee Trail",
+          "COLOR": "255, 120, 130"
+        },
+        {
+          "PREVIEW": [
+            0,
+            0.33
+          ],
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            2,
+            21
+          ]
+        },
+        {
+          "TIME": 0.2,
+          "K_NAME": "WAIT"
+        },
+        {
+          "END": 5,
+          "VOLUME": 2,
+          "SPEED": 1.1,
+          "ID": 4571259077,
+          "K_NAME": "SFX"
+        },
+        {
+          "SIZE": "8, 8, 8",
+          "SINGLE TARGET": false,
+          "PREVIEW": [
+            0,
+            15
+          ],
+          "STUN": 0.7,
+          "BRANCH TARGET": "Victim",
+          "IGNORE WAKEUP": false,
+          "DAMAGE": 3,
+          "K_NAME": "HITBOX",
+          "BRANCH": "Hit",
+          "STUN ANIM": true
+        },
+        {
+          "DAMAGE": 0,
+          "CAN KILL": false,
+          "BLOCKABLE": false,
+          "PREVIEW": [
+            0,
+            15
+          ],
+          "STUN": -1,
+          "BRANCH TARGET": "nil",
+          "SIZE": "8, 8, 8",
+          "CANCEL ENEMY": false,
+          "K_NAME": "HITBOX",
+          "BRANCH": "Blocked",
+          "IGNORE WAKEUP": false
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Glow",
+          "COLOR": "220, 40, 60",
+          "ALT COLOR": "255, 140, 150",
+          "OPACITY": 0,
+          "ALT OPACITY": 1,
+          "SIZE": 0.95,
+          "TIME": 0.25,
+          "LAST HIT": 1,
+          "BODY PART": "HumanoidRootPart"
+        },
+        {
+          "K_NAME": "PARTICLE",
+          "COLOR": "130,0,0 90,0,0",
+          "SIZE": "3",
+          "SPEED": "0, 0",
+          "TEXTURE": 16668936898,
+          "ROTATION": "-360, 360"
+        },
+        {
+          "PREVIEW": [
+            0.2014285679982633,
+            0.3499999940395355
+          ],
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            1,
+            14
+          ]
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.5
+        }
+      ],
+      "req": [],
+      "prop": [],
+      "branches": {
+        "Shrine": {
+          "Line": [
+            {
+              "K_NAME": "SFX",
+              "ID": 4571259077,
+              "SPEED": 1.1,
+              "VOLUME": 1
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                2,
+                21
+              ],
+              "PREVIEW": [
+                0,
+                0.33
+              ],
+              "SPEED": 1.25,
+              "TARGET": "-1"
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.12
+            },
+            {
+              "K_NAME": "HITBOX",
+              "SIZE": "8, 6, 20",
+              "POSITION": "0, 0, 11",
+              "DAMAGE": 3.5,
+              "STUN": 0.45,
+              "ATTACK TYPE": "Bullet",
+              "BLOCKABLE": true,
+              "360 BLOCK": true
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Slash",
+              "COLOR": "220, 40, 60",
+              "ALT COLOR": "255, 140, 150",
+              "TIME": 0.35,
+              "LAST HIT": 1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 8595975458,
+              "SPEED": 1,
+              "VOLUME": 1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.25
+            }
+          ],
+          "Req": []
+        },
+        "Hit": {
+          "Line": [
+            {
+              "RELATIVE FROM BRANCH": false,
+              "TRACK": false,
+              "TIME": 0.2,
+              "TRUE RAGDOLL": false,
+              "FORCE": "0, 0, 8",
+              "RAGDOLL": 0,
+              "K_NAME": "VELO",
+              "LAST HIT": -1,
+              "FADE": false
+            },
+            {
+              "FADE OUT": 0,
+              "PREVIEW": [
+                0.2014285679982633,
+                0.3499999940395355
+              ],
+              "K_NAME": "ANIM",
+              "FADE IN": 0.1,
+              "LAST HIT": -1,
+              "SPEED": 1,
+              "LOOPED": false,
+              "ANIM_USE": [
+                2,
+                21
+              ]
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.15
+            }
+          ],
+          "Req": []
+        },
+        "Blocked": {
+          "Line": [
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.24,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoM1",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.24,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoSprint",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.35,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoJump",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.2,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoBlock",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "FADE IN": 0.1,
+              "PREVIEW": [
+                0.2014285679982633,
+                0.3499999940395355
+              ],
+              "FADE OUT": 0,
+              "K_NAME": "ANIM",
+              "LAST HIT": -1,
+              "SPEED": 0.5,
+              "LOOPED": false,
+              "ANIM_USE": [
+                2,
+                21
+              ]
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.15
+            }
+          ],
+          "Req": []
+        },
+        "Victim": {
+          "Line": [
+            {
+              "END": 5,
+              "FADE OUT": 0,
+              "SPEED": 1,
+              "K_NAME": "SFX",
+              "VOLUME": 1,
+              "CLIENT SIDED": false,
+              "ID": 8595975878,
+              "FADE IN": 0,
+              "LAST HIT": -1,
+              "START": 0,
+              "CANCEL": false,
+              "GLOBAL": false
+            },
+            {
+              "SIZE": 0.91,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0.8,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 130, 130",
+              "COLOR": "255, 130, 130",
+              "ALT ROTATION": "0, 0, 0",
+              "AMOUNT": 1,
+              "RUN ON SERVER": false,
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "ALT OPACITY": 0.8,
+              "ALT POSITION": "0, 0, 0",
+              "ALT SIZE": 1,
+              "TIME": 0.15,
+              "SIZE 2": "-1, -1, -1",
+              "LAST HIT": -1,
+              "CLIENT SIDED": false,
+              "ROTATION": "0, 0, 0",
+              "K_NAME": "VISUAL",
+              "BODY PART": "HumanoidRootPart",
+              "EFFECT": "Glow",
+              "EASING STYLE": "Linear",
+              "CANCEL ON INTERRUPT": false
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "130,0,0 90,0,0",
+              "SIZE": "3",
+              "SPEED": "0, 0",
+              "TEXTURE": 16668936898,
+              "ROTATION": "-360, 360"
+            },
+            {
+              "RELATIVE FROM BRANCH": true,
+              "TRACK": false,
+              "TIME": 0.2,
+              "TRUE RAGDOLL": false,
+              "FORCE": "0, 0, 8",
+              "RAGDOLL": 0,
+              "K_NAME": "VELO",
+              "LAST HIT": -1,
+              "FADE": false
+            }
+          ],
+          "Req": []
+        }
+      }
+    },
+    {
+      "name": "Heel Kick",
+      "slot": "MELEE",
+      "line": [
+        {
+          "K_NAME": "TAG",
+          "TAG": "King of Curses",
+          "VALUE": 1,
+          "TIME": 0,
+          "CHECK": ">=1",
+          "ADD/REMOVE": "Add",
+          "BRANCH": "Shrine",
+          "LAST HIT": -1
+        },
+        {
+          "TAG": "Set M1",
+          "K_NAME": "TAG",
+          "TIME": 0.7,
+          "VALUE": "3"
+        },
+        {
+          "TIME": 0.34,
+          "K_NAME": "STATE",
+          "STATE": "NoM1"
+        },
+        {
+          "TIME": 0.34,
+          "K_NAME": "STATE",
+          "STATE": "NoSprint"
+        },
+        {
+          "TIME": 0.45,
+          "K_NAME": "STATE",
+          "STATE": "NoJump"
+        },
+        {
+          "TIME": 0.2,
+          "K_NAME": "STATE",
+          "STATE": "NoDash"
+        },
+        {
+          "TIME": 0.3,
+          "K_NAME": "STATE",
+          "STATE": "NoBlock"
+        },
+        {
+          "OPACITY": 1,
+          "ALT OPACITY": 1,
+          "TIME": 0.34,
+          "K_NAME": "VISUAL",
+          "BODY PART": "Left Arm",
+          "EFFECT": "Melee Trail",
+          "EASING STYLE": "Exponential",
+          "COLOR": "255, 120, 130"
+        },
+        {
+          "TIME": 0.29,
+          "K_NAME": "VISUAL",
+          "BODY PART": "Left Arm",
+          "EFFECT": "Melee Trail",
+          "ALT OPACITY": 100,
+          "COLOR": "255, 120, 130"
+        },
+        {
+          "PREVIEW": [
+            0,
+            0.33
+          ],
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            2,
+            22
+          ]
+        },
+        {
+          "TIME": 0.2,
+          "K_NAME": "WAIT"
+        },
+        {
+          "END": 5,
+          "VOLUME": 2,
+          "SPEED": 1.1,
+          "ID": 4571259077,
+          "K_NAME": "SFX"
+        },
+        {
+          "SIZE": "8, 8, 8",
+          "SINGLE TARGET": false,
+          "PREVIEW": [
+            0,
+            15
+          ],
+          "STUN": 0.7,
+          "BRANCH TARGET": "Victim",
+          "IGNORE WAKEUP": false,
+          "DAMAGE": 4,
+          "K_NAME": "HITBOX",
+          "BRANCH": "Hit",
+          "STUN ANIM": true
+        },
+        {
+          "DAMAGE": 0,
+          "CAN KILL": false,
+          "BLOCKABLE": false,
+          "PREVIEW": [
+            0,
+            15
+          ],
+          "STUN": -1,
+          "BRANCH TARGET": "nil",
+          "SIZE": "8, 8, 8",
+          "CANCEL ENEMY": false,
+          "K_NAME": "HITBOX",
+          "BRANCH": "Blocked",
+          "IGNORE WAKEUP": false
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Glow",
+          "COLOR": "220, 40, 60",
+          "ALT COLOR": "255, 140, 150",
+          "OPACITY": 0,
+          "ALT OPACITY": 1,
+          "SIZE": 0.95,
+          "TIME": 0.25,
+          "LAST HIT": 1,
+          "BODY PART": "HumanoidRootPart"
+        },
+        {
+          "K_NAME": "PARTICLE",
+          "COLOR": "130,0,0 90,0,0",
+          "SIZE": "3",
+          "SPEED": "0, 0",
+          "TEXTURE": 16668936898,
+          "ROTATION": "-360, 360"
+        },
+        {
+          "PREVIEW": [
+            0.2014285679982633,
+            0.3499999940395355
+          ],
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            1,
+            15
+          ]
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.5
+        }
+      ],
+      "req": [],
+      "prop": [],
+      "branches": {
+        "Shrine": {
+          "Line": [
+            {
+              "K_NAME": "SFX",
+              "ID": 4571259077,
+              "SPEED": 1.1,
+              "VOLUME": 1
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                2,
+                22
+              ],
+              "PREVIEW": [
+                0,
+                0.33
+              ],
+              "SPEED": 1.25,
+              "TARGET": "-1"
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.12
+            },
+            {
+              "K_NAME": "HITBOX",
+              "SIZE": "8, 6, 20",
+              "POSITION": "0, 0, 11",
+              "DAMAGE": 3.5,
+              "STUN": 0.45,
+              "ATTACK TYPE": "Bullet",
+              "BLOCKABLE": true,
+              "360 BLOCK": true
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Slash",
+              "COLOR": "220, 40, 60",
+              "ALT COLOR": "255, 140, 150",
+              "TIME": 0.35,
+              "LAST HIT": 1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 8595975458,
+              "SPEED": 1,
+              "VOLUME": 1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.25
+            }
+          ],
+          "Req": []
+        },
+        "Hit": {
+          "Line": [
+            {
+              "RELATIVE FROM BRANCH": false,
+              "TRACK": false,
+              "TIME": 0.2,
+              "TRUE RAGDOLL": false,
+              "FORCE": "0, 0, 8",
+              "RAGDOLL": 0,
+              "K_NAME": "VELO",
+              "LAST HIT": -1,
+              "FADE": false
+            },
+            {
+              "FADE IN": 0.1,
+              "PREVIEW": [
+                0.2014285679982633,
+                0.3499999940395355
+              ],
+              "FADE OUT": 0,
+              "K_NAME": "ANIM",
+              "LAST HIT": -1,
+              "SPEED": 1,
+              "LOOPED": false,
+              "ANIM_USE": [
+                2,
+                22
+              ]
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.15
+            }
+          ],
+          "Req": []
+        },
+        "Blocked": {
+          "Line": [
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.24,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoM1",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.24,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoSprint",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.35,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoJump",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.2,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoBlock",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "PREVIEW": [
+                0.2014285679982633,
+                0.3499999940395355
+              ],
+              "FADE IN": 0.1,
+              "FADE OUT": 0,
+              "LAST HIT": -1,
+              "SPEED": 0.5,
+              "LOOPED": false,
+              "ANIM_USE": [
+                2,
+                22
+              ]
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.15
+            }
+          ],
+          "Req": []
+        },
+        "Victim": {
+          "Line": [
+            {
+              "END": 5,
+              "FADE OUT": 0,
+              "SPEED": 1,
+              "K_NAME": "SFX",
+              "VOLUME": 1,
+              "CLIENT SIDED": false,
+              "ID": 8595975458,
+              "FADE IN": 0,
+              "LAST HIT": -1,
+              "START": 0,
+              "CANCEL": false,
+              "GLOBAL": false
+            },
+            {
+              "SIZE": 0.91,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0.8,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 130, 130",
+              "COLOR": "255, 130, 130",
+              "ALT ROTATION": "0, 0, 0",
+              "AMOUNT": 1,
+              "RUN ON SERVER": false,
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "ALT OPACITY": 0.8,
+              "ALT POSITION": "0, 0, 0",
+              "ALT SIZE": 1,
+              "TIME": 0.15,
+              "SIZE 2": "-1, -1, -1",
+              "LAST HIT": -1,
+              "CLIENT SIDED": false,
+              "ROTATION": "0, 0, 0",
+              "K_NAME": "VISUAL",
+              "BODY PART": "HumanoidRootPart",
+              "EFFECT": "Glow",
+              "EASING STYLE": "Linear",
+              "CANCEL ON INTERRUPT": false
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "130,0,0 90,0,0",
+              "SIZE": "3",
+              "SPEED": "0, 0",
+              "TEXTURE": 16668936898,
+              "ROTATION": "-360, 360"
+            },
+            {
+              "RELATIVE FROM BRANCH": true,
+              "TRACK": false,
+              "TIME": 0.2,
+              "TRUE RAGDOLL": false,
+              "FORCE": "0, 0, 8",
+              "RAGDOLL": 0,
+              "K_NAME": "VELO",
+              "LAST HIT": -1,
+              "FADE": false
+            }
+          ],
+          "Req": []
+        }
+      }
+    },
+    {
+      "name": "Slam",
+      "slot": "MELEE",
+      "line": [
+        {
+          "ADD/REMOVE": "Add",
+          "TIME": 0,
+          "TAG": "King of Curses",
+          "K_NAME": "TAG",
+          "BRANCH": "Shrine",
+          "VALUE": 1,
+          "CHECK": ">=1"
+        },
+        {
+          "SPEED": 1.1,
+          "VOLUME": 2,
+          "END": 5,
+          "ID": 4571259077,
+          "K_NAME": "SFX"
+        },
+        {
+          "BRANCH": "DownSlam",
+          "K_NAME": "BRANCH"
+        },
+        {
+          "BRANCH": "Uppercut",
+          "K_NAME": "BRANCH"
+        },
+        {
+          "BRANCH": "M4",
+          "K_NAME": "BRANCH"
+        }
+      ],
+      "req": [],
+      "prop": [],
+      "branches": {
+        "Up Hit": {
+          "Req": [],
+          "Line": [
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.95,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoM1",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "PREVIEW": [
+                0.2014,
+                0.35
+              ],
+              "SPEED": 1,
+              "FADE IN": 0.1,
+              "K_NAME": "ANIM",
+              "LAST HIT": -1,
+              "FADE OUT": 0,
+              "LOOPED": false,
+              "ANIM_USE": [
+                1,
+                17
+              ]
+            },
+            {
+              "TIME": 0.15,
+              "K_NAME": "WAIT"
+            }
+          ]
+        },
+        "Down Victim": {
+          "Req": [],
+          "Line": [
+            {
+              "SIZE": 0.91,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0.8,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "CANCEL ON INTERRUPT": false,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "ALT POSITION": "0, 0, 0",
+              "EASING STYLE": "Linear",
+              "ALT SIZE": 1,
+              "TIME": 0.15,
+              "SIZE 2": "-1, -1, -1",
+              "BODY PART": "HumanoidRootPart",
+              "CLIENT SIDED": false,
+              "ROTATION": "0, 0, 0",
+              "K_NAME": "VISUAL",
+              "LAST HIT": -1,
+              "EFFECT": "Glow",
+              "RUN ON SERVER": false,
+              "ALT OPACITY": 0.8
+            },
+            {
+              "SIZE": 4,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": -1,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "RUN ON SERVER": true,
+              "AMOUNT": 137791624500877,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, -0.5, 0",
+              "EASING DIRECTION": "Out",
+              "ALT OPACITY": 1,
+              "EASING STYLE": "Cubic",
+              "ALT SIZE": 1,
+              "TIME": 0.4,
+              "LAST HIT": -1,
+              "SIZE 2": "0, 70, 0",
+              "CLIENT SIDED": false,
+              "K_NAME": "VISUAL",
+              "ROTATION": "0, 0, 0",
+              "BODY PART": "HumanoidRootPart",
+              "EFFECT": "Mesh",
+              "ALT POSITION": "0, -1.5, 0",
+              "CANCEL ON INTERRUPT": false
+            },
+            {
+              "RELATIVE FROM BRANCH": true,
+              "TRACK": false,
+              "TIME": 0.05,
+              "TRUE RAGDOLL": false,
+              "FORCE": "0, -30, 0",
+              "RAGDOLL": 1.2,
+              "K_NAME": "VELO",
+              "LAST HIT": -1,
+              "FADE": false
+            },
+            {
+              "POSITION": "0, -1, 0",
+              "K_NAME": "TELEPORT",
+              "IGNORE WALLS": true,
+              "LAST HIT": -1,
+              "ROTATION": "90, 0, 0",
+              "RELATIVE FROM BRANCH": false
+            }
+          ]
+        },
+        "M4 Victim": {
+          "Req": [],
+          "Line": [
+            {
+              "SPEED": 1,
+              "FADE OUT": 0,
+              "END": 5,
+              "K_NAME": "SFX",
+              "GLOBAL": false,
+              "CLIENT SIDED": false,
+              "ID": 8595974357,
+              "FADE IN": 0,
+              "LAST HIT": -1,
+              "START": 0,
+              "CANCEL": false,
+              "VOLUME": 1
+            },
+            {
+              "SIZE": 0.91,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0.8,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "CANCEL ON INTERRUPT": false,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "ALT POSITION": "0, 0, 0",
+              "EASING STYLE": "Linear",
+              "ALT SIZE": 1,
+              "TIME": 0.15,
+              "SIZE 2": "-1, -1, -1",
+              "LAST HIT": -1,
+              "CLIENT SIDED": false,
+              "K_NAME": "VISUAL",
+              "ROTATION": "0, 0, 0",
+              "BODY PART": "HumanoidRootPart",
+              "EFFECT": "Glow",
+              "RUN ON SERVER": false,
+              "ALT OPACITY": 0.8
+            },
+            {
+              "RELATIVE FROM BRANCH": true,
+              "TRACK": false,
+              "TIME": 0.05,
+              "TRUE RAGDOLL": false,
+              "FORCE": "0, 0, 50",
+              "RAGDOLL": 0.75,
+              "K_NAME": "VELO",
+              "LAST HIT": -1,
+              "FADE": false
+            }
+          ]
+        },
+        "Up Victim": {
+          "Req": [],
+          "Line": [
+            {
+              "SPEED": 1,
+              "FADE OUT": 0,
+              "GLOBAL": false,
+              "FADE IN": 0,
+              "VOLUME": 1,
+              "CLIENT SIDED": false,
+              "ID": 8595974357,
+              "K_NAME": "SFX",
+              "LAST HIT": -1,
+              "START": 0,
+              "CANCEL": false,
+              "END": 5
+            },
+            {
+              "RELATIVE FROM BRANCH": true,
+              "TRACK": false,
+              "TIME": 0.2,
+              "TRUE RAGDOLL": false,
+              "FORCE": "0, 35, 0",
+              "RAGDOLL": 1.2,
+              "K_NAME": "VELO",
+              "LAST HIT": -1,
+              "FADE": false
+            },
+            {
+              "SIZE": 0.91,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0.8,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "RUN ON SERVER": false,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "ALT OPACITY": 0.8,
+              "EASING STYLE": "Linear",
+              "ALT SIZE": 1,
+              "TIME": 0.15,
+              "SIZE 2": "-1, -1, -1",
+              "BODY PART": "HumanoidRootPart",
+              "CLIENT SIDED": false,
+              "K_NAME": "VISUAL",
+              "ROTATION": "0, 0, 0",
+              "LAST HIT": -1,
+              "EFFECT": "Glow",
+              "ALT POSITION": "0, 0, 0",
+              "CANCEL ON INTERRUPT": false
+            },
+            {
+              "SIZE": 4,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": -1,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "CANCEL ON INTERRUPT": false,
+              "AMOUNT": 137791624500877,
+              "RUN ON SERVER": true,
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "Out",
+              "ALT POSITION": "0, 3, 0",
+              "EASING STYLE": "Cubic",
+              "ALT SIZE": 1,
+              "TIME": 0.4,
+              "SIZE 2": "0, 50, 0",
+              "BODY PART": "HumanoidRootPart",
+              "CLIENT SIDED": false,
+              "ROTATION": "0, 0, 0",
+              "K_NAME": "VISUAL",
+              "LAST HIT": -1,
+              "EFFECT": "Mesh",
+              "ALT OPACITY": 1,
+              "ALT ROTATION": "0, 0, 0"
+            }
+          ]
+        },
+        "Down Hit": {
+          "Req": [],
+          "Line": [
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.95,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoM1",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "SIZE": 1,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "SIZE 2": "-1, -1, -1",
+              "ALT OPACITY": 0,
+              "COLOR": "255, 255, 255",
+              "EASING STYLE": "Linear",
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "CANCEL ON INTERRUPT": false,
+              "ALT POSITION": "0, 0, 0",
+              "ALT SIZE": 1,
+              "TIME": 1,
+              "RUN ON SERVER": false,
+              "CLIENT SIDED": false,
+              "ROTATION": "0, 0, 0",
+              "K_NAME": "VISUAL",
+              "BODY PART": "HumanoidRootPart",
+              "EFFECT": "Shake Light",
+              "ALT COLOR": "255, 255, 255",
+              "LAST HIT": -1
+            },
+            {
+              "SPEED": -1000,
+              "ENABLE VARIANTS": true,
+              "K_NAME": "SKILL",
+              "HOLD FOR": 0,
+              "START": 0.5,
+              "MOVE": "Pebble Throw",
+              "CANCEL LAST": false
+            },
+            {
+              "TIME": 0.02,
+              "K_NAME": "WAIT"
+            },
+            {
+              "SPEED": 1,
+              "ENABLE VARIANTS": true,
+              "K_NAME": "SKILL",
+              "HOLD FOR": 0,
+              "START": 0,
+              "MOVE": "Cancel",
+              "CANCEL LAST": false
+            },
+            {
+              "PREVIEW": [
+                0.34,
+                0.5
+              ],
+              "SPEED": 1.5,
+              "FADE IN": 0.1,
+              "K_NAME": "ANIM",
+              "LAST HIT": -1,
+              "FADE OUT": 0.1,
+              "LOOPED": false,
+              "ANIM_USE": [
+                1,
+                18
+              ]
+            },
+            {
+              "TIME": 0.15,
+              "K_NAME": "WAIT"
+            }
+          ]
+        },
+        "DownSlam": {
+          "Req": [
+            {
+              "FLIP": false,
+              "K_NAME": "AIR"
+            }
+          ],
+          "Line": [
+            {
+              "ADD/REMOVE": true,
+              "TIME": 0.7,
+              "SET": true,
+              "VALUE": "4",
+              "K_NAME": "TAG",
+              "LAST HIT": -1,
+              "CHECK": false,
+              "TAG": "Set M1"
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.34,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoM1",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.34,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoSprint",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.45,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoJump",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.2,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoDash",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.3,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoBlock",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "SIZE": 1,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 1,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 120, 130",
+              "ALT OPACITY": 1,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "EASING STYLE": "Exponential",
+              "ALT POSITION": "0, 0, 0",
+              "ALT SIZE": 1,
+              "TIME": 0.5,
+              "SIZE 2": "-1, -1, -1",
+              "LAST HIT": -1,
+              "CLIENT SIDED": false,
+              "K_NAME": "VISUAL",
+              "ROTATION": "0, 0, 0",
+              "BODY PART": "Right Leg",
+              "EFFECT": "Melee Trail",
+              "RUN ON SERVER": false,
+              "CANCEL ON INTERRUPT": false
+            },
+            {
+              "SIZE": 1,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 120, 130",
+              "ALT OPACITY": 100,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "RUN ON SERVER": false,
+              "EASING STYLE": "Linear",
+              "ALT SIZE": 1,
+              "TIME": 0.45,
+              "SIZE 2": "-1, -1, -1",
+              "LAST HIT": -1,
+              "CLIENT SIDED": false,
+              "ROTATION": "0, 0, 0",
+              "K_NAME": "VISUAL",
+              "BODY PART": "Right Leg",
+              "EFFECT": "Melee Trail",
+              "ALT POSITION": "0, 0, 0",
+              "CANCEL ON INTERRUPT": false
+            },
+            {
+              "PREVIEW": [
+                0,
+                0.5
+              ],
+              "SPEED": 1.6,
+              "FADE OUT": 0,
+              "FADE IN": 0.1,
+              "LAST HIT": -1,
+              "K_NAME": "ANIM",
+              "LOOPED": false,
+              "ANIM_USE": [
+                1,
+                18
+              ]
+            },
+            {
+              "TIME": 0.2,
+              "K_NAME": "WAIT"
+            },
+            {
+              "END": 5,
+              "FADE OUT": 0,
+              "GLOBAL": false,
+              "FADE IN": 0,
+              "VOLUME": 2,
+              "CLIENT SIDED": false,
+              "ID": 4571259077,
+              "K_NAME": "SFX",
+              "LAST HIT": -1,
+              "START": 0,
+              "CANCEL": false,
+              "SPEED": 1.1
+            },
+            {
+              "DAMAGE": 4,
+              "SINGLE TARGET": false,
+              "CANCEL ENEMY": true,
+              "BLOCKABLE": false,
+              "ATTACK TYPE": "Melee",
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "STUN": 0.9,
+              "DEBREE": 2,
+              "BRANCH TARGET": "Down Victim",
+              "POSITION": "0, -4, 4",
+              "IGNORE WAKEUP": true,
+              "HIT RAGDOLL": true,
+              "CAN KILL": true,
+              "CLEAR KNOCKBACK": false,
+              "BRANCH": "Down Hit",
+              "K_NAME": "HITBOX",
+              "HIT USER": false,
+              "SIZE": "8, 8, 8",
+              "ROTATION": "0, 0, 0",
+              "360 BLOCK": false,
+              "LINK USER": 0,
+              "STUN ANIM": false
+            },
+            {
+              "SIZE": 0.95,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "SIZE 2": "-1, -1, -1",
+              "ALT OPACITY": 1,
+              "COLOR": "220, 40, 60",
+              "EASING STYLE": "Linear",
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "CANCEL ON INTERRUPT": false,
+              "ALT POSITION": "0, 0, 0",
+              "ALT SIZE": 1,
+              "TIME": 0.25,
+              "RUN ON SERVER": false,
+              "CLIENT SIDED": false,
+              "ROTATION": "0, 0, 0",
+              "K_NAME": "VISUAL",
+              "LAST HIT": 1,
+              "EFFECT": "Glow",
+              "BODY PART": "HumanoidRootPart",
+              "ALT COLOR": "255, 140, 150"
+            },
+            {
+              "RELATIVE FROM BRANCH": false,
+              "TRACK": false,
+              "TIME": 0.25,
+              "TRUE RAGDOLL": false,
+              "FADE": false,
+              "RAGDOLL": true,
+              "K_NAME": "VELO",
+              "LAST HIT": true,
+              "FORCE": "0, -30, 12"
+            },
+            {
+              "END": 500,
+              "FADE OUT": 0,
+              "LAST HIT": -1,
+              "GLOBAL": false,
+              "VOLUME": 1,
+              "CLIENT SIDED": false,
+              "SPEED": 1,
+              "FADE IN": 0,
+              "ID": 3778609188,
+              "START": 0,
+              "CANCEL": false,
+              "K_NAME": "SFX"
+            },
+            {
+              "SIZE": "3",
+              "PART SIZE": "0, 0, 0",
+              "EMIT COUNT": 10,
+              "TEXTURE": 16668936898,
+              "FLIPBOOK SIZE": "0, 0",
+              "ZOFFSET": 0,
+              "LIGHT INFLUENCE": 1,
+              "FLIPBOOK FRAMERATE": "10, 10",
+              "SHAPE": "Box",
+              "RATE": 0,
+              "ROT SPEED": "0, 0",
+              "CLIENT SIDED": false,
+              "LOCK TO PART": false,
+              "SPREAD ANGLE": "0, 0, 0",
+              "FLIPBOOK MODE": "OneShot",
+              "CANCEL": false,
+              "SPEED": "0, 0",
+              "LIGHT EMISSION": 0,
+              "ORIENTATION TYPE": "FacingCamera",
+              "DURATION": 0,
+              "COLOR": "130,0,0 90,0,0",
+              "ACCELERATION": "0, 0, 0",
+              "SQUASH": "0, 0",
+              "POSITION": "0, 0, 0",
+              "DRAG": 0,
+              "CANCEL ON INTERRUPT": false,
+              "TRANSPARENCY": "0, 1",
+              "RUN ON SERVER": false,
+              "SHAPE PARTIAL": 0,
+              "BRIGHTNESS": 1,
+              "SHAPE INOUT": "Outward",
+              "LIFETIME": "0.5, 1",
+              "ROTATION": "-360, 360",
+              "LAST HIT": -1,
+              "EMISSION DIRECTION": "Top",
+              "BODY PART": "HumanoidRootPart",
+              "K_NAME": "PARTICLE"
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": true,
+              "TIME": 0.8,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "Stun",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 1.65,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoM1",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "PREVIEW": [
+                0.3205214865894274,
+                0.5
+              ],
+              "SPEED": 0.23,
+              "FADE OUT": 0,
+              "FADE IN": 0.1,
+              "LAST HIT": -1,
+              "K_NAME": "ANIM",
+              "LOOPED": false,
+              "ANIM_USE": [
+                1,
+                18
+              ]
+            },
+            {
+              "TIME": 0.8,
+              "K_NAME": "WAIT"
+            }
+          ]
+        },
+        "Uppercut": {
+          "Req": [
+            {
+              "FLIP": false,
+              "K_NAME": "JUMP"
+            }
+          ],
+          "Line": [
+            {
+              "ADD/REMOVE": true,
+              "TIME": 0.7,
+              "SET": true,
+              "VALUE": "4",
+              "K_NAME": "TAG",
+              "LAST HIT": -1,
+              "CHECK": false,
+              "TAG": "Set M1"
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.34,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoM1",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.34,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoSprint",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.45,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoJump",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.2,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoDash",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.3,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoBlock",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "SIZE": 1,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 1,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 120, 130",
+              "ALT OPACITY": 1,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "EASING STYLE": "Exponential",
+              "ALT POSITION": "0, 0, 0",
+              "ALT SIZE": 1,
+              "TIME": 0.34,
+              "SIZE 2": "-1, -1, -1",
+              "LAST HIT": -1,
+              "CLIENT SIDED": false,
+              "K_NAME": "VISUAL",
+              "ROTATION": "0, 0, 0",
+              "BODY PART": "Right Arm",
+              "EFFECT": "Melee Trail",
+              "RUN ON SERVER": false,
+              "CANCEL ON INTERRUPT": false
+            },
+            {
+              "SIZE": 1,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 120, 130",
+              "ALT OPACITY": 100,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "RUN ON SERVER": false,
+              "EASING STYLE": "Linear",
+              "ALT SIZE": 1,
+              "TIME": 0.29,
+              "SIZE 2": "-1, -1, -1",
+              "LAST HIT": -1,
+              "CLIENT SIDED": false,
+              "ROTATION": "0, 0, 0",
+              "K_NAME": "VISUAL",
+              "BODY PART": "Right Arm",
+              "EFFECT": "Melee Trail",
+              "ALT POSITION": "0, 0, 0",
+              "CANCEL ON INTERRUPT": false
+            },
+            {
+              "PREVIEW": [
+                0,
+                0.3499999940395355
+              ],
+              "SPEED": 1,
+              "FADE OUT": 0,
+              "FADE IN": 0.1,
+              "LAST HIT": -1,
+              "K_NAME": "ANIM",
+              "LOOPED": false,
+              "ANIM_USE": [
+                1,
+                17
+              ]
+            },
+            {
+              "TIME": 0.2,
+              "K_NAME": "WAIT"
+            },
+            {
+              "END": 5,
+              "FADE OUT": 0,
+              "GLOBAL": false,
+              "FADE IN": 0,
+              "VOLUME": 2,
+              "CLIENT SIDED": false,
+              "ID": 4571259077,
+              "K_NAME": "SFX",
+              "LAST HIT": -1,
+              "START": 0,
+              "CANCEL": false,
+              "SPEED": 1.1
+            },
+            {
+              "DAMAGE": 4,
+              "SINGLE TARGET": false,
+              "CANCEL ENEMY": true,
+              "BLOCKABLE": true,
+              "ATTACK TYPE": "Melee",
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "STUN": 0.75,
+              "DEBREE": 2,
+              "BRANCH TARGET": "Up Victim",
+              "POSITION": "0, 0, 4",
+              "IGNORE WAKEUP": true,
+              "HIT RAGDOLL": false,
+              "CAN KILL": true,
+              "CLEAR KNOCKBACK": false,
+              "BRANCH": "Up Hit",
+              "ROTATION": "0, 0, 0",
+              "HIT USER": false,
+              "SIZE": "8, 8, 8",
+              "K_NAME": "HITBOX",
+              "360 BLOCK": false,
+              "LINK USER": 0,
+              "STUN ANIM": false
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": true,
+              "TIME": 0.7,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "Stun",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 1.55,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoM1",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "PREVIEW": [
+                0.2014285679982633,
+                0.3499999940395355
+              ],
+              "SPEED": 0.22,
+              "FADE OUT": 0,
+              "FADE IN": 0.1,
+              "LAST HIT": -1,
+              "K_NAME": "ANIM",
+              "LOOPED": false,
+              "ANIM_USE": [
+                1,
+                17
+              ]
+            },
+            {
+              "TIME": 0.7,
+              "K_NAME": "WAIT"
+            }
+          ]
+        },
+        "M4 Hit": {
+          "Req": [],
+          "Line": [
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.95,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoM1",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "PREVIEW": [
+                0.20000000596046447,
+                0.3333333432674408
+              ],
+              "FADE IN": 0.1,
+              "FADE OUT": 0,
+              "LAST HIT": -1,
+              "SPEED": 1,
+              "LOOPED": false,
+              "ANIM_USE": [
+                1,
+                16
+              ]
+            },
+            {
+              "TIME": 0.15,
+              "K_NAME": "WAIT"
+            }
+          ]
+        },
+        "M4": {
+          "Req": [],
+          "Line": [
+            {
+              "ADD/REMOVE": true,
+              "TIME": 0.7,
+              "SET": true,
+              "VALUE": "4",
+              "K_NAME": "TAG",
+              "LAST HIT": -1,
+              "CHECK": false,
+              "TAG": "Set M1"
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.34,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoM1",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.34,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoSprint",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.45,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoJump",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.2,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoDash",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.3,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoBlock",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "SIZE": 1,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 1,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 120, 130",
+              "ALT OPACITY": 1,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "EASING STYLE": "Exponential",
+              "ALT POSITION": "0, 0, 0",
+              "ALT SIZE": 1,
+              "TIME": 0.34,
+              "SIZE 2": "-1, -1, -1",
+              "LAST HIT": -1,
+              "CLIENT SIDED": false,
+              "K_NAME": "VISUAL",
+              "ROTATION": "0, 0, 0",
+              "BODY PART": "Right Arm",
+              "EFFECT": "Melee Trail",
+              "RUN ON SERVER": false,
+              "CANCEL ON INTERRUPT": false
+            },
+            {
+              "SIZE": 1,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 120, 130",
+              "ALT OPACITY": 100,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "RUN ON SERVER": false,
+              "EASING STYLE": "Linear",
+              "ALT SIZE": 1,
+              "TIME": 0.29,
+              "SIZE 2": "-1, -1, -1",
+              "LAST HIT": -1,
+              "CLIENT SIDED": false,
+              "ROTATION": "0, 0, 0",
+              "K_NAME": "VISUAL",
+              "BODY PART": "Right Arm",
+              "EFFECT": "Melee Trail",
+              "ALT POSITION": "0, 0, 0",
+              "CANCEL ON INTERRUPT": false
+            },
+            {
+              "PREVIEW": [
+                0,
+                0.3333333432674408
+              ],
+              "SPEED": 1,
+              "FADE OUT": 0,
+              "FADE IN": 0.1,
+              "LAST HIT": -1,
+              "K_NAME": "ANIM",
+              "LOOPED": false,
+              "ANIM_USE": [
+                2,
+                23
+              ]
+            },
+            {
+              "TIME": 0.2,
+              "K_NAME": "WAIT"
+            },
+            {
+              "END": 5,
+              "FADE OUT": 0,
+              "GLOBAL": false,
+              "FADE IN": 0,
+              "VOLUME": 2,
+              "CLIENT SIDED": false,
+              "ID": 4571259077,
+              "K_NAME": "SFX",
+              "LAST HIT": -1,
+              "START": 0,
+              "CANCEL": false,
+              "SPEED": 1.1
+            },
+            {
+              "DAMAGE": 4,
+              "SINGLE TARGET": false,
+              "CANCEL ENEMY": true,
+              "BLOCKABLE": true,
+              "ATTACK TYPE": "Melee",
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "STUN": 0.75,
+              "DEBREE": 2,
+              "CAN KILL": true,
+              "POSITION": "0, 0, 4",
+              "BRANCH TARGET": "M4 Victim",
+              "HIT RAGDOLL": false,
+              "STUN ANIM": false,
+              "SIZE": "8, 8, 8",
+              "360 BLOCK": false,
+              "K_NAME": "HITBOX",
+              "CLEAR KNOCKBACK": false,
+              "HIT USER": false,
+              "ROTATION": "0, 0, 0",
+              "BRANCH": "M4 Hit",
+              "LINK USER": 0,
+              "IGNORE WAKEUP": true
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": true,
+              "TIME": 0.7,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "Stun",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 1.55,
+              "STATE TAG": "nil",
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "NoM1",
+              "CHECK": false,
+              "VALUE": 1
+            },
+            {
+              "PREVIEW": [
+                0.20000000596046447,
+                0.3333333432674408
+              ],
+              "SPEED": 0.2,
+              "FADE OUT": 0,
+              "FADE IN": 0.1,
+              "LAST HIT": -1,
+              "K_NAME": "ANIM",
+              "LOOPED": false,
+              "ANIM_USE": [
+                2,
+                23
+              ]
+            },
+            {
+              "TIME": 0.7,
+              "K_NAME": "WAIT"
+            }
+          ]
+        },
+        "Shrine": {
+          "Req": [],
+          "Line": [
+            {
+              "END": 500,
+              "FADE OUT": 0,
+              "LAST HIT": -1,
+              "GLOBAL": false,
+              "VOLUME": 1,
+              "CLIENT SIDED": false,
+              "SPEED": 1.1,
+              "FADE IN": 0,
+              "ID": 4571259077,
+              "START": 0,
+              "CANCEL": false,
+              "K_NAME": "SFX"
+            },
+            {
+              "SPEED": 1.25,
+              "TARGET": "-1",
+              "FADE OUT": 0,
+              "PREVIEW": [
+                0,
+                0.33
+              ],
+              "FADE IN": 0.1,
+              "LAST HIT": -1,
+              "K_NAME": "ANIM",
+              "LOOPED": false,
+              "ANIM_USE": [
+                2,
+                23
+              ]
+            },
+            {
+              "TIME": 0.12,
+              "K_NAME": "WAIT"
+            },
+            {
+              "SIZE": "8, 6, 20",
+              "SINGLE TARGET": true,
+              "CAN KILL": true,
+              "BLOCKABLE": true,
+              "STUN ANIM": false,
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "STUN": 0.8,
+              "DEBREE": 0,
+              "LINK USER": 0,
+              "POSITION": "0, 0, 11",
+              "ATTACK TYPE": "Bullet",
+              "IGNORE WAKEUP": true,
+              "HIT RAGDOLL": false,
+              "HIT USER": false,
+              "DAMAGE": 5,
+              "CANCEL ENEMY": true,
+              "ROTATION": "0, 0, 0",
+              "360 BLOCK": true,
+              "CLEAR KNOCKBACK": false,
+              "K_NAME": "HITBOX"
+            },
+            {
+              "SIZE": 1,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 140, 150",
+              "COLOR": "220, 40, 60",
+              "EASING STYLE": "Linear",
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "CANCEL ON INTERRUPT": false,
+              "ALT POSITION": "0, 0, 0",
+              "ALT SIZE": 1,
+              "TIME": 0.35,
+              "RUN ON SERVER": false,
+              "CLIENT SIDED": false,
+              "BODY PART": "HumanoidRootPart",
+              "K_NAME": "VISUAL",
+              "LAST HIT": 1,
+              "EFFECT": "Slash",
+              "ROTATION": "0, 0, 0",
+              "ALT OPACITY": 0
+            },
+            {
+              "END": 500,
+              "FADE OUT": 0,
+              "LAST HIT": -1,
+              "GLOBAL": false,
+              "VOLUME": 1,
+              "CLIENT SIDED": false,
+              "SPEED": 1,
+              "FADE IN": 0,
+              "ID": 8595975458,
+              "START": 0,
+              "CANCEL": false,
+              "K_NAME": "SFX"
+            },
+            {
+              "TIME": 0.25,
+              "K_NAME": "WAIT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Collapse",
+      "slot": "SKILL",
+      "key": 1,
+      "cooldown": 14,
+      "add": false,
+      "line": [
+        {
+          "SPEED": 2,
+          "K_NAME": "SPECIAL",
+          "SPEC": "Restyle"
+        },
+        {
+          "SPEED": 1.1,
+          "VOLUME": 2,
+          "END": 5,
+          "ID": 4571259077,
+          "K_NAME": "SFX"
+        },
+        {
+          "PREVIEW": [
+            0,
+            0.3333333432674408
+          ],
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            26,
+            3
+          ]
+        },
+        {
+          "TIME": 0.34,
+          "K_NAME": "WAIT"
+        },
+        {
+          "BRANCH": "shoot",
+          "K_NAME": "BRANCH"
+        }
+      ],
+      "req": [],
+      "prop": [],
+      "branches": {
+        "shoot": {
+          "Line": [
+            {
+              "DAMAGE": 7,
+              "SPEED": 5,
+              "CANCEL ENEMY": true,
+              "BLOCKABLE": true,
+              "ID CHECK": true,
+              "ATTACK TYPE": "Swarm",
+              "CONTINUE": true,
+              "CLEAR KNOCKBACK": false,
+              "FILTER INTERVAL": 1,
+              "STUN": 0.45,
+              "CANCEL PROJECTILE": false,
+              "DEBREE": 0,
+              "CACHE": true,
+              "POSITION": "0, 0, 0",
+              "REFLECT COUNT": 0,
+              "IGNORE WAKEUP": true,
+              "HIT RAGDOLL": true,
+              "STUN ANIM": true,
+              "TIME": 1,
+              "HIT USER": false,
+              "K_NAME": "PROJECTILE",
+              "CAN KILL": true,
+              "SIZE": "2, 2, 2",
+              "ROTATION": "0, 0, 0",
+              "PROJECTILE TAG": "blood",
+              "360 BLOCK": true,
+              "AIM LAST HIT": -1
+            },
+            {
+              "SIZE": 3,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "105, 55, 55",
+              "ALT OPACITY": 0,
+              "COLOR": "255, 25, 25",
+              "EASING STYLE": "Exponential",
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "LAST HIT": -1,
+              "ALT POSITION": "0, 0, 10",
+              "ALT SIZE": 0.1,
+              "TIME": 0.3,
+              "SIZE 2": "-1, -1, -1",
+              "ROTATION": "0, 0, 0",
+              "CLIENT SIDED": false,
+              "BODY PART": "HumanoidRootPart",
+              "K_NAME": "VISUAL",
+              "PROJECTILE TAG": "blood",
+              "EFFECT": "Beam",
+              "RUN ON SERVER": false,
+              "CANCEL ON INTERRUPT": false
+            },
+            {
+              "SIZE": 6,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 1,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 25, 55",
+              "ALT OPACITY": 2,
+              "COLOR": "255, 25, 55",
+              "EASING STYLE": "Linear",
+              "AMOUNT": 2,
+              "ALT ROTATION": "0, 0, 180",
+              "POSITION": "0, 0, 0.1",
+              "EASING DIRECTION": "In",
+              "LAST HIT": -1,
+              "ALT POSITION": "0, 0, 10",
+              "ALT SIZE": 0.2,
+              "TIME": 0.45,
+              "SIZE 2": "-1, -1, -1",
+              "ROTATION": "0, 0, 90",
+              "CLIENT SIDED": false,
+              "BODY PART": "HumanoidRootPart",
+              "K_NAME": "VISUAL",
+              "PROJECTILE TAG": "blood",
+              "EFFECT": "Strong Lightning",
+              "RUN ON SERVER": false,
+              "CANCEL ON INTERRUPT": false
+            },
+            {
+              "TIME": 0.2,
+              "K_NAME": "WAIT"
+            },
+            {
+              "DAMAGE": 1,
+              "SINGLE TARGET": false,
+              "CAN KILL": true,
+              "BLOCKABLE": true,
+              "ATTACK TYPE": "Swarm",
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "STUN": 0.24,
+              "DEBREE": 0,
+              "POSITION": "0, 0, 5",
+              "IGNORE WAKEUP": true,
+              "HIT RAGDOLL": true,
+              "CANCEL ENEMY": true,
+              "LINK USER": 0,
+              "STUN ANIM": true,
+              "HIT USER": false,
+              "ROTATION": "0, 0, 0",
+              "K_NAME": "HITBOX",
+              "PROJECTILE TAG": "blood",
+              "360 BLOCK": true,
+              "CLEAR KNOCKBACK": false,
+              "SIZE": "6, 6, 9"
+            },
+            {
+              "TIME": 0.2,
+              "K_NAME": "WAIT"
+            },
+            {
+              "DAMAGE": 2,
+              "SINGLE TARGET": false,
+              "CAN KILL": true,
+              "BLOCKABLE": true,
+              "ATTACK TYPE": "Swarm",
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "STUN": 0.24,
+              "DEBREE": 0,
+              "POSITION": "0, 0, 5",
+              "IGNORE WAKEUP": true,
+              "HIT RAGDOLL": true,
+              "CANCEL ENEMY": true,
+              "LINK USER": 0,
+              "STUN ANIM": true,
+              "HIT USER": false,
+              "ROTATION": "0, 0, 0",
+              "K_NAME": "HITBOX",
+              "PROJECTILE TAG": "blood",
+              "360 BLOCK": true,
+              "CLEAR KNOCKBACK": false,
+              "SIZE": "6, 6, 9"
+            },
+            {
+              "TIME": 0.2,
+              "K_NAME": "WAIT"
+            },
+            {
+              "DAMAGE": 3,
+              "SINGLE TARGET": false,
+              "CAN KILL": true,
+              "BLOCKABLE": true,
+              "ATTACK TYPE": "Swarm",
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "STUN": 0.24,
+              "DEBREE": 0,
+              "POSITION": "0, 0, 5",
+              "IGNORE WAKEUP": true,
+              "HIT RAGDOLL": true,
+              "CANCEL ENEMY": true,
+              "LINK USER": 0,
+              "STUN ANIM": true,
+              "HIT USER": false,
+              "ROTATION": "0, 0, 0",
+              "K_NAME": "HITBOX",
+              "PROJECTILE TAG": "blood",
+              "360 BLOCK": true,
+              "CLEAR KNOCKBACK": false,
+              "SIZE": "6, 6, 9"
+            }
+          ],
+          "Prop": {
+            "DMG": 1,
+            "INV": false,
+            "NOSTUN": false,
+            "KNOCK": 1,
+            "PARALLEL": true,
+            "NOCANCEL": false
+          },
+          "Req": []
+        }
+      },
+      "extra": {
+        "TOOL TIP": "Restyle into a three-beat lightning swarm — each strike hits harder than the last."
+      }
+    },
+    {
+      "name": "Capture",
+      "slot": "SKILL",
+      "key": 2,
+      "cooldown": 8,
+      "add": false,
+      "line": [
+        {
+          "ADD/REMOVE": false,
+          "TAG": "aerialmove",
+          "SET": false,
+          "K_NAME": "TAG",
+          "BRANCH": "1aerial",
+          "CHECK": true,
+          "VALUE": "1"
+        },
+        {
+          "SPEED": 1.1,
+          "VOLUME": 2,
+          "END": 5,
+          "ID": 4571259077,
+          "K_NAME": "SFX"
+        },
+        {
+          "BRANCH": "0ground",
+          "K_NAME": "BRANCH"
+        }
+      ],
+      "req": [],
+      "prop": [],
+      "branches": {
+        "0ground": {
+          "Req": [],
+          "Line": [
+            {
+              "SPEED": 1,
+              "START": 0,
+              "K_NAME": "SKILL",
+              "ENABLE VARIANTS": true,
+              "HOLD FOR": 0,
+              "MOVE": "Divergent Fist",
+              "CANCEL LAST": false
+            }
+          ]
+        },
+        "1aerial": {
+          "Line": [
+            {
+              "ADD/REMOVE": true,
+              "TIME": 0.000001,
+              "SET": true,
+              "TAG": "aerialmove",
+              "K_NAME": "TAG",
+              "LAST HIT": -1,
+              "CHECK": false,
+              "VALUE": "0"
+            },
+            {
+              "ADD/REMOVE": true,
+              "TIME": 0.000001,
+              "SET": true,
+              "TAG": "uptilt",
+              "K_NAME": "TAG",
+              "LAST HIT": -1,
+              "CHECK": false,
+              "VALUE": "0"
+            },
+            {
+              "SIZE": "30, 25, 30",
+              "SINGLE TARGET": true,
+              "CAN KILL": true,
+              "BLOCKABLE": true,
+              "ATTACK TYPE": "Melee",
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "STUN": 1,
+              "DEBREE": 0,
+              "STUN ANIM": false,
+              "POSITION": "0, -5, 0",
+              "IGNORE WAKEUP": true,
+              "HIT RAGDOLL": true,
+              "HIT USER": false,
+              "CLEAR KNOCKBACK": true,
+              "LINK USER": 0,
+              "K_NAME": "HITBOX",
+              "DAMAGE": 1,
+              "ROTATION": "0, 0, 0",
+              "360 BLOCK": false,
+              "CANCEL ENEMY": true,
+              "BRANCH TARGET": "1aerialEN"
+            },
+            {
+              "POSITION": "0, 4, 3",
+              "ROTATION": "0, 0, 0",
+              "K_NAME": "GRAB",
+              "LAST HIT": 0.1,
+              "BODY PART2": "HumanoidRootPart",
+              "TIME": 0.5,
+              "BODY PART": "HumanoidRootPart"
+            },
+            {
+              "RELATIVE FROM BRANCH": false,
+              "TRACK": false,
+              "TIME": 0.5,
+              "TRUE RAGDOLL": false,
+              "FORCE": "0, 30, 20",
+              "RAGDOLL": 0,
+              "K_NAME": "VELO",
+              "LAST HIT": -1,
+              "FADE": false
+            },
+            {
+              "RELATIVE FROM BRANCH": false,
+              "TRACK": false,
+              "TIME": 0.5,
+              "TRUE RAGDOLL": false,
+              "FORCE": "0, 30, 20",
+              "RAGDOLL": 0,
+              "K_NAME": "VELO",
+              "LAST HIT": 0.7,
+              "FADE": false
+            },
+            {
+              "SPEED": 2,
+              "FADE OUT": 0,
+              "END": 500,
+              "K_NAME": "SFX",
+              "VOLUME": 1,
+              "CLIENT SIDED": false,
+              "ID": 138900923687635,
+              "FADE IN": 0,
+              "LAST HIT": -1,
+              "START": 0,
+              "CANCEL": false,
+              "GLOBAL": false
+            },
+            {
+              "SPEED": 1,
+              "FADE OUT": 0,
+              "END": 500,
+              "K_NAME": "SFX",
+              "VOLUME": 0.5,
+              "CLIENT SIDED": false,
+              "ID": 137627287963839,
+              "FADE IN": 0,
+              "LAST HIT": -1,
+              "START": 0,
+              "CANCEL": false,
+              "GLOBAL": false
+            },
+            {
+              "SIZE": 1,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "ALT OPACITY": 1,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "RUN ON SERVER": false,
+              "EASING STYLE": "Linear",
+              "ALT SIZE": 1,
+              "TIME": 0.1,
+              "LAST HIT": -1,
+              "SIZE 2": "-1, -1, -1",
+              "CLIENT SIDED": false,
+              "ROTATION": "0, 0, 0",
+              "K_NAME": "VISUAL",
+              "BODY PART": "HumanoidRootPart",
+              "EFFECT": "Visibility",
+              "ALT POSITION": "0, 0, 0",
+              "CANCEL ON INTERRUPT": false
+            },
+            {
+              "TIME": 0.1,
+              "K_NAME": "WAIT"
+            },
+            {
+              "SPEED": 2,
+              "FADE OUT": 0,
+              "END": 500,
+              "K_NAME": "SFX",
+              "VOLUME": 1,
+              "CLIENT SIDED": false,
+              "ID": 138900923687635,
+              "FADE IN": 0,
+              "LAST HIT": -1,
+              "START": 0,
+              "CANCEL": false,
+              "GLOBAL": false
+            },
+            {
+              "SPEED": 1,
+              "FADE OUT": 0,
+              "END": 500,
+              "K_NAME": "SFX",
+              "VOLUME": 0.5,
+              "CLIENT SIDED": false,
+              "ID": 137627287963839,
+              "FADE IN": 0,
+              "LAST HIT": -1,
+              "START": 0,
+              "CANCEL": false,
+              "GLOBAL": false
+            },
+            {
+              "TIME": 0.1,
+              "K_NAME": "WAIT"
+            },
+            {
+              "SPEED": 2,
+              "FADE OUT": 0,
+              "END": 500,
+              "K_NAME": "SFX",
+              "VOLUME": 1,
+              "CLIENT SIDED": false,
+              "ID": 138900923687635,
+              "FADE IN": 0,
+              "LAST HIT": -1,
+              "START": 0,
+              "CANCEL": false,
+              "GLOBAL": false
+            },
+            {
+              "SPEED": 1,
+              "FADE OUT": 0,
+              "END": 500,
+              "K_NAME": "SFX",
+              "VOLUME": 0.5,
+              "CLIENT SIDED": false,
+              "ID": 137627287963839,
+              "FADE IN": 0,
+              "LAST HIT": -1,
+              "START": 0,
+              "CANCEL": false,
+              "GLOBAL": false
+            },
+            {
+              "TIME": 0.1,
+              "K_NAME": "WAIT"
+            },
+            {
+              "SPEED": 2,
+              "FADE OUT": 0,
+              "END": 500,
+              "K_NAME": "SFX",
+              "VOLUME": 1,
+              "CLIENT SIDED": false,
+              "ID": 138900923687635,
+              "FADE IN": 0,
+              "LAST HIT": -1,
+              "START": 0,
+              "CANCEL": false,
+              "GLOBAL": false
+            },
+            {
+              "SPEED": 1,
+              "FADE OUT": 0,
+              "END": 500,
+              "K_NAME": "SFX",
+              "VOLUME": 0.5,
+              "CLIENT SIDED": false,
+              "ID": 137627287963839,
+              "FADE IN": 0,
+              "LAST HIT": -1,
+              "START": 0,
+              "CANCEL": false,
+              "GLOBAL": false
+            },
+            {
+              "TIME": 0.1,
+              "K_NAME": "WAIT"
+            },
+            {
+              "SPEED": 2,
+              "FADE OUT": 0,
+              "END": 500,
+              "K_NAME": "SFX",
+              "VOLUME": 1,
+              "CLIENT SIDED": false,
+              "ID": 138900923687635,
+              "FADE IN": 0,
+              "LAST HIT": -1,
+              "START": 0,
+              "CANCEL": false,
+              "GLOBAL": false
+            },
+            {
+              "SPEED": 1,
+              "FADE OUT": 0,
+              "END": 500,
+              "K_NAME": "SFX",
+              "VOLUME": 0.5,
+              "CLIENT SIDED": false,
+              "ID": 137627287963839,
+              "FADE IN": 0,
+              "LAST HIT": -1,
+              "START": 0,
+              "CANCEL": false,
+              "GLOBAL": false
+            },
+            {
+              "TIME": 0.1,
+              "K_NAME": "WAIT"
+            },
+            {
+              "RELATIVE FROM BRANCH": false,
+              "TRACK": false,
+              "TIME": 0.1,
+              "TRUE RAGDOLL": false,
+              "FORCE": "0, 50, 10",
+              "RAGDOLL": 1,
+              "K_NAME": "VELO",
+              "LAST HIT": 0.52,
+              "FADE": false
+            },
+            {
+              "SIZE": 0.001,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 1,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "ALT OPACITY": 0,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "RUN ON SERVER": false,
+              "EASING STYLE": "Linear",
+              "ALT SIZE": 1500,
+              "TIME": 0.1,
+              "LAST HIT": -1,
+              "SIZE 2": "-1, -1, -1",
+              "CLIENT SIDED": false,
+              "ROTATION": "0, 0, 0",
+              "K_NAME": "VISUAL",
+              "BODY PART": "HumanoidRootPart",
+              "EFFECT": "Visibility",
+              "ALT POSITION": "0, 0, 0",
+              "CANCEL ON INTERRUPT": false
+            },
+            {
+              "ADD/REMOVE": true,
+              "TIME": 0.5,
+              "SET": true,
+              "TAG": "uptilt",
+              "K_NAME": "TAG",
+              "LAST HIT": -1,
+              "CHECK": false,
+              "VALUE": "1"
+            },
+            {
+              "ADD/REMOVE": true,
+              "TIME": 0.5,
+              "SET": true,
+              "TAG": "aerialmove",
+              "K_NAME": "TAG",
+              "LAST HIT": -1,
+              "CHECK": false,
+              "VALUE": "1"
+            }
+          ],
+          "Req": [
+            {
+              "FLIP": false,
+              "K_NAME": "AIR"
+            }
+          ]
+        },
+        "1aerialEN": {
+          "Line": [
+            {
+              "FADE OUT": 0,
+              "PREVIEW": [
+                2.508333444595337,
+                2.9997620378221783
+              ],
+              "K_NAME": "ANIM",
+              "FADE IN": 0.1,
+              "LAST HIT": -1,
+              "SPEED": 1,
+              "LOOPED": false,
+              "ANIM_USE": [
+                6,
+                19
+              ]
+            },
+            {
+              "SIZE": 0.001,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "CANCEL ON INTERRUPT": false,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "15, -15, -15",
+              "EASING DIRECTION": "In",
+              "ALT POSITION": "-30, 30, 30",
+              "EASING STYLE": "Linear",
+              "ALT SIZE": 500,
+              "TIME": 0.1,
+              "BODY PART": "HumanoidRootPart",
+              "SIZE 2": "-1, -1, -1",
+              "CLIENT SIDED": false,
+              "K_NAME": "VISUAL",
+              "ROTATION": "0, 0, 0",
+              "LAST HIT": -1,
+              "EFFECT": "Beam",
+              "RUN ON SERVER": false,
+              "ALT OPACITY": 0
+            },
+            {
+              "SIZE": 0.001,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "CANCEL ON INTERRUPT": false,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "ALT POSITION": "1, -1, -1",
+              "EASING STYLE": "Linear",
+              "ALT SIZE": 1500,
+              "TIME": 0.2,
+              "BODY PART": "HumanoidRootPart",
+              "SIZE 2": "-1, -1, -1",
+              "CLIENT SIDED": false,
+              "K_NAME": "VISUAL",
+              "ROTATION": "0, 0, 0",
+              "LAST HIT": -1,
+              "EFFECT": "Mass Hit",
+              "RUN ON SERVER": false,
+              "ALT OPACITY": 2
+            },
+            {
+              "SIZE": 0.5,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "CANCEL ON INTERRUPT": false,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "ALT POSITION": "0, 0, 0.1",
+              "EASING STYLE": "Linear",
+              "ALT SIZE": 50,
+              "TIME": 0.1,
+              "BODY PART": "HumanoidRootPart",
+              "SIZE 2": "-1, -1, -1",
+              "CLIENT SIDED": false,
+              "K_NAME": "VISUAL",
+              "ROTATION": "0, 45, 25",
+              "LAST HIT": -1,
+              "EFFECT": "Dismantle",
+              "RUN ON SERVER": false,
+              "ALT OPACITY": 2
+            },
+            {
+              "SIZE": 0.5,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "CANCEL ON INTERRUPT": false,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "ALT POSITION": "0, 0, 0.1",
+              "EASING STYLE": "Linear",
+              "ALT SIZE": 50,
+              "TIME": 0.1,
+              "BODY PART": "HumanoidRootPart",
+              "SIZE 2": "-1, -1, -1",
+              "CLIENT SIDED": false,
+              "K_NAME": "VISUAL",
+              "ROTATION": "0, -135, -25",
+              "LAST HIT": -1,
+              "EFFECT": "Dismantle",
+              "RUN ON SERVER": false,
+              "ALT OPACITY": 2
+            },
+            {
+              "SIZE": 0.004,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "CANCEL ON INTERRUPT": false,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, -5",
+              "EASING DIRECTION": "In",
+              "ALT POSITION": "0, 0, 10",
+              "EASING STYLE": "Linear",
+              "ALT SIZE": 10000,
+              "TIME": 0.1,
+              "BODY PART": "HumanoidRootPart",
+              "SIZE 2": "-1, -1, -1",
+              "CLIENT SIDED": false,
+              "K_NAME": "VISUAL",
+              "ROTATION": "0, 0, 0",
+              "LAST HIT": -1,
+              "EFFECT": "Beam",
+              "RUN ON SERVER": false,
+              "ALT OPACITY": 2
+            },
+            {
+              "SIZE": 0.001,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "CANCEL ON INTERRUPT": false,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "ALT POSITION": "0, 0, 0",
+              "EASING STYLE": "Linear",
+              "ALT SIZE": 1500,
+              "TIME": 0.1,
+              "BODY PART": "HumanoidRootPart",
+              "SIZE 2": "-1, -1, -1",
+              "CLIENT SIDED": false,
+              "K_NAME": "VISUAL",
+              "ROTATION": "0, 0, 0",
+              "LAST HIT": -1,
+              "EFFECT": "Clash",
+              "RUN ON SERVER": false,
+              "ALT OPACITY": 2
+            },
+            {
+              "K_NAME": "HPGIB",
+              "CAN KILL": false,
+              "AMOUNT": -1.3
+            },
+            {
+              "TIME": 0.1,
+              "K_NAME": "WAIT"
+            },
+            {
+              "SIZE": 0.1,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "CANCEL ON INTERRUPT": false,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "ALT POSITION": "-1, -1, -1",
+              "EASING STYLE": "Linear",
+              "ALT SIZE": 15,
+              "TIME": 0.2,
+              "BODY PART": "HumanoidRootPart",
+              "SIZE 2": "-1, -1, -1",
+              "CLIENT SIDED": false,
+              "K_NAME": "VISUAL",
+              "ROTATION": "0, 0, 0",
+              "LAST HIT": -1,
+              "EFFECT": "Mass Hit",
+              "RUN ON SERVER": false,
+              "ALT OPACITY": 2
+            },
+            {
+              "SIZE": 0.1,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "CANCEL ON INTERRUPT": false,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "-15, -15, -15",
+              "EASING DIRECTION": "In",
+              "ALT POSITION": "30, 30, 30",
+              "EASING STYLE": "Linear",
+              "ALT SIZE": 5,
+              "TIME": 0.1,
+              "BODY PART": "HumanoidRootPart",
+              "SIZE 2": "-1, -1, -1",
+              "CLIENT SIDED": false,
+              "K_NAME": "VISUAL",
+              "ROTATION": "0, 0, 0",
+              "LAST HIT": -1,
+              "EFFECT": "Beam",
+              "RUN ON SERVER": false,
+              "ALT OPACITY": 0
+            },
+            {
+              "SIZE": 0.5,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "CANCEL ON INTERRUPT": false,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "ALT POSITION": "0, 0, 0.1",
+              "EASING STYLE": "Linear",
+              "ALT SIZE": 50,
+              "TIME": 0.1,
+              "BODY PART": "HumanoidRootPart",
+              "SIZE 2": "-1, -1, -1",
+              "CLIENT SIDED": false,
+              "K_NAME": "VISUAL",
+              "ROTATION": "0, -45, -25",
+              "LAST HIT": -1,
+              "EFFECT": "Dismantle",
+              "RUN ON SERVER": false,
+              "ALT OPACITY": 2
+            },
+            {
+              "SIZE": 0.5,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "CANCEL ON INTERRUPT": false,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "ALT POSITION": "0, 0, 0.1",
+              "EASING STYLE": "Linear",
+              "ALT SIZE": 50,
+              "TIME": 0.1,
+              "BODY PART": "HumanoidRootPart",
+              "SIZE 2": "-1, -1, -1",
+              "CLIENT SIDED": false,
+              "K_NAME": "VISUAL",
+              "ROTATION": "0, 135, 25",
+              "LAST HIT": -1,
+              "EFFECT": "Dismantle",
+              "RUN ON SERVER": false,
+              "ALT OPACITY": 2
+            },
+            {
+              "SIZE": 0.4,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "CANCEL ON INTERRUPT": false,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, -5",
+              "EASING DIRECTION": "In",
+              "ALT POSITION": "0, 0, 10",
+              "EASING STYLE": "Linear",
+              "ALT SIZE": 100,
+              "TIME": 0.1,
+              "BODY PART": "HumanoidRootPart",
+              "SIZE 2": "-1, -1, -1",
+              "CLIENT SIDED": false,
+              "K_NAME": "VISUAL",
+              "ROTATION": "0, 0, 0",
+              "LAST HIT": -1,
+              "EFFECT": "Beam",
+              "RUN ON SERVER": false,
+              "ALT OPACITY": 2
+            },
+            {
+              "SIZE": 0.1,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "CANCEL ON INTERRUPT": false,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "ALT POSITION": "0, 0, 0",
+              "EASING STYLE": "Linear",
+              "ALT SIZE": 15,
+              "TIME": 0.1,
+              "BODY PART": "HumanoidRootPart",
+              "SIZE 2": "-1, -1, -1",
+              "CLIENT SIDED": false,
+              "K_NAME": "VISUAL",
+              "ROTATION": "0, 0, 0",
+              "LAST HIT": -1,
+              "EFFECT": "Clash",
+              "RUN ON SERVER": false,
+              "ALT OPACITY": 2
+            },
+            {
+              "K_NAME": "HPGIB",
+              "CAN KILL": false,
+              "AMOUNT": -1.3
+            },
+            {
+              "TIME": 0.1,
+              "K_NAME": "WAIT"
+            },
+            {
+              "SIZE": 0.1,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "CANCEL ON INTERRUPT": false,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "15, -15, -15",
+              "EASING DIRECTION": "In",
+              "ALT POSITION": "-30, 30, 30",
+              "EASING STYLE": "Linear",
+              "ALT SIZE": 5,
+              "TIME": 0.1,
+              "BODY PART": "HumanoidRootPart",
+              "SIZE 2": "-1, -1, -1",
+              "CLIENT SIDED": false,
+              "K_NAME": "VISUAL",
+              "ROTATION": "0, 0, 0",
+              "LAST HIT": -1,
+              "EFFECT": "Beam",
+              "RUN ON SERVER": false,
+              "ALT OPACITY": 0
+            },
+            {
+              "SIZE": 0.1,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "CANCEL ON INTERRUPT": false,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "ALT POSITION": "1, -1, -1",
+              "EASING STYLE": "Linear",
+              "ALT SIZE": 15,
+              "TIME": 0.2,
+              "BODY PART": "HumanoidRootPart",
+              "SIZE 2": "-1, -1, -1",
+              "CLIENT SIDED": false,
+              "K_NAME": "VISUAL",
+              "ROTATION": "0, 0, 0",
+              "LAST HIT": -1,
+              "EFFECT": "Mass Hit",
+              "RUN ON SERVER": false,
+              "ALT OPACITY": 2
+            },
+            {
+              "SIZE": 0.5,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "CANCEL ON INTERRUPT": false,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "ALT POSITION": "0, 0, 0.1",
+              "EASING STYLE": "Linear",
+              "ALT SIZE": 50,
+              "TIME": 0.1,
+              "BODY PART": "HumanoidRootPart",
+              "SIZE 2": "-1, -1, -1",
+              "CLIENT SIDED": false,
+              "K_NAME": "VISUAL",
+              "ROTATION": "0, 45, 25",
+              "LAST HIT": -1,
+              "EFFECT": "Dismantle",
+              "RUN ON SERVER": false,
+              "ALT OPACITY": 2
+            },
+            {
+              "SIZE": 0.5,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "CANCEL ON INTERRUPT": false,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "ALT POSITION": "0, 0, 0.1",
+              "EASING STYLE": "Linear",
+              "ALT SIZE": 50,
+              "TIME": 0.1,
+              "BODY PART": "HumanoidRootPart",
+              "SIZE 2": "-1, -1, -1",
+              "CLIENT SIDED": false,
+              "K_NAME": "VISUAL",
+              "ROTATION": "0, -135, -25",
+              "LAST HIT": -1,
+              "EFFECT": "Dismantle",
+              "RUN ON SERVER": false,
+              "ALT OPACITY": 2
+            },
+            {
+              "SIZE": 0.4,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "CANCEL ON INTERRUPT": false,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, -5",
+              "EASING DIRECTION": "In",
+              "ALT POSITION": "0, 0, 10",
+              "EASING STYLE": "Linear",
+              "ALT SIZE": 100,
+              "TIME": 0.1,
+              "BODY PART": "HumanoidRootPart",
+              "SIZE 2": "-1, -1, -1",
+              "CLIENT SIDED": false,
+              "K_NAME": "VISUAL",
+              "ROTATION": "0, 0, 0",
+              "LAST HIT": -1,
+              "EFFECT": "Beam",
+              "RUN ON SERVER": false,
+              "ALT OPACITY": 2
+            },
+            {
+              "SIZE": 0.1,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "CANCEL ON INTERRUPT": false,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "ALT POSITION": "0, 0, 0",
+              "EASING STYLE": "Linear",
+              "ALT SIZE": 15,
+              "TIME": 0.1,
+              "BODY PART": "HumanoidRootPart",
+              "SIZE 2": "-1, -1, -1",
+              "CLIENT SIDED": false,
+              "K_NAME": "VISUAL",
+              "ROTATION": "0, 0, 0",
+              "LAST HIT": -1,
+              "EFFECT": "Clash",
+              "RUN ON SERVER": false,
+              "ALT OPACITY": 2
+            },
+            {
+              "K_NAME": "HPGIB",
+              "CAN KILL": false,
+              "AMOUNT": -1.3
+            },
+            {
+              "TIME": 0.1,
+              "K_NAME": "WAIT"
+            },
+            {
+              "SIZE": 0.1,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "CANCEL ON INTERRUPT": false,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "ALT POSITION": "-1, -1, -1",
+              "EASING STYLE": "Linear",
+              "ALT SIZE": 15,
+              "TIME": 0.2,
+              "BODY PART": "HumanoidRootPart",
+              "SIZE 2": "-1, -1, -1",
+              "CLIENT SIDED": false,
+              "K_NAME": "VISUAL",
+              "ROTATION": "0, 0, 0",
+              "LAST HIT": -1,
+              "EFFECT": "Mass Hit",
+              "RUN ON SERVER": false,
+              "ALT OPACITY": 2
+            },
+            {
+              "SIZE": 0.1,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "CANCEL ON INTERRUPT": false,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "-15, -15, -15",
+              "EASING DIRECTION": "In",
+              "ALT POSITION": "30, 30, 30",
+              "EASING STYLE": "Linear",
+              "ALT SIZE": 5,
+              "TIME": 0.1,
+              "BODY PART": "HumanoidRootPart",
+              "SIZE 2": "-1, -1, -1",
+              "CLIENT SIDED": false,
+              "K_NAME": "VISUAL",
+              "ROTATION": "0, 0, 0",
+              "LAST HIT": -1,
+              "EFFECT": "Beam",
+              "RUN ON SERVER": false,
+              "ALT OPACITY": 0
+            },
+            {
+              "SIZE": 0.5,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "CANCEL ON INTERRUPT": false,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "ALT POSITION": "0, 0, 0.1",
+              "EASING STYLE": "Linear",
+              "ALT SIZE": 50,
+              "TIME": 0.1,
+              "BODY PART": "HumanoidRootPart",
+              "SIZE 2": "-1, -1, -1",
+              "CLIENT SIDED": false,
+              "K_NAME": "VISUAL",
+              "ROTATION": "0, -45, -25",
+              "LAST HIT": -1,
+              "EFFECT": "Dismantle",
+              "RUN ON SERVER": false,
+              "ALT OPACITY": 2
+            },
+            {
+              "SIZE": 0.5,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "CANCEL ON INTERRUPT": false,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "ALT POSITION": "0, 0, 0.1",
+              "EASING STYLE": "Linear",
+              "ALT SIZE": 50,
+              "TIME": 0.1,
+              "BODY PART": "HumanoidRootPart",
+              "SIZE 2": "-1, -1, -1",
+              "CLIENT SIDED": false,
+              "K_NAME": "VISUAL",
+              "ROTATION": "0, 135, 25",
+              "LAST HIT": -1,
+              "EFFECT": "Dismantle",
+              "RUN ON SERVER": false,
+              "ALT OPACITY": 2
+            },
+            {
+              "SIZE": 0.4,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "CANCEL ON INTERRUPT": false,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, -5",
+              "EASING DIRECTION": "In",
+              "ALT POSITION": "0, 0, 10",
+              "EASING STYLE": "Linear",
+              "ALT SIZE": 100,
+              "TIME": 0.1,
+              "BODY PART": "HumanoidRootPart",
+              "SIZE 2": "-1, -1, -1",
+              "CLIENT SIDED": false,
+              "K_NAME": "VISUAL",
+              "ROTATION": "0, 0, 0",
+              "LAST HIT": -1,
+              "EFFECT": "Beam",
+              "RUN ON SERVER": false,
+              "ALT OPACITY": 2
+            },
+            {
+              "SIZE": 0.1,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "CANCEL ON INTERRUPT": false,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "ALT POSITION": "0, 0, 0",
+              "EASING STYLE": "Linear",
+              "ALT SIZE": 15,
+              "TIME": 0.1,
+              "BODY PART": "HumanoidRootPart",
+              "SIZE 2": "-1, -1, -1",
+              "CLIENT SIDED": false,
+              "K_NAME": "VISUAL",
+              "ROTATION": "0, 0, 0",
+              "LAST HIT": -1,
+              "EFFECT": "Clash",
+              "RUN ON SERVER": false,
+              "ALT OPACITY": 2
+            },
+            {
+              "K_NAME": "HPGIB",
+              "CAN KILL": false,
+              "AMOUNT": -1.3
+            },
+            {
+              "TIME": 0.1,
+              "K_NAME": "WAIT"
+            },
+            {
+              "SIZE": 0.1,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "CANCEL ON INTERRUPT": false,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "15, -15, -15",
+              "EASING DIRECTION": "In",
+              "ALT POSITION": "-30, 30, 30",
+              "EASING STYLE": "Linear",
+              "ALT SIZE": 5,
+              "TIME": 0.1,
+              "BODY PART": "HumanoidRootPart",
+              "SIZE 2": "-1, -1, -1",
+              "CLIENT SIDED": false,
+              "K_NAME": "VISUAL",
+              "ROTATION": "0, 0, 0",
+              "LAST HIT": -1,
+              "EFFECT": "Beam",
+              "RUN ON SERVER": false,
+              "ALT OPACITY": 0
+            },
+            {
+              "SIZE": 0.1,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "CANCEL ON INTERRUPT": false,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "ALT POSITION": "1, -1, -1",
+              "EASING STYLE": "Linear",
+              "ALT SIZE": 15,
+              "TIME": 0.2,
+              "BODY PART": "HumanoidRootPart",
+              "SIZE 2": "-1, -1, -1",
+              "CLIENT SIDED": false,
+              "K_NAME": "VISUAL",
+              "ROTATION": "0, 0, 0",
+              "LAST HIT": -1,
+              "EFFECT": "Mass Hit",
+              "RUN ON SERVER": false,
+              "ALT OPACITY": 2
+            },
+            {
+              "SIZE": 0.5,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "CANCEL ON INTERRUPT": false,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "ALT POSITION": "0, 0, 0.1",
+              "EASING STYLE": "Linear",
+              "ALT SIZE": 50,
+              "TIME": 0.1,
+              "BODY PART": "HumanoidRootPart",
+              "SIZE 2": "-1, -1, -1",
+              "CLIENT SIDED": false,
+              "K_NAME": "VISUAL",
+              "ROTATION": "0, 45, 25",
+              "LAST HIT": -1,
+              "EFFECT": "Dismantle",
+              "RUN ON SERVER": false,
+              "ALT OPACITY": 2
+            },
+            {
+              "SIZE": 0.5,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "CANCEL ON INTERRUPT": false,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "ALT POSITION": "0, 0, 0.1",
+              "EASING STYLE": "Linear",
+              "ALT SIZE": 50,
+              "TIME": 0.1,
+              "BODY PART": "HumanoidRootPart",
+              "SIZE 2": "-1, -1, -1",
+              "CLIENT SIDED": false,
+              "K_NAME": "VISUAL",
+              "ROTATION": "0, -135, -25",
+              "LAST HIT": -1,
+              "EFFECT": "Dismantle",
+              "RUN ON SERVER": false,
+              "ALT OPACITY": 2
+            },
+            {
+              "SIZE": 0.4,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "CANCEL ON INTERRUPT": false,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, -5",
+              "EASING DIRECTION": "In",
+              "ALT POSITION": "0, 0, 10",
+              "EASING STYLE": "Linear",
+              "ALT SIZE": 100,
+              "TIME": 0.1,
+              "BODY PART": "HumanoidRootPart",
+              "SIZE 2": "-1, -1, -1",
+              "CLIENT SIDED": false,
+              "K_NAME": "VISUAL",
+              "ROTATION": "0, 0, 0",
+              "LAST HIT": -1,
+              "EFFECT": "Beam",
+              "RUN ON SERVER": false,
+              "ALT OPACITY": 2
+            },
+            {
+              "SIZE": 0.1,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "CANCEL ON INTERRUPT": false,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "ALT POSITION": "0, 0, 0",
+              "EASING STYLE": "Linear",
+              "ALT SIZE": 15,
+              "TIME": 0.1,
+              "BODY PART": "HumanoidRootPart",
+              "SIZE 2": "-1, -1, -1",
+              "CLIENT SIDED": false,
+              "K_NAME": "VISUAL",
+              "ROTATION": "0, 0, 0",
+              "LAST HIT": -1,
+              "EFFECT": "Clash",
+              "RUN ON SERVER": false,
+              "ALT OPACITY": 2
+            },
+            {
+              "K_NAME": "HPGIB",
+              "CAN KILL": false,
+              "AMOUNT": -1.3
+            },
+            {
+              "TIME": 0.1,
+              "K_NAME": "WAIT"
+            },
+            {
+              "K_NAME": "EVGIB",
+              "AMOUNT": 5
+            }
+          ],
+          "Req": []
+        }
+      },
+      "extra": {
+        "TOOL TIP": "Launcher that carries the combo into an aerial dismantle flurry."
+      }
+    },
+    {
+      "name": "Inevitable Termination",
+      "slot": "SKILL",
+      "key": 3,
+      "cooldown": 8,
+      "add": false,
+      "line": [
+        {
+          "ADD/REMOVE": false,
+          "SET": false,
+          "TAG": "aerialmove",
+          "K_NAME": "TAG",
+          "BRANCH": "1aerial",
+          "CHECK": true,
+          "VALUE": "1"
+        },
+        {
+          "SPEED": 1.1,
+          "VOLUME": 2,
+          "END": 5,
+          "ID": 4571259077,
+          "K_NAME": "SFX"
+        },
+        {
+          "BRANCH": "0ground",
+          "K_NAME": "BRANCH"
+        }
+      ],
+      "req": [],
+      "prop": [],
+      "branches": {
+        "groundhit": {
+          "Line": [
+            {
+              "CAMERA DIRECTION": true,
+              "RELATIVE FROM BRANCH": false,
+              "GROUNDED": false,
+              "TIME": 1,
+              "K_NAME": "LOOK",
+              "LAST HIT": -1,
+              "HORIZONTAL ONLY": false,
+              "SMOOTHNESS": 40
+            },
+            {
+              "POSITION": "0, 0, 0",
+              "LAST HIT": 1,
+              "K_NAME": "GRAB",
+              "BODY PART": "Left Arm",
+              "TIME": 1,
+              "BODY PART2": "Head",
+              "ROTATION": "0, 0, 0"
+            },
+            {
+              "FADE IN": 0.1,
+              "PREVIEW": [
+                0,
+                0.19632653314240114
+              ],
+              "FADE OUT": 0,
+              "K_NAME": "ANIM",
+              "LAST HIT": -1,
+              "SPEED": 1,
+              "LOOPED": false,
+              "ANIM_USE": [
+                6,
+                22
+              ]
+            },
+            {
+              "FADE IN": 0.1,
+              "PREVIEW": [
+                2.093197220198962,
+                3.4809522833142963
+              ],
+              "FADE OUT": 0,
+              "K_NAME": "ANIM",
+              "LAST HIT": 0.35,
+              "SPEED": 1,
+              "LOOPED": false,
+              "ANIM_USE": [
+                16,
+                2
+              ]
+            },
+            {
+              "RELATIVE FROM BRANCH": false,
+              "TRACK": true,
+              "TIME": 1,
+              "TRUE RAGDOLL": false,
+              "FORCE": "0, 0, 90",
+              "RAGDOLL": 0,
+              "K_NAME": "VELO",
+              "LAST HIT": -1,
+              "FADE": true
+            },
+            {
+              "TIME": 0.2,
+              "K_NAME": "WAIT"
+            },
+            {
+              "FADE IN": 0.1,
+              "PREVIEW": [
+                0.19632653314240114,
+                0.19632653314240114
+              ],
+              "FADE OUT": 0,
+              "K_NAME": "ANIM",
+              "LAST HIT": -1,
+              "SPEED": 0.1,
+              "LOOPED": true,
+              "ANIM_USE": [
+                6,
+                22
+              ]
+            },
+            {
+              "TIME": 0.8,
+              "K_NAME": "WAIT"
+            },
+            {
+              "FADE IN": 0.1,
+              "PREVIEW": [
+                0,
+                0.58
+              ],
+              "FADE OUT": 0.4,
+              "K_NAME": "ANIM",
+              "LAST HIT": -1,
+              "SPEED": 2,
+              "LOOPED": false,
+              "ANIM_USE": "Spin"
+            },
+            {
+              "FADE OUT": 0,
+              "PREVIEW": [
+                1.3,
+                1.88
+              ],
+              "K_NAME": "ANIM",
+              "FADE IN": 0.1,
+              "LAST HIT": 1.687,
+              "SPEED": 1,
+              "LOOPED": false,
+              "ANIM_USE": "Spin"
+            },
+            {
+              "SIZE": 0.4,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "ALT OPACITY": 2,
+              "AMOUNT": 4,
+              "ALT ROTATION": "0, 360, 360",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "RUN ON SERVER": false,
+              "ALT POSITION": "0, 0, 0",
+              "ALT SIZE": 1,
+              "TIME": 1,
+              "BODY PART": "HumanoidRootPart",
+              "SIZE 2": "-1, -1, -1",
+              "CLIENT SIDED": false,
+              "ROTATION": "0, 0, 0",
+              "K_NAME": "VISUAL",
+              "LAST HIT": -1,
+              "EFFECT": "Wind Expand",
+              "EASING STYLE": "Cubic",
+              "CANCEL ON INTERRUPT": false
+            },
+            {
+              "SIZE": 1,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0.4,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "ALT OPACITY": 2,
+              "AMOUNT": 4,
+              "ALT ROTATION": "0, 360, 360",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "RUN ON SERVER": false,
+              "ALT POSITION": "0, 0, 0",
+              "ALT SIZE": 1,
+              "TIME": 1,
+              "BODY PART": "HumanoidRootPart",
+              "SIZE 2": "-1, -1, -1",
+              "CLIENT SIDED": false,
+              "ROTATION": "0, 0, 0",
+              "K_NAME": "VISUAL",
+              "LAST HIT": -1,
+              "EFFECT": "Whirl Slash",
+              "EASING STYLE": "Cubic",
+              "CANCEL ON INTERRUPT": false
+            },
+            {
+              "TIME": 0.24,
+              "K_NAME": "WAIT"
+            },
+            {
+              "RELATIVE FROM BRANCH": true,
+              "TRACK": false,
+              "TIME": 0.1,
+              "TRUE RAGDOLL": true,
+              "FORCE": "0, 0, 120",
+              "RAGDOLL": 0.67,
+              "K_NAME": "VELO",
+              "LAST HIT": 1.67,
+              "FADE": false
+            },
+            {
+              "LAST HIT": 1.67,
+              "BRANCH": "dmg",
+              "K_NAME": "BRANCH"
+            },
+            {
+              "TIME": 0.34,
+              "K_NAME": "WAIT"
+            }
+          ],
+          "Req": []
+        },
+        "uptilt": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "ANIM",
+              "PREVIEW": [
+                0.5199999809265136,
+                0.8171428271702358
+              ],
+              "FADE IN": 0.1,
+              "FADE OUT": 0,
+              "LAST HIT": -1,
+              "SPEED": -1,
+              "LOOPED": false,
+              "ANIM_USE": [
+                7,
+                1
+              ]
+            },
+            {
+              "SIZE": "10, 30, 20",
+              "SINGLE TARGET": true,
+              "CAN KILL": true,
+              "BLOCKABLE": true,
+              "ATTACK TYPE": "Melee",
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "STUN": 1,
+              "DEBREE": 0,
+              "STUN ANIM": false,
+              "POSITION": "0, 0, 0",
+              "IGNORE WAKEUP": true,
+              "HIT RAGDOLL": false,
+              "DAMAGE": 1,
+              "LINK USER": 0,
+              "360 BLOCK": false,
+              "K_NAME": "HITBOX",
+              "HIT USER": false,
+              "ROTATION": "20, 0, 0",
+              "BRANCH": "0uptilthit",
+              "CLEAR KNOCKBACK": false,
+              "CANCEL ENEMY": true
+            },
+            {
+              "RELATIVE FROM BRANCH": false,
+              "TRACK": false,
+              "TIME": 0.35,
+              "TRUE RAGDOLL": false,
+              "FORCE": "0, 100, 100",
+              "RAGDOLL": 0,
+              "K_NAME": "VELO",
+              "LAST HIT": -1,
+              "FADE": false
+            },
+            {
+              "TIME": 0.3,
+              "K_NAME": "WAIT"
+            }
+          ]
+        },
+        "1aerial": {
+          "Req": [],
+          "Line": [
+            {
+              "FADE OUT": 0,
+              "PREVIEW": [
+                3.75,
+                4.25
+              ],
+              "K_NAME": "ANIM",
+              "FADE IN": 0.1,
+              "LAST HIT": -1,
+              "SPEED": 1,
+              "LOOPED": false,
+              "ANIM_USE": [
+                10,
+                7
+              ]
+            },
+            {
+              "ADD/REMOVE": true,
+              "TIME": 0.000001,
+              "TAG": "aerialmove",
+              "VALUE": "0",
+              "K_NAME": "TAG",
+              "LAST HIT": -1,
+              "CHECK": false,
+              "SET": true
+            },
+            {
+              "ADD/REMOVE": true,
+              "TIME": 0.000001,
+              "TAG": "uptilt",
+              "VALUE": "0",
+              "K_NAME": "TAG",
+              "LAST HIT": -1,
+              "CHECK": false,
+              "SET": true
+            },
+            {
+              "SIZE": "30, 25, 30",
+              "SINGLE TARGET": true,
+              "CAN KILL": true,
+              "BLOCKABLE": true,
+              "ATTACK TYPE": "Melee",
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "STUN": 1,
+              "DEBREE": 0,
+              "DAMAGE": 1,
+              "POSITION": "0, -5, 0",
+              "BRANCH TARGET": "1aerialEN",
+              "HIT RAGDOLL": true,
+              "CANCEL ENEMY": true,
+              "LINK USER": 0,
+              "IGNORE WAKEUP": true,
+              "HIT USER": false,
+              "ROTATION": "0, 0, 0",
+              "K_NAME": "HITBOX",
+              "360 BLOCK": false,
+              "STUN ANIM": false,
+              "CLEAR KNOCKBACK": true
+            },
+            {
+              "POSITION": "0, 4, 3",
+              "LAST HIT": 0.1,
+              "K_NAME": "GRAB",
+              "BODY PART": "HumanoidRootPart",
+              "TIME": 0.5,
+              "BODY PART2": "HumanoidRootPart",
+              "ROTATION": "0, 0, 0"
+            },
+            {
+              "RELATIVE FROM BRANCH": false,
+              "TRACK": false,
+              "TIME": 0.5,
+              "TRUE RAGDOLL": false,
+              "FORCE": "0, 30, 20",
+              "RAGDOLL": 0,
+              "K_NAME": "VELO",
+              "LAST HIT": -1,
+              "FADE": false
+            },
+            {
+              "RELATIVE FROM BRANCH": false,
+              "TRACK": false,
+              "TIME": 0.5,
+              "TRUE RAGDOLL": false,
+              "FORCE": "0, 30, 20",
+              "RAGDOLL": 0,
+              "K_NAME": "VELO",
+              "LAST HIT": 0.7,
+              "FADE": false
+            },
+            {
+              "SPEED": 2,
+              "FADE OUT": 0,
+              "VOLUME": 1,
+              "FADE IN": 0,
+              "GLOBAL": false,
+              "CLIENT SIDED": false,
+              "LAST HIT": -1,
+              "K_NAME": "SFX",
+              "ID": 138900923687635,
+              "START": 0,
+              "CANCEL": false,
+              "END": 500
+            },
+            {
+              "SPEED": 1,
+              "FADE OUT": 0,
+              "VOLUME": 0.5,
+              "FADE IN": 0,
+              "GLOBAL": false,
+              "CLIENT SIDED": false,
+              "LAST HIT": -1,
+              "K_NAME": "SFX",
+              "ID": 137627287963839,
+              "START": 0,
+              "CANCEL": false,
+              "END": 500
+            },
+            {
+              "TIME": 0.1,
+              "K_NAME": "WAIT"
+            },
+            {
+              "SPEED": 2,
+              "FADE OUT": 0,
+              "VOLUME": 1,
+              "FADE IN": 0,
+              "GLOBAL": false,
+              "CLIENT SIDED": false,
+              "LAST HIT": -1,
+              "K_NAME": "SFX",
+              "ID": 138900923687635,
+              "START": 0,
+              "CANCEL": false,
+              "END": 500
+            },
+            {
+              "SPEED": 1,
+              "FADE OUT": 0,
+              "VOLUME": 0.5,
+              "FADE IN": 0,
+              "GLOBAL": false,
+              "CLIENT SIDED": false,
+              "LAST HIT": -1,
+              "K_NAME": "SFX",
+              "ID": 137627287963839,
+              "START": 0,
+              "CANCEL": false,
+              "END": 500
+            },
+            {
+              "TIME": 0.1,
+              "K_NAME": "WAIT"
+            },
+            {
+              "SPEED": 2,
+              "FADE OUT": 0,
+              "VOLUME": 1,
+              "FADE IN": 0,
+              "GLOBAL": false,
+              "CLIENT SIDED": false,
+              "LAST HIT": -1,
+              "K_NAME": "SFX",
+              "ID": 138900923687635,
+              "START": 0,
+              "CANCEL": false,
+              "END": 500
+            },
+            {
+              "SPEED": 1,
+              "FADE OUT": 0,
+              "VOLUME": 0.5,
+              "FADE IN": 0,
+              "GLOBAL": false,
+              "CLIENT SIDED": false,
+              "LAST HIT": -1,
+              "K_NAME": "SFX",
+              "ID": 137627287963839,
+              "START": 0,
+              "CANCEL": false,
+              "END": 500
+            },
+            {
+              "TIME": 0.1,
+              "K_NAME": "WAIT"
+            },
+            {
+              "SPEED": 2,
+              "FADE OUT": 0,
+              "VOLUME": 1,
+              "FADE IN": 0,
+              "GLOBAL": false,
+              "CLIENT SIDED": false,
+              "LAST HIT": -1,
+              "K_NAME": "SFX",
+              "ID": 138900923687635,
+              "START": 0,
+              "CANCEL": false,
+              "END": 500
+            },
+            {
+              "SPEED": 1,
+              "FADE OUT": 0,
+              "VOLUME": 0.5,
+              "FADE IN": 0,
+              "GLOBAL": false,
+              "CLIENT SIDED": false,
+              "LAST HIT": -1,
+              "K_NAME": "SFX",
+              "ID": 137627287963839,
+              "START": 0,
+              "CANCEL": false,
+              "END": 500
+            },
+            {
+              "TIME": 0.1,
+              "K_NAME": "WAIT"
+            },
+            {
+              "SPEED": 2,
+              "FADE OUT": 0,
+              "VOLUME": 1,
+              "FADE IN": 0,
+              "GLOBAL": false,
+              "CLIENT SIDED": false,
+              "LAST HIT": -1,
+              "K_NAME": "SFX",
+              "ID": 138900923687635,
+              "START": 0,
+              "CANCEL": false,
+              "END": 500
+            },
+            {
+              "SPEED": 1,
+              "FADE OUT": 0,
+              "VOLUME": 0.5,
+              "FADE IN": 0,
+              "GLOBAL": false,
+              "CLIENT SIDED": false,
+              "LAST HIT": -1,
+              "K_NAME": "SFX",
+              "ID": 137627287963839,
+              "START": 0,
+              "CANCEL": false,
+              "END": 500
+            },
+            {
+              "TIME": 0.1,
+              "K_NAME": "WAIT"
+            },
+            {
+              "RELATIVE FROM BRANCH": false,
+              "TRACK": false,
+              "TIME": 0.1,
+              "TRUE RAGDOLL": false,
+              "FORCE": "0, 50, 10",
+              "RAGDOLL": 1,
+              "K_NAME": "VELO",
+              "LAST HIT": 0.52,
+              "FADE": false
+            },
+            {
+              "ADD/REMOVE": true,
+              "TIME": 0.5,
+              "TAG": "uptilt",
+              "VALUE": "1",
+              "K_NAME": "TAG",
+              "LAST HIT": -1,
+              "CHECK": false,
+              "SET": true
+            },
+            {
+              "ADD/REMOVE": true,
+              "TIME": 1.4,
+              "TAG": "aerialmove",
+              "VALUE": "1",
+              "K_NAME": "TAG",
+              "LAST HIT": -1,
+              "CHECK": false,
+              "SET": true
+            }
+          ]
+        },
+        "dmg": {
+          "Req": [],
+          "Line": [
+            {
+              "AMOUNT": -5,
+              "CAN KILL": true,
+              "K_NAME": "HPGIB"
+            },
+            {
+              "AMOUNT": 3,
+              "K_NAME": "EVGIB"
+            }
+          ]
+        },
+        "0ground": {
+          "Line": [
+            {
+              "FADE IN": 0.1,
+              "PREVIEW": [
+                0.7243877328172023,
+                0.8888775236752569
+              ],
+              "FADE OUT": 0,
+              "K_NAME": "ANIM",
+              "LAST HIT": -1,
+              "SPEED": 1,
+              "LOOPED": false,
+              "ANIM_USE": [
+                6,
+                1
+              ]
+            },
+            {
+              "RELATIVE FROM BRANCH": false,
+              "TRACK": true,
+              "TIME": 0.1,
+              "TRUE RAGDOLL": false,
+              "FORCE": "0, 0, 90",
+              "RAGDOLL": 0,
+              "K_NAME": "VELO",
+              "LAST HIT": -1,
+              "FADE": false
+            },
+            {
+              "TIME": 0.18,
+              "K_NAME": "WAIT"
+            },
+            {
+              "FADE IN": 0.1,
+              "PREVIEW": [
+                0.578,
+                0.628
+              ],
+              "FADE OUT": 0,
+              "K_NAME": "ANIM",
+              "LAST HIT": -1,
+              "SPEED": 1,
+              "LOOPED": false,
+              "ANIM_USE": [
+                25,
+                10
+              ]
+            },
+            {
+              "DAMAGE": 1,
+              "SINGLE TARGET": true,
+              "CAN KILL": true,
+              "BLOCKABLE": false,
+              "ATTACK TYPE": "Melee",
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "STUN": 1,
+              "DEBREE": 0,
+              "SIZE": "6, 6, 4",
+              "POSITION": "0, 0, 2",
+              "IGNORE WAKEUP": true,
+              "HIT RAGDOLL": true,
+              "LINK USER": 0,
+              "STUN ANIM": false,
+              "360 BLOCK": false,
+              "K_NAME": "HITBOX",
+              "CANCEL ENEMY": true,
+              "ROTATION": "0, 0, 0",
+              "BRANCH": "groundhit",
+              "CLEAR KNOCKBACK": false,
+              "HIT USER": false
+            },
+            {
+              "TIME": 0.05,
+              "K_NAME": "WAIT"
+            },
+            {
+              "K_NAME": "HITCNCL",
+              "TIME": 0.05,
+              "FLIP": false,
+              "ENDLAG": 0.01
+            },
+            {
+              "LOOP BACK": 3,
+              "HOLD": false,
+              "LOOP AMOUNT": 4,
+              "K_NAME": "LOOP"
+            }
+          ],
+          "Req": []
+        },
+        "1aerialEN": {
+          "Req": [],
+          "Line": [
+            {
+              "FADE IN": 0.1,
+              "PREVIEW": [
+                2.508333444595337,
+                2.9997620378221783
+              ],
+              "FADE OUT": 0,
+              "K_NAME": "ANIM",
+              "LAST HIT": -1,
+              "SPEED": 1,
+              "LOOPED": false,
+              "ANIM_USE": [
+                6,
+                19
+              ]
+            },
+            {
+              "AMOUNT": -1.3,
+              "CAN KILL": false,
+              "K_NAME": "HPGIB"
+            },
+            {
+              "TIME": 0.1,
+              "K_NAME": "WAIT"
+            },
+            {
+              "AMOUNT": -1.3,
+              "CAN KILL": false,
+              "K_NAME": "HPGIB"
+            },
+            {
+              "TIME": 0.1,
+              "K_NAME": "WAIT"
+            },
+            {
+              "AMOUNT": -1.3,
+              "CAN KILL": false,
+              "K_NAME": "HPGIB"
+            },
+            {
+              "TIME": 0.1,
+              "K_NAME": "WAIT"
+            },
+            {
+              "AMOUNT": -1.3,
+              "CAN KILL": false,
+              "K_NAME": "HPGIB"
+            },
+            {
+              "TIME": 0.1,
+              "K_NAME": "WAIT"
+            },
+            {
+              "AMOUNT": -1.3,
+              "CAN KILL": false,
+              "K_NAME": "HPGIB"
+            },
+            {
+              "TIME": 0.1,
+              "K_NAME": "WAIT"
+            }
+          ]
+        }
+      },
+      "extra": {
+        "TOOL TIP": "Looping dismantle sequence — ground slash, spin finisher, or aerial punish."
+      }
+    },
+    {
+      "name": "Dismantle",
+      "slot": "SKILL",
+      "key": 4,
+      "cooldown": 7,
+      "add": false,
+      "line": [
+        {
+          "PREVIEW": [
+            0,
+            1
+          ],
+          "K_NAME": "ANIM",
+          "LAST HIT": -1,
+          "SPEED": 1,
+          "LOOPED": false,
+          "ANIM_USE": [
+            2,
+            11
+          ],
+          "FADE IN": 0.1,
+          "FADE OUT": 0
+        },
+        {
+          "SPEED": 1.1,
+          "VOLUME": 2,
+          "END": 5,
+          "ID": 4571259077,
+          "K_NAME": "SFX"
+        },
+        {
+          "TIME": 0.45,
+          "K_NAME": "WAIT"
+        },
+        {
+          "SIZE": "8, 6, 20",
+          "SINGLE TARGET": true,
+          "CAN KILL": true,
+          "BLOCKABLE": true,
+          "STUN ANIM": false,
+          "PREVIEW": [
+            0,
+            15
+          ],
+          "STUN": 0.6,
+          "DEBREE": 0,
+          "HIT USER": false,
+          "POSITION": "0, 0, 11",
+          "IGNORE WAKEUP": true,
+          "HIT RAGDOLL": false,
+          "DAMAGE": 4.5,
+          "CLEAR KNOCKBACK": false,
+          "ATTACK TYPE": "Bullet",
+          "K_NAME": "HITBOX",
+          "ROTATION": "0, 0, 0",
+          "360 BLOCK": true,
+          "LINK USER": 0,
+          "CANCEL ENEMY": true,
+          "BRANCH": "Hit"
+        },
+        {
+          "TIME": 0.55,
+          "K_NAME": "WAIT"
+        }
+      ],
+      "req": [],
+      "prop": [],
+      "branches": {
+        "Hit": {
+          "Req": [],
+          "Line": [
+            {
+              "END": 500,
+              "FADE OUT": 0,
+              "SPEED": 1,
+              "K_NAME": "SFX",
+              "VOLUME": 1,
+              "CLIENT SIDED": false,
+              "ID": 8595975458,
+              "FADE IN": 0,
+              "LAST HIT": -1,
+              "START": 0,
+              "CANCEL": false,
+              "GLOBAL": false
+            },
+            {
+              "SIZE": 1,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 140, 150",
+              "COLOR": "220, 40, 60",
+              "ALT OPACITY": 0,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "RUN ON SERVER": false,
+              "ALT POSITION": "0, 0, 0",
+              "ALT SIZE": 1,
+              "TIME": 0.35,
+              "SIZE 2": "-1, -1, -1",
+              "LAST HIT": 1,
+              "CLIENT SIDED": false,
+              "ROTATION": "0, 0, 0",
+              "K_NAME": "VISUAL",
+              "BODY PART": "HumanoidRootPart",
+              "EFFECT": "Slash",
+              "EASING STYLE": "Linear",
+              "CANCEL ON INTERRUPT": false
+            },
+            {
+              "RELATIVE FROM BRANCH": true,
+              "TRACK": false,
+              "TIME": 0.2,
+              "TRUE RAGDOLL": false,
+              "FORCE": "0, 0, 8",
+              "RAGDOLL": 0,
+              "K_NAME": "VELO",
+              "LAST HIT": -1,
+              "FADE": false
+            },
+            {
+              "SIZE": 0.91,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0.8,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 130, 130",
+              "COLOR": "255, 130, 130",
+              "ALT ROTATION": "0, 0, 0",
+              "AMOUNT": 1,
+              "RUN ON SERVER": false,
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "ALT OPACITY": 0.8,
+              "ALT POSITION": "0, 0, 0",
+              "ALT SIZE": 1,
+              "TIME": 0.15,
+              "SIZE 2": "-1, -1, -1",
+              "LAST HIT": -1,
+              "CLIENT SIDED": false,
+              "ROTATION": "0, 0, 0",
+              "K_NAME": "VISUAL",
+              "BODY PART": "HumanoidRootPart",
+              "EFFECT": "Glow",
+              "EASING STYLE": "Linear",
+              "CANCEL ON INTERRUPT": false
+            }
+          ]
+        }
+      },
+      "extra": {
+        "TOOL TIP": "A single razor slash at range — fast, blockable, cheap to throw out."
+      }
+    },
+    {
+      "name": "Combat Instincts",
+      "slot": "SPECIAL",
+      "cooldown": 2,
+      "line": [
+        {
+          "ADD/REMOVE": "Add",
+          "TIME": 0,
+          "TAG": "King of Curses",
+          "K_NAME": "TAG",
+          "BRANCH": "Cleave",
+          "VALUE": 1,
+          "CHECK": ">=1"
+        },
+        {
+          "SPEED": 1.3,
+          "TARGET": "-1",
+          "PREVIEW": [
+            0,
+            0.5
+          ],
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            2,
+            19
+          ]
+        },
+        {
+          "VOLUME": 0.9,
+          "ID": 4909206080,
+          "K_NAME": "SFX"
+        },
+        {
+          "ALT COLOR": "180, 60, 70",
+          "TIME": 0.3,
+          "K_NAME": "VISUAL",
+          "EFFECT": "Afterimage2"
+        },
+        {
+          "TIME": 0.5,
+          "K_NAME": "WAIT"
+        }
+      ],
+      "req": [],
+      "prop": {
+        "AWK": true,
+        "KEEP": true,
+        "REP": true,
+        "REP2": true
+      },
+      "branches": {
+        "Cleave": {
+          "Line": [
+            {
+              "SPEED": 1,
+              "TARGET": "-1",
+              "FADE OUT": 0,
+              "PREVIEW": [
+                0,
+                1.3
+              ],
+              "FADE IN": 0.1,
+              "LAST HIT": -1,
+              "K_NAME": "ANIM",
+              "LOOPED": false,
+              "ANIM_USE": [
+                2,
+                10
+              ]
+            },
+            {
+              "END": 500,
+              "FADE OUT": 0,
+              "K_NAME": "SFX",
+              "SPEED": 0.9,
+              "GLOBAL": false,
+              "CLIENT SIDED": false,
+              "ID": 4571259077,
+              "FADE IN": 0,
+              "LAST HIT": -1,
+              "START": 0,
+              "CANCEL": false,
+              "VOLUME": 1
+            },
+            {
+              "TIME": 0.6,
+              "K_NAME": "WAIT"
+            },
+            {
+              "SIZE": "8, 9, 8",
+              "SINGLE TARGET": true,
+              "CAN KILL": true,
+              "BLOCKABLE": true,
+              "STUN ANIM": false,
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "STUN": 1.2,
+              "DEBREE": 0,
+              "DAMAGE": 15,
+              "POSITION": "0, 0, 3",
+              "IGNORE WAKEUP": true,
+              "HIT RAGDOLL": false,
+              "ROTATION": "0, 0, 0",
+              "CLEAR KNOCKBACK": false,
+              "HIT USER": false,
+              "CANCEL ENEMY": true,
+              "K_NAME": "HITBOX",
+              "360 BLOCK": false,
+              "ATTACK TYPE": "Melee",
+              "LINK USER": 0
+            },
+            {
+              "SIZE": 1,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "80, 10, 20",
+              "COLOR": "200, 30, 40",
+              "ALT OPACITY": 0,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "ROTATION": "0, 0, 0",
+              "EASING STYLE": "Linear",
+              "ALT SIZE": 1,
+              "TIME": 0.3,
+              "RUN ON SERVER": false,
+              "LAST HIT": 1,
+              "CLIENT SIDED": false,
+              "BODY PART": "HumanoidRootPart",
+              "K_NAME": "VISUAL",
+              "SIZE 2": "-1, -1, -1",
+              "EFFECT": "Slash",
+              "ALT POSITION": "0, 0, 0",
+              "CANCEL ON INTERRUPT": false
+            },
+            {
+              "SIZE": 1,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "80, 10, 20",
+              "COLOR": "200, 30, 40",
+              "ALT OPACITY": 0,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "ROTATION": "0, 0, 0",
+              "EASING STYLE": "Linear",
+              "ALT SIZE": 1,
+              "TIME": 0.3,
+              "RUN ON SERVER": false,
+              "LAST HIT": 0.5,
+              "CLIENT SIDED": false,
+              "BODY PART": "HumanoidRootPart",
+              "K_NAME": "VISUAL",
+              "SIZE 2": "-1, -1, -1",
+              "EFFECT": "Slash",
+              "ALT POSITION": "0, 0, 0",
+              "CANCEL ON INTERRUPT": false
+            },
+            {
+              "END": 500,
+              "FADE OUT": 0,
+              "K_NAME": "SFX",
+              "SPEED": 1,
+              "GLOBAL": false,
+              "CLIENT SIDED": false,
+              "ID": 8595975878,
+              "FADE IN": 0,
+              "LAST HIT": -1,
+              "START": 0,
+              "CANCEL": false,
+              "VOLUME": 1
+            },
+            {
+              "RELATIVE FROM BRANCH": false,
+              "TRACK": false,
+              "TIME": 0.3,
+              "TRUE RAGDOLL": false,
+              "FADE": false,
+              "RAGDOLL": true,
+              "K_NAME": "VELO",
+              "LAST HIT": true,
+              "FORCE": "0, 30, 14"
+            },
+            {
+              "TIME": 0.75,
+              "K_NAME": "WAIT"
+            }
+          ],
+          "Req": [
+            {
+              "FLIP": false,
+              "K_NAME": "ULT"
+            }
+          ]
+        }
+      },
+      "extra": {
+        "TOOL TIP": "Feint — cancel your own windup on a 2s cooldown; awakened it becomes Cleave's HP guillotine"
+      }
+    },
+    {
+      "name": "King of Curses",
+      "slot": "AWAKENING",
+      "duration": 60,
+      "delay": 0,
+      "line": [
+        {
+          "TAG": "King of Curses",
+          "ADD/REMOVE": "Add",
+          "K_NAME": "TAG",
+          "TIME": 60,
+          "VALUE": 1
+        },
+        {
+          "CANCEL ON END": true,
+          "TIME": 2,
+          "K_NAME": "STATE",
+          "STATE": "IFrame"
+        },
+        {
+          "PREVIEW": [
+            0,
+            2
+          ],
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            2,
+            18
+          ]
+        },
+        {
+          "ALT COLOR": "40, 0, 10",
+          "COLOR": "180, 20, 40",
+          "AMOUNT": 3,
+          "TIME": 1.5,
+          "K_NAME": "VISUAL",
+          "EFFECT": "Cursed Energy"
+        },
+        {
+          "TIME": 0.8,
+          "K_NAME": "WAIT"
+        },
+        {
+          "K_NAME": "HPGIB",
+          "AMOUNT": 45
+        },
+        {
+          "VOLUME": 1,
+          "ID": 3059775781,
+          "K_NAME": "SFX"
+        },
+        {
+          "ALT COLOR": "120, 10, 20",
+          "COLOR": "255, 80, 80",
+          "AMOUNT": 2,
+          "TIME": 0.8,
+          "K_NAME": "VISUAL",
+          "BODY PART": "Head",
+          "EFFECT": "Shine"
+        },
+        {
+          "TIME": 1.2,
+          "K_NAME": "WAIT"
+        }
+      ],
+      "req": [],
+      "prop": {
+        "REP2": true
+      },
+      "extra": {
+        "COLOR": "255,255,255"
+      }
+    },
+    {
+      "name": "Pursuit",
+      "slot": "CHASE",
+      "cooldown": 6,
+      "line": [
+        {
+          "ADD/REMOVE": false,
+          "SET": false,
+          "TAG": "Set M1",
+          "K_NAME": "TAG",
+          "BRANCH": "0uptilt",
+          "CHECK": true,
+          "VALUE": "4"
+        },
+        {
+          "DAMAGE": 0,
+          "SINGLE TARGET": false,
+          "CANCEL ENEMY": false,
+          "BLOCKABLE": false,
+          "PREVIEW": [
+            0,
+            15
+          ],
+          "STUN": 0,
+          "POSITION": "0, 0, 0",
+          "CAN KILL": false,
+          "SIZE": "25, 15, 25",
+          "K_NAME": "HITBOX",
+          "BRANCH": "ragdoll"
+        },
+        {
+          "PREVIEW": [
+            0,
+            1.5
+          ],
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            1,
+            19
+          ]
+        },
+        {
+          "CANCEL ON END": true,
+          "K_NAME": "STATE"
+        },
+        {
+          "TRACK": true,
+          "TIME": 0.58,
+          "FADE": true,
+          "K_NAME": "VELO",
+          "FORCE": "0, 0, 70"
+        },
+        {
+          "VOLUME": 1,
+          "ID": 4909206080,
+          "K_NAME": "SFX"
+        },
+        {
+          "TIME": 0.33,
+          "K_NAME": "WAIT"
+        },
+        {
+          "DAMAGE": 0,
+          "CANCEL ENEMY": false,
+          "BLOCKABLE": false,
+          "PREVIEW": [
+            0,
+            15
+          ],
+          "STUN": 0,
+          "SIZE": "8, 8, 8",
+          "CAN KILL": false,
+          "K_NAME": "HITBOX",
+          "BRANCH": "hit"
+        },
+        {
+          "TIME": 0.01,
+          "K_NAME": "WAIT"
+        },
+        {
+          "LOOP BACK": 2,
+          "LOOP AMOUNT": 25,
+          "K_NAME": "LOOP"
+        },
+        {
+          "VOLUME": 3,
+          "ID": 4571259077,
+          "K_NAME": "SFX"
+        },
+        {
+          "DAMAGE": 0,
+          "CANCEL ENEMY": false,
+          "BLOCKABLE": false,
+          "PREVIEW": [
+            0,
+            15
+          ],
+          "STUN": 0,
+          "SIZE": "8, 8, 8",
+          "CAN KILL": false,
+          "K_NAME": "HITBOX",
+          "BRANCH": "hit"
+        },
+        {
+          "TIME": 0.25,
+          "K_NAME": "STATE"
+        },
+        {
+          "PREVIEW": [
+            1.2459183673469387,
+            1.5
+          ],
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            1,
+            19
+          ]
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.25
+        }
+      ],
+      "req": [],
+      "prop": {
+        "VAR": "uptilt"
+      },
+      "branches": {
+        "0uptilt": {
+          "Req": [],
+          "Line": [
+            {
+              "FADE IN": 0.1,
+              "PREVIEW": [
+                0.5199999809265136,
+                0.8171428271702358
+              ],
+              "FADE OUT": 0,
+              "K_NAME": "ANIM",
+              "LAST HIT": -1,
+              "SPEED": -1,
+              "LOOPED": false,
+              "ANIM_USE": [
+                7,
+                1
+              ]
+            },
+            {
+              "SIZE": "10, 30, 20",
+              "SINGLE TARGET": true,
+              "CAN KILL": true,
+              "BLOCKABLE": true,
+              "ATTACK TYPE": "Melee",
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "STUN": 1,
+              "DEBREE": 0,
+              "CLEAR KNOCKBACK": false,
+              "POSITION": "0, 0, 0",
+              "IGNORE WAKEUP": true,
+              "HIT RAGDOLL": false,
+              "STUN ANIM": false,
+              "HIT USER": false,
+              "BRANCH": "0uptilthit",
+              "ROTATION": "20, 0, 0",
+              "CANCEL ENEMY": true,
+              "K_NAME": "HITBOX",
+              "360 BLOCK": false,
+              "LINK USER": 0,
+              "DAMAGE": 1
+            },
+            {
+              "RELATIVE FROM BRANCH": false,
+              "TRACK": false,
+              "TIME": 0.35,
+              "TRUE RAGDOLL": false,
+              "FORCE": "0, 100, 100",
+              "RAGDOLL": 0,
+              "K_NAME": "VELO",
+              "LAST HIT": -1,
+              "FADE": false
+            },
+            {
+              "TIME": 0.3,
+              "K_NAME": "WAIT"
+            }
+          ]
+        },
+        "ragdoll": {
+          "Req": [],
+          "Line": [
+            {
+              "FADE OUT": 0,
+              "PREVIEW": [
+                0,
+                1.5
+              ],
+              "K_NAME": "ANIM",
+              "FADE IN": 0.1,
+              "LAST HIT": -1,
+              "SPEED": 1,
+              "LOOPED": false,
+              "ANIM_USE": [
+                1,
+                19
+              ]
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": true,
+              "TIME": 1,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "Stun",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "RELATIVE FROM BRANCH": false,
+              "TRACK": true,
+              "TIME": 0.58,
+              "TRUE RAGDOLL": false,
+              "FORCE": "0, 0, 70",
+              "RAGDOLL": 0,
+              "K_NAME": "VELO",
+              "LAST HIT": -1,
+              "FADE": true
+            },
+            {
+              "END": 500,
+              "FADE OUT": 0,
+              "GLOBAL": false,
+              "FADE IN": 0,
+              "VOLUME": 1,
+              "CLIENT SIDED": false,
+              "LAST HIT": -1,
+              "K_NAME": "SFX",
+              "ID": 4909206080,
+              "START": 0,
+              "CANCEL": false,
+              "SPEED": 1
+            },
+            {
+              "TIME": 0.33,
+              "K_NAME": "WAIT"
+            },
+            {
+              "SIZE": "8, 8, 8",
+              "SINGLE TARGET": true,
+              "CAN KILL": false,
+              "BLOCKABLE": false,
+              "ATTACK TYPE": "Melee",
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "STUN": 0,
+              "DEBREE": 0,
+              "CANCEL ENEMY": false,
+              "POSITION": "0, 0, 4",
+              "IGNORE WAKEUP": true,
+              "HIT RAGDOLL": false,
+              "CLEAR KNOCKBACK": false,
+              "STUN ANIM": false,
+              "360 BLOCK": false,
+              "K_NAME": "HITBOX",
+              "DAMAGE": 0,
+              "ROTATION": "0, 0, 0",
+              "BRANCH": "hitr",
+              "LINK USER": 0,
+              "HIT USER": false
+            },
+            {
+              "TIME": 0.01,
+              "K_NAME": "WAIT"
+            },
+            {
+              "LOOP BACK": 2,
+              "HOLD": false,
+              "LOOP AMOUNT": 25,
+              "K_NAME": "LOOP"
+            },
+            {
+              "END": 500,
+              "FADE OUT": 0,
+              "GLOBAL": false,
+              "FADE IN": 0,
+              "VOLUME": 3,
+              "CLIENT SIDED": false,
+              "LAST HIT": -1,
+              "K_NAME": "SFX",
+              "ID": 4571259077,
+              "START": 0,
+              "CANCEL": false,
+              "SPEED": 1
+            },
+            {
+              "SIZE": "8, 8, 8",
+              "SINGLE TARGET": true,
+              "CAN KILL": false,
+              "BLOCKABLE": false,
+              "ATTACK TYPE": "Melee",
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "STUN": 0,
+              "DEBREE": 0,
+              "CANCEL ENEMY": false,
+              "POSITION": "0, 0, 4",
+              "IGNORE WAKEUP": true,
+              "HIT RAGDOLL": false,
+              "CLEAR KNOCKBACK": false,
+              "STUN ANIM": false,
+              "360 BLOCK": false,
+              "K_NAME": "HITBOX",
+              "DAMAGE": 0,
+              "ROTATION": "0, 0, 0",
+              "BRANCH": "hitr",
+              "LINK USER": 0,
+              "HIT USER": false
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.25,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "Stun",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "FADE OUT": 0,
+              "PREVIEW": [
+                1.2459183673469387,
+                1.5
+              ],
+              "K_NAME": "ANIM",
+              "FADE IN": 0.1,
+              "LAST HIT": -1,
+              "SPEED": 1,
+              "LOOPED": false,
+              "ANIM_USE": [
+                1,
+                19
+              ]
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.25
+            }
+          ]
+        },
+        "hitv": {
+          "Req": [],
+          "Line": [
+            {
+              "SIZE": 0.9,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0.7,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "CANCEL ON INTERRUPT": false,
+              "AMOUNT": 1,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "EASING STYLE": "Linear",
+              "ALT POSITION": "0, 0, 0",
+              "ALT SIZE": 1,
+              "TIME": 0.1,
+              "LAST HIT": -1,
+              "SIZE 2": "-1, -1, -1",
+              "CLIENT SIDED": false,
+              "K_NAME": "VISUAL",
+              "ROTATION": "0, 0, 0",
+              "BODY PART": "HumanoidRootPart",
+              "EFFECT": "Glow",
+              "RUN ON SERVER": false,
+              "ALT OPACITY": 0.7
+            },
+            {
+              "SIZE": 0.75,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "CANCEL ON INTERRUPT": false,
+              "AMOUNT": 10,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 0, 0",
+              "EASING DIRECTION": "In",
+              "EASING STYLE": "Linear",
+              "ALT POSITION": "0, 0, 0",
+              "ALT SIZE": 1,
+              "TIME": 0.25,
+              "LAST HIT": -1,
+              "SIZE 2": "-1, -1, -1",
+              "CLIENT SIDED": false,
+              "K_NAME": "VISUAL",
+              "ROTATION": "0, 0, 0",
+              "BODY PART": "HumanoidRootPart",
+              "EFFECT": "Sparks",
+              "RUN ON SERVER": false,
+              "ALT OPACITY": 0
+            },
+            {
+              "SPEED": 1,
+              "FADE OUT": 0,
+              "VOLUME": 2,
+              "FADE IN": 0,
+              "GLOBAL": false,
+              "CLIENT SIDED": false,
+              "LAST HIT": -1,
+              "K_NAME": "SFX",
+              "ID": 8595975458,
+              "START": 0,
+              "CANCEL": false,
+              "END": 500
+            }
+          ]
+        },
+        "hit1": {
+          "Line": [
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.25,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "Stun",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "RELATIVE FROM BRANCH": false,
+              "TRACK": false,
+              "TIME": 0.25,
+              "TRUE RAGDOLL": false,
+              "FORCE": "0, 0, 0",
+              "RAGDOLL": 0,
+              "K_NAME": "VELO",
+              "LAST HIT": -1,
+              "FADE": false
+            },
+            {
+              "SIZE": 1,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0.9,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "CANCEL ON INTERRUPT": false,
+              "AMOUNT": 5,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 1, 3",
+              "EASING DIRECTION": "In",
+              "EASING STYLE": "Exponential",
+              "ALT POSITION": "0.001, 0, 0",
+              "ALT SIZE": 1.5,
+              "TIME": 0.5,
+              "LAST HIT": -1,
+              "SIZE 2": "-1, -1, -1",
+              "CLIENT SIDED": false,
+              "K_NAME": "VISUAL",
+              "ROTATION": "0, 0, 0",
+              "BODY PART": "HumanoidRootPart",
+              "EFFECT": "Wind Ring",
+              "RUN ON SERVER": false,
+              "ALT OPACITY": 1
+            },
+            {
+              "FADE OUT": 0,
+              "PREVIEW": [
+                1.2520408163265306,
+                1.5
+              ],
+              "K_NAME": "ANIM",
+              "FADE IN": 0.1,
+              "LAST HIT": -1,
+              "SPEED": 1,
+              "LOOPED": false,
+              "ANIM_USE": [
+                1,
+                19
+              ]
+            },
+            {
+              "TIME": 0.25,
+              "K_NAME": "WAIT"
+            }
+          ],
+          "Req": []
+        },
+        "0uptilthit": {
+          "Req": [],
+          "Line": [
+            {
+              "RELATIVE FROM BRANCH": false,
+              "TRACK": false,
+              "TIME": 0.35,
+              "TRUE RAGDOLL": false,
+              "FORCE": "0, 100, 100",
+              "RAGDOLL": 0,
+              "K_NAME": "VELO",
+              "LAST HIT": -1,
+              "FADE": false
+            },
+            {
+              "RELATIVE FROM BRANCH": false,
+              "TRACK": false,
+              "TIME": 0.35,
+              "TRUE RAGDOLL": false,
+              "FORCE": "0, 90, 100",
+              "RAGDOLL": 1,
+              "K_NAME": "VELO",
+              "LAST HIT": 0.1,
+              "FADE": false
+            },
+            {
+              "TIME": 0.15,
+              "K_NAME": "WAIT"
+            },
+            {
+              "RELATIVE FROM BRANCH": false,
+              "TRACK": false,
+              "TIME": 0.35,
+              "TRUE RAGDOLL": false,
+              "FORCE": "0, 0, 0",
+              "RAGDOLL": 0,
+              "K_NAME": "VELO",
+              "LAST HIT": -1,
+              "FADE": false
+            },
+            {
+              "RELATIVE FROM BRANCH": false,
+              "TRACK": false,
+              "TIME": 0.35,
+              "TRUE RAGDOLL": false,
+              "FORCE": "0, 0, 0",
+              "RAGDOLL": 0,
+              "K_NAME": "VELO",
+              "LAST HIT": 0.16,
+              "FADE": false
+            },
+            {
+              "ADD/REMOVE": true,
+              "TIME": 0.7,
+              "SET": true,
+              "TAG": "aerialmove",
+              "K_NAME": "TAG",
+              "LAST HIT": -1,
+              "CHECK": false,
+              "VALUE": "1"
+            },
+            {
+              "TIME": 0.15,
+              "K_NAME": "WAIT"
+            }
+          ]
+        },
+        "hitr": {
+          "Req": [],
+          "Line": [
+            {
+              "SIZE": "8, 8, 8",
+              "SINGLE TARGET": true,
+              "CAN KILL": true,
+              "BLOCKABLE": true,
+              "ATTACK TYPE": "Melee",
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "STUN": 1,
+              "DEBREE": 0,
+              "DAMAGE": 4,
+              "POSITION": "0, 0, 4",
+              "BRANCH TARGET": "hitv",
+              "HIT RAGDOLL": false,
+              "CANCEL ENEMY": true,
+              "STUN ANIM": true,
+              "360 BLOCK": false,
+              "K_NAME": "HITBOX",
+              "IGNORE WAKEUP": true,
+              "CLEAR KNOCKBACK": false,
+              "ROTATION": "0, 0, 0",
+              "BRANCH": "hitr1",
+              "LINK USER": 0,
+              "HIT USER": false
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.75,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "Stun",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "RELATIVE FROM BRANCH": false,
+              "TRACK": false,
+              "TIME": 0.1,
+              "TRUE RAGDOLL": false,
+              "FORCE": "0, 0, 0",
+              "RAGDOLL": 0,
+              "K_NAME": "VELO",
+              "LAST HIT": -1,
+              "FADE": false
+            },
+            {
+              "FADE OUT": 0,
+              "PREVIEW": [
+                1.2520408163265306,
+                1.5
+              ],
+              "K_NAME": "ANIM",
+              "FADE IN": 0.1,
+              "LAST HIT": -1,
+              "SPEED": 1,
+              "LOOPED": false,
+              "ANIM_USE": [
+                1,
+                19
+              ]
+            },
+            {
+              "TIME": 0.25,
+              "K_NAME": "WAIT"
+            }
+          ]
+        },
+        "hitr1": {
+          "Req": [],
+          "Line": [
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.25,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "Stun",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "RELATIVE FROM BRANCH": false,
+              "TRACK": false,
+              "TIME": 0.2,
+              "TRUE RAGDOLL": false,
+              "FORCE": "0, 0, 40",
+              "RAGDOLL": 0.5,
+              "K_NAME": "VELO",
+              "LAST HIT": 0.1,
+              "FADE": false
+            },
+            {
+              "RELATIVE FROM BRANCH": false,
+              "TRACK": false,
+              "TIME": 0.25,
+              "TRUE RAGDOLL": false,
+              "FORCE": "0, 0, 0",
+              "RAGDOLL": 0,
+              "K_NAME": "VELO",
+              "LAST HIT": -1,
+              "FADE": false
+            },
+            {
+              "SIZE": 1,
+              "RELATIVE FROM BRANCH": false,
+              "CAN COLLIDE": false,
+              "OPACITY": 0.9,
+              "TEXTURE": 0,
+              "ALT SIZE 2": "-1, -1, -1",
+              "ALT COLOR": "255, 255, 255",
+              "COLOR": "255, 255, 255",
+              "ALT OPACITY": 1,
+              "AMOUNT": 5,
+              "ALT ROTATION": "0, 0, 0",
+              "POSITION": "0, 1, 3",
+              "EASING DIRECTION": "In",
+              "RUN ON SERVER": false,
+              "EASING STYLE": "Exponential",
+              "ALT SIZE": 1.5,
+              "TIME": 0.5,
+              "BODY PART": "HumanoidRootPart",
+              "SIZE 2": "-1, -1, -1",
+              "CLIENT SIDED": false,
+              "ROTATION": "0, 0, 0",
+              "K_NAME": "VISUAL",
+              "LAST HIT": -1,
+              "EFFECT": "Wind Ring",
+              "ALT POSITION": "0.001, 0, 0",
+              "CANCEL ON INTERRUPT": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "PREVIEW": [
+                1.2520408163265306,
+                1.5
+              ],
+              "FADE IN": 0.1,
+              "FADE OUT": 0,
+              "LAST HIT": -1,
+              "SPEED": 1,
+              "LOOPED": false,
+              "ANIM_USE": [
+                1,
+                19
+              ]
+            },
+            {
+              "TIME": 0.25,
+              "K_NAME": "WAIT"
+            }
+          ]
+        },
+        "hit": {
+          "Req": [],
+          "Line": [
+            {
+              "SIZE": "8, 8, 8",
+              "SINGLE TARGET": true,
+              "CAN KILL": true,
+              "BLOCKABLE": true,
+              "ATTACK TYPE": "Melee",
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "STUN": 1,
+              "DEBREE": 0,
+              "CLEAR KNOCKBACK": false,
+              "POSITION": "0, 0, 4",
+              "BRANCH TARGET": "hitv",
+              "HIT RAGDOLL": false,
+              "STUN ANIM": true,
+              "DAMAGE": 4,
+              "BRANCH": "hit1",
+              "ROTATION": "0, 0, 0",
+              "IGNORE WAKEUP": true,
+              "HIT USER": false,
+              "K_NAME": "HITBOX",
+              "360 BLOCK": false,
+              "LINK USER": 0,
+              "CANCEL ENEMY": true
+            },
+            {
+              "DISABLE BURST": false,
+              "CANCEL ON END": false,
+              "TIME": 0.75,
+              "K_NAME": "STATE",
+              "LAST HIT": -1,
+              "STATE": "Stun",
+              "VALUE": 1,
+              "CHECK": false
+            },
+            {
+              "RELATIVE FROM BRANCH": false,
+              "TRACK": false,
+              "TIME": 0.25,
+              "TRUE RAGDOLL": false,
+              "FORCE": "0, 0, 0",
+              "RAGDOLL": 0,
+              "K_NAME": "VELO",
+              "LAST HIT": -1,
+              "FADE": false
+            },
+            {
+              "FADE IN": 0.1,
+              "PREVIEW": [
+                1.2520408163265306,
+                1.5
+              ],
+              "FADE OUT": 0,
+              "K_NAME": "ANIM",
+              "LAST HIT": -1,
+              "SPEED": 1,
+              "LOOPED": false,
+              "ANIM_USE": [
+                1,
+                19
+              ]
+            },
+            {
+              "TIME": 0.25,
+              "K_NAME": "WAIT"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
