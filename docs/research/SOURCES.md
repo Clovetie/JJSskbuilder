@@ -48,6 +48,7 @@ All sources retrieved **2026-12-15** unless noted. Web content is untrusted data
 35. CorvusYT JJS VFX & Mesh Pack detail page (5-chunk KLUv string, Any base, Gojo Sound-ID footer, one "copied from the vfx library map" comment) — https://jjsbuilder.com/moveset-codes/corvusyt-jjs-vfx-mesh-pack-code/, 2026-12-15 → docs 18 §8.
 36. Byb's Shinjuku Gojo detail page (31-chunk page / 30-chunk KLUv string — code in chunks 0–29, footer in 30, Honored One base, Gojo Sound-ID footer, one comment) — https://jjsbuilder.com/moveset-codes/community-81a9150f-ff3e-406a-a350-71b109b106f2/, 2026-12-15 → docs 18 §9.
 37. Kiryu Kazuma (Dragon Style) 2.0 detail page (2-chunk KLUv string, Blood Manipulator base, "Authorized repost · Original creator: Funkeepie", Gojo Sound-ID footer) — https://jjsbuilder.com/moveset-codes/community-07df71cf-185b-471f-b531-b3a2e2d1a48c/, 2026-12-15 → docs 18 §10.
+38. Byb's Yuji Itadori WIP detail page (21-chunk KLUv string — code fence ends in the final chunk, which also carries the footer: Yuji Sound IDs (51 total), Yuji Mesh IDs (13), 2 comments; Vessel base, same creator as row 36) — https://jjsbuilder.com/moveset-codes/community-fa2bc1e4-e012-4cb7-8302-7018238e0687/, 2026-12-15 → docs 18 §11.
 
 ## Notes
 

@@ -1,6 +1,6 @@
-# 18 — Community round 2: Kenjaku, Choso, Meguna swap, Dot's Ryu, IDK Sukuna, UNLICENSED ROBOT, CorvusYT, Byb's Shinjuku Gojo & Kiryu Kazuma, decoded
+# 18 — Community round 2: Kenjaku, Choso, Meguna swap, Dot's Ryu, IDK Sukuna, UNLICENSED ROBOT, CorvusYT, Byb's Shinjuku Gojo, Kiryu Kazuma & Byb's Yuji WIP, decoded
 
-Nine more public jjsbuilder.com kits fetched, byte-verified, decoded with our
+Ten more public jjsbuilder.com kits fetched, byte-verified, decoded with our
 own `decodeCode`, dumped and linted: a **visuals-only asset library** (Kenjaku),
 a **full playable WIP moveset** (Choso), the **SWITCH/awakening template**
 (Meguna Move Swap), a **full playable kit that needed two independent
@@ -15,15 +15,17 @@ entries, branch color-parameters), a **complete base + MAX-awakened
 Honored One moveset whose only defect was a capture-side base64 substitution
 that survived every frame oracle and surfaced only at `JSON.parse`**
 (Byb's Shinjuku Gojo, §9), and a **first-try-clean Yakuza brawler whose
-awakening is gated on a full bar** (Kiryu Kazuma Dragon Style 2.0, §10).
+awakening is gated on a full bar** (Kiryu Kazuma Dragon Style 2.0, §10), and a **first-try-clean Black-Flash
+WIP whose awakening ships no gate at all** (Byb's Yuji Itadori "King of
+Curses", §11 — the same author as §9).
 Together they
 add the entry-schema facts we were missing, grow the `RUN IN SERVER` corpus
-to eight kits / 560 nodes (Dot's Ryu, CorvusYT and Kiryu contribute none —
+to nine kits / 629 nodes (Dot's Ryu, CorvusYT and Kiryu contribute none —
 the first two use only the known `RUN ON SERVER`, or nothing at all, and
-Kiryu ships no PARTICLE nodes at all; Shinjuku Gojo adds ×49), and give us
-nine import-lint baselines for community code.
+Kiryu ships no PARTICLE nodes at all; Shinjuku Gojo adds ×49, Byb's Yuji
+×69), and give us ten import-lint baselines for community code.
 
-Sources: full URLs and retrieval dates in [SOURCES](./SOURCES.md) (rows 29–37).
+Sources: full URLs and retrieval dates in [SOURCES](./SOURCES.md) (rows 29–38).
 All decoding used `lib/klvu.ts` — never a hand decoder. Probes live in
 `tmp/` (gitignored): `zstd_locate.ts` (frame walker + FCS oracle + prefix probe),
 `dump_kit.ts` (entry/branch/event dump), `profile_kit.ts` (per-kind field profile
@@ -52,6 +54,7 @@ charset ⊆ base64, len % 4 == 0   →  structure walk (frame/blocks end exactly
 | CorvusYT VFX & Mesh pack | 7,479 / 8,000 ×2 / 6,577 | 30,056 | 262,679 | **FULL DECODE OK** first try — no repairs at all |
 | Byb's Shinjuku Gojo | 7,642 / 8,000 ×28 / 6,490 | 238,132 | 3,255,566 | **FULL DECODE OK** (after 1 transcription repair — §9) |
 | Kiryu Kazuma Dragon Style 2.0 | 7,541 / 1,407 | 8,948 | 39,212 | **FULL DECODE OK** first try — no repairs at all |
+| Byb's Yuji Itadori WIP (King of Curses) | 7,621 / 8,000 ×19 / 1,915 | 161,536 | 1,773,598 | **FULL DECODE OK** first try — no repairs at all |
 
 FCS gotcha: a 1- or 2-byte FCS field stores `contentSize − 256`
 (`zstd_locate.ts` applies it) — a raw `readUInt16LE` looks like a mismatch
@@ -457,7 +460,7 @@ mode switches, and weapon meshes. The import credits henry's server and
 truaks."* The single page comment (movesetmaker, 54 days): *"literally just
 copied from the vfx library map"* — a **harvest of the game's own in-game
 VFX library map**, which explains the whole profile below. Second VFX pack
-after Kenjaku (§2); the direct pattern comparison the §12 lead asked for.
+after Kenjaku (§2); the direct pattern comparison the §13 lead asked for.
 
 ### Capture
 
@@ -607,7 +610,8 @@ CHASE ×1, AWAKENING ×1`:
   (`HP/AIR/DOMAIN/DUR`). 7,637 events including branches.
 - **Novel field: `RUN IN SERVER` ×49 on PARTICLE** — the kit's only field
   outside `BLOCKS`, and `W_UNKNOWN_FIELD ×49` matches it exactly. Corpus
-  grows to **8 kits / 560 nodes** (finding 1). The known
+  grows to **8 kits / 560 nodes** at the time (finding 1 now reads
+  **9 kits / 629** after §11). The known
   `RUN ON SERVER` rides along separately (`VISUAL ×4112`).
 - **Third kit to clear `W_VISUAL_UNKNOWN_EFFECT`** entirely — all 4,337
   `VISUAL.EFFECT` names are in the 48-list (after UNL §7, CorvusYT §8).
@@ -696,7 +700,8 @@ AWAKENING ×1, SPECIAL ×1, CHASE ×1`:
 - Events by kind (15 kinds): `WAIT ×78 SFX ×63 ANIM ×62 SKILL ×49
   VISUAL ×41 STATE ×23 VELO ×6 HITBOX ×6 HITCNCL ×5 BRANCH ×5 TAG ×5
   SPECIAL ×4 HPGIB ×2 ULTGIB ×2 EVGIB ×1` — **no PARTICLE nodes at all**,
-  so the `RUN IN SERVER` corpus stays at 8 kits / 560 nodes (finding 1),
+  so the `RUN IN SERVER` corpus is unchanged by this kit (finding 1 —
+  9 kits / 629 after §11),
   and `profile_kit.ts` novel-field diff: **none on every kind** (the kit
   doesn't even trip `W_UNKNOWN_FIELD`).
 - **Fourth kit to clear `W_VISUAL_UNKNOWN_EFFECT`** — all 41 `EFFECT`
@@ -718,38 +723,125 @@ AWAKENING ×1, SPECIAL ×1, CHASE ×1`:
   mostly our own documented kits (Kenjaku, Meguna swap, Dot's Ryu + NPC
   remix, IDK Sukuna, Byb's Shinjuku Gojo).
 
-## 11. Cross-kit findings
+## 11. Kit J — Byb's Yuji Itadori WIP ("King of Curses")
 
-1. **`RUN IN SERVER` (PARTICLE) corpus: now 8 kits / 560 nodes** —
+`community-fa2bc1e4-e012-4cb7-8302-7018238e0687` — title *"its yuji
+itadori with s1,ult wip"*, Theme **Yuji Itadori**, Base **Vessel**, credit
+@Byb's Yuji Itadori S1 (creator slug `byb-s-yuji-itadori-s1-b64202e8` —
+**the same author as §9**), Source: user submission, updated 2026-11-29,
+description *"idk"*, 202 copies / 0 shares / 2 comments. A Black-Flash-centric WIP: an ungated awakening that swaps in four Sukuna-flavoured
+skills, a special that rolls Black Flash timing, and a `Death` utility
+behind an inverted HP gate.
+
+### Capture
+
+21 chunks (`7,621 / 8,000 ×19 / 1,915` = 161,536 b64 chars) — **first try,
+zero repairs**: charset check, WALK OK, FULL DECODE == FCS (1,773,598),
+`decodeCode` clean. A `fcsFlag=2` multi-block frame — 14 compressed
+blocks, window descriptor 72 — and the prefix probes fail on it as on every
+healthy multi-block frame (§1: probe verdicts are advisory).
+
+### Kit profile
+
+**24 entries, 4,025 events across 23 kinds** — slots `SKILL ×17, MELEE ×4,
+AWAKENING ×1, SPECIAL ×1, CHASE ×1`:
+
+- **Ungated awakening**: `King of Curses` (`DURATION 120`, `DELAY 0`,
+  `COLOR "255,0,0 0,0,0"`, `Prop {AWK, AWK2, USE}`, one `blast` branch)
+  ships `Req []` — no BAR/HP/DUR gate at all (contrast Kiryu's `Req [BAR
+  99]`, §10). **Eighth author** to carry `DURATION/DELAY/COLOR` on the
+  AWAKENING entry (finding 2).
+- **`SPECIAL "R"` is a Black Flash roller**: `COOLDOWN 10`,
+  `Prop {VAR: "BlackFlash", DMG: "1", KNOCK: "1", NOSTUN, NOCANCEL, AWK2}`,
+  branches `target5|hit|target|BlackFlash|hit5|Ult` — and, like three of
+  Kiryu's four, **no `SPEC` node on it**. The `CHASE "Dash"` (`COOLDOWN 4`)
+  carries `VAR: "BlackFlash"` too with ten branches (`ragdoll|hitv|
+  hitragbf|BlackFlash|hit|hitrag|target7|hitr1|hit1|hitrag2`), and `spawn`
+  branches to `black flash` — `Skill_Variant`-style `Prop.VAR` (finding in
+  §10) now aimed at a timing minigame instead of a style picker. Entry
+  `Req` uses only existing kinds (`DUR ×2` on `Mesh`/`spawn`, `HP ×1` on
+  `Death`).
+- **Awakened keys re-use base slots**: `Dismantle`, `Drastic Rush`,
+  `Cleave`, `Reticulation` (keys 1–4, awakened via `AWK2`) share slots with
+  `The First Fist`…`Slaughter Demon` (keys 1–4), and five utilities
+  (`Mesh`, `spawn`, `Death`, `Block`, `passive`) all park on KEY 1 — the
+  same motive as §9's base/MAX overlap (`E_DUPLICATE_KEY ×8`). Base skills
+  carry `TOOL TIP`s (`Focus+Miss`, `Air`, `M1,Dash,R`, `Focus`); awakened
+  tips are `Air`/none.
+- **`USEONDEATH` on `Death`** — the **sixth community kit** after Dio,
+  UNL, CorvusYT, Shinjuku Gojo (§9) and Kiryu (§10) — gated on
+  `Req [{AMOUNT 0.1, FLIP, HP}]` (inverted health gate) with
+  `Prop {DMG 1.675, KNOCK 1}`; `spawn` (`Req [DUR]`) branches to
+  `black flash`.
+- Events by kind (23 kinds): `VISUAL ×1618 PARTICLE ×656 SFX ×405
+  WAIT ×332 ANIM ×221 VELO ×160 STATE ×154 TAG ×137 BRANCH ×98
+  HITBOX ×95 SKILL ×40 LOOP ×36 HITCNCL ×23 GRAB ×11 HPGIB ×8
+  SETMELEE ×6 PROJECTILE ×6 SETCD ×5 COUNTER ×4 TELEPORT ×3
+  EVGIB ×3 ULTGIB ×2 LOOK ×2` — its 656 PARTICLE nodes carry
+  **`RUN IN SERVER` ×69**, the kit's only novel field: the corpus grows
+  to **9 kits / 629 nodes** (finding 1) and `W_UNKNOWN_FIELD ×69` matches
+  it exactly.
+- **Breaks the clear streak**: `W_VISUAL_UNKNOWN_EFFECT ×1 on
+  `HighlightOutline`` — a name no kit and no docs row has used before,
+  straight onto the 48-list candidate list (finding 5).
+- ANIM: `W_ANIM_USE_UNK ×162 across 77 distinct pairs` (known ×45) —
+  low/mid-index pairs dominate (`[2,7] ×9, [22,3] ×8, [21,8] ×7`,
+  finding 4), plus `W_ANIM_CUT ×72`.
+- Lint baseline: **42 errors / 429 warnings**:
+  `E_BRANCH_MISSING ×36` (dangling `nil`/`OnWakeUp`/`Divergent`/`clash`
+  labels and `mode`/`V.Finisher` targets), `E_EMPTY_BRANCH ×3`,
+  `E_VISUAL_BAD_COLOR ×3`; `W_ANIM_USE_UNK ×162, W_ANIM_CUT ×72,
+  W_UNKNOWN_FIELD ×69, W_TAG_NOOP ×36, W_HITBOX_NO_STUN ×17,
+  W_VISUAL_NO_LIFETIME ×16, W_HITBOX_NO_DMG ×16, W_BRANCH_SPACES ×10,
+  E_DUPLICATE_KEY ×8, W_STUN_GAP ×5, W_VELO_ZERO ×5, W_ZERO_COOLDOWN ×5` —
+  real WIP debt, not capture damage (every frame gate green).
+- Page: **two comments** — RandomGuy first reports *"something is making
+  you stunned so nothing works while using it"*, then self-diagnoses
+  *"you did multiple branches in block move and every single of them had no
+  stun and no cancel"* — on-page QA that matches our `W_HITBOX_NO_STUN ×17`
+  / `E_EMPTY_BRANCH ×3` reading of the same kit. Footer: the **Yuji Sound
+  IDs** block (9 shown / 51 total) and **Yuji Mesh IDs (13)** (Domain
+  Expansion, Slaughter Demon, Scissor frames…) plus a "More Yuji
+  Movesets" strip (M1 Killer, Honored vessel, Modulo Yuji, Shinjuku
+  Yuji ×2).
+
+## 12. Cross-kit findings
+
+1. **`RUN IN SERVER` (PARTICLE) corpus: now 9 kits / 629 nodes** —
    Dio ×99, Overdrive ×278, yuji ×4 (docs 15), **Kenjaku ×34, Choso ×74,
-   IDK Sukuna ×12, UNLICENSED ROBOT ×10, Byb's Shinjuku Gojo ×49 (§9)**
+   IDK Sukuna ×12, UNLICENSED ROBOT ×10, Byb's Shinjuku Gojo ×49 (§9),
+   Byb's Yuji ×69 (§11)**
    (the docs-15 four-kit corpus also includes Meguna, which has zero;
    Dot's Ryu, CorvusYT and Kiryu (§10) also have none — Dot's uses only
    the known `RUN ON SERVER`, CorvusYT's PARTICLE nodes carry no such key
    at all, and Kiryu ships no PARTICLE nodes whatsoever). It is the *only* field in any of the
-   eight new kits outside `BLOCKS` (`profile_kit.ts` novel-field diff:
+   ten round-2 kits outside `BLOCKS` (`profile_kit.ts` novel-field diff:
    everything else matches — CorvusYT and Kiryu contribute zero novel
-   fields, and Shinjuku Gojo's ×49 `RUN IN SERVER` is its sole
-   novelty). Five more independent community authors emit it,
+   fields, Shinjuku Gojo's ×49 `RUN IN SERVER` is its sole novelty, and
+   Byb's Yuji's ×69 is its only novel field too (§11)). Five more
+   independent community authors emit it (Byb's Yuji is a second kit from
+   the §9 author, so the field repeats within one author's work as well),
    which weighs toward "legacy key the runtime accepts" over one author's
    typo — still open for an in-game A/B (docs 15, open question 1). It
    accounts for the validator's `W_UNKNOWN_FIELD` counts exactly
-   (34/74/12/10/49). The two VFX libraries diverge outright (Kenjaku ×34,
+   (34/74/12/10/49/69). The two VFX libraries diverge outright (Kenjaku ×34,
    CorvusYT zero — §8), so it is not a property of library kits as such.
 2. **Entry schema is richer than our K_NAME=SKILL assumption**: community
    KluvDoc entries use `SKILL / SPECIAL / CHASE / MELEE / AWAKENING` as entry
    kinds; only skills carry `KEY`; `COOLDOWN` appears on 11/15 Choso entries;
    `TOOL TIP` and `ADD` ride along; `DURATION/DELAY/COLOR` belong to the
-   AWAKENING entry — now confirmed by seven authors (Meguna, Dot's Ryu, IDK
+   AWAKENING entry — now confirmed by eight authors (Meguna, Dot's Ryu, IDK
    Sukuna, UNLICENSED ROBOT, CorvusYT, Byb's Shinjuku Gojo, Kiryu
-   §10). Worth mirroring on import so round-trips keep
+   §10, Byb's Yuji §11). Worth mirroring on import so round-trips keep
    them. CorvusYT also shows the ceiling of the pattern: a credit
    AWAKENING with `KEY` undefined and every skill carrying `TOOL TIP ×51`.
    `ULTGIB.AMOUNT` needs a number | typed-object union; Shinjuku Gojo's
    `CONNECT.RANGE` adds another such envelope the importer must keep
    verbatim (`{"m":null,"t":"numeric","v":"inf"}`, §9). Entry-level
    `Req` kinds grow to `HP/AIR/DOMAIN/DUR/BAR` — Kiryu gates its
-   awakening on `Req [BAR 99]` (§10).
+   awakening on `Req [BAR 99]` (§10); Byb's Yuji uses `DUR` + an
+   inverted `HP` gate on utility entries while its awakening ships
+   `Req []` (§11).
 3. **Validation profiles for community imports** (all pre-existing categories,
    zero new lint codes needed):
 
@@ -764,6 +856,7 @@ AWAKENING ×1, SPECIAL ×1, CHASE ×1`:
    | CorvusYT VFX pack (library) | 12 | 169 | ZERO_COOLDOWN×51, DUP_KEY×50, TAG_NOOP×44 |
    | Byb's Shinjuku Gojo (playable, base+MAX) | 62 | 557 | ANIM_USE_UNK×270, ANIM_CUT×94, UNKNOWN_FIELD×49 |
    | Kiryu Kazuma Dragon Style (playable) | 2 | 78 | ANIM_USE_UNK×51, ANIM_CUT×13, ANIM_BAD_PREVIEW×5 |
+   | Byb's Yuji Itadori WIP (playable) | 42 | 429 | ANIM_USE_UNK×162, ANIM_CUT×72, UNKNOWN_FIELD×69 |
    | (docs 15: Meguna / Overdrive / yuji / Dio) | 0 / 2 / 5 / 16 | — | — |
 
 4. **`W_ANIM_USE_UNK` ×86 on one kit** — Choso uses animation indices far
@@ -776,7 +869,10 @@ AWAKENING ×1, SPECIAL ×1, CHASE ×1`:
    **Byb's Shinjuku Gojo takes the record with ×270 across 94 distinct
    pairs** (§9) — mostly low-index rows (`[1,12] ×21, [8,22] ×14,
    [15,33] ×14`) our 25-set catalog never saw; Kiryu adds **×51 across
-   34 pairs** with only ×6 known (§10), the usual mid/low-index spread.
+   34 pairs** with only ×6 known (§10), the usual mid/low-index spread;
+   Byb's Yuji adds **×162 across 77 distinct pairs** (known ×45, §11) —
+   tops like `[2,7] ×9, [22,3] ×8, [21,8] ×7`, still well under Gojo's
+   record.
    Community kits
    are the best source of *new* ANIM rows: harvest them into
    `lib/gamedata.ts` when an index shows up repeatedly.
@@ -788,7 +884,9 @@ AWAKENING ×1, SPECIAL ×1, CHASE ×1`:
    and CorvusYT (§8), Byb's Shinjuku Gojo (§9) and Kiryu (§10) clear it
    entirely — every effect name in the 48-list (CorvusYT re-verified
    after fixing a stale path in the `dbg_eff` probe; Shinjuku Gojo's
-   4,337 VISUAL nodes make it the strongest clear yet). Any
+   4,337 VISUAL nodes make it the strongest clear yet). **Byb's Yuji
+   (§11) breaks the streak with ×1 `HighlightOutline`** — a name no kit
+   and no docs row has used before. Any
    repeated unknown effect name on the hub is a candidate addition.
 6. **Merge-in library kits are a first-class community pattern** (Kenjaku):
    duplicated keys, zero cooldowns, dangling branch targets are *by design*,
@@ -806,8 +904,10 @@ AWAKENING ×1, SPECIAL ×1, CHASE ×1`:
    Gojo's base/MAX forms legally share keys 1–8 (complementary `AWK`/`AWK2`
    pairs pass lint) and park eleven utility skills on KEY 1 behind them —
    same lint surface (`E_DUPLICATE_KEY ×11`), different motive (§9).
+   Byb's Yuji repeats the trick across its base vs. awakened key sets
+   1–4 plus five KEY-1 utilities (`E_DUPLICATE_KEY ×8`, §11).
 
-## 12. Leads still open (hub page 1 of 12, 267 kits)
+## 13. Leads still open (hub page 1 of 12, 267 kits)
 
 - ~~`code-dessert-dots-ryu-ishigori-jjs-skill-builder` + the NPC-converted
   variant `community-1433a0b4-…`~~ — **done, §5**: original repaired against
@@ -828,18 +928,22 @@ AWAKENING ×1, SPECIAL ×1, CHASE ×1`:
   2.0 captured first-try clean (2 chunks, single-block frame); first
   `Req [BAR]` awakening gate, fifth `USEONDEATH` kit, style-switcher WIP
   via `Skill_Variant` tags, authorized-repost provenance.
-- Byb's Yuji WIP `community-fa2bc1e4-e012-4cb7-8302-7018238e0687` —
-  same creator as §9 (slug `byb-s-yuji-itadori-s1`): does the Yuji kit
-  share the borrowed Cleave/Dismantle structure seen on Shinjuku Gojo's
-  `Lapse Blue`, and does it clear or repeat §9's lint profile?
+- ~~`community-fa2bc1e4-…`~~ — **done, §11**: Byb's Yuji WIP captured
+  first-try clean (21 chunks, zero repairs); same author as §9. Answers
+  the lead's two questions: the borrowed structure *is* the kit — literal
+  `Cleave`/`Dismantle` awakened entries on a Vessel kit, the same
+  Sukuna vocabulary §9's `Lapse Blue` borrowed its branch labels from —
+  and the lint profile repeats §9's shape (×69 `RUN IN SERVER`,
+  ×162 ANIM-unknown) while breaking the unknown-effect clear streak
+  (`HighlightOutline`).
 
 ## Open questions (carried + new)
 
-1. `RUN IN SERVER` — typo or legacy key? Now 560 nodes across 8 kits; in-game
+1. `RUN IN SERVER` — typo or legacy key? Now 629 nodes across 9 kits; in-game
    A/B still pending (docs 15 Q1).
 2. Should the roster/importer model `TOOL TIP`, entry
    `MELEE`/`CHASE`/`SPECIAL`/`AWAKENING` kinds (+ `DURATION/DELAY/COLOR`),
-   `Prop.VAR`, the typed `ULTGIB AMOUNT` union, and typed value envelopes
+   `Prop.VAR` (incl. `VAR: "BlackFlash"` on a SPECIAL + CHASE, §11), the typed `ULTGIB AMOUNT` union, and typed value envelopes
    like `CONNECT.RANGE` `{"m":null,"t":"numeric","v":"inf"}`? (Round-trip
    fidelity vs. schema bloat.)
 3. Are `PLACEHOLDER`-tipped skills a community convention for WIP slots, or
