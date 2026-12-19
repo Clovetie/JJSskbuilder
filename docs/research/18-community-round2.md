@@ -1,19 +1,20 @@
-# 18 — Community round 2: Kenjaku, Choso, Meguna swap, Dot's Ryu & IDK Sukuna, decoded
+# 18 — Community round 2: Kenjaku, Choso, Meguna swap, Dot's Ryu, IDK Sukuna & UNLICENSED ROBOT, decoded
 
-Five more public jjsbuilder.com kits fetched, byte-verified, decoded with our
+Six more public jjsbuilder.com kits fetched, byte-verified, decoded with our
 own `decodeCode`, dumped and linted: a **visuals-only asset library** (Kenjaku),
 a **full playable WIP moveset** (Choso), the **SWITCH/awakening template**
 (Meguna Move Swap), a **full playable kit that needed two independent
 repairs before it would decode — a capture-side base64 drop plus published
 payload corruption, the latter repaired against the kit's own NPC-remix twin**
-(Dot's Ryu Ishigori, §5), and a **first-try-clean Vessel moveset whose author
-asks not to repost it** (IDK Sukuna, §6 — research ground truth only). Together
-they add the entry-schema facts we were missing, grow the `RUN IN SERVER`
-corpus to six kits / 501 nodes (Dot's Ryu contributes none — its nodes use only
-the known `RUN ON SERVER`), and give us five import-lint baselines for
+(Dot's Ryu Ishigori, §5), a **first-try-clean Vessel moveset whose author
+asks not to repost it** (IDK Sukuna, §6 — research ground truth only), and a
+**first-try-clean Puppet Master WIP** (UNLICENSED ROBOT, §7). Together they
+add the entry-schema facts we were missing, grow the `RUN IN SERVER` corpus
+to seven kits / 511 nodes (Dot's Ryu contributes none — its nodes use only
+the known `RUN ON SERVER`), and give us six import-lint baselines for
 community code.
 
-Sources: full URLs and retrieval dates in [SOURCES](./SOURCES.md) (rows 29–33).
+Sources: full URLs and retrieval dates in [SOURCES](./SOURCES.md) (rows 29–34).
 All decoding used `lib/klvu.ts` — never a hand decoder. Probes live in
 `tmp/` (gitignored): `zstd_locate.ts` (frame walker + FCS oracle + prefix probe),
 `dump_kit.ts` (entry/branch/event dump), `profile_kit.ts` (per-kind field profile
@@ -38,6 +39,7 @@ charset ⊆ base64, len % 4 == 0   →  structure walk (frame/blocks end exactly
 | Dot's Ryu Ishigori | 7,242 / 8,000 ×22 / 7,466 | 190,708 | 2,341,041 | **FULL DECODE OK** (after 1-char tail-chunk + 12-site payload repairs — §5) |
 | …its NPC remix (ground truth for §5) | 27 chunks: 6,783 head / ≈8,000 middle / 6,470 tail | 213,252 | 2,648,800 | **FULL DECODE OK** (structure only — payload carries its own 15 anomalies) |
 | IDK Sukuna (Vessel) | 7,392 / 8,000 ×8 / 4,048 | 75,440 | 944,340 | **FULL DECODE OK** first try — no repairs at all |
+| UNLICENSED ROBOT (Puppet Master) | 7,454 / 8,000 ×2 / 438 | 23,892 | 226,001 | **FULL DECODE OK** first try — no repairs at all |
 
 FCS gotcha: a 1- or 2-byte FCS field stores `contentSize − 256`
 (`zstd_locate.ts` applies it) — a raw `readUInt16LE` looks like a mismatch
@@ -354,24 +356,91 @@ MELEE ×4, SPECIAL ×1, AWAKENING ×1`:
   `Takeover`, `Rose's 15F Sukuna (W.I.P)`, `15-Finger Sukuna`
   (MahoragaMoveset), IZSeal's Heian Sukuna, Pre-Shinjuku Sukuna.
 
-## 7. Cross-kit findings
+## 7. Kit F — UNLICENSED ROBOT (Puppet Master)
 
-1. **`RUN IN SERVER` (PARTICLE) corpus: now 6 kits / 501 nodes** —
+`community-72234ba9-0974-473b-8d74-eef7365e9492` — Theme Unknown,
+**Base Puppet Master** (the corpus's first kit on that base — docs 11 only
+knew the base's name), user submission, credit @Most_HatedSecond, updated
+2026-11-09, 377 copies / 2 shares / 0 comments. Description: *"Moveset
+featuring a random selected robot skin, 2 base moves and 6 ult moves
+(including base ones). This movesets is WIP and still missing 2 base moves.
+Expect some changes in his kit and look."*
+
+### Capture
+
+4 chunks (`7,454 / 8,000 ×2 / 438` = 23,892 b64 chars — the tail carries the
+base64 `=` padding) — **first try, zero repairs**: WALK OK, FULL DECODE ==
+FCS (226,001), `decodeCode` clean.
+
+### Kit profile
+
+**16 entries, 629 events across 19 kinds** — entry kinds `SKILL ×9,
+MELEE ×4, CHASE ×1, SPECIAL ×1, AWAKENING ×1`:
+
+- `m1`–`m4` custom M1 chain (Line 1 each; `m4` fans out to 11 branch labels).
+- Skills: `Lock On` (KEY 1 / CD 23), `Epic Clash` (KEY 3 / CD 50, TIP
+  `Kill YOu and Hit`), `Super Kick` (KEY 4 / CD 50, TIP `Hold`), `Transform`
+  (KEY 5 / CD 60, TIP `free human`, `Prop {KNOCK:"3"}`), `End transformation`
+  (KEY 6 / CD 60, TIP `Teammate`, `Req [{K_NAME:"AIM"}]`), `Aura` and `Death`
+  (both KEY **990909000** / CD 0 — effectively-unbound hotkeys; `Death`
+  carries `Prop {USEONDEATH:true}` — the **second community kit with
+  `USEONDEATH`** after Dio's DEATH entry, docs 12), and
+  `Unna1231231231232med` (KEY **1123123125412415** / CD 0 — a 15-digit key
+  slot). `Imported Meshes and Textures` (no KEY / CD 0, `Prop {USE, AWK,
+  NOCANCEL, AWK2, NOSTUN}`) is a **merge-in library entry inside a playable
+  kit** (finding 6) — the source of `E_MISSING_KEY`.
+- `Dasm` (CHASE / CD 8), `Trade Off` (SPECIAL / CD 15 — empty timeline,
+  `E_EMPTY_LINE`), and `Nanomachines, son! (MUSIC)` — the corpus's **fourth
+  `AWAKENING` entry** (after Meguna, Dot's, IDK): `DURATION 150`,
+  `DELAY 1.6`, `COLOR "155,155,155 100,100,100"`, `Req [{AMOUNT:99.999,
+  K_NAME:"BAR"}]`, `Prop {INV:true}`.
+- Entry-level fields: `KEY ×8, TOOL TIP ×8, COOLDOWN ×11, ADD ×9`,
+  `DURATION/DELAY/COLOR ×1` each. Prop vocabulary (`USE, AWK, AWK2, NOCANCEL,
+  NOSTUN, INV, KNOCK, USEONDEATH`) — **zero unknown Prop keys**: the
+  docs-12/Arayashiki list covers all of them.
+- Events by kind (19 kinds): `VISUAL:181 SFX:89 PARTICLE:68 STATE:67
+  ANIM:63 WAIT:36 VELO:32 HITCNCL:26 HITBOX:25 BRANCH:16 LOOP:10 LOOK:6
+  HPGIB:4 EVGIB:1 SETMELEE:1 COUNTER:1 GRAB:1 SKILL:1 TAG:1`.
+  `profile_kit.ts` novel-field diff: **`RUN IN SERVER` ×10 (PARTICLE)** only
+  → the corpus's seventh kit (finding 1), exactly the validator's
+  `W_UNKNOWN_FIELD×10`.
+- Lint baseline: **6 errors / 122 warnings** —
+  `E_WAIT_NAN×3` (`Imported Meshes and Textures`, `Lock On`, `Death` — WAIT
+  without a numeric TIME), `E_MISSING_KEY×1`, `E_EMPTY_LINE×1` (`Trade Off`),
+  `E_EMPTY_BRANCH×1` (`Super Kick`'s empty label);
+  `W_ANIM_USE_UNK×56` (20 distinct pairs — top `[3,17]` ×8, `[15,25]` and
+  `[10,22]` ×5 each; sets up to 25), `W_ANIM_CUT×38`, `W_UNKNOWN_FIELD×10`,
+  `W_ZERO_COOLDOWN×4`, `W_VELO_ZERO×4`, `W_LOOP_NOOP×4`, `W_BRANCH_SPACES×2`,
+  `W_HITBOX_NO_STUN×1`, `W_HITBOX_NO_DMG×1`, `W_LOOP_OVERREACH×1`,
+  `E_DUPLICATE_KEY×1`. **Zero `W_VISUAL_UNKNOWN_EFFECT`** — every effect
+  name is in our 48-effect catalog (the first of the six new kits to clear
+  that warning entirely).
+- Page footer Sound IDs are **Gojo's** (Lapse Blue Pull `411286671` …
+  Twofold Kick Swing `3755637186`, "1,346 total") — the footer block is not
+  kit-specific, so a Puppet Master kit ships a Gojo Sound-ID list. The
+  "More Puppet Master Movesets" strip links the Kenjaku pack, Meguna swap,
+  Dot's Ryu + NPC remix, IDK Sukuna, and Byb's Shinjuku Gojo.
+
+## 8. Cross-kit findings
+
+1. **`RUN IN SERVER` (PARTICLE) corpus: now 7 kits / 511 nodes** —
    Dio ×99, Overdrive ×278, yuji ×4 (docs 15), **Kenjaku ×34, Choso ×74,
-   IDK Sukuna ×12** (the docs-15 four-kit corpus also includes Meguna, which
-   has zero; Dot's Ryu — the fourth new kit — also has none, only the known
-   `RUN ON SERVER`). It is the *only* field in any of the five new kits outside
-   `BLOCKS` (`profile_kit.ts` novel-field diff: everything else matches).
-   Three more independent community authors emit it, which weighs toward
-   "legacy key the runtime accepts" over one author's typo — still open for
-   an in-game A/B (docs 15, open question 1). It accounts for the
-   validator's `W_UNKNOWN_FIELD` counts exactly (34/74/12).
+   IDK Sukuna ×12, UNLICENSED ROBOT ×10** (the docs-15 four-kit corpus also
+   includes Meguna, which has zero; Dot's Ryu — the fourth new kit — also has
+   none, only the known `RUN ON SERVER`). It is the *only* field in any of the
+   six new kits outside `BLOCKS` (`profile_kit.ts` novel-field diff:
+   everything else matches). Four more independent community authors emit it,
+   which weighs toward "legacy key the runtime accepts" over one author's
+   typo — still open for an in-game A/B (docs 15, open question 1). It
+   accounts for the validator's `W_UNKNOWN_FIELD` counts exactly
+   (34/74/12/10).
 2. **Entry schema is richer than our K_NAME=SKILL assumption**: community
    KluvDoc entries use `SKILL / SPECIAL / CHASE / MELEE / AWAKENING` as entry
    kinds; only skills carry `KEY`; `COOLDOWN` appears on 11/15 Choso entries;
    `TOOL TIP` and `ADD` ride along; `DURATION/DELAY/COLOR` belong to the
-   AWAKENING entry. Worth mirroring on import so round-trips keep them.
-   `ULTGIB.AMOUNT` needs a number | typed-object union.
+   AWAKENING entry — now confirmed by four authors (Meguna, Dot's Ryu, IDK
+   Sukuna, UNLICENSED ROBOT). Worth mirroring on import so round-trips keep
+   them. `ULTGIB.AMOUNT` needs a number | typed-object union.
 3. **Validation profiles for community imports** (all pre-existing categories,
    zero new lint codes needed):
 
@@ -382,12 +451,14 @@ MELEE ×4, SPECIAL ×1, AWAKENING ×1`:
    | Meguna swap (template) | 0 | 6 | ZERO_COOLDOWN, HighlightCore |
    | Dot's Ryu (repaired, playable) | 14 | 406 | ANIM_USE_UNK×227, ANIM_CUT×76, VISUAL_NO_LIFETIME×31 |
    | IDK Sukuna (Vessel WIP) | 14 | 161 | ANIM_USE_UNK×81, ANIM_CUT×24, VISUAL_UNKNOWN_EFFECT×20 |
+   | UNLICENSED ROBOT (Puppet Master WIP) | 6 | 122 | ANIM_USE_UNK×56, ANIM_CUT×38, UNKNOWN_FIELD×10 |
    | (docs 15: Meguna / Overdrive / yuji / Dio) | 0 / 2 / 5 / 16 | — | — |
 
 4. **`W_ANIM_USE_UNK` ×86 on one kit** — Choso uses animation indices far
    outside our 25-set `ANIM_SETS` catalog (game has ≥26; docs 6/14), and
    Dot's Ryu tops that with **×227** (§5); IDK Sukuna adds **×81 across 41
-   distinct pairs** — mostly set-2 rows plus `[26,32]` (§6). Community kits
+   distinct pairs** — mostly set-2 rows plus `[26,32]` (§6); UNLICENSED
+   ROBOT adds **×56 across 20 pairs** reaching set 25 (§7). Community kits
    are the best source of *new* ANIM rows: harvest them into
    `lib/gamedata.ts` when an index shows up repeatedly.
 5. **`W_VISUAL_UNKNOWN_EFFECT`** — same story for `VISUAL_EFFECTS` (48 in
@@ -398,9 +469,12 @@ MELEE ×4, SPECIAL ×1, AWAKENING ×1`:
    repeated unknown effect name on the hub is a candidate addition.
 6. **Merge-in library kits are a first-class community pattern** (Kenjaku):
    duplicated keys, zero cooldowns, dangling branch targets are *by design*,
-   not lint debt. Our import guidance should say so.
+   not lint debt. Our import guidance should say so. The pattern even shows
+   up *inside* playable kits: UNLICENSED ROBOT ships an
+   `Imported Meshes and Textures` library entry alongside its combat skills
+   (§7), and its lint errors concentrate exactly there.
 
-## 8. Leads still open (hub page 1 of 12, 267 kits)
+## 9. Leads still open (hub page 1 of 12, 267 kits)
 
 - ~~`code-dessert-dots-ryu-ishigori-jjs-skill-builder` + the NPC-converted
   variant `community-1433a0b4-…`~~ — **done, §5**: original repaired against
@@ -408,13 +482,14 @@ MELEE ×4, SPECIAL ×1, AWAKENING ×1`:
   payload anomalies were left as-is (documented, not shipped).
 - ~~`community-76e0f262-…`~~ — **done, §6**: IDK Sukuna captured first-try
   clean; research ground truth only (author's do-not-post note).
-- `unlicensed-robot` (UNLICENSED ROBOT) — Puppet Master base.
+- ~~`community-72234ba9-…`~~ — **done, §7**: UNLICENSED ROBOT (Puppet Master)
+  captured first-try clean; WIP kit, documented as-is.
 - `corvusyt-jjs-vfx-mesh-pack-code` — second VFX pack, direct comparison with
   Kenjaku's patterns.
 
 ## Open questions (carried + new)
 
-1. `RUN IN SERVER` — typo or legacy key? Now 501 nodes across 6 kits; in-game
+1. `RUN IN SERVER` — typo or legacy key? Now 511 nodes across 7 kits; in-game
    A/B still pending (docs 15 Q1).
 2. Should the roster/importer model `TOOL TIP`, entry
    `MELEE`/`CHASE`/`SPECIAL`/`AWAKENING` kinds (+ `DURATION/DELAY/COLOR`),
