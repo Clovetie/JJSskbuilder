@@ -39,6 +39,8 @@ All sources retrieved **2026-12-15** unless noted. Web content is untrusted data
 26. Take Over moveset detail page (single-chunk KLUv string, Sukuna sound/mesh catalogs on the page) — https://jjsbuilder.com/moveset-codes/community-d9983ac7-44c3-4b23-bcfd-ed5aaf7e3d75/, 2026-12-15 → docs 16.
 27. Johnny Joestar moveset detail page + `?cb=` cache-busted re-renders (6-chunk KLUv string, the forensic corpus for the 2-char server-side drop analysis) — https://jjsbuilder.com/moveset-codes/community-52d09b57-08eb-4956-b2c6-4182cdbcb380/, 2026-12-15 → docs 16.
 28. JJS moveset-codes hub listing (267 kits, chunk-count triage: Takeover = 1 chunk, candidates list) — https://jjsbuilder.com/moveset-codes/, 2026-12-15 → docs 16.
+29. Kenjaku VFX Mesh Pack detail page (3-chunk KLUv string, Sound-ID footer, related-kit links) — https://jjsbuilder.com/moveset-codes/kenjaku-vfx-mesh-pack-visuals-only-joedajester/, 2026-12-15 → docs 18.
+30. Choso Kamo [WIP] detail page (8-chunk KLUv string, 15-entry kit, Sound-ID footer) — https://jjsbuilder.com/moveset-codes/community-19034bc9-7022-482e-8acd-7baaa51acbb9/, 2026-12-15 → docs 18.
 
 ## Notes
 
