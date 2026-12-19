@@ -14,7 +14,10 @@ function isSlot(v: unknown): v is SlotType {
 
 function parseBody(entry: SkillEntry): SkillBody {
   if (typeof entry.DATA !== "string") {
-    throw new KluvError("E_BAD_DATA", `Skill "${entry.NAME || entry.K_NAME}" has no DATA string`);
+    // Library/marker entries (CorvusYT's "[MESHS]" section header) ship with
+    // no DATA at all — keep them visible as empty-timeline skills instead of
+    // failing the whole import. DATA present but unparseable still throws.
+    return { Line: [], Req: [], Prop: [] };
   }
   let body: SkillBody;
   try {

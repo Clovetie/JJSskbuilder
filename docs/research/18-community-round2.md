@@ -1,20 +1,23 @@
-# 18 — Community round 2: Kenjaku, Choso, Meguna swap, Dot's Ryu, IDK Sukuna & UNLICENSED ROBOT, decoded
+# 18 — Community round 2: Kenjaku, Choso, Meguna swap, Dot's Ryu, IDK Sukuna, UNLICENSED ROBOT & CorvusYT, decoded
 
-Six more public jjsbuilder.com kits fetched, byte-verified, decoded with our
+Seven more public jjsbuilder.com kits fetched, byte-verified, decoded with our
 own `decodeCode`, dumped and linted: a **visuals-only asset library** (Kenjaku),
 a **full playable WIP moveset** (Choso), the **SWITCH/awakening template**
 (Meguna Move Swap), a **full playable kit that needed two independent
 repairs before it would decode — a capture-side base64 drop plus published
 payload corruption, the latter repaired against the kit's own NPC-remix twin**
 (Dot's Ryu Ishigori, §5), a **first-try-clean Vessel moveset whose author
-asks not to repost it** (IDK Sukuna, §6 — research ground truth only), and a
-**first-try-clean Puppet Master WIP** (UNLICENSED ROBOT, §7). Together they
+asks not to repost it** (IDK Sukuna, §6 — research ground truth only), a
+**first-try-clean Puppet Master WIP** (UNLICENSED ROBOT, §7), and a
+**first-try-clean VFX/mesh library harvested from the game's own in-game
+VFX library map** (CorvusYT, §8 — section markers with no `DATA`, mesh
+entries, branch color-parameters). Together they
 add the entry-schema facts we were missing, grow the `RUN IN SERVER` corpus
-to seven kits / 511 nodes (Dot's Ryu contributes none — its nodes use only
-the known `RUN ON SERVER`), and give us six import-lint baselines for
-community code.
+to seven kits / 511 nodes (Dot's Ryu and CorvusYT contribute none — their
+nodes use only the known `RUN ON SERVER`, or nothing at all), and give us
+seven import-lint baselines for community code.
 
-Sources: full URLs and retrieval dates in [SOURCES](./SOURCES.md) (rows 29–34).
+Sources: full URLs and retrieval dates in [SOURCES](./SOURCES.md) (rows 29–35).
 All decoding used `lib/klvu.ts` — never a hand decoder. Probes live in
 `tmp/` (gitignored): `zstd_locate.ts` (frame walker + FCS oracle + prefix probe),
 `dump_kit.ts` (entry/branch/event dump), `profile_kit.ts` (per-kind field profile
@@ -40,6 +43,7 @@ charset ⊆ base64, len % 4 == 0   →  structure walk (frame/blocks end exactly
 | …its NPC remix (ground truth for §5) | 27 chunks: 6,783 head / ≈8,000 middle / 6,470 tail | 213,252 | 2,648,800 | **FULL DECODE OK** (structure only — payload carries its own 15 anomalies) |
 | IDK Sukuna (Vessel) | 7,392 / 8,000 ×8 / 4,048 | 75,440 | 944,340 | **FULL DECODE OK** first try — no repairs at all |
 | UNLICENSED ROBOT (Puppet Master) | 7,454 / 8,000 ×2 / 438 | 23,892 | 226,001 | **FULL DECODE OK** first try — no repairs at all |
+| CorvusYT VFX & Mesh pack | 7,479 / 8,000 ×2 / 6,577 | 30,056 | 262,679 | **FULL DECODE OK** first try — no repairs at all |
 
 FCS gotcha: a 1- or 2-byte FCS field stores `contentSize − 256`
 (`zstd_locate.ts` applies it) — a raw `readUInt16LE` looks like a mismatch
@@ -413,34 +417,127 @@ MELEE ×4, CHASE ×1, SPECIAL ×1, AWAKENING ×1`:
   `W_ZERO_COOLDOWN×4`, `W_VELO_ZERO×4`, `W_LOOP_NOOP×4`, `W_BRANCH_SPACES×2`,
   `W_HITBOX_NO_STUN×1`, `W_HITBOX_NO_DMG×1`, `W_LOOP_OVERREACH×1`,
   `E_DUPLICATE_KEY×1`. **Zero `W_VISUAL_UNKNOWN_EFFECT`** — every effect
-  name is in our 48-effect catalog (the first of the six new kits to clear
-  that warning entirely).
+  name is in our 48-effect catalog (the first of the new kits to clear
+  that warning entirely — CorvusYT is the second, §8).
 - Page footer Sound IDs are **Gojo's** (Lapse Blue Pull `411286671` …
   Twofold Kick Swing `3755637186`, "1,346 total") — the footer block is not
   kit-specific, so a Puppet Master kit ships a Gojo Sound-ID list. The
   "More Puppet Master Movesets" strip links the Kenjaku pack, Meguna swap,
   Dot's Ryu + NPC remix, IDK Sukuna, and Byb's Shinjuku Gojo.
 
-## 8. Cross-kit findings
+## 8. Kit G — CorvusYT JJS VFX & Mesh Pack
 
-1. **`RUN IN SERVER` (PARTICLE) corpus: now 7 kits / 511 nodes** —
+`corvusyt-jjs-vfx-mesh-pack-code` — Base **Any**, user submission, credit
+@CorvusYT (YouTube `PZHGCSANTHg`), updated 2026-10-22, 977 copies / 1
+comment. Description: *"Shared by CorvusYT, this JJS Skill Builder pack
+includes explosions, cursed energy, blood, fire, ice, lightning, trails,
+mode switches, and weapon meshes. The import credits henry's server and
+truaks."* The single page comment (movesetmaker, 54 days): *"literally just
+copied from the vfx library map"* — a **harvest of the game's own in-game
+VFX library map**, which explains the whole profile below. Second VFX pack
+after Kenjaku (§2); the direct pattern comparison the §10 lead asked for.
+
+### Capture
+
+5 chunks (`7,479 / 8,000 ×2 / 6,577` = 30,056 b64 chars; chunk 4 is footer
+links only) — **first try, zero repairs**: WALK OK, FULL DECODE == FCS
+(262,679), `decodeCode` clean.
+
+### Kit profile
+
+**52 entries, 827 events across 16 kinds** — entry kinds `SKILL ×51,
+AWAKENING ×1` (the narrowest slot vocabulary of any kit so far: no
+MELEE/SPECIAL/CHASE at all):
+
+- **Library shape, not a moveset**: every skill ships `KEY 1 / COOLDOWN 0 /
+  TOOL TIP` (`TOOL TIP ×51` — descriptions on literally every skill),
+  giving `E_DUPLICATE_KEY×50` and `W_ZERO_COOLDOWN×51` — by design,
+  finding 6. Families: explosions (`Explosion`, `Lighting Explosion` [sic]),
+  `WORKING Rubble`, weapon spin (mesh + flipbook), cursed energy with
+  **branch color-parameters** (`rough ce` / `ce` → labels `red|pink|purple`
+  — a variant selector, not a target), Sukuna-style combat VFX (`cleave`,
+  `cleave target`, `dismantle`, `wcs` — all `Prop {USEONDEATH:true}`, the
+  **third community kit with `USEONDEATH`** after Dio and UNLICENSED
+  ROBOT), blood ×4, fire ×3, ice ×3, lightning ×3, black-flash impact
+  frames ×2 (`bf impactframe 1/2`), trails ×5 (incl. `sukuna trail`),
+  wind/speedlines/impacts, `barrage WORKING`, `mba`, `charge`, and
+  `Mode switch r (2)/(3)`.
+- **The `[MESHS]` marker** — a DATA-less entry (`K_NAME:"SKILL"`,
+  `NAME:"[MESHS]"`) that crashed our importer with `E_BAD_DATA` (first kit
+  to hit it): real community kits contain **section-marker entries with no
+  `DATA` at all**. `lib/klvu.ts` now maps a missing `DATA` to an empty
+  body (`{Line:[], Req:[], Prop:[]}`) so markers stay visible instead of
+  failing the whole import (lint still flags it `E_EMPTY_LINE`; DATA that
+  is present but unparseable still throws). It heads a **mesh section** of
+  six one-node entries: `Hollow Wicker basket`, `Katana 1`, `Katana 2`,
+  `Metal Arm`, `Slaughter Demon`, `Nobara's Hammer`.
+- Entry-level fields: `NAME/K_NAME ×52`, `KEY/ADD/COOLDOWN/TOOL TIP ×51`,
+  `DURATION/DELAY/COLOR ×1` — the AWAKENING is the credit entry
+  `Credits to henry's server and truaks` (`KEY` undefined, `DURATION 0`,
+  `COLOR "255,255,255 0,0,0"`): **credits-as-AWAKENING** again (IDK's
+  pattern, §6).
+- Events by kind (16 kinds): `PARTICLE:300 VISUAL:241 WAIT:97 TAG:84
+  SFX:46 ANIM:13 HITBOX:9 BRANCH:8 PROJECTILE:5 LOOP:5 VELO:4 HPGIB:4
+  TELEPORT:4 STATE:3 SKILL:2 GRAB:2` — `profile_kit.ts` novel-field diff:
+  **none** (every field is in `BLOCKS`), and **zero `RUN IN SERVER`** —
+  the corpus stays at 7 kits / 511 nodes (finding 1), with the notable
+  contrast that Kenjaku, the other VFX library, emits ×34. It is also the
+  **second kit to clear `W_VISUAL_UNKNOWN_EFFECT`** entirely (every
+  `EFFECT` in the 48-list; UNL was the first, §7).
+- TAG vocabulary is its own: `PARTICLE:nil ×107`, `PARTICLE:1 ×54`,
+  `PARTICLE:stay place ×6`, plus `stay place` on
+  `PROJECTILE/TELEPORT/VISUAL` targets, and **no `VISUAL TAG` nodes at
+  all**; lint `W_TAG_NOOP×44`.
+- Branch targets dangle **by design**: `E_BRANCH_MISSING×8` — `cleave` →
+  `death`, and `Mode switch r (2)/(3)`'s labels (`mode1`–`mode3`, plus one
+  unlabeled) → `modevfx↓` / `↓↓mode tag set ↓↓` — cross-references into
+  the library map this pack was copied from. Authoring garbage rode along too:
+  `E_VISUAL_BAD_COLOR` (`Explosion` `COLOR "2550, 0, 0"` — channel typo),
+  `E_WAIT_NAN` + `E_EMPTY_BRANCH` (`freeze`).
+- Lint baseline: **12 errors / 169 warnings** —
+  `E_BRANCH_MISSING×8, E_VISUAL_BAD_COLOR×1, E_WAIT_NAN×1,
+  E_EMPTY_BRANCH×1, E_EMPTY_LINE×1`;
+  `W_ZERO_COOLDOWN×51, E_DUPLICATE_KEY×50, W_TAG_NOOP×44,
+  W_ANIM_USE_UNK×9 (7 distinct pairs — `[2,11]` and `[7,14]` ×2, five
+  singles), W_ANIM_CUT×6, W_HITBOX_NO_DMG×4, W_HITBOX_NO_STUN×3,
+  W_LOOP_OVERREACH×1, W_STUN_GAP×1`.
+- Page footer: **Gojo Sound IDs** again (the same non-kit-specific block
+  as §7) and a "More Any Movesets" strip (Kenjaku pack, Kid Goku, Accurate
+  Domain V2, Time Stop, Kashimo V2, Naoya).
+
+**vs Kenjaku (§2), the comparison the lead asked for:** both are
+library-shaped (duplicated keys, zero cooldowns, dangling branch targets —
+finding 6), but CorvusYT adds what Kenjaku never showed: DATA-less section
+markers, a dedicated mesh-entry section, a `TOOL TIP` on every skill,
+branch color-parameter labels, and a `USEONDEATH` combat-VFX family. On
+the open `RUN IN SERVER` question they diverge outright — Kenjaku ×34,
+CorvusYT zero — so the field is not a property of "VFX library kits" as
+such.
+
+## 9. Cross-kit findings
+
+1. **`RUN IN SERVER` (PARTICLE) corpus: still 7 kits / 511 nodes** —
    Dio ×99, Overdrive ×278, yuji ×4 (docs 15), **Kenjaku ×34, Choso ×74,
    IDK Sukuna ×12, UNLICENSED ROBOT ×10** (the docs-15 four-kit corpus also
-   includes Meguna, which has zero; Dot's Ryu — the fourth new kit — also has
-   none, only the known `RUN ON SERVER`). It is the *only* field in any of the
-   six new kits outside `BLOCKS` (`profile_kit.ts` novel-field diff:
-   everything else matches). Four more independent community authors emit it,
+   includes Meguna, which has zero; Dot's Ryu and now CorvusYT (§8) also
+   have none — Dot's uses only the known `RUN ON SERVER`, CorvusYT's
+   PARTICLE nodes carry no such key at all). It is the *only* field in any of the
+   seven new kits outside `BLOCKS` (`profile_kit.ts` novel-field diff:
+   everything else matches — CorvusYT contributes zero novel fields). Four more independent community authors emit it,
    which weighs toward "legacy key the runtime accepts" over one author's
    typo — still open for an in-game A/B (docs 15, open question 1). It
    accounts for the validator's `W_UNKNOWN_FIELD` counts exactly
-   (34/74/12/10).
+   (34/74/12/10). The two VFX libraries diverge outright (Kenjaku ×34,
+   CorvusYT zero — §8), so it is not a property of library kits as such.
 2. **Entry schema is richer than our K_NAME=SKILL assumption**: community
    KluvDoc entries use `SKILL / SPECIAL / CHASE / MELEE / AWAKENING` as entry
    kinds; only skills carry `KEY`; `COOLDOWN` appears on 11/15 Choso entries;
    `TOOL TIP` and `ADD` ride along; `DURATION/DELAY/COLOR` belong to the
-   AWAKENING entry — now confirmed by four authors (Meguna, Dot's Ryu, IDK
-   Sukuna, UNLICENSED ROBOT). Worth mirroring on import so round-trips keep
-   them. `ULTGIB.AMOUNT` needs a number | typed-object union.
+   AWAKENING entry — now confirmed by five authors (Meguna, Dot's Ryu, IDK
+   Sukuna, UNLICENSED ROBOT, CorvusYT). Worth mirroring on import so round-trips keep
+   them. CorvusYT also shows the ceiling of the pattern: a credit
+   AWAKENING with `KEY` undefined and every skill carrying `TOOL TIP ×51`.
+   `ULTGIB.AMOUNT` needs a number | typed-object union.
 3. **Validation profiles for community imports** (all pre-existing categories,
    zero new lint codes needed):
 
@@ -452,29 +549,42 @@ MELEE ×4, CHASE ×1, SPECIAL ×1, AWAKENING ×1`:
    | Dot's Ryu (repaired, playable) | 14 | 406 | ANIM_USE_UNK×227, ANIM_CUT×76, VISUAL_NO_LIFETIME×31 |
    | IDK Sukuna (Vessel WIP) | 14 | 161 | ANIM_USE_UNK×81, ANIM_CUT×24, VISUAL_UNKNOWN_EFFECT×20 |
    | UNLICENSED ROBOT (Puppet Master WIP) | 6 | 122 | ANIM_USE_UNK×56, ANIM_CUT×38, UNKNOWN_FIELD×10 |
+   | CorvusYT VFX pack (library) | 12 | 169 | ZERO_COOLDOWN×51, DUP_KEY×50, TAG_NOOP×44 |
    | (docs 15: Meguna / Overdrive / yuji / Dio) | 0 / 2 / 5 / 16 | — | — |
 
 4. **`W_ANIM_USE_UNK` ×86 on one kit** — Choso uses animation indices far
    outside our 25-set `ANIM_SETS` catalog (game has ≥26; docs 6/14), and
    Dot's Ryu tops that with **×227** (§5); IDK Sukuna adds **×81 across 41
    distinct pairs** — mostly set-2 rows plus `[26,32]` (§6); UNLICENSED
-   ROBOT adds **×56 across 20 pairs** reaching set 25 (§7). Community kits
+   ROBOT adds **×56 across 20 pairs** reaching set 25 (§7); CorvusYT adds
+   only **×9 across 7 pairs** (§8 — a library kit is animation-light, and
+   its unknowns are ordinary mid-range pairs like `[2,11]`, `[7,14]`).
+   Community kits
    are the best source of *new* ANIM rows: harvest them into
    `lib/gamedata.ts` when an index shows up repeatedly.
 5. **`W_VISUAL_UNKNOWN_EFFECT`** — same story for `VISUAL_EFFECTS` (48 in
    our catalog): Choso ×7 (`HighlightCore` ×6, **`HighlightFocus`** ×1 — the
    latter a gap docs 11 never saw), Meguna swap ×2 (`HighlightCore`, the gap
    docs 11 logged), Dot's Ryu ×5 (`HighlightFocus` ×3, `HighlightCore` ×2),
-   IDK Sukuna ×20 (`HighlightCore` ×11, `HighlightFocus` ×9 — §6); any
+   IDK Sukuna ×20 (`HighlightCore` ×11, `HighlightFocus` ×9 — §6); UNL (§7)
+   and CorvusYT (§8) clear it entirely — every effect name in the 48-list
+   (the latter re-verified after fixing a stale path in the `dbg_eff`
+   probe). Any
    repeated unknown effect name on the hub is a candidate addition.
 6. **Merge-in library kits are a first-class community pattern** (Kenjaku):
    duplicated keys, zero cooldowns, dangling branch targets are *by design*,
    not lint debt. Our import guidance should say so. The pattern even shows
    up *inside* playable kits: UNLICENSED ROBOT ships an
    `Imported Meshes and Textures` library entry alongside its combat skills
-   (§7), and its lint errors concentrate exactly there.
+   (§7), and its lint errors concentrate exactly there. CorvusYT (§8) is
+   the pattern at full size — a whole pack of it — and adds the pieces
+   importers must tolerate rather than reject: **DATA-less section-marker
+   entries** (`[MESHS]`, now mapped to an empty body in `lib/klvu.ts`),
+   one-node mesh entries, a `TOOL TIP` on every skill, and branch labels
+   that dangle back into the source map. Only the genuinely broken bits
+   (bad colors, `WAIT` without a time) are real lint debt there.
 
-## 9. Leads still open (hub page 1 of 12, 267 kits)
+## 10. Leads still open (hub page 1 of 12, 267 kits)
 
 - ~~`code-dessert-dots-ryu-ishigori-jjs-skill-builder` + the NPC-converted
   variant `community-1433a0b4-…`~~ — **done, §5**: original repaired against
@@ -484,8 +594,9 @@ MELEE ×4, CHASE ×1, SPECIAL ×1, AWAKENING ×1`:
   clean; research ground truth only (author's do-not-post note).
 - ~~`community-72234ba9-…`~~ — **done, §7**: UNLICENSED ROBOT (Puppet Master)
   captured first-try clean; WIP kit, documented as-is.
-- `corvusyt-jjs-vfx-mesh-pack-code` — second VFX pack, direct comparison with
-  Kenjaku's patterns.
+- ~~`corvusyt-jjs-vfx-mesh-pack-code`~~ — **done, §8**: CorvusYT VFX & Mesh
+  Pack captured first-try clean; full Kenjaku comparison in §8 (library
+  pattern at full size, DATA-less `[MESHS]` marker → `lib/klvu.ts` fix).
 
 ## Open questions (carried + new)
 
