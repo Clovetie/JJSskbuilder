@@ -1,6 +1,6 @@
-# 18 — Community round 2: Kenjaku, Choso, Meguna swap, Dot's Ryu, IDK Sukuna, UNLICENSED ROBOT, CorvusYT & Byb's Shinjuku Gojo, decoded
+# 18 — Community round 2: Kenjaku, Choso, Meguna swap, Dot's Ryu, IDK Sukuna, UNLICENSED ROBOT, CorvusYT, Byb's Shinjuku Gojo & Kiryu Kazuma, decoded
 
-Eight more public jjsbuilder.com kits fetched, byte-verified, decoded with our
+Nine more public jjsbuilder.com kits fetched, byte-verified, decoded with our
 own `decodeCode`, dumped and linted: a **visuals-only asset library** (Kenjaku),
 a **full playable WIP moveset** (Choso), the **SWITCH/awakening template**
 (Meguna Move Swap), a **full playable kit that needed two independent
@@ -11,16 +11,19 @@ asks not to repost it** (IDK Sukuna, §6 — research ground truth only), a
 **first-try-clean Puppet Master WIP** (UNLICENSED ROBOT, §7), a
 **first-try-clean VFX/mesh library harvested from the game's own in-game
 VFX library map** (CorvusYT, §8 — section markers with no `DATA`, mesh
-entries, branch color-parameters), and a **complete base + MAX-awakened
+entries, branch color-parameters), a **complete base + MAX-awakened
 Honored One moveset whose only defect was a capture-side base64 substitution
 that survived every frame oracle and surfaced only at `JSON.parse`**
-(Byb's Shinjuku Gojo, §9). Together they
+(Byb's Shinjuku Gojo, §9), and a **first-try-clean Yakuza brawler whose
+awakening is gated on a full bar** (Kiryu Kazuma Dragon Style 2.0, §10).
+Together they
 add the entry-schema facts we were missing, grow the `RUN IN SERVER` corpus
-to eight kits / 560 nodes (Dot's Ryu and CorvusYT contribute none — their
-nodes use only the known `RUN ON SERVER`, or nothing at all; Shinjuku Gojo
-adds ×49), and give us eight import-lint baselines for community code.
+to eight kits / 560 nodes (Dot's Ryu, CorvusYT and Kiryu contribute none —
+the first two use only the known `RUN ON SERVER`, or nothing at all, and
+Kiryu ships no PARTICLE nodes at all; Shinjuku Gojo adds ×49), and give us
+nine import-lint baselines for community code.
 
-Sources: full URLs and retrieval dates in [SOURCES](./SOURCES.md) (rows 29–36).
+Sources: full URLs and retrieval dates in [SOURCES](./SOURCES.md) (rows 29–37).
 All decoding used `lib/klvu.ts` — never a hand decoder. Probes live in
 `tmp/` (gitignored): `zstd_locate.ts` (frame walker + FCS oracle + prefix probe),
 `dump_kit.ts` (entry/branch/event dump), `profile_kit.ts` (per-kind field profile
@@ -48,6 +51,7 @@ charset ⊆ base64, len % 4 == 0   →  structure walk (frame/blocks end exactly
 | UNLICENSED ROBOT (Puppet Master) | 7,454 / 8,000 ×2 / 438 | 23,892 | 226,001 | **FULL DECODE OK** first try — no repairs at all |
 | CorvusYT VFX & Mesh pack | 7,479 / 8,000 ×2 / 6,577 | 30,056 | 262,679 | **FULL DECODE OK** first try — no repairs at all |
 | Byb's Shinjuku Gojo | 7,642 / 8,000 ×28 / 6,490 | 238,132 | 3,255,566 | **FULL DECODE OK** (after 1 transcription repair — §9) |
+| Kiryu Kazuma Dragon Style 2.0 | 7,541 / 1,407 | 8,948 | 39,212 | **FULL DECODE OK** first try — no repairs at all |
 
 FCS gotcha: a 1- or 2-byte FCS field stores `contentSize − 256`
 (`zstd_locate.ts` applies it) — a raw `readUInt16LE` looks like a mismatch
@@ -453,7 +457,7 @@ mode switches, and weapon meshes. The import credits henry's server and
 truaks."* The single page comment (movesetmaker, 54 days): *"literally just
 copied from the vfx library map"* — a **harvest of the game's own in-game
 VFX library map**, which explains the whole profile below. Second VFX pack
-after Kenjaku (§2); the direct pattern comparison the §11 lead asked for.
+after Kenjaku (§2); the direct pattern comparison the §12 lead asked for.
 
 ### Capture
 
@@ -644,17 +648,89 @@ CHASE ×1, AWAKENING ×1`:
   (§7, §8 — the site serves it on any Gojo-adjacent page) plus a
   "More Honored One Movesets" strip.
 
-## 10. Cross-kit findings
+## 10. Kit I — Kiryu Kazuma (Dragon Style) 2.0
+
+`community-07df71cf-185b-471f-b531-b3a2e2d1a48c` — Base **Blood
+Manipulator / Choso**, Theme Unknown, credit @Funkeepie (creator slug
+`funkeepie-9b1388ce`), Source: user submission, updated 2026-11-21, 430
+copies / 1 share / 0 comments. Page states *"Based On Kazuma Kiryu from
+The Yakuza Series"* and — a provenance pattern not seen on the earlier
+kits — **"Authorized repost · Original creator: Funkeepie"**. A compact
+brawler kit: six base skills, three awakened replacements, a four-hit M1
+chain, and an inline-marked WIP style switcher.
+
+### Capture
+
+2 chunks (`7,541 / 1,407` = 8,948 b64 chars) — **first try, zero
+repairs**: WALK OK, FULL DECODE == FCS (39,212), `decodeCode` clean. The
+smallest frame yet and the first **single-block, single-segment** one
+(`fcsFlag=1` — the 2-byte FCS `−256` offset gotcha from §1 applies).
+
+### Kit profile
+
+**21 entries, 352 events across 15 kinds** — slots `SKILL ×14, MELEE ×4,
+AWAKENING ×1, SPECIAL ×1, CHASE ×1`:
+
+- **Base + awakened pairs on keys 1–3**: base `Roundhouse Combo` (KEY 1),
+  `Axe Handle Finisher`, `Raging Dragon`, `Essence Of Sumo Slapping`,
+  `Komaki Parry`, `Tiger Drop` (keys 1–6) vs awakened `Finishing Hold`,
+  `Essence of the Dragon King`, `Dragon's Resurgence` (keys 1–3, `AWK2`).
+  The complementary `AWK`/`AWK2` pairs pass lint; the ×2
+  `E_DUPLICATE_KEY` all come from the **KEY 0 utility triple** (`intro`,
+  `Death Sound`, `Accesories`).
+- **Awakening gated on a full bar**: `Dragon of Dojima` (`DURATION 221`,
+  `DELAY 0`, `COLOR "255,0,0 135,0,0"`) ships `Req [{AMOUNT 99, BAR}]` —
+  the first kit in the corpus to require the **`BAR` node at entry level**
+  (finding 2's Req vocabulary now `HP/AIR/DOMAIN/DUR/BAR`). **Seventh
+  author** to carry `DURATION/DELAY/COLOR` on the AWAKENING entry.
+- **`USEONDEATH` on `Death Sound`** — the **fifth community kit** after
+  Dio, UNLICENSED ROBOT, CorvusYT and Shinjuku Gojo (§9).
+- **Style switcher WIP**: `SPECIAL "Switch Styles (W.I.P)"` with branches
+  `Brawler|Beast|Rush` writes `TAG Skill_Variant` values (`TIME
+  999999999`, `BRANCH`-scoped `VALUE 1/2`) — the variant-tag mechanism
+  Meguna's SWITCH (§4) hinted at, seen here inside a playable kit.
+  Of the four `SPECIAL` nodes, one ships without `SPEC` and three carry
+  `Combat Instincts`, `Domain Amplification`, `Rhythm`.
+- Entry requirements `Req [AIM]` gate the `Target`/`TARGET`-tipped skills
+  (`Roundhouse Combo`, `Finishing Hold`, `Essence of the Dragon King`).
+- Events by kind (15 kinds): `WAIT ×78 SFX ×63 ANIM ×62 SKILL ×49
+  VISUAL ×41 STATE ×23 VELO ×6 HITBOX ×6 HITCNCL ×5 BRANCH ×5 TAG ×5
+  SPECIAL ×4 HPGIB ×2 ULTGIB ×2 EVGIB ×1` — **no PARTICLE nodes at all**,
+  so the `RUN IN SERVER` corpus stays at 8 kits / 560 nodes (finding 1),
+  and `profile_kit.ts` novel-field diff: **none on every kind** (the kit
+  doesn't even trip `W_UNKNOWN_FIELD`).
+- **Fourth kit to clear `W_VISUAL_UNKNOWN_EFFECT`** — all 41 `EFFECT`
+  names in the 48-list (after UNL §7, CorvusYT §8, Shinjuku Gojo §9).
+- ANIM: `W_ANIM_USE_UNK ×51 across 34 pairs` (known only ×6) —
+  mid/low-index pairs like `[1,11] ×3, [11,2] ×3, [7,14] ×3`.
+- Literal `Branch "-"` label on 11 skills — the same debris pattern
+  Shinjuku Gojo's formula skills used (§9); `Accesories` [sic] dangles
+  its `Shirt`/`Pants` branch targets (`E_BRANCH_MISSING ×2`, the kit's
+  entire error count — an accessories menu pointing at wardrobe entries
+  that don't exist).
+- Lint baseline: **2 errors / 78 warnings** — the lightest error count of
+  any kit with real content (only Meguna's template is cleaner, §4):
+  `E_BRANCH_MISSING ×2`; `W_ANIM_USE_UNK ×51, W_ANIM_CUT ×13,
+  W_ANIM_BAD_PREVIEW ×5, W_ZERO_COOLDOWN ×4 (the KEY 0 utilities),
+  W_HITBOX_NO_STUN ×3, E_DUPLICATE_KEY ×2`.
+- Page footer: the **Gojo Sound IDs** block for the fourth kit in a row
+  (§7–§9) and a "More Blood Manipulator Movesets" strip that now lists
+  mostly our own documented kits (Kenjaku, Meguna swap, Dot's Ryu + NPC
+  remix, IDK Sukuna, Byb's Shinjuku Gojo).
+
+## 11. Cross-kit findings
 
 1. **`RUN IN SERVER` (PARTICLE) corpus: now 8 kits / 560 nodes** —
    Dio ×99, Overdrive ×278, yuji ×4 (docs 15), **Kenjaku ×34, Choso ×74,
    IDK Sukuna ×12, UNLICENSED ROBOT ×10, Byb's Shinjuku Gojo ×49 (§9)**
    (the docs-15 four-kit corpus also includes Meguna, which has zero;
-   Dot's Ryu and CorvusYT also have none — Dot's uses only the known
-   `RUN ON SERVER`, CorvusYT's PARTICLE nodes carry no such key at all). It is the *only* field in any of the
+   Dot's Ryu, CorvusYT and Kiryu (§10) also have none — Dot's uses only
+   the known `RUN ON SERVER`, CorvusYT's PARTICLE nodes carry no such key
+   at all, and Kiryu ships no PARTICLE nodes whatsoever). It is the *only* field in any of the
    eight new kits outside `BLOCKS` (`profile_kit.ts` novel-field diff:
-   everything else matches — CorvusYT contributes zero novel fields, and
-   Shinjuku Gojo's ×49 `RUN IN SERVER` is its sole novelty). Five more independent community authors emit it,
+   everything else matches — CorvusYT and Kiryu contribute zero novel
+   fields, and Shinjuku Gojo's ×49 `RUN IN SERVER` is its sole
+   novelty). Five more independent community authors emit it,
    which weighs toward "legacy key the runtime accepts" over one author's
    typo — still open for an in-game A/B (docs 15, open question 1). It
    accounts for the validator's `W_UNKNOWN_FIELD` counts exactly
@@ -664,13 +740,16 @@ CHASE ×1, AWAKENING ×1`:
    KluvDoc entries use `SKILL / SPECIAL / CHASE / MELEE / AWAKENING` as entry
    kinds; only skills carry `KEY`; `COOLDOWN` appears on 11/15 Choso entries;
    `TOOL TIP` and `ADD` ride along; `DURATION/DELAY/COLOR` belong to the
-   AWAKENING entry — now confirmed by six authors (Meguna, Dot's Ryu, IDK
-   Sukuna, UNLICENSED ROBOT, CorvusYT, Byb's Shinjuku Gojo). Worth mirroring on import so round-trips keep
+   AWAKENING entry — now confirmed by seven authors (Meguna, Dot's Ryu, IDK
+   Sukuna, UNLICENSED ROBOT, CorvusYT, Byb's Shinjuku Gojo, Kiryu
+   §10). Worth mirroring on import so round-trips keep
    them. CorvusYT also shows the ceiling of the pattern: a credit
    AWAKENING with `KEY` undefined and every skill carrying `TOOL TIP ×51`.
    `ULTGIB.AMOUNT` needs a number | typed-object union; Shinjuku Gojo's
    `CONNECT.RANGE` adds another such envelope the importer must keep
-   verbatim (`{"m":null,"t":"numeric","v":"inf"}`, §9).
+   verbatim (`{"m":null,"t":"numeric","v":"inf"}`, §9). Entry-level
+   `Req` kinds grow to `HP/AIR/DOMAIN/DUR/BAR` — Kiryu gates its
+   awakening on `Req [BAR 99]` (§10).
 3. **Validation profiles for community imports** (all pre-existing categories,
    zero new lint codes needed):
 
@@ -684,6 +763,7 @@ CHASE ×1, AWAKENING ×1`:
    | UNLICENSED ROBOT (Puppet Master WIP) | 6 | 122 | ANIM_USE_UNK×56, ANIM_CUT×38, UNKNOWN_FIELD×10 |
    | CorvusYT VFX pack (library) | 12 | 169 | ZERO_COOLDOWN×51, DUP_KEY×50, TAG_NOOP×44 |
    | Byb's Shinjuku Gojo (playable, base+MAX) | 62 | 557 | ANIM_USE_UNK×270, ANIM_CUT×94, UNKNOWN_FIELD×49 |
+   | Kiryu Kazuma Dragon Style (playable) | 2 | 78 | ANIM_USE_UNK×51, ANIM_CUT×13, ANIM_BAD_PREVIEW×5 |
    | (docs 15: Meguna / Overdrive / yuji / Dio) | 0 / 2 / 5 / 16 | — | — |
 
 4. **`W_ANIM_USE_UNK` ×86 on one kit** — Choso uses animation indices far
@@ -695,7 +775,8 @@ CHASE ×1, AWAKENING ×1`:
    its unknowns are ordinary mid-range pairs like `[2,11]`, `[7,14]`); and
    **Byb's Shinjuku Gojo takes the record with ×270 across 94 distinct
    pairs** (§9) — mostly low-index rows (`[1,12] ×21, [8,22] ×14,
-   [15,33] ×14`) our 25-set catalog never saw.
+   [15,33] ×14`) our 25-set catalog never saw; Kiryu adds **×51 across
+   34 pairs** with only ×6 known (§10), the usual mid/low-index spread.
    Community kits
    are the best source of *new* ANIM rows: harvest them into
    `lib/gamedata.ts` when an index shows up repeatedly.
@@ -704,10 +785,10 @@ CHASE ×1, AWAKENING ×1`:
    latter a gap docs 11 never saw), Meguna swap ×2 (`HighlightCore`, the gap
    docs 11 logged), Dot's Ryu ×5 (`HighlightFocus` ×3, `HighlightCore` ×2),
    IDK Sukuna ×20 (`HighlightCore` ×11, `HighlightFocus` ×9 — §6); UNL (§7)
-   and CorvusYT (§8) and Byb's Shinjuku Gojo (§9) clear it entirely —
-   every effect name in the 48-list (CorvusYT re-verified after fixing a
-   stale path in the `dbg_eff` probe; Shinjuku Gojo's 4,337 VISUAL nodes
-   make it the strongest clear yet). Any
+   and CorvusYT (§8), Byb's Shinjuku Gojo (§9) and Kiryu (§10) clear it
+   entirely — every effect name in the 48-list (CorvusYT re-verified
+   after fixing a stale path in the `dbg_eff` probe; Shinjuku Gojo's
+   4,337 VISUAL nodes make it the strongest clear yet). Any
    repeated unknown effect name on the hub is a candidate addition.
 6. **Merge-in library kits are a first-class community pattern** (Kenjaku):
    duplicated keys, zero cooldowns, dangling branch targets are *by design*,
@@ -726,7 +807,7 @@ CHASE ×1, AWAKENING ×1`:
    pairs pass lint) and park eleven utility skills on KEY 1 behind them —
    same lint surface (`E_DUPLICATE_KEY ×11`), different motive (§9).
 
-## 11. Leads still open (hub page 1 of 12, 267 kits)
+## 12. Leads still open (hub page 1 of 12, 267 kits)
 
 - ~~`code-dessert-dots-ryu-ishigori-jjs-skill-builder` + the NPC-converted
   variant `community-1433a0b4-…`~~ — **done, §5**: original repaired against
@@ -743,6 +824,10 @@ CHASE ×1, AWAKENING ×1`:
   (31 page chunks; one transcription repair after a green frame — the
   JSON.parse gate + partial-frame bisection recipe is in §1). Base+MAX
   Honored One kit, `RUN IN SERVER` ×49, new ANIM-unknown record ×270.
+- ~~`community-07df71cf-…`~~ — **done, §10**: Kiryu Kazuma Dragon Style
+  2.0 captured first-try clean (2 chunks, single-block frame); first
+  `Req [BAR]` awakening gate, fifth `USEONDEATH` kit, style-switcher WIP
+  via `Skill_Variant` tags, authorized-repost provenance.
 - Byb's Yuji WIP `community-fa2bc1e4-e012-4cb7-8302-7018238e0687` —
   same creator as §9 (slug `byb-s-yuji-itadori-s1`): does the Yuji kit
   share the borrowed Cleave/Dismantle structure seen on Shinjuku Gojo's
