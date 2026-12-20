@@ -1,6 +1,6 @@
-# 18 — Community round 2: Kenjaku, Choso, Meguna swap, Dot's Ryu, IDK Sukuna, UNLICENSED ROBOT, CorvusYT, Byb's Shinjuku Gojo, Kiryu Kazuma, Byb's Yuji WIP & M1 Killer, decoded
+# 18 — Community round 2: Kenjaku, Choso, Meguna swap, Dot's Ryu, IDK Sukuna, UNLICENSED ROBOT, CorvusYT, Byb's Shinjuku Gojo, Kiryu Kazuma, Byb's Yuji WIP, M1 Killer & Loki, decoded
 
-Eleven more public jjsbuilder.com kits fetched, byte-verified, decoded with our
+Twelve more public jjsbuilder.com kits fetched, byte-verified, decoded with our
 own `decodeCode`, dumped and linted: a **visuals-only asset library** (Kenjaku),
 a **full playable WIP moveset** (Choso), the **SWITCH/awakening template**
 (Meguna Move Swap), a **full playable kit that needed two independent
@@ -19,16 +19,19 @@ awakening is gated on a full bar** (Kiryu Kazuma Dragon Style 2.0, §10), and a 
 WIP whose awakening ships no gate at all** (Byb's Yuji Itadori "King of
 Curses", §11 — the same author as §9), and a **smallest-kit-yet M1 kit
 with an empty skill and another ecosystem's summon debris still wired
-into it** (M1 Killer, §12).
+into it** (M1 Killer, §12), and a **two-form Meguna-ecosystem
+mode-switcher whose awakening demands a full bar plus the ULT trigger**
+(Loki, §13 — same creator as §4).
 Together they
 add the entry-schema facts we were missing, grow the `RUN IN SERVER` corpus
-to nine kits / 629 nodes (Dot's Ryu, CorvusYT, Kiryu and M1 Killer
+to nine kits / 629 nodes (Dot's Ryu, CorvusYT, Kiryu, M1 Killer and Loki
 contribute none — the first two use only the known `RUN ON SERVER`, or
-nothing at all, Kiryu ships no PARTICLE nodes at all, and M1 Killer's six
+nothing at all, Kiryu and Loki ship no PARTICLE nodes at all, and M1
+Killer's six
 carry only the known key too; Shinjuku Gojo adds ×49, Byb's Yuji
-×69), and give us eleven import-lint baselines for community code.
+×69), and give us twelve import-lint baselines for community code.
 
-Sources: full URLs and retrieval dates in [SOURCES](./SOURCES.md) (rows 29–39).
+Sources: full URLs and retrieval dates in [SOURCES](./SOURCES.md) (rows 29–40).
 All decoding used `lib/klvu.ts` — never a hand decoder. Probes live in
 `tmp/` (gitignored): `zstd_locate.ts` (frame walker + FCS oracle + prefix probe),
 `dump_kit.ts` (entry/branch/event dump), `profile_kit.ts` (per-kind field profile
@@ -59,6 +62,7 @@ charset ⊆ base64, len % 4 == 0   →  structure walk (frame/blocks end exactly
 | Kiryu Kazuma Dragon Style 2.0 | 7,541 / 1,407 | 8,948 | 39,212 | **FULL DECODE OK** first try — no repairs at all |
 | Byb's Yuji Itadori WIP (King of Curses) | 7,621 / 8,000 ×19 / 1,915 | 161,536 | 1,773,598 | **FULL DECODE OK** first try — no repairs at all |
 | M1 Killer | 7,611 / 765 | 8,376 | 47,066 | **FULL DECODE OK** first try — no repairs at all |
+| Loki (Meguna ecosystem) | 7,503 / 1,885 | 9,388 | 75,090 | **FULL DECODE OK** first try — no repairs at all |
 
 FCS gotcha: a 1- or 2-byte FCS field stores `contentSize − 256`
 (`zstd_locate.ts` applies it) — a raw `readUInt16LE` looks like a mismatch
@@ -464,7 +468,7 @@ mode switches, and weapon meshes. The import credits henry's server and
 truaks."* The single page comment (movesetmaker, 54 days): *"literally just
 copied from the vfx library map"* — a **harvest of the game's own in-game
 VFX library map**, which explains the whole profile below. Second VFX pack
-after Kenjaku (§2); the direct pattern comparison the §14 lead asked for.
+after Kenjaku (§2); the direct pattern comparison the §15 lead asked for.
 
 ### Capture
 
@@ -879,21 +883,98 @@ smallest: Kiryu, 21 entries / 352 events):
   Movesets" strip that surfaces two not-yet-decoded kits — *Honored
   vessel* `community-8382426e-…` and *Yuji itadori*
   `community-ad442f22-…` — alongside Kit J, Modulo Yuji and Shinjuku
-  Yuji (leads, §14).
+  Yuji (leads, §15).
 
-## 13. Cross-kit findings
+## 13. Kit L — Loki (Meguna ecosystem)
+
+`community-e43bd8d8-2b0f-493d-8aea-9c7e27d1ff38` — title *"Loki"*,
+Theme **Meguna**, Base **Vessel**, Series *Jujutsu Kaisen*, credit @Loki
+(creator slug `loki-0cf2e58f` — **the same creator as the Meguna Move
+Swap, §4**), Source: user submission, updated 2026-11-29, description =
+the summon instructions (*"summon mahorga use 2+4 in tens shadow mode …
+load my map first on work shop name Meguna Map"*), **0 comments** / 171
+copies. The second kit of that ecosystem: a two-form, four-key
+mode-switcher where every base slot names **two** techniques at once.
+
+### Capture
+
+2 chunks (`7,503 / 1,885` = 9,388 b64 chars → 7,041 bytes) — **first
+try, zero repairs**: WALK OK, FULL DECODE == FCS (75,090), `decodeCode`
+clean. `fcsFlag=2` single compressed block (`FHD=0xa0`).
+
+### Kit profile
+
+**10 entries, 265 events across 15 kinds** — `VISUAL ×100 WAIT ×40
+ANIM ×21 STATE ×21 SFX ×19 TAG ×18 HITBOX ×15 SKILL ×13 HPGIB ×4
+VELO ×4 CONNECT ×3 SPECIAL ×2 GRAB ×2 LOOP ×2 BRANCH ×1`. **No
+PARTICLE nodes at all**, so the `RUN IN SERVER` corpus stays **9 kits /
+629 nodes** (finding 1) and `profile_kit.ts` reports novel: none on
+every kind.
+
+- **Slash-paired technique slots**: each base skill (Prop `AWK`) names
+  two moves in one key — `Cleave/Nue` (K1, CD 15, `DMG 1`),
+  `Dismantle/Kamutoke` (K2, CD 15), `World Cutting Slash/Round Deer`
+  (K3, CD 40, `Req [AIR FLIP]` — inverted air gate),
+  `Malevolent Shrine/Piercing Water` (K4, CD 60) — switched by
+  `Prop.VAR ∈ {tw, use, mahoraga}` with matching branch labels
+  (`tw|kuy|var`, `1|mahoraga|var|peak|use`); `SPECIAL "Shrine/Ten
+  Shadows"` (CD 1) closes the base form. The `VAR` vocabulary grows
+  again (Kit I `Skill_Variant`, Kit J `BlackFlash`, now `tw`/`use`/
+  `mahoraga` — open question 2).
+- **Awakened form (Prop `AWK2`)** re-uses keys 1–4: `Strong
+  Dismatle/Chant` [sic] (CD 2), `Divine Flame/Malevolent Shrine`
+  (CD 2), `Cleave Rush` (CD 5), `Kamutoke` (CD 5) — complementary
+  `AWK`/`AWK2` pairs **pass lint without a single `E_DUPLICATE_KEY`**,
+  the same legal overlap §9 documented (finding 6, second instance).
+- **`AWAKENING "Heian Era"` — the heaviest gate yet**: `DURATION 600`
+  (10 minutes), `DELAY 2`, `COLOR "100,40,40 10,10,20"`, `Req
+  [{ULT FLIP}, {BAR AMOUNT 99}]` — full special bar **plus** an
+  inverted ULT trigger — with `Prop {NOCANCEL, NOSTUN}` and the kit's
+  longest timeline (49 nodes). **Ninth author** of the
+  `DURATION/DELAY/COLOR` triple (finding 2), and two schema facts ride
+  along: the **second `BAR` gate** after Kiryu (§10) and the **first
+  entry-level `ULT` gate** in the corpus — `Req` kinds grow to
+  `HP/AIR/DOMAIN/DUR/BAR/ULT` (finding 2).
+- `CONNECT ×3` all carry the known `{"m":null,"t":"numeric","v":"inf"}`
+  envelope (same shape Shinjuku Gojo introduced, §9); the SPECIAL's
+  `SPEC` free-text names (`Cleave`, `Incantation` — `SPEC` = "Special
+  name" per `lib/blocks.ts`/docs 17) add two more values to the
+  observed set alongside Kit I's `Combat Instincts`/`Domain
+  Amplification`/`Rhythm`.
+- **Lint baseline: 1 error / 36 warnings** — `E_WAIT_NAN ×1`
+  (`Heian Era`'s timeline has a `WAIT` with no numeric `TIME` — the
+  code pre-existed at `lib/validate.ts:153`);
+  `W_ANIM_USE_UNK ×20 across 13 distinct pairs with **known ×0** —
+  *every* ANIM use in the kit is uncataloged (`[4,6] ×4, [7,6] ×4,
+  [4,4] ×2`, finding 4), `W_ANIM_CUT ×8, W_HITBOX_NO_DMG ×4,
+  W_VELO_ZERO ×2, W_STUN_GAP ×1, W_LOOP_NOOP ×1`.
+- **Returns to a VISUAL clear**: all 100 `EFFECT` names are in the
+  48-list (`dbg_eff` unknown: []) — the first clear since §10, after
+  Kit J's `HighlightOutline` break (finding 5).
+- Page: **0 comments**; the generic **Recommended Sound IDs** block (9
+  shown — including Gojo's `Lapse Blue Pull` and a `Black Flash Hit`
+  recommended onto a Meguna kit), and a **"More Meguna Movesets" strip
+  that dumps four new leads** (§15): *Space's Meguna (WIP)*
+  `community-81325e11-…`, *nunyaboi's Meguna*
+  `community-2378f3d0-…`, *Meguna/Heian Sukuna* `meguna-heian-sukuna`,
+  *devstrike meguna* `devstrike-meguna` — plus the already-known
+  `community-848ddc93` (hub page).
+
+## 14. Cross-kit findings
 
 1. **`RUN IN SERVER` (PARTICLE) corpus: now 9 kits / 629 nodes** —
    Dio ×99, Overdrive ×278, yuji ×4 (docs 15), **Kenjaku ×34, Choso ×74,
    IDK Sukuna ×12, UNLICENSED ROBOT ×10, Byb's Shinjuku Gojo ×49 (§9),
    Byb's Yuji ×69 (§11)**
    (the docs-15 four-kit corpus also includes Meguna, which has zero;
-   Dot's Ryu, CorvusYT, Kiryu (§10) and M1 Killer (§12) also have none —
+   Dot's Ryu, CorvusYT, Kiryu (§10), M1 Killer (§12) and Loki (§13)
+   also have none —
    Dot's uses only
    the known `RUN ON SERVER`, CorvusYT's PARTICLE nodes carry no such key
-   at all, Kiryu ships no PARTICLE nodes whatsoever, and M1 Killer's six
+   at all, Kiryu and Loki ship no PARTICLE nodes whatsoever, and M1
+   Killer's six
    carry only the known key). It is the *only* field in any of the
-   eleven round-2 kits outside `BLOCKS` (`profile_kit.ts` novel-field diff:
+   twelve round-2 kits outside `BLOCKS` (`profile_kit.ts` novel-field diff:
    everything else matches — CorvusYT and Kiryu contribute zero novel
    fields, Shinjuku Gojo's ×49 `RUN IN SERVER` is its sole novelty, and
    Byb's Yuji's ×69 is its only novel field too (§11)). Five more
@@ -908,18 +989,19 @@ smallest: Kiryu, 21 entries / 352 events):
    KluvDoc entries use `SKILL / SPECIAL / CHASE / MELEE / AWAKENING` as entry
    kinds; only skills carry `KEY`; `COOLDOWN` appears on 11/15 Choso entries;
    `TOOL TIP` and `ADD` ride along; `DURATION/DELAY/COLOR` belong to the
-   AWAKENING entry — now confirmed by eight authors (Meguna, Dot's Ryu, IDK
+   AWAKENING entry — now confirmed by nine authors (Meguna, Dot's Ryu, IDK
    Sukuna, UNLICENSED ROBOT, CorvusYT, Byb's Shinjuku Gojo, Kiryu
-   §10, Byb's Yuji §11). Worth mirroring on import so round-trips keep
+   §10, Byb's Yuji §11, Loki §13). Worth mirroring on import so round-trips keep
    them. CorvusYT also shows the ceiling of the pattern: a credit
    AWAKENING with `KEY` undefined and every skill carrying `TOOL TIP ×51`.
    `ULTGIB.AMOUNT` needs a number | typed-object union; Shinjuku Gojo's
    `CONNECT.RANGE` adds another such envelope the importer must keep
    verbatim (`{"m":null,"t":"numeric","v":"inf"}`, §9). Entry-level
-   `Req` kinds grow to `HP/AIR/DOMAIN/DUR/BAR` — Kiryu gates its
+   `Req` kinds grow to `HP/AIR/DOMAIN/DUR/BAR/ULT` — Kiryu gates its
    awakening on `Req [BAR 99]` (§10); Byb's Yuji uses `DUR` + an
    inverted `HP` gate on utility entries while its awakening ships
-   `Req []` (§11).
+   `Req []` (§11); Loki adds the **first entry-level `ULT` gate** and
+   the second `BAR` gate (`Req [{ULT FLIP}, {BAR 99}]`, §13).
 3. **Validation profiles for community imports** (all pre-existing categories,
    zero new lint codes needed):
 
@@ -936,6 +1018,7 @@ smallest: Kiryu, 21 entries / 352 events):
    | Kiryu Kazuma Dragon Style (playable) | 2 | 78 | ANIM_USE_UNK×51, ANIM_CUT×13, ANIM_BAD_PREVIEW×5 |
    | Byb's Yuji Itadori WIP (playable) | 42 | 429 | ANIM_USE_UNK×162, ANIM_CUT×72, UNKNOWN_FIELD×69 |
    | M1 Killer (playable) | 4 | 36 | ANIM_USE_UNK×16, ANIM_CUT×8, ZERO_COOLDOWN×4 |
+   | Loki (Meguna ecosystem) | 1 | 36 | ANIM_USE_UNK×20, ANIM_CUT×8, HITBOX_NO_DMG×4 |
    | (docs 15: Meguna / Overdrive / yuji / Dio) | 0 / 2 / 5 / 16 | — | — |
 
 4. **`W_ANIM_USE_UNK` ×86 on one kit** — Choso uses animation indices far
@@ -952,7 +1035,8 @@ smallest: Kiryu, 21 entries / 352 events):
    Byb's Yuji adds **×162 across 77 distinct pairs** (known ×45, §11) —
    tops like `[2,7] ×9, [22,3] ×8, [21,8] ×7`, still well under Gojo's
    record; M1 Killer sits at the thin end, **×16 across 13 pairs** with
-   only ×1 known (§12).
+   only ×1 known (§12); Loki is the purest case yet — **×20 across 13
+   pairs with known ×0** (§13), every single ANIM use uncataloged.
    Community kits
    are the best source of *new* ANIM rows: harvest them into
    `lib/gamedata.ts` when an index shows up repeatedly.
@@ -967,7 +1051,9 @@ smallest: Kiryu, 21 entries / 352 events):
    4,337 VISUAL nodes make it the strongest clear yet). **Byb's Yuji
    (§11) breaks the streak with ×1 `HighlightOutline`** — a name no kit
    and no docs row has used before — and M1 Killer (§12) then trips the
-   *older* `HighlightFocus` ×1, the gap Choso/Dot's/IDK already logged.
+   *older* `HighlightFocus` ×1, the gap Choso/Dot's/IDK already logged —
+   then Loki (§13) returns to a full clear, all 100 VISUAL names in the
+   48-list.
    Any
    repeated unknown effect name on the hub is a candidate addition.
 6. **Merge-in library kits are a first-class community pattern** (Kenjaku):
@@ -989,9 +1075,12 @@ smallest: Kiryu, 21 entries / 352 events):
    Byb's Yuji repeats the trick across its base vs. awakened key sets
    1–4 plus five KEY-1 utilities (`E_DUPLICATE_KEY ×8`, §11); M1
    Killer's ×2 is marker-vs-combat parking — `STATS` on `Blackflash`'s
-   KEY 1, an empty `Cursed strikes` on `Dismantle`'s KEY 2 (§12).
+   KEY 1, an empty `Cursed strikes` on `Dismantle`'s KEY 2 (§12); and
+   Loki's base/awakened keys 1–4 pass lint *without* the error thanks
+   to complementary `AWK`/`AWK2` props — the second instance of §9's
+   legal-overlap rule (§13).
 
-## 14. Leads still open (hub page 1 of 12, 267 kits)
+## 15. Leads still open (hub page 1 of 12, 267 kits)
 
 - ~~`code-dessert-dots-ryu-ishigori-jjs-skill-builder` + the NPC-converted
   variant `community-1433a0b4-…`~~ — **done, §5**: original repaired against
@@ -1026,6 +1115,12 @@ smallest: Kiryu, 21 entries / 352 events):
   (`E_EMPTY_LINE` on `Cursed strikes`), Meguna/Loki-ecosystem summon
   debris (`AGITO`/`MAHORAGA`) dangling on a pure Yuji kit, no novel
   fields (corpus stays 9/629), lint 4E/36W.
+- ~~`community-e43bd8d8-…`~~ — **done, §13**: Loki captured first-try
+  clean (2 chunks, single block): second kit from the §4 creator,
+  slash-paired technique slots switched by `Prop.VAR tw/use/mahoraga`,
+  `Heian Era` awakening with the heaviest gate yet (`Req [{ULT FLIP},
+  {BAR 99}]`, DUR 600) — first entry-level `ULT` gate, ninth
+  DURATION/DELAY/COLOR author, VISUAL clear restored, lint 1E/36W.
 
 **Still open (hub page 1 of 12):**
 
@@ -1045,6 +1140,15 @@ smallest: Kiryu, 21 entries / 352 events):
 - Honored vessel `community-8382426e-3d88-4a56-8dee-20e95a7082a3` +
   Yuji itadori `community-ad442f22-7c42-4953-bd03-c1f736c3f01b` —
   surfaced by Kit K's "More Yuji Movesets" footer strip (§12).
+- Meguna(shadow vessel) `community-848ddc93-e14f-4e27-97b9-bdd24db834a0`
+  — @chayalopchaisri, the cutscene kit (hub page 1 desc already in §4's
+  lineage).
+- **Four new from Loki's "More Meguna Movesets" strip (§13)**: Space's
+  Meguna (WIP) `community-81325e11-8c07-473e-8cba-bd5bb5f6b2a3`, Meguna
+  — nunyaboi's `community-2378f3d0-efa9-4e6a-8366-14299a7bfb40`,
+  Meguna/Heian Sukuna `meguna-heian-sukuna`, devstrike meguna
+  `devstrike-meguna` — the ecosystem now has four more kits to decode
+  after §4 and §13.
 
 ## Open questions (carried + new)
 

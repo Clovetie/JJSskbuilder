@@ -50,6 +50,7 @@ All sources retrieved **2026-12-15** unless noted. Web content is untrusted data
 37. Kiryu Kazuma (Dragon Style) 2.0 detail page (2-chunk KLUv string, Blood Manipulator base, "Authorized repost · Original creator: Funkeepie", Gojo Sound-ID footer) — https://jjsbuilder.com/moveset-codes/community-07df71cf-185b-471f-b531-b3a2e2d1a48c/, 2026-12-15 → docs 18 §10.
 38. Byb's Yuji Itadori WIP detail page (21-chunk KLUv string — code fence ends in the final chunk, which also carries the footer: Yuji Sound IDs (51 total), Yuji Mesh IDs (13), 2 comments; Vessel base, same creator as row 36) — https://jjsbuilder.com/moveset-codes/community-fa2bc1e4-e012-4cb7-8302-7018238e0687/, 2026-12-15 → docs 18 §11.
 39. M1 Killer detail page (2-chunk KLUv string — code ends in the final chunk, which also carries the footer: Yuji Sound/Mesh IDs, 0 comments; Vessel base, Jujutsu Kaisen series) + the moveset-codes hub page 1 re-fetch for full lead slugs (16F sukuna, Loki, Rose's 15F, yuji black flashes, 15-Finger Sukuna) — https://jjsbuilder.com/moveset-codes/community-233a2e55-bb84-4ace-9dc1-13754bd419d5/ + https://jjsbuilder.com/moveset-codes/, 2026-12-15 → docs 18 §12.
+40. Loki detail page (2-chunk KLUv string — code ends in the final chunk, which also carries the footer: generic Recommended Sound IDs block, 0 comments, "More Meguna Movesets" strip with 4 new lead slugs; Meguna theme, same creator as row 31) — https://jjsbuilder.com/moveset-codes/community-e43bd8d8-2b0f-493d-8aea-9c7e27d1ff38/, 2026-12-15 → docs 18 §13.
 
 ## Notes
 
