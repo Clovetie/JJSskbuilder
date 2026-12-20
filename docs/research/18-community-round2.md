@@ -1794,7 +1794,13 @@ Scale notes: FCS 1,066,499 is the corpus's **5th-biggest payload** (after
   still open: Meguna — nunyaboi's `community-2378f3d0-efa9-4e6a-8366-14299a7bfb40`,
   Meguna/Heian Sukuna `meguna-heian-sukuna`, devstrike meguna
   `devstrike-meguna` — the ecosystem has three more kits to decode
-  after §4 and §13.
+  after §4 and §13; a search for YouTube-sourced kits also surfaced a
+  fifth, `meguna-ten-shadows-moveset` (Source 📌 Discord, 2026-03-23).
+- **Video-channel leads — see docs 19** (YouTube research pass): three
+  hub kits whose `Source` is YouTube (`spider-man-jjs-moveset-code`,
+  `particle-vfx-library`, `high-quality-yuta-okkotsu-moveset`), plus
+  video-only kits blocked from fetch (Google-Doc-hosted Dot's Sukuna,
+  comment-gated Skeptical Meguna).
 
 ## Open questions (carried + new)
 
