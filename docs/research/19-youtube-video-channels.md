@@ -81,8 +81,8 @@ Plus one adjacent non-video lead found in the same searches:
 the page) — **decoded as docs 18 §25 (Kit X)**; its More-Meguna strip
 re-confirms lead state (`community-2378f3d0-…` nunyaboi,
 `meguna-heian-sukuna` and `devstrike-meguna` since **decoded as docs 18 §27 / §26 / §28**,
-`izseals-heian-sukuna-jjs-moveset-code` as **§29**)
-beyond docs 18 §31's list.
+`izseals-heian-sukuna-jjs-moveset-code` as **§29**, `pre-shinjuku-sukuna` as **§30**)
+beyond docs 18 §32's list.
 
 ## 4. Video inventory examined
 
@@ -124,9 +124,9 @@ Reddit" (more docs-4 competitive detail warranted on a later pass).
   fully decoded (`high-quality-yuta-okkotsu-moveset` — docs 18 §24,
   `spider-man-jjs-moveset-code` — §22, `particle-vfx-library` — §23;
   the adjacent Discord kit `meguna-ten-shadows-moveset` — §25). The
-  open hub leads now live in docs 18 §31: from the
-  16F-strip pair only `pre-shinjuku-sukuna` remains
-  (`izseals-heian-sukuna-jjs-moveset-code` decoded as docs 18 §29).
+  open hub leads now live in docs 18 §32: the
+  16F-strip pair is now fully decoded
+  (`izseals-heian-sukuna-jjs-moveset-code` §29, `pre-shinjuku-sukuna` §30).
 - **Video-only follow-ups:** 0sugars' code playlists (§4) — the
   playlist/compilation videos themselves are unfetched; one watch page
   each would inventory another batch of gated kits.
