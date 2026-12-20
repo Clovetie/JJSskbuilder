@@ -1,6 +1,6 @@
-# 18 — Community round 2: Kenjaku, Choso, Meguna swap, Dot's Ryu, IDK Sukuna, UNLICENSED ROBOT, CorvusYT, Byb's Shinjuku Gojo, Kiryu Kazuma, Byb's Yuji WIP, M1 Killer, Loki, 16F sukuna, Rose's 15F, 15-Finger Sukuna, yuji black flashes & Honored vessel, decoded
+# 18 — Community round 2: Kenjaku, Choso, Meguna swap, Dot's Ryu, IDK Sukuna, UNLICENSED ROBOT, CorvusYT, Byb's Shinjuku Gojo, Kiryu Kazuma, Byb's Yuji WIP, M1 Killer, Loki, 16F sukuna, Rose's 15F, 15-Finger Sukuna, yuji black flashes, Honored vessel & Yuji itadori v2.5, decoded
 
-Seventeen more public jjsbuilder.com kits fetched, byte-verified, decoded with our
+Eighteen more public jjsbuilder.com kits fetched, byte-verified, decoded with our
 own `decodeCode`, dumped and linted: a **visuals-only asset library** (Kenjaku),
 a **full playable WIP moveset** (Choso), the **SWITCH/awakening template**
 (Meguna Move Swap), a **full playable kit that needed two independent
@@ -31,20 +31,22 @@ kit whose awakening is named `"No Ult Because im lazy"`**
 **three-entry black-flash demo on an Unknown theme whose `RUN IN SERVER`
 nodes push the corpus to ten kits** (yuji black flashes, §17), and a
 **15-entry Gojo-moveset-on-a-Yuji-body kit that lints fully clean —
-the first `ok=true` kit of round 2** (Honored vessel, §18).
+the first `ok=true` kit of round 2** (Honored vessel, §18), and its
+**same-author sibling — a 20-entry three-kind skeleton with zero
+warnings and a `v2.5` version note** (Yuji itadori, §19).
 Together they
 add the entry-schema facts we were missing, grow the `RUN IN SERVER` corpus
 to ten kits / 633 nodes (Dot's Ryu, CorvusYT, Kiryu, M1 Killer, Loki,
-16F sukuna, Rose's 15F, 15-Finger and Honored vessel
+16F sukuna, Rose's 15F, 15-Finger, Honored vessel and Yuji itadori
 contribute none — the first two use only the known `RUN ON SERVER`, or
-nothing at all, Kiryu, Loki, 15-Finger and Honored vessel ship no PARTICLE nodes at all,
+nothing at all, Kiryu, Loki, 15-Finger, Honored vessel and Yuji itadori ship no PARTICLE nodes at all,
 M1
 Killer's six, 16F's two and Rose's 41
 carry only the known key;
 Shinjuku Gojo adds ×49, Byb's Yuji
-×69, yuji black flashes ×4 of 73 nodes), and give us seventeen import-lint baselines for community code.
+×69, yuji black flashes ×4 of 73 nodes), and give us eighteen import-lint baselines for community code.
 
-Sources: full URLs and retrieval dates in [SOURCES](./SOURCES.md) (rows 29–45).
+Sources: full URLs and retrieval dates in [SOURCES](./SOURCES.md) (rows 29–46).
 All decoding used `lib/klvu.ts` — never a hand decoder. Probes live in
 `tmp/` (gitignored): `zstd_locate.ts` (frame walker + FCS oracle + prefix probe),
 `dump_kit.ts` (entry/branch/event dump), `profile_kit.ts` (per-kind field profile
@@ -81,6 +83,7 @@ charset ⊆ base64, len % 4 == 0   →  structure walk (frame/blocks end exactly
 | 15-Finger Sukuna (base only) | 3,912 (single chunk) | 3,912 | 14,151 | **FULL DECODE OK** first try — no repairs at all |
 | yuji black flashes | 7,637 / 5,619 | 13,256 | 159,346 | **FULL DECODE OK** first try — no repairs at all |
 | Honored vessel | 1,180 (single chunk) | 1,180 | 3,789 | **FULL DECODE OK** first try — no repairs at all |
+| Yuji itadori v2.5 | 1,192 (single chunk) | 1,192 | 4,728 | **FULL DECODE OK** first try — no repairs at all |
 
 FCS gotcha: a 1- or 2-byte FCS field stores `contentSize − 256`
 (`zstd_locate.ts` applies it) — a raw `readUInt16LE` looks like a mismatch
@@ -486,7 +489,7 @@ mode switches, and weapon meshes. The import credits henry's server and
 truaks."* The single page comment (movesetmaker, 54 days): *"literally just
 copied from the vfx library map"* — a **harvest of the game's own in-game
 VFX library map**, which explains the whole profile below. Second VFX pack
-after Kenjaku (§2); the direct pattern comparison the §20 lead asked for.
+after Kenjaku (§2); the direct pattern comparison the §21 lead asked for.
 
 ### Capture
 
@@ -901,7 +904,7 @@ smallest: Kiryu, 21 entries / 352 events):
   Movesets" strip that surfaces two not-yet-decoded kits — *Honored
   vessel* `community-8382426e-…` and *Yuji itadori*
   `community-ad442f22-…` — alongside Kit J, Modulo Yuji and Shinjuku
-  Yuji (leads, §20).
+  Yuji (leads, §21).
 
 ## 13. Kit L — Loki (Meguna ecosystem)
 
@@ -972,7 +975,7 @@ every kind.
 - Page: **0 comments**; the generic **Recommended Sound IDs** block (9
   shown — including Gojo's `Lapse Blue Pull` and a `Black Flash Hit`
   recommended onto a Meguna kit), and a **"More Meguna Movesets" strip
-  that dumps four new leads** (§20): *Space's Meguna (WIP)*
+  that dumps four new leads** (§21): *Space's Meguna (WIP)*
   `community-81325e11-…`, *nunyaboi's Meguna*
   `community-2378f3d0-…`, *Meguna/Heian Sukuna* `meguna-heian-sukuna`,
   *devstrike meguna* `devstrike-meguna` — plus the already-known
@@ -1042,7 +1045,7 @@ SETCD ×1`:
 - Page: **0 comments**; footer the **Heian Sukuna Sound IDs** block (8
   shown / 43 total — Strong Dismantle/Furnace/Fuga sounds) + **Sukuna
   Mesh IDs (5)** (Incomplete Shrine, Sukuna Mouth, Kamutoke, Hiten),
-  and a "More Sukuna Movesets" strip adding **two new leads** (§20):
+  and a "More Sukuna Movesets" strip adding **two new leads** (§21):
   *IZSeal's Heian Sukuna* `izseals-heian-sukuna-jjs-moveset-code` and
   *Pre-Shinjuku Sukuna* `pre-shinjuku-sukuna`.
 
@@ -1118,7 +1121,7 @@ top kind at 35 %, all known fields):
   W_HITBOX_NO_STUN ×1, W_STUN_GAP ×1, W_VISUAL_UNKNOWN_EFFECT ×1`.
 - Page footer: the same **Heian Sukuna Sound IDs** (8/43) + **Sukuna
   Mesh IDs (5)** blocks as §14, and the same "More Sukuna Movesets"
-  strip (leads already recorded in §20).
+  strip (leads already recorded in §21).
 
 ## 16. Kit O — 15-Finger Sukuna (base only)
 
@@ -1176,7 +1179,7 @@ entire M1 chain), the `CHASE "How Fast"`, and the awakening itself:
   green).
 - Page footer: the same **Heian Sukuna Sound IDs** (8/43) + **Sukuna
   Mesh IDs (5)** blocks and "More Sukuna Movesets" strip as §14/§15
-  (leads already recorded, §20).
+  (leads already recorded, §21).
 
 ## 17. Kit P — yuji black flashes
 
@@ -1292,7 +1295,60 @@ the author's own WIP warning taken literally:
   leads**: `modulo-yuji-jjs-moveset-code`, `shinjuku-yuji-1`,
   `shinjuku-yuji`.
 
-## 19. Cross-kit findings
+## 19. Kit R — Yuji itadori (v2.5)
+
+`community-ad442f22-7c42-4953-bd03-c1f736c3f01b` — title *"Yuji
+itadori"*, Theme **Yuji Itadori**, Base **Vessel / Heian Sukuna**
+(dual base), Series *Jujutsu Kaisen*, **same author as §18**
+(@ohiosigmaplease917), Source: user submission, updated 2026-11-09,
+description *"A new set of Yuji's moves with Gojo's moves and some
+from Sukuna. Use it however you want, just don't steal it. **Version
+v2.5**: We fixed some annoying bugs that were ruining your
+experience."* — the first kit to carry a **version string** in its
+description. **1 comment** (a guest replying to the no-steal note:
+*"YOU CANT STEAL IT IF ITS SKILL NODE SLOP THAT IS PREMADE"*), 380
+copies, no shares.
+
+### Capture
+
+**1 chunk, single fetch** (1,192 b64 chars → 894 bytes, padded tail) —
+**first try, zero repairs**: WALK OK, FULL DECODE == FCS (**4,728**),
+`decodeCode` clean. Single-block frame (`FHD=0x60`, `fcsFlag=1`).
+Third-smallest capture (after §16/§18).
+
+### Kit profile
+
+**20 entries, 40 events, only 3 node kinds** — `SKILL ×23, WAIT ×9,
+SPECIAL ×8` — the leanest *kind* palette in round 2 (no STATE, no
+SFX, no ANIM, no HITBOX, no VISUAL at all):
+
+- **Sibling of §18 with the same two-form architecture**: keys 1–9
+  under `Prop AWK` (Gojo + Yuji: `Lapse blue`, `Reversal red`, `rapid
+  punches`, `twofould kick`, `Cursed strikes`, `Crushing blow`,
+  `Divergent fist` — with **`Prop VAR: "Black flash"`** — `Manji
+  kick`, `cutting Slash`), keys 1–10 under `AWK2` (Gojo + Sukuna:
+  `Lapse blue MAX`, `Reversal red MAX`, `Hollow purple`, `Infinite
+  void`, `Dismantle strong`, `Open`, `rush of cleaves`, `Malevolent
+  Shrine`, `World cutting Slash(1)/(2)`). Shared keys across rows,
+  **zero `E_DUPLICATE_KEY`** — the second consecutive positive control
+  for finding 6.
+- **`Req [AIM]` again on `Lapse blue`** (this author's signature gate)
+  and **`Req [ULT]` on SPECIAL `incantation`** (CD 1.5) — the second
+  `ULT`-gated entry after §13; `SPEC` values `Cleave ×2` /
+  `Incantation ×5` are both already in the vocab (§13).
+- Lint baseline: **3 errors / 0 warnings — the first zero-warning
+  kit of round 2**: `E_WAIT_NAN ×2` (`cutting Slash`, `World cutting
+  Slash(2)` — WAIT non-numeric in 5 of the last 7 kits, §13–§19) and
+  **`E_EMPTY_BRANCH ×1` on `Malevolent Shrine`** (empty branch `""` —
+  the code exists since docs 12/13 but is new to round 2).
+- No `PARTICLE`/`VISUAL`/`ANIM` nodes → corpus unchanged (finding 1);
+  `dbg_facts`: `AIM ×1, ULT ×1` only; `unknown pairs: []` (0 ANIM
+  nodes to be unknown).
+- Footer: identical **Yuji Sound IDs (51) + Yuji Mesh IDs (13)** and
+  "More Yuji Movesets" strip as §18 (its three leads already
+  recorded).
+
+## 20. Cross-kit findings
 
 1. **`RUN IN SERVER` (PARTICLE) corpus: now 10 kits / 633 nodes** —
    Dio ×99, Overdrive ×278, yuji ×4 (docs 15), **Kenjaku ×34, Choso ×74,
@@ -1300,16 +1356,16 @@ the author's own WIP warning taken literally:
    Byb's Yuji ×69 (§11), yuji black flashes ×4 of its 73 nodes (§17)**
    (the docs-15 four-kit corpus also includes Meguna, which has zero;
    Dot's Ryu, CorvusYT, Kiryu (§10), M1 Killer (§12), Loki (§13),
-   16F sukuna (§14), Rose's 15F (§15), 15-Finger (§16) and Honored
-   vessel (§18)
+   16F sukuna (§14), Rose's 15F (§15), 15-Finger (§16), Honored
+   vessel (§18) and Yuji itadori (§19)
    also have none —
    Dot's uses only
    the known `RUN ON SERVER`, CorvusYT's PARTICLE nodes carry no such key
-   at all, Kiryu, Loki, 15-Finger and Honored vessel ship no PARTICLE nodes whatsoever,
+   at all, Kiryu, Loki, 15-Finger, Honored vessel and Yuji itadori ship no PARTICLE nodes whatsoever,
    and M1
    Killer's six, 16F's two and Rose's 41
    carry only the known key). It is the *only* field in any of the
-   seventeen round-2 kits outside `BLOCKS` (`profile_kit.ts` novel-field diff:
+   eighteen round-2 kits outside `BLOCKS` (`profile_kit.ts` novel-field diff:
    everything else matches — CorvusYT and Kiryu contribute zero novel
    fields, Shinjuku Gojo's ×49 `RUN IN SERVER` is its sole novelty, and
    Byb's Yuji's ×69 is its only novel field too (§11)). Five more
@@ -1364,6 +1420,7 @@ the author's own WIP warning taken literally:
    | 15-Finger Sukuna (base only) | 7 | 20 | ANIM_USE_UNK×9, ANIM_CUT×5, ZERO_COOLDOWN×4 |
    | yuji black flashes | 5 | 32 | ANIM_USE_UNK×16, ANIM_CUT×6, UNKNOWN_FIELD×4 |
    | Honored vessel (Yuji+Gojo WIP) | **0** | 6 | — (first `ok=true` kit) |
+   | Yuji itadori v2.5 (same author) | 3 | **0** | — (first zero-warning kit) |
    | (docs 15: Meguna / Overdrive / yuji / Dio) | 0 / 2 / 5 / 16 | — | — |
 
 4. **`W_ANIM_USE_UNK` ×86 on one kit** — Choso uses animation indices far
@@ -1387,7 +1444,9 @@ the author's own WIP warning taken literally:
    3 pairs** (§15); 15-Finger stays thin at **×9 across 7 pairs**
    (known ×0, §16); yuji black flashes sits mid-pack at **×16 across
    8 pairs with a rare known ×3 partial match** (§17); Honored vessel
-   bottoms out at **×2 across 1 pair** (§18).
+   bottoms out at **×2 across 1 pair** (§18); Yuji itadori v2.5 (§19)
+   ships **no ANIM nodes at all** (its three kinds are
+   SKILL/WAIT/SPECIAL).
    Community kits
    are the best source of *new* ANIM rows: harvest them into
    `lib/gamedata.ts` when an index shows up repeatedly.
@@ -1444,9 +1503,11 @@ the author's own WIP warning taken literally:
    KEY 6 (§16): the collision needs shared keys, not shared flags.
    Honored vessel (§18) is the positive control — keys 1–5 duplicated
    *across* the AWK/AWK2 rows (never within one entry) lint at zero
-   duplicate errors.
+   duplicate errors — and its same-author sibling Yuji itadori v2.5
+   (§19) repeats the pattern with keys 1–9/1–10: the shared
+   two-form layout is one author's house style, not an accident.
 
-## 20. Leads still open (hub page 1 of 12, 267 kits)
+## 21. Leads still open (hub page 1 of 12, 267 kits)
 
 - ~~`code-dessert-dots-ryu-ishigori-jjs-skill-builder` + the NPC-converted
   variant `community-1433a0b4-…`~~ — **done, §5**: original repaired against
@@ -1519,11 +1580,16 @@ the author's own WIP warning taken literally:
   vocabulary on a Yuji body, `KEY 1e+100` + `KEY 0` anomalies, first
   `Req [AIM]`, legal AWK/AWK2 twin keys (positive control for finding
   6), 3 new leads from the More-Yuji strip.
+- ~~`community-ad442f22-…`~~ — **done, §19**: Yuji itadori v2.5
+  captured first-try clean (single chunk, FCS 4,728): same author as
+  §18, **first zero-warning kit (3E/0W)**, 20 entries / 3 kinds only,
+  second `Req [AIM]` + `Req [ULT]`, `E_EMPTY_BRANCH` on
+  `Malevolent Shrine`, guest comment drama on the no-steal note.
 
 **Still open (hub page 1 of 12):**
 
-- Yuji itadori `community-ad442f22-7c42-4953-bd03-c1f736c3f01b` —
-  surfaced by Kit K's "More Yuji Movesets" footer strip (§12).
+- ~~Yuji itadori `community-ad442f22-…`~~ — **done, §19** (sibling of
+  §18; full slug was in this list since §12).
 - **Three new from Honored vessel's "More Yuji Movesets" strip (§18)**:
   Modulo Yuji `modulo-yuji-jjs-moveset-code` (Blood Manipulator), and
   two same-titled **Shinjuku Yuji** kits — `shinjuku-yuji-1` and
