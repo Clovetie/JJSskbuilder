@@ -52,9 +52,13 @@ leads that fell out.
    imjustadothehe publishes *both* his kits this way (Dot's Ryu
    `1RXUfwmRtHHj…`, Dot's Sukuna `1EYC6jaLCUe2…`), plus a Shibuya-Sukuna
    Short (`1pDne5WIdshSC…`) and an `m1 preset` Short (`2PACX-1vTaIT…`).
-   0sugars' "CODE IN DESC" titles belong here too: the one fetched (`IwjcGKGIBWs`) links the particle code
-   as Google Doc `12zNYVZHjJUw-Uds6uS26_vZQddzGKYUUkHpLKWFgH_E` (particles credited *zlayx*, @ZlayxJJS).
-   Docs are HTTP 500 here — see §1.
+   0sugars' "CODE IN DESC" titles belong here too: both fetched so far
+   (`IwjcGKGIBWs`, `ne_G-i8orxg`) link the particle code as Google Docs
+   `12zNYVZHjJUw-Uds6uS26_vZQddzGKYUUkHpLKWFgH_E` and
+   `1iOphfZcZq8dw7VPybnIsJoP_-KYifMMlHd58pw8wDHg` (first credits *zlayx*,
+   @ZlayxJJS; the second's template is by Xdeul) — a pattern-4 title
+   hiding a pattern-2 payload is now proven twice. Docs are HTTP 500
+   here — see §1.
 3. **Discord-gated** — "Join my Discord server for free codes, moveset
    templates, and leaks" (imjustadothehe's `discord.gg/G6usjn5rpR`,
    several TikToks). Out of scope for page fetch.
@@ -72,6 +76,27 @@ leads that fell out.
    mirrors it: the site's own `/builds/` page embeds tutorial videos
    (Popzzyy `lCo8f4_yEjs`, `wCRl6Ekn7mk`, `1WbNk-lLyXw`, `oP2chO50b6U`)
    and defers codes to its IDs/codes pages.
+
+**The 0sugars re-host template (batch-2 fetches, 2026-12-15).** Every
+re-hosted showcase shares one description skeleton: cross-promo trio
+(`fRbuTgqDmbE` "40+ particle emitter" → playlist `PLT2SnoQziL3c` →
+compilation `r4HGMrVJiNQ`) → maker credit ("This moveset was made by
+@X" + "X server : discord.gg/… [ code here ]") → 0sugars' own Discord
+(`XNrRhrrKcd`) → songs (@Xeolt0 / @AZALI00013) → hashtags. Codes are
+**never inline**: they sit in the maker's Discord (pattern 3) or a
+Google Doc (pattern 2 — "CODE IN DESC" proven twice: `IwjcGKGIBWs` and
+`ne_G-i8orxg`). Maker funnels seen: **Nez** `5jdqhNEGtp` (Heian Sukuna
+`tYgCDI-gwS0`), **Maypoint** `8upxA7xpRp` (the 42K "gojo" `I5VJXOQQANM`),
+**Vharkus** `KasmQPaMCe` (the whole Dragon Ball line), **ECKS0B**
+`2sZyskbEC3` (Spider-Man `6QwZfpIoeHQ`), **Xdeul** `GczUqDxkRK`
+(particle template behind `ne_G-i8orxg`), **giogio** `daGXcsfKG7` +
+**Big Bing3no** `jcpZjsU7ZY` (the two templates behind `fRbuTgqDmbE`),
+**devstrike** `Wt2dwWf7bU` (mesh pack `47kx0a-EKEY` — same creator as
+docs 18 §28's devstrike meguna). Body text is template-filled and often
+wrong: `I5VJXOQQANM`'s description says "Naoya" under a Gojo title,
+`6QwZfpIoeHQ`'s says "ryu ishigori" under a Spider-Man title,
+`fC-JtZ8s0EM`'s says "UI goku" under "Goku 3", and `ZBe8c6Z8NR8` is
+tagged `#higuruma` — trust the title + maker-credit line, not the body.
 
 ## 3. YouTube-sourced kits already on the hub (new leads)
 
@@ -109,11 +134,19 @@ beyond docs 18 §32's list.
 | [SKILL BUILDER Movesets playlist](https://www.youtube.com/playlist?list=PLRF4CbGalX_anZMTR1-QQ_DdMVYZ_pL2g) | — | — | — | multi-video "movesets you can use" series — candidate for a follow-up pass |
 | [Builder UPD3 \| Gmod in JJS](https://www.youtube.com/watch?v=GbZDcrasuhA) (`GbZDcrasuhA`) | — | 2026-07-09 | — | "Gmod-like Q-menu" custom-weapon moveset, Discord in description |
 | [High Quality Kashimo moveset in jjs with Code](https://www.youtube.com/watch?v=PoZJX_1M7eM) (`PoZJX_1M7eM`) | @dbslavras (0sugars) | 2026-07-26 | 11,793 / 220 | description carries **no code** (shown in-video); moveset credited *@FizzifyOfficial*, whose own Kashimo video gates its code at 4,000 likes (pattern 1); playlist entry 72 |
-| [High Quality Moveset import Codes YOU NEED in jjs](https://www.youtube.com/watch?v=r4HGMrVJiNQ) (`r4HGMrVJiNQ`) | @dbslavras (0sugars) | 2026-08-01 | 7,882 / 180 | 13:15 compilation, no inline `KLUv`; credits Spiderman maker *@ECKS0B* (same-kit link to §22's Will The Conqueror video unconfirmed), Gojo *@Joelisfr*, Naoya *Tofu*; playlist entry 69 |
+| [High Quality Moveset import Codes YOU NEED in jjs](https://www.youtube.com/watch?v=r4HGMrVJiNQ) (`r4HGMrVJiNQ`) | @dbslavras (0sugars) | 2026-08-01 | 7,882 / 180 | 13:15 compilation, no inline `KLUv`; credits Spiderman maker *@ECKS0B* — link now resolved: dedicated re-host `6QwZfpIoeHQ`, **distinct kit** (the §22 hub re-fetch credits only @Will The Conqueror, 755 copies, no ECKS0B); Gojo *@Joelisfr*, Naoya *Tofu*; playlist entry 69 |
 | [FREESTYLE KASHIMO MOVESET + CODE](https://www.youtube.com/watch?v=hFw-Lve2SbQ) (`hFw-Lve2SbQ`) | @FizzifyOfficial | 2026-07-11 | 26,346 / 1,428 | **like-gated — "4000 likes Import Code", unmet** (1,428 at fetch); full move roster in the description's timecodes (Combat Style special; Fascinating Blitz / Static Rush / Thunderous Sweep / Roaring Discharge; awakening Sonic Boom Pulse / Soundwave Emission / Lightning Overdive / Electromagnetic Crater) |
 | [THE BEST PARTICLE EMITTER MOVESET CODE IN JJS \[ CODE IN DESC \]](https://www.youtube.com/watch?v=IwjcGKGIBWs) (`IwjcGKGIBWs`) | @dbslavras (0sugars) | 2026-09-11 | 7,096 / 196 | "CODE IN DESC" is a **Google-Doc link, not an inline `KLUv`** (pattern 2 behind a pattern-4 title): doc `12zNYVZHjJUw-Uds6uS26_vZQddzGKYUUkHpLKWFgH_E` (HTTP 500); particles credited *zlayx* (@ZlayxJJS); playlist entry 30 |
 | [JJS Movesets codes](https://www.youtube.com/playlist?list=PLT2SnoQziL3c) (`PLT2SnoQziL3c`) | @dbslavras (0sugars) | — | — | **84-video** playlist: JJK kits (Itadori, Toji ×2, Megumi ×3, Sukuna ×2, Heian Sukuna, Gojo ×5, Naoya ×5, Kashimo, Higuruma ×3, Ryu Ishigori ×3, Yuta ×2, Spider-Man ×2), Dragon Ball kits (Goku ×5, UI Goku ×2, SSJ4, Namek, Freeza Saga, Gogeta), ~30 particle-emitter showcases, 4 VFX-mesh videos; two "CODE IN DESC" entries (30, 52) |
 | [Make Better movesets with this playlist!](https://www.youtube.com/playlist?list=PLeOrLRVl7o_c) (`PLeOrLRVl7o_c`) | @dbslavras (0sugars) | — | — | **28-video** particle/mesh playlist — emitter parts 1–9, auras, VFX Meshes parts 1–3, Meshes & Decals part 1; docs 18 §23's source video (`yjqClqtTp_c`) sits at entry 19 |
+| [THE BEST PARTICLE EMITTER CODE FOR HIGH QUALITY MOVESETS in JJS! \[ CODE IN DESC \]](https://www.youtube.com/watch?v=ne_G-i8orxg) (`ne_G-i8orxg`) | @dbslavras (0sugars) | 2026-08-18 | 11,343 / 495 | "CODE IN DESC" #2 → Google Doc `1iOphfZcZq8dw7VPybnIsJoP_-KYifMMlHd58pw8wDHg` (HTTP 500 — pattern-4 title + pattern-2 payload proven twice); template by Xdeul (@XDuelStudios); playlist entry 52 |
+| [NEW HEIAN SUKUNA Moveset with FREE CODE in JJS](https://www.youtube.com/watch?v=tYgCDI-gwS0) (`tYgCDI-gwS0`) | @dbslavras (0sugars) | 2026-09-27 | 11,690 / 176 | no code in description — Heian Sukuna by @justnezfr, code in Nez's Discord `5jdqhNEGtp` ("[ code here ]"); playlist entry 20 |
+| [High quality gojo moveset with code](https://www.youtube.com/watch?v=I5VJXOQQANM) (`I5VJXOQQANM`) | @dbslavras (0sugars) | 2026-09-25 | 42,700 / 562 | title says Gojo, body says "Naoya" (template drift); by @MaypointMovesets, code in Maypoint's Discord `8upxA7xpRp`; playlist entry 22 |
+| [You NEED this PARTICLE EMITTER CODE … Compilation \[ Import Code \]](https://www.youtube.com/watch?v=fRbuTgqDmbE) (`fRbuTgqDmbE`) | @dbslavras (0sugars) | 2026-08-06 | 60,280 / 2,447 | the "40+ particle emitter" promo linked from every template description; two Google Docs (`1VmTLyYPHSj5d41YXxTk5Zkx10CK__QI9xVtHrfrWd0Y`, `1Qw-K9GS3GqegJzGwjPcSiKN5V0xQ7tA2i-M-Bkot5Nk`) both HTTP 500; templates by giogio + Big Bing3no; playlist entry 66 |
+| [The Best High Quality spiderman Moveset with code in JJS](https://www.youtube.com/watch?v=6QwZfpIoeHQ) (`6QwZfpIoeHQ`) | @dbslavras (0sugars) | 2026-08-12 | 11,034 / 228 | the dedicated **ECKS0B** Spider-Man re-host (r4HG's credited maker; body says "ryu ishigori" — drift), own Discord `2sZyskbEC3`; **distinct from §22's kit** — hub re-fetch credits only @Will The Conqueror (755 copies); playlist entry 60 |
+| [VFX Meshes you NEED for High Quality Movesets in JJS \[ IMPORT CODE \]](https://www.youtube.com/watch?v=47kx0a-EKEY) (`47kx0a-EKEY`) | @dbslavras (0sugars) | 2026-07-01 | 44,489 / 2,894 | mesh flagship — "Import code: Its in the video" (no description payload); credits lenixanims + **Devstrike** (@jjsmonkeyman, Discord `Wt2dwWf7bU` — docs 18 §28's author); playlist entries 83 (PLT) / 28 (PLeOr) |
+| [High Quality Goku Moveset + code in JJS 3](https://www.youtube.com/watch?v=fC-JtZ8s0EM) (`fC-JtZ8s0EM`) | @dbslavras (0sugars) | 2026-08-25 | 3,472 / 54 | body says "UI goku" (drift); by **Vharkus** (@VharkusformerlyVeganShark), code in Vharkus's Discord `KasmQPaMCe`; playlist entry 42 |
+| [The Best High Quality UI Goku Moveset with code in JJS](https://www.youtube.com/watch?v=ZBe8c6Z8NR8) (`ZBe8c6Z8NR8`) | @dbslavras (0sugars) | 2026-08-23 | 9,502 / 160 | resolves as a /shorts/ URL; same Vharkus credit + `KasmQPaMCe` — Dragon Ball line = one maker funnel; tagged `#higuruma` (drift); playlist entry 44 |
 
 **Tutorial transcripts** (the four videos embedded on
 `jjsbuilder.com/builds/` — transcripts fetched and distilled into
@@ -141,15 +174,20 @@ Reddit" (more docs-4 competitive detail warranted on a later pass).
   open hub leads now live in docs 18 §32: the
   16F-strip pair is now fully decoded
   (`izseals-heian-sukuna-jjs-moveset-code` §29, `pre-shinjuku-sukuna` §30).
-- **Video-only follow-ups:** 0sugars' two watch pages, both of his
-  playlists, the Fizzify sibling and the "CODE IN DESC" probe are
-  now fetched (§4): `PLT2SnoQziL3c` inventories **84 videos** (JJK
-  + Dragon Ball kits, ~30 emitter showcases, 4 VFX-mesh videos) and
-  `PLeOrLRVl7o_c` **28 more** (emitters + meshes — §23's home video
-  at entry 19). No `KLUv` in any description: codes are in-video,
-  like-gated (Fizzify's 4,000-goal, at 1,428) or behind Google Docs
-  (zlayx `12zNYVZHjJUw-…`, HTTP 500) — the playlist titles are an
-  inventory of leads, not payloads.
+- **Video-only follow-ups:** 0sugars' two watch pages, both playlists,
+  the Fizzify sibling and both "CODE IN DESC" probes are now fetched
+  (§4): `PLT2SnoQziL3c` inventories **84 videos** (JJK + Dragon Ball
+  kits, ~30 emitter showcases, 4 VFX-mesh videos) and `PLeOrLRVl7o_c`
+  **28 more** (emitters + meshes — §23's home video at entry 19).
+  No `KLUv` in any description: codes are in-video (`47kx0a-EKEY` says
+  so outright), like-gated (Fizzify's 4,000-goal, at 1,428), behind
+  Google Docs (five now HTTP 500 — Dot's ×2, zlayx, and the two
+  `fRbuTgqDmbE` template codes) or in maker Discords. The batch-2
+  probes (§2's template block) close the recorded queue leads: the
+  Dragon Ball line is one Vharkus funnel (2/9 probed), the mesh
+  flagship credits Devstrike (§28's author), and ECKS0B's Spider-Man
+  is **distinct from §22's kit** (hub re-fetch credits only
+  @Will The Conqueror, 755 copies).
 - **Video-only kits, blocked from here:** Dot's Sukuna + Dot's Ryu current
   code (Google Docs → HTTP 500), Skeptical's Meguna and the terminated
   inline-code video (comments/401). Revisit only if an alternate mirror

@@ -2672,8 +2672,10 @@ of its own.
   pattern 6, proven twice); ~~`high-quality-yuta-okkotsu-moveset`~~ (**done, §24**);
   still open: video-only kits blocked
   from fetch (Google-Doc-hosted Dot's Sukuna, comment-gated Skeptical
-  Meguna), and docs 19 §4's 0sugars code-playlist videos
-  (`PoZJX_1M7eM`, `r4HGMrVJiNQ`).
+  Meguna); ~~`PoZJX_1M7eM`/`r4HGMrVJiNQ`~~ plus docs 19 §4's batch-2
+  probes are fetched (no `KLUv` in any description — both CODE-IN-DESC
+  titles are HTTP-500 Google Docs, the rest Discord/in-video funnels),
+  closing the recorded video leads of this playlist.
 
 ## Open questions (carried + new)
 
