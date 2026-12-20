@@ -1,6 +1,6 @@
-# 18 — Community round 2: Kenjaku, Choso, Meguna swap, Dot's Ryu, IDK Sukuna, UNLICENSED ROBOT, CorvusYT, Byb's Shinjuku Gojo, Kiryu Kazuma, Byb's Yuji WIP, M1 Killer, Loki, 16F sukuna, Rose's 15F, 15-Finger Sukuna, yuji black flashes, Honored vessel, Yuji itadori v2.5 & Meguna(shadow vessel), decoded
+# 18 — Community round 2: Kenjaku, Choso, Meguna swap, Dot's Ryu, IDK Sukuna, UNLICENSED ROBOT, CorvusYT, Byb's Shinjuku Gojo, Kiryu Kazuma, Byb's Yuji WIP, M1 Killer, Loki, 16F sukuna, Rose's 15F, 15-Finger Sukuna, yuji black flashes, Honored vessel, Yuji itadori v2.5, Meguna(shadow vessel) & Space's Meguna (WIP), decoded
 
-Nineteen more public jjsbuilder.com kits fetched, byte-verified, decoded with our
+Twenty more public jjsbuilder.com kits fetched, byte-verified, decoded with our
 own `decodeCode`, dumped and linted: a **visuals-only asset library** (Kenjaku),
 a **full playable WIP moveset** (Choso), the **SWITCH/awakening template**
 (Meguna Move Swap), a **full playable kit that needed two independent
@@ -36,22 +36,27 @@ the first `ok=true` kit of round 2** (Honored vessel, §18), and its
 warnings and a `v2.5` version note** (Yuji itadori, §19), and a
 **duplicate listing that turned out to be a byte-length-preserving
 re-serialization of §13's Loki — the key-order non-canonicity
-finding** (Meguna(shadow vessel), §20).
+finding** (Meguna(shadow vessel), §20), and a **VFX-dense 21-entry
+Meguna WIP whose 12-chunk capture fell victim to our own
+lexicographic-concat bug before decoding clean at FCS 1,066,499**
+(Space's Meguna, §21 — the highest-copy kit of the Loki-strip leads).
 Together they
 add the entry-schema facts we were missing, grow the `RUN IN SERVER` corpus
 to ten kits / 633 nodes (Dot's Ryu, CorvusYT, Kiryu, M1 Killer, Loki,
-16F sukuna, Rose's 15F, 15-Finger, Honored vessel and Yuji itadori
+16F sukuna, Rose's 15F, 15-Finger, Honored vessel, Yuji itadori
+and Space's Meguna
 contribute none — the first two use only the known `RUN ON SERVER`, or
 nothing at all, Kiryu, Loki, 15-Finger, Honored vessel and Yuji itadori ship no PARTICLE nodes at all,
 M1
-Killer's six, 16F's two and Rose's 41
+Killer's six, 16F's two, Rose's 41
+and Space's Meguna's 336
 carry only the known key;
 Shinjuku Gojo adds ×49, Byb's Yuji
-×69, yuji black flashes ×4 of 73 nodes), and give us **eighteen
-distinct import-lint baselines** — the 19th page, Meguna(shadow
+×69, yuji black flashes ×4 of 73 nodes), and give us **nineteen
+distinct import-lint baselines** — only the 20th page, Meguna(shadow
 vessel), canonical-equals §13 (finding 7).
 
-Sources: full URLs and retrieval dates in [SOURCES](./SOURCES.md) (rows 29–47).
+Sources: full URLs and retrieval dates in [SOURCES](./SOURCES.md) (rows 29–48).
 All decoding used `lib/klvu.ts` — never a hand decoder. Probes live in
 `tmp/` (gitignored): `zstd_locate.ts` (frame walker + FCS oracle + prefix probe),
 `dump_kit.ts` (entry/branch/event dump), `profile_kit.ts` (per-kind field profile
@@ -90,6 +95,7 @@ charset ⊆ base64, len % 4 == 0   →  structure walk (frame/blocks end exactly
 | Honored vessel | 1,180 (single chunk) | 1,180 | 3,789 | **FULL DECODE OK** first try — no repairs at all |
 | Yuji itadori v2.5 | 1,192 (single chunk) | 1,192 | 4,728 | **FULL DECODE OK** first try — no repairs at all |
 | Meguna(shadow vessel) ≡ §13 | 7,470 / 1,806 | 9,276 | 75,090 | **FULL DECODE OK** first try — no repairs at all |
+| Space's Meguna (WIP) | 7,511 / 8,000 ×10 / 569 | 88,080 | 1,066,499 | **FULL DECODE OK** first try — no payload repairs (after fixing a lexicographic-glob concat order bug, §1) |
 
 FCS gotcha: a 1- or 2-byte FCS field stores `contentSize − 256`
 (`zstd_locate.ts` applies it) — a raw `readUInt16LE` looks like a mismatch
@@ -136,6 +142,15 @@ FCS gotcha: a 1- or 2-byte FCS field stores `contentSize − 256`
   `fix_batch.js` (plain-node children, 500 insertions per child; never sync
   zstd in a loop) found the single missing char at index 5150 of the tail
   chunk; after inserting it the frame walked and decoded to FCS exactly.
+- **Concat order is a silent corruption vector.** `cat spm_p*.txt` sorts
+  lexicographically (`p0, p1, p10, p11, p2, …`), which relocates a padded
+  tail (`…W2wI=`) into the middle of the stream (char 24,079 of Kit T,
+  §21) — every base64 decoder stops at that stray `=` (18,059 of 66,059
+  bytes decoded) and the frame walk then fails at a bogus block header
+  with an absurd length. Signature: *decoded bytes ≪ len×3/4 plus a
+  mid-string `=`*. Fix: concatenate in explicit numeric order (or
+  zero-pad the part filenames); per-part `wc -c` checks cannot catch it
+  because every part is individually intact.
 - `node:zlib` on Node 22.22.3 ships `zstdDecompressSync`/`zstdCompressSync`;
   no system `zstd` CLI, no python `zstandard` in this sandbox.
 
@@ -495,7 +510,7 @@ mode switches, and weapon meshes. The import credits henry's server and
 truaks."* The single page comment (movesetmaker, 54 days): *"literally just
 copied from the vfx library map"* — a **harvest of the game's own in-game
 VFX library map**, which explains the whole profile below. Second VFX pack
-after Kenjaku (§2); the direct pattern comparison the §22 lead asked for.
+after Kenjaku (§2); the direct pattern comparison the §23 lead asked for.
 
 ### Capture
 
@@ -910,7 +925,7 @@ smallest: Kiryu, 21 entries / 352 events):
   Movesets" strip that surfaces two not-yet-decoded kits — *Honored
   vessel* `community-8382426e-…` and *Yuji itadori*
   `community-ad442f22-…` — alongside Kit J, Modulo Yuji and Shinjuku
-  Yuji (leads, §22).
+  Yuji (leads, §23).
 
 ## 13. Kit L — Loki (Meguna ecosystem)
 
@@ -981,7 +996,7 @@ every kind.
 - Page: **0 comments**; the generic **Recommended Sound IDs** block (9
   shown — including Gojo's `Lapse Blue Pull` and a `Black Flash Hit`
   recommended onto a Meguna kit), and a **"More Meguna Movesets" strip
-  that dumps four new leads** (§22): *Space's Meguna (WIP)*
+  that dumps four new leads** (§23): *Space's Meguna (WIP)*
   `community-81325e11-…`, *nunyaboi's Meguna*
   `community-2378f3d0-…`, *Meguna/Heian Sukuna* `meguna-heian-sukuna`,
   *devstrike meguna* `devstrike-meguna` — plus the already-known
@@ -1051,7 +1066,7 @@ SETCD ×1`:
 - Page: **0 comments**; footer the **Heian Sukuna Sound IDs** block (8
   shown / 43 total — Strong Dismantle/Furnace/Fuga sounds) + **Sukuna
   Mesh IDs (5)** (Incomplete Shrine, Sukuna Mouth, Kamutoke, Hiten),
-  and a "More Sukuna Movesets" strip adding **two new leads** (§22):
+  and a "More Sukuna Movesets" strip adding **two new leads** (§23):
   *IZSeal's Heian Sukuna* `izseals-heian-sukuna-jjs-moveset-code` and
   *Pre-Shinjuku Sukuna* `pre-shinjuku-sukuna`.
 
@@ -1127,7 +1142,7 @@ top kind at 35 %, all known fields):
   W_HITBOX_NO_STUN ×1, W_STUN_GAP ×1, W_VISUAL_UNKNOWN_EFFECT ×1`.
 - Page footer: the same **Heian Sukuna Sound IDs** (8/43) + **Sukuna
   Mesh IDs (5)** blocks as §14, and the same "More Sukuna Movesets"
-  strip (leads already recorded in §22).
+  strip (leads already recorded in §23).
 
 ## 16. Kit O — 15-Finger Sukuna (base only)
 
@@ -1185,7 +1200,7 @@ entire M1 chain), the `CHASE "How Fast"`, and the awakening itself:
   green).
 - Page footer: the same **Heian Sukuna Sound IDs** (8/43) + **Sukuna
   Mesh IDs (5)** blocks and "More Sukuna Movesets" strip as §14/§15
-  (leads already recorded, §22).
+  (leads already recorded, §23).
 
 ## 17. Kit P — yuji black flashes
 
@@ -1407,9 +1422,74 @@ exactly §13's — this page is that kit under another title.
 - Footer: **generic "Recommended Sound IDs"** (9 rows incl.
   `Black Flash Hit`) — the first non-character sound block seen — and
   a "More Meguna Movesets" strip whose six entries are all already
-  recorded (§4, §13, and the four open §22 leads).
+  recorded (§4, §13, and the four open §23 leads).
 
-## 21. Cross-kit findings
+## 21. Kit T — Space's Meguna (WIP)
+
+Page: `community-81325e11-8c07-473e-8cba-bd5bb5f6b2a3`, Theme **Meguna**,
+bases **Any / Vessel / Strongest of History**, series JJK, credit **@Space**
+(creator slug `maxsarana12-03dd1c88`), user submission, updated 2026-11-09,
+desc "Sukuna/Meguna for high quality with good VFX but very WIP." —
+**"Authorized repost · Original creator: Space"**, **634 copies** (the
+highest-copy lead of the four Loki-strip kits), **Shared ×2** (the corpus's
+first kit with two shares; §14 logged the first `Shared ×1`), and **4
+comments** ("tuff", "like this shit man", a review asking the author to make
+`brutality` and `shred` look more different, and Bah's "the development of
+this moveset was amazing, the vfx are truly exceptional").
+
+Capture: 12 page chunks (7,511 / 8,000 ×10 / 569) → **88,080 b64 chars**,
+**FCS 1,066,499 — FULL DECODE OK first try, no payload repairs** — but only
+after fixing a capture-side bug of our own: `cat spm_p*.txt` sorted
+lexicographically (`p0, p1, p10, p11, p2, …`) relocated the padded tail
+(`…W2wI=`) to char 24,079, where every base64 decoder stopped (18,059 of
+66,059 bytes decoded; the frame walk then died at block #2 with an absurd
+length). Symptom signature and fix are in §1's forensics notes — explicit
+numeric-order concatenation, never a raw glob.
+
+Lint: **11E / 213W** — `E_BRANCH_MISSING×6` (M3's TAG CHECK → `Hiten`, plus
+`Bone Breaker`'s five `Agito` body-part targets), `E_EMPTY_BRANCH×4`
+(`Piercing Ox`, `Use`, `Nothing`, `Agito Summon 2`), `E_EMPTY_LINE×1`
+(`Divine Mastery` — Line=0 with an empty branch list); warnings led by
+`W_ANIM_USE_UNK×103`, `W_ANIM_CUT×44`, `W_HITBOX_NO_DMG×29`. **Zero new
+lint codes** (every category pre-existing) and **no novel fields anywhere** —
+`profile_kit.ts` reports `novel: none` for all 22 kinds; the 336 PARTICLE
+and 968 VISUAL nodes carry the known `RUN ON SERVER`, so the
+`RUN IN SERVER` corpus stays **10 kits / 633 nodes**.
+
+Profile: **21 entries, 2,258 events across 22 kinds** — 58% of all events
+are pure VFX (`VISUAL×968 + PARTICICLE×336`). Slots `SKILL×14, MELEE×4
+(M1–M4), AWAKENING×1, SPECIAL×1, CHASE×1`. Entries: six passives
+(`Spawn` + `ELEPHANT / DEER / BULL / ADAPTION / DOMAIN PASSIVE`, all
+`Req [DUR]`), four base skills (`Dismantle | Divine Collapse`,
+`Shred | Demolish`, `Aerial  Assault  | Serenity`, `Brutality` — tips
+`UP`/`WIP`/`UP / WIP`/`WIP`, all `AWK`), the
+`[滅]        Malevolent Shrine        [切]` awakening (`DURATION 150`,
+`COLOR "100,30,30 0,0,0"`, gated `Req [BAR 99]` — the thirteenth
+DURATION/DELAY/COLOR author, finding 2), a `Technique Swap` SPECIAL whose
+branches span `Wind / Adaption / Shrine / Mahoraga / TEN SWITCH` (§4's
+switch vocabulary inside a playable kit, though without §4's `Prop.VAR`),
+`Dash` (CHASE), and the AWK2 set (`Precise Stream`, `Bone Breaker`,
+`Supreme Martial Solution`, `Divine Mastery` — tips `HOLD×3`/`MODE`). Base
+keys 1–4 (`AWK`) and AWK2 keys 1–4 are complementary twins: zero
+`E_DUPLICATE_KEY` (finding 6's rule holds — fifth kit, after
+§9/§13/§18/§19).
+
+Oracles: `dbg_anim` **×103 unknown across 53 distinct pairs, known ×9 only**
+(`[12,3]×6`, `[12,5]×6`, `[23,4]×4` … — mid-volume, mid-index spread);
+`dbg_eff` **clear** (all 968 VISUAL effect names inside the 48-list);
+`dbg_tags` 32 PROJECTILE-TAG pairs + 7 VISUAL-TAG pairs (`Wheel×26`,
+`Agito×26`, `Mahoraga×7` …), no anomalies; `dbg_dupkey` KEY 1–4 ×2 each =
+the base/AWK2 twins, `SKILL total: 14`.
+
+Scale notes: FCS 1,066,499 is the corpus's **5th-biggest payload** (after
+§9's 3,255,566, the §5 NPC remix's 2,648,800, §5's 2,341,041 and §11's
+1,773,598). The domain rides a `DOMAIN PASSIVE` with branches
+`Shrine Crumble / Shrine Blocking / Slash Particles / Shrine Hit / Slashes
+/ …`; gib nodes show up as `HPGIB×7 (AMOUNT -500)`, `EVGIB×2`,
+`ULTGIB×1 (AMOUNT -500)`; `SETCD×18` runs six `COOLDOWN 0` entries
+(`W_ZERO_COOLDOWN×6`).
+
+## 22. Cross-kit findings
 
 1. **`RUN IN SERVER` (PARTICLE) corpus: now 10 kits / 633 nodes** —
    Dio ×99, Overdrive ×278, yuji ×4 (docs 15), **Kenjaku ×34, Choso ×74,
@@ -1419,7 +1499,8 @@ exactly §13's — this page is that kit under another title.
    Dot's Ryu, CorvusYT, Kiryu (§10), M1 Killer (§12), Loki (§13),
    16F sukuna (§14), Rose's 15F (§15), 15-Finger (§16), Honored
    vessel (§18) and Yuji itadori (§19) — plus §20, whose content
-   canonical-equals §13 —
+   canonical-equals §13, and Space's Meguna (§21), whose 336 PARTICLE
+   nodes carry the known `RUN ON SERVER` —
    also have none —
    Dot's uses only
    the known `RUN ON SERVER`, CorvusYT's PARTICLE nodes carry no such key
@@ -1427,7 +1508,7 @@ exactly §13's — this page is that kit under another title.
    and M1
    Killer's six, 16F's two and Rose's 41
    carry only the known key). It is the *only* field in any of the
-   nineteen round-2 pages outside `BLOCKS` (`profile_kit.ts` novel-field diff:
+   twenty round-2 pages outside `BLOCKS` (`profile_kit.ts` novel-field diff:
    everything else matches — CorvusYT and Kiryu contribute zero novel
    fields, Shinjuku Gojo's ×49 `RUN IN SERVER` is its sole novelty, and
    Byb's Yuji's ×69 is its only novel field too (§11)). Five more
@@ -1438,17 +1519,21 @@ exactly §13's — this page is that kit under another title.
    accounts for the validator's `W_UNKNOWN_FIELD` counts exactly
    (34/74/12/10/49/69/4 — the last is yuji black flashes §17, whose
    warning *message* names the field explicitly). The two VFX libraries diverge outright (Kenjaku ×34,
-   CorvusYT zero — §8), so it is not a property of library kits as such.
+   CorvusYT zero — §8), so it is not a property of library kits as such;
+   §21's Space's Meguna is the twentieth round-2 page and adds a 336-node
+   PARTICLE kit that still ships none.
 2. **Entry schema is richer than our K_NAME=SKILL assumption**: community
    KluvDoc entries use `SKILL / SPECIAL / CHASE / MELEE / AWAKENING` as entry
    kinds; only skills carry `KEY`; `COOLDOWN` appears on 11/15 Choso entries;
    `TOOL TIP` and `ADD` ride along; `DURATION/DELAY/COLOR` belong to the
-   AWAKENING entry — now confirmed by twelve authors (Meguna, Dot's Ryu, IDK
+   AWAKENING entry — now confirmed by thirteen authors (Meguna, Dot's Ryu, IDK
    Sukuna, UNLICENSED ROBOT, CorvusYT, Byb's Shinjuku Gojo, Kiryu
    §10, Byb's Yuji §11, Loki §13, 16F sukuna §14, Rose's 15F §15,
-   15-Finger §16 — the last two
+   15-Finger §16, Space's Meguna §21 — the
+   two Rose's/15-Finger cases
    shipping it all as stubs: `<PLACEHOLDER>` and `"No Ult Because im
-   lazy"`, both `DURATION 0`). Worth mirroring on import so round-trips keep
+   lazy"`, both `DURATION 0`, while §21 ships a real
+   `DURATION 150` + `COLOR "100,30,30 0,0,0"`). Worth mirroring on import so round-trips keep
    them. CorvusYT also shows the ceiling of the pattern: a credit
    AWAKENING with `KEY` undefined and every skill carrying `TOOL TIP ×51`.
    `ULTGIB.AMOUNT` needs a number | typed-object union; Shinjuku Gojo's
@@ -1484,6 +1569,7 @@ exactly §13's — this page is that kit under another title.
    | Honored vessel (Yuji+Gojo WIP) | **0** | 6 | — (first `ok=true` kit) |
    | Yuji itadori v2.5 (same author) | 3 | **0** | — (first zero-warning kit) |
    | Meguna(shadow vessel) | ≡ §13 | ≡ §13 | duplicate content (finding 7) |
+   | Space's Meguna (WIP) | 11 | 213 | ANIM_USE_UNK×103, ANIM_CUT×44, HITBOX_NO_DMG×29 |
    | (docs 15: Meguna / Overdrive / yuji / Dio) | 0 / 2 / 5 / 16 | — | — |
 
 4. **`W_ANIM_USE_UNK` ×86 on one kit** — Choso uses animation indices far
@@ -1509,7 +1595,10 @@ exactly §13's — this page is that kit under another title.
    8 pairs with a rare known ×3 partial match** (§17); Honored vessel
    bottoms out at **×2 across 1 pair** (§18); Yuji itadori v2.5 (§19)
    ships **no ANIM nodes at all** (its three kinds are
-   SKILL/WAIT/SPECIAL).
+   SKILL/WAIT/SPECIAL); Space's Meguna (§21) sits mid-high at **×103
+   across 53 distinct pairs with known ×9 only** — `[12,3]×6` and
+   `[12,5]×6` leading, reaching out to `[10,36]` — while its 115 ANIM
+   nodes generate 44 `W_ANIM_CUT` on top.
    Community kits
    are the best source of *new* ANIM rows: harvest them into
    `lib/gamedata.ts` when an index shows up repeatedly.
@@ -1532,7 +1621,9 @@ exactly §13's — this page is that kit under another title.
    corpus's first *doubled* unknown effect, confirming it as a real
    catalog candidate rather than a one-kit typo — then 15-Finger (§16)
    and yuji black flashes (§17) clear back-to-back, the latter with
-   **154 names — the biggest VISUAL volume of round 2** (§16 had 29).
+   **154 names — the biggest VISUAL volume of round 2** (§16 had 29);
+   Space's Meguna (§21) then clears at scale — `dbg_eff` `unknown: []`
+   across its **968 VISUAL nodes**, every effect name inside the 48-list.
    Any
    repeated unknown effect name on the hub is a candidate addition.
 6. **Merge-in library kits are a first-class community pattern** (Kenjaku):
@@ -1569,6 +1660,11 @@ exactly §13's — this page is that kit under another title.
    duplicate errors — and its same-author sibling Yuji itadori v2.5
    (§19) repeats the pattern with keys 1–9/1–10: the shared
    two-form layout is one author's house style, not an accident.
+   Space's Meguna (§21) is a fifth kit to confirm the rule — its base
+   skills' keys 1–4 (`AWK`) and AWK2 set's keys 1–4 are complementary
+   twins, so `dbg_dupkey` reports each key ×2 while lint stays at zero
+   `E_DUPLICATE_KEY` — the rule now holds across five kits from four
+   different authors.
 7. **KluvDoc JSON key order is not canonical — and that is how you
    catch duplicate listings** (§20): Loki (§13) and Meguna(shadow
    vessel) (§20) are two hub pages for *one* kit — same creator slug,
@@ -1585,7 +1681,7 @@ exactly §13's — this page is that kit under another title.
    semantics are what tests should canonicalize (already how the
    oracles behave).
 
-## 22. Leads still open (hub page 1 of 12, 267 kits)
+## 23. Leads still open (hub page 1 of 12, 267 kits)
 
 - ~~`code-dessert-dots-ryu-ishigori-jjs-skill-builder` + the NPC-converted
   variant `community-1433a0b4-…`~~ — **done, §5**: original repaired against
@@ -1669,6 +1765,13 @@ exactly §13's — this page is that kit under another title.
   (65,352 chars), identical lint 1E/36W, only JSON key order differs
   (finding 7: KluvDoc key order is not canonical; canonical sort +
   FCS equality = duplicate-listing detector).
+- ~~`community-81325e11-8c07-473e-8cba-bd5bb5f6b2a3`~~ — **done,
+  §21**: Space's Meguna (WIP) captured first-try clean (12 chunks,
+  88,080 b64, FCS 1,066,499) after fixing our own lexicographic-glob
+  concat bug; 21 entries / 2,258 events / 22 kinds, 11E/213W (all
+  pre-existing lint codes, no novel fields — corpus stays 10/633),
+  thirteenth DURATION/DELAY/COLOR author, highest-copy lead of the
+  Loki strip (634 copies, Shared ×2 badge), 4 comments.
 
 **Still open (hub page 1 of 12):**
 
@@ -1686,11 +1789,11 @@ exactly §13's — this page is that kit under another title.
   Heian Sukuna `izseals-heian-sukuna-jjs-moveset-code` and Pre-Shinjuku
   Sukuna `pre-shinjuku-sukuna` — alongside the already-listed Rose's
   15F and 15-Finger Sukuna.
-- **Four new from Loki's "More Meguna Movesets" strip (§13)**: Space's
-  Meguna (WIP) `community-81325e11-8c07-473e-8cba-bd5bb5f6b2a3`, Meguna
-  — nunyaboi's `community-2378f3d0-efa9-4e6a-8366-14299a7bfb40`,
+- **Four new from Loki's "More Meguna Movesets" strip (§13)** — one now
+  done: ~~Space's Meguna (WIP) `community-81325e11-…`~~ (**done, §21**);
+  still open: Meguna — nunyaboi's `community-2378f3d0-efa9-4e6a-8366-14299a7bfb40`,
   Meguna/Heian Sukuna `meguna-heian-sukuna`, devstrike meguna
-  `devstrike-meguna` — the ecosystem now has four more kits to decode
+  `devstrike-meguna` — the ecosystem has three more kits to decode
   after §4 and §13.
 
 ## Open questions (carried + new)
