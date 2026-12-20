@@ -72,13 +72,13 @@ on jjsbuilder.com and are hub-capture candidates (docs 18's recipe):
 
 | Hub slug | Theme / base | Credit | Updated | Notes |
 |---|---|---|---|---|
-| `spider-man-jjs-moveset-code` | Spider-Man / Vessel | @Will The Conqueror | 2026-09-29 | custom M1s, Web Swing, Spider Sense, Web Shooters, Web Trap, "No Holding Back" awakening; video demonstration credited |
+| `spider-man-jjs-moveset-code` | Spider-Man / Vessel | @Will The Conqueror | 2026-09-29 | custom M1s, Web Swing, Spider Sense, Web Shooters, Web Trap, "No Holding Back" awakening; video demonstration credited — **decoded as docs 18 §22 (Kit U)** |
 | `particle-vfx-library` | Vessel (library) | @Omori | 2026-09-13 | reusable particle/VFX building blocks — same merge-in library pattern as Kenjaku (§2) / CorvusYT (§8) |
 | `high-quality-yuta-okkotsu-moveset` | Yuta / Vessel | (YouTube source) | 2026-05-05 | "high quality version" Yuta kit |
 
 Plus one adjacent non-video lead found in the same searches:
 `meguna-ten-shadows-moveset` (Source 📌 Discord, 2026-03-23, full KLUv on
-the page) — the Meguna strip gains a fifth open kit beyond docs 18 §23's
+the page) — the Meguna strip gains a fifth open kit beyond docs 18 §24's
 four.
 
 ## 4. Video inventory examined
@@ -89,6 +89,7 @@ four.
 | [(+CODE) Dessert… Dot's Ryu](https://www.youtube.com/watch?v=ywiXLFKMbic) (`ywiXLFKMbic`) | @imjustadothehe | 2026-11-23 | 18,085 / 489 | Google Doc `1RXUfwmRtHHj3m8LJgadhtOr8NQXLhElw7rWrk5WIPbI` (HTTP 500) + Discord — same kit as docs 18 §5, so the doc may hold the author's *current* (pre-repair-source) code |
 | [(+CODE) The strongest in History (Dot's Sukuna)](https://www.youtube.com/watch?v=zaNBdgUOtt4) (`zaNBdgUOtt4`) | @imjustadothehe | 2026-09-03 | 30,946 / 794 | Google Doc `1EYC6jaLCUe2VGwyuU32ZgpeycJjN1C4vTh1tVo8peCY` (HTTP 500) + Discord — **a kit the hub has no page for** ("Freestyle Boss-like Sukuna") |
 | [(HIGH QUALITY) Megumi Fushiguro](https://www.youtube.com/watch?v=cYCD3BGmvew) (`cYCD3BGmvew`) | @ServerSauce-u5s | 2026-06-11 | 6,981 / 311 | gated "1k like or 10k views" — **not met**; fallback = Workshop `Megumi Base Only (Gabfr JJk Parody)` |
+| [Spider-Man Moveset + Code!](https://www.youtube.com/watch?v=F4lxjuSs6NM) (`F4lxjuSs6NM`) | @Willtheconqueror3 | 2026-09-27 | 15,481 / 308 | Google Doc `1UFleMoWV3trGLYSYzT9AARnctHDgBsYi-uu58f4MLPU` (HTTP 500) — but the hub page `spider-man-jjs-moveset-code` mirrors the full code: **decoded as docs 18 §22**, the pattern-6 proof case |
 | [How to Import Custom Characters in JJS](https://www.youtube.com/watch?v=Pm-pOrD-vqY) (`Pm-pOrD-vqY`) | terminated | 2026-03-07 | — | **inline KLUv in description** (only 40 chars survive in the search index); video 401 |
 | [This JJS Moveset Is INSANE](https://www.youtube.com/watch?v=U9KA1t90Mtw) (`U9KA1t90Mtw`) | @Ananaspeople | 2026-07-30 | 1,238 / 16 | title promises code; description is hashtags only (comments?) |
 | [Best Custom MOVESETS You NEED To Use](https://www.youtube.com/watch?v=k3UXr_-oBEQ) (`k3UXr_-oBEQ`) | — | 2026-03-05 | — | "best import codes" listicle — candidate for a follow-up pass |
@@ -104,9 +105,9 @@ Reddit" (more docs-4 competitive detail warranted on a later pass).
 
 ## 5. Where this leaves the lead list
 
-- **Next captures (hub pages, docs-18 recipe):** `spider-man-jjs-moveset-code`,
-  `particle-vfx-library`, `high-quality-yuta-okkotsu-moveset`,
-  `meguna-ten-shadows-moveset` (§3 table).
+- **Next captures (hub pages, docs-18 recipe):** `particle-vfx-library`,
+  `high-quality-yuta-okkotsu-moveset`, `meguna-ten-shadows-moveset`
+  (§3 table; `spider-man-jjs-moveset-code` is done — docs 18 §22).
 - **Video-only kits, blocked from here:** Dot's Sukuna + Dot's Ryu current
   code (Google Docs → HTTP 500), Skeptical's Meguna and the terminated
   inline-code video (comments/401). Revisit only if an alternate mirror

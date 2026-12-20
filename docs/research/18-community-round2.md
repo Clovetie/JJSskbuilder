@@ -1,6 +1,6 @@
-# 18 — Community round 2: Kenjaku, Choso, Meguna swap, Dot's Ryu, IDK Sukuna, UNLICENSED ROBOT, CorvusYT, Byb's Shinjuku Gojo, Kiryu Kazuma, Byb's Yuji WIP, M1 Killer, Loki, 16F sukuna, Rose's 15F, 15-Finger Sukuna, yuji black flashes, Honored vessel, Yuji itadori v2.5, Meguna(shadow vessel) & Space's Meguna (WIP), decoded
+# 18 — Community round 2: Kenjaku, Choso, Meguna swap, Dot's Ryu, IDK Sukuna, UNLICENSED ROBOT, CorvusYT, Byb's Shinjuku Gojo, Kiryu Kazuma, Byb's Yuji WIP, M1 Killer, Loki, 16F sukuna, Rose's 15F, 15-Finger Sukuna, yuji black flashes, Honored vessel, Yuji itadori v2.5, Meguna(shadow vessel), Space's Meguna (WIP) & Spider-Man, decoded
 
-Twenty more public jjsbuilder.com kits fetched, byte-verified, decoded with our
+Twenty-one more public jjsbuilder.com kits fetched, byte-verified, decoded with our
 own `decodeCode`, dumped and linted: a **visuals-only asset library** (Kenjaku),
 a **full playable WIP moveset** (Choso), the **SWITCH/awakening template**
 (Meguna Move Swap), a **full playable kit that needed two independent
@@ -39,24 +39,30 @@ re-serialization of §13's Loki — the key-order non-canonicity
 finding** (Meguna(shadow vessel), §20), and a **VFX-dense 21-entry
 Meguna WIP whose 12-chunk capture fell victim to our own
 lexicographic-concat bug before decoding clean at FCS 1,066,499**
-(Space's Meguna, §21 — the highest-copy kit of the Loki-strip leads).
+(Space's Meguna, §21 — the highest-copy kit of the Loki-strip leads), and a
+**first-try-clean Marvel crossover — four custom M1s, a three-layer
+`Suit` passive, and six author-lint errors that decode perfectly fine**
+(Spider-Man, §22 — round 2's second non-JJK theme after Kiryu, source-credited to
+YouTube where the video's own code link is Google-Doc-gated but the hub
+page carries the full string).
 Together they
 add the entry-schema facts we were missing, grow the `RUN IN SERVER` corpus
 to ten kits / 633 nodes (Dot's Ryu, CorvusYT, Kiryu, M1 Killer, Loki,
-16F sukuna, Rose's 15F, 15-Finger, Honored vessel, Yuji itadori
-and Space's Meguna
+16F sukuna, Rose's 15F, 15-Finger, Honored vessel, Yuji itadori,
+Space's Meguna and Spider-Man
 contribute none — the first two use only the known `RUN ON SERVER`, or
-nothing at all, Kiryu, Loki, 15-Finger, Honored vessel and Yuji itadori ship no PARTICLE nodes at all,
+nothing at all, Kiryu, Loki, 15-Finger, Honored vessel, Yuji itadori and
+Spider-Man ship no PARTICLE nodes at all,
 M1
 Killer's six, 16F's two, Rose's 41
 and Space's Meguna's 336
 carry only the known key;
 Shinjuku Gojo adds ×49, Byb's Yuji
-×69, yuji black flashes ×4 of 73 nodes), and give us **nineteen
-distinct import-lint baselines** — only the 20th page, Meguna(shadow
+×69, yuji black flashes ×4 of 73 nodes), and give us **twenty
+distinct import-lint baselines** — only the 21st page, Meguna(shadow
 vessel), canonical-equals §13 (finding 7).
 
-Sources: full URLs and retrieval dates in [SOURCES](./SOURCES.md) (rows 29–48).
+Sources: full URLs and retrieval dates in [SOURCES](./SOURCES.md) (rows 29–58).
 All decoding used `lib/klvu.ts` — never a hand decoder. Probes live in
 `tmp/` (gitignored): `zstd_locate.ts` (frame walker + FCS oracle + prefix probe),
 `dump_kit.ts` (entry/branch/event dump), `profile_kit.ts` (per-kind field profile
@@ -510,7 +516,7 @@ mode switches, and weapon meshes. The import credits henry's server and
 truaks."* The single page comment (movesetmaker, 54 days): *"literally just
 copied from the vfx library map"* — a **harvest of the game's own in-game
 VFX library map**, which explains the whole profile below. Second VFX pack
-after Kenjaku (§2); the direct pattern comparison the §23 lead asked for.
+after Kenjaku (§2); the direct pattern comparison the §24 lead asked for.
 
 ### Capture
 
@@ -925,7 +931,7 @@ smallest: Kiryu, 21 entries / 352 events):
   Movesets" strip that surfaces two not-yet-decoded kits — *Honored
   vessel* `community-8382426e-…` and *Yuji itadori*
   `community-ad442f22-…` — alongside Kit J, Modulo Yuji and Shinjuku
-  Yuji (leads, §23).
+  Yuji (leads, §24).
 
 ## 13. Kit L — Loki (Meguna ecosystem)
 
@@ -996,7 +1002,7 @@ every kind.
 - Page: **0 comments**; the generic **Recommended Sound IDs** block (9
   shown — including Gojo's `Lapse Blue Pull` and a `Black Flash Hit`
   recommended onto a Meguna kit), and a **"More Meguna Movesets" strip
-  that dumps four new leads** (§23): *Space's Meguna (WIP)*
+  that dumps four new leads** (§24): *Space's Meguna (WIP)*
   `community-81325e11-…`, *nunyaboi's Meguna*
   `community-2378f3d0-…`, *Meguna/Heian Sukuna* `meguna-heian-sukuna`,
   *devstrike meguna* `devstrike-meguna` — plus the already-known
@@ -1066,7 +1072,7 @@ SETCD ×1`:
 - Page: **0 comments**; footer the **Heian Sukuna Sound IDs** block (8
   shown / 43 total — Strong Dismantle/Furnace/Fuga sounds) + **Sukuna
   Mesh IDs (5)** (Incomplete Shrine, Sukuna Mouth, Kamutoke, Hiten),
-  and a "More Sukuna Movesets" strip adding **two new leads** (§23):
+  and a "More Sukuna Movesets" strip adding **two new leads** (§24):
   *IZSeal's Heian Sukuna* `izseals-heian-sukuna-jjs-moveset-code` and
   *Pre-Shinjuku Sukuna* `pre-shinjuku-sukuna`.
 
@@ -1142,7 +1148,7 @@ top kind at 35 %, all known fields):
   W_HITBOX_NO_STUN ×1, W_STUN_GAP ×1, W_VISUAL_UNKNOWN_EFFECT ×1`.
 - Page footer: the same **Heian Sukuna Sound IDs** (8/43) + **Sukuna
   Mesh IDs (5)** blocks as §14, and the same "More Sukuna Movesets"
-  strip (leads already recorded in §23).
+  strip (leads already recorded in §24).
 
 ## 16. Kit O — 15-Finger Sukuna (base only)
 
@@ -1200,7 +1206,7 @@ entire M1 chain), the `CHASE "How Fast"`, and the awakening itself:
   green).
 - Page footer: the same **Heian Sukuna Sound IDs** (8/43) + **Sukuna
   Mesh IDs (5)** blocks and "More Sukuna Movesets" strip as §14/§15
-  (leads already recorded, §23).
+  (leads already recorded, §24).
 
 ## 17. Kit P — yuji black flashes
 
@@ -1422,7 +1428,7 @@ exactly §13's — this page is that kit under another title.
 - Footer: **generic "Recommended Sound IDs"** (9 rows incl.
   `Black Flash Hit`) — the first non-character sound block seen — and
   a "More Meguna Movesets" strip whose six entries are all already
-  recorded (§4, §13, and the four open §23 leads).
+  recorded (§4, §13, and the four open §24 leads).
 
 ## 21. Kit T — Space's Meguna (WIP)
 
@@ -1489,7 +1495,106 @@ Scale notes: FCS 1,066,499 is the corpus's **5th-biggest payload** (after
 `ULTGIB×1 (AMOUNT -500)`; `SETCD×18` runs six `COOLDOWN 0` entries
 (`W_ZERO_COOLDOWN×6`).
 
-## 22. Cross-kit findings
+## 22. Kit U — Spider-Man (Vessel, Marvel crossover)
+
+Will The Conqueror's web-slinging Vessel build — **a Marvel
+crossover** (round 2's second non-JJK theme after Kiryu, §10), credited
+`Source 📺 YouTube`:
+the source video *["Spider-Man Moveset + Code!"](https://www.youtube.com/watch?v=F4lxjuSs6NM)*
+(@Willtheconqueror3, 2026-09-27, 15,481 views / 308 likes) puts its own
+code behind a Google Doc (`1UFleMoWV3trGLYSYzT9AARnctHDgBsYi-uu58f4MLPU`,
+HTTP 500 from here) — but the hub page carries the full `KLUv/` string,
+the "the hub re-hosts what videos gate" pattern from docs 19 §2. Page
+updated 2026-09-29, **753 copies / Shared ×10**, 2 comments (guest
+banana/o banter), Vessel strip footer; its Sound-IDs block is again the
+generic Gojo list (§17's footer-not-kit-specific observation).
+
+### Capture
+
+- `https://jjsbuilder.com/moveset-codes/spider-man-jjs-moveset-code/` —
+  3 page chunks → **2 code chunks** (`sm_p0`–`sm_p1` →
+  `tmp/community_codes/sm_full.txt`; chunk 3 was footer),
+  python-checked numeric concat: **14,236 b64 → 10,676 bytes**, single
+  trailing pad (`…mdJI/8=`), magic `28 B5 2F FD`, frame descriptor `0xA0`
+  → **FCS 86,952**.
+  **Decode first try** — no repair, no substitution, concat checked
+  before decode (the clean-capture run continues).
+- Oracles: `validate_code` (below), `dump_kit` (15 entries / 417
+  events), `profile_kit` (novel fields: **none** — every kind's fields
+  already in the corpus vocabulary), `dbg_anim` (unknown 49 / known 8),
+  `dbg_tags`, `dbg_scan` (bare-`WAIT`/`nil` sweep).
+
+### Kit profile
+
+- **15 entries**: `Suit` (SKILL KEY 1, `USE`+`AWK`+`AWK2`,
+  `Req [{K_NAME:"DUR"}]` — a three-layer passive umbrella);
+  `Spiderman M1`–`M4` (**4× MELEE custom M1 chain**, branch pairs
+  `Hit|Velocity` / `Up Velocity|Up|Knock|Down|Velocity|Down Velocity|Hit`);
+  `Web Swing` (SPECIAL, `air|crawl|crawl1|air2|ground`);
+  AWK set `Web Shooters` (KEY 1, TIP `WALL`), `Spider Sense` (KEY 2 —
+  a defensive `COUNTER` suite: melee/bullet/swarm + `ATTACK TYPE2
+  "Bullet"/"Swarm"`), `Spider Lunge` (KEY 3, TIP `USE TWICE`,
+  `VAR smut1` two-press state machine), `Kick Launch` (KEY 4);
+  `No Holding Back` (**AWAKENING**, `DURATION 60`, `DELAY 0`, no COLOR,
+  `Prop {INV}`); AWK2 set `Web Launch` (KEY 1, TIP `HOLD/WALL`),
+  `Web Trap` (KEY 2), `Debris Throw` (KEY 3, 21 lines), `Uppercut`
+  (KEY 4, `INV`).
+- **Entry fields**: `NAME/K_NAME ×15`, `ADD/KEY/TOOL TIP ×9`,
+  `COOLDOWN ×10`, `DURATION/DELAY ×1` each (no `COLOR`, no entry
+  `Req` besides Suit's `DUR`); Prop vocabulary `USE, AWK, AWK2, REP,
+  REP2, KEEP, INV, VAR` — all known.
+- **417 events / 14 kinds**: `VISUAL 91, WAIT 60, ANIM 59, SFX 52,
+  SKILL 44, VELO 38, STATE 31, HITBOX 14, BRANCH 8, PROJECTILE 8,
+  TAG 5, COUNTER 3, LOOP 3, HPGIB 1`. The `HPGIB` node (AMOUNT 25)
+  makes this the **seventh HPGIB kit / seventh author** (CorvusYT §8,
+  IZSeal §13, Devstrike §13, Gojo §14, Pre-Shinjuku §14, nunyaboi §15).
+- **Zero novel fields** (CorvusYT/Kiryu precedent) — but three idioms
+  worth keeping: (a) the `TAG` **use-twice state machine**
+  (`smut1`/`smut1a`, `SET`/`CHECK`/`ADD-REMOVE` + `BRANCH` jumps —
+  press 1 runs the main line and sets `smut1`, press 2 jumps to `ut`
+  which sets `smut1a` and clears `smut1`, press 3 hits the check on
+  `smut1a` and jumps to the **empty** label `e` → nothing plays = a
+  deliberate three-strikes dead end); (b) two persistent-mesh `VISUAL`s
+  carrying the typed envelope `TIME {"m":null,"t":"numeric","v":"inf"}`
+  — §9's `CONNECT.RANGE` envelope shape, now on a second field;
+  (c) `BRANCH COLLIDED "crawl"` on 0.001-damage `Domain`-type
+  `PROJECTILE`s (harmless floor-crawl probes that branch on contact,
+  tagged `webshoot`/`dwebshoot`/`awkweb1`/`sprt`).
+- Tags: `VISUAL TAG smwhc ×11, smmask ×2, hi??? ×1` (the literal
+  `hi???` is a first); `PROJECTILE TAG` web-shoot family ×8.
+
+### Lint baseline
+
+`ok=false` — **6 errors / 95 warnings**, all author-logic, none
+data-level (decode, FCS and `JSON.parse` all clean — no repair
+warranted, unlike §5/§8/§20/§21):
+
+- `E_BRANCH_MISSING ×3` — Web Swing's opening
+  `{RANDOM:"air, air2", BRANCH:"nil"}` and Spider Lunge's `ut`-branch
+  TAGs ×2 (`BRANCH:"nil"`): the author serialized "no jump target" as
+  the Lua string `"nil"`. The `RANDOM`-only `BRANCH` node in the same
+  kit (and the swarm branch: `{RANDOM:"s1, s2, s3"}` with no `BRANCH`
+  key) shows the clean form the game accepts.
+- `E_WAIT_NAN ×2` — bare `{K_NAME:"WAIT"}` at Spider Sense's line end
+  and No Holding Back L9 (58 of 60 `WAIT`s carry `TIME`; same class as
+  §17's three).
+- `E_EMPTY_BRANCH ×1` — Spider Lunge's empty `e` label (the dead end
+  described above).
+- Warnings: `W_ANIM_USE_UNK×49` (23 distinct pairs, top `[3,7]×7`,
+  `[1,9]×5`; known ×8), `W_ANIM_CUT×24`, `W_ZERO_COOLDOWN×9`,
+  `W_HITBOX_NO_STUN×6`, `W_BRANCH_SPACES×2`, `E_DUPLICATE_KEY×2`,
+  `W_ANIM_BAD_PREVIEW×2` (PREVIEW ends >1, e.g. `[0.769,1.0119]`),
+  `W_HITBOX_NO_DMG×1`. **Zero `W_VISUAL_UNKNOWN_EFFECT`** — every
+  effect name in the 48-list.
+
+## 23. Cross-kit findings
+
+1. **`RUN IN SERVER` (PARTICLE) corpus: now 10 kits / 633 nodes** —
+- `E_DUPLICATE_KEY ×2`: `Suit` (KEY 1 with **both** `AWK` and `AWK2`)
+  collides with each layer twin — `Web Shooters` (AWK) and `Web
+  Launch` (AWK2) — the §14 `shrine_test` mirror-image, one error per
+  layer (see finding 6).
+
 
 1. **`RUN IN SERVER` (PARTICLE) corpus: now 10 kits / 633 nodes** —
    Dio ×99, Overdrive ×278, yuji ×4 (docs 15), **Kenjaku ×34, Choso ×74,
@@ -1504,12 +1609,13 @@ Scale notes: FCS 1,066,499 is the corpus's **5th-biggest payload** (after
    also have none —
    Dot's uses only
    the known `RUN ON SERVER`, CorvusYT's PARTICLE nodes carry no such key
-   at all, Kiryu, Loki, 15-Finger, Honored vessel and Yuji itadori ship no PARTICLE nodes whatsoever,
+   at all, Kiryu, Loki, 15-Finger, Honored vessel, Yuji itadori and
+   Spider-Man ship no PARTICLE nodes whatsoever,
    and M1
    Killer's six, 16F's two and Rose's 41
    carry only the known key). It is the *only* field in any of the
-   twenty round-2 pages outside `BLOCKS` (`profile_kit.ts` novel-field diff:
-   everything else matches — CorvusYT and Kiryu contribute zero novel
+   twenty-one round-2 pages outside `BLOCKS` (`profile_kit.ts` novel-field diff:
+   everything else matches — CorvusYT, Kiryu and Spider-Man contribute zero novel
    fields, Shinjuku Gojo's ×49 `RUN IN SERVER` is its sole novelty, and
    Byb's Yuji's ×69 is its only novel field too (§11)). Five more
    independent community authors emit it (Byb's Yuji is a second kit from
@@ -1521,24 +1627,28 @@ Scale notes: FCS 1,066,499 is the corpus's **5th-biggest payload** (after
    warning *message* names the field explicitly). The two VFX libraries diverge outright (Kenjaku ×34,
    CorvusYT zero — §8), so it is not a property of library kits as such;
    §21's Space's Meguna is the twentieth round-2 page and adds a 336-node
-   PARTICLE kit that still ships none.
+   PARTICLE kit that still ships none; §22's Spider-Man is the
+   twenty-first page and, having no PARTICLE nodes at all, adds none either.
 2. **Entry schema is richer than our K_NAME=SKILL assumption**: community
    KluvDoc entries use `SKILL / SPECIAL / CHASE / MELEE / AWAKENING` as entry
    kinds; only skills carry `KEY`; `COOLDOWN` appears on 11/15 Choso entries;
    `TOOL TIP` and `ADD` ride along; `DURATION/DELAY/COLOR` belong to the
-   AWAKENING entry — now confirmed by thirteen authors (Meguna, Dot's Ryu, IDK
+   AWAKENING entry — now confirmed by fourteen authors (Meguna, Dot's Ryu, IDK
    Sukuna, UNLICENSED ROBOT, CorvusYT, Byb's Shinjuku Gojo, Kiryu
    §10, Byb's Yuji §11, Loki §13, 16F sukuna §14, Rose's 15F §15,
-   15-Finger §16, Space's Meguna §21 — the
+   15-Finger §16, Space's Meguna §21, Spider-Man §22 — the
    two Rose's/15-Finger cases
    shipping it all as stubs: `<PLACEHOLDER>` and `"No Ult Because im
    lazy"`, both `DURATION 0`, while §21 ships a real
-   `DURATION 150` + `COLOR "100,30,30 0,0,0"`). Worth mirroring on import so round-trips keep
+   `DURATION 150` + `COLOR "100,30,30 0,0,0"` and §22 ships
+   `DURATION 60` + `DELAY 0` with **no** `COLOR` key at all). Worth mirroring on import so round-trips keep
    them. CorvusYT also shows the ceiling of the pattern: a credit
    AWAKENING with `KEY` undefined and every skill carrying `TOOL TIP ×51`.
    `ULTGIB.AMOUNT` needs a number | typed-object union; Shinjuku Gojo's
    `CONNECT.RANGE` adds another such envelope the importer must keep
-   verbatim (`{"m":null,"t":"numeric","v":"inf"}`, §9). Entry-level
+   verbatim (`{"m":null,"t":"numeric","v":"inf"}`, §9) — and §22's two
+   persistent-mesh `VISUAL`s put that same envelope on `TIME`
+   (`v:"inf"`), a second field for the union. Entry-level
    `Req` kinds grow to `HP/AIR/DOMAIN/DUR/BAR/ULT` — and Honored
    vessel adds the eighth, `AIM`, on `Lapse blue` (§18) — Kiryu gates its
    awakening on `Req [BAR 99]` (§10); Byb's Yuji uses `DUR` + an
@@ -1570,6 +1680,7 @@ Scale notes: FCS 1,066,499 is the corpus's **5th-biggest payload** (after
    | Yuji itadori v2.5 (same author) | 3 | **0** | — (first zero-warning kit) |
    | Meguna(shadow vessel) | ≡ §13 | ≡ §13 | duplicate content (finding 7) |
    | Space's Meguna (WIP) | 11 | 213 | ANIM_USE_UNK×103, ANIM_CUT×44, HITBOX_NO_DMG×29 |
+   | Spider-Man (Vessel, crossover) | **6** | 95 | ANIM_USE_UNK×49, ANIM_CUT×24, ZERO_COOLDOWN×9 |
    | (docs 15: Meguna / Overdrive / yuji / Dio) | 0 / 2 / 5 / 16 | — | — |
 
 4. **`W_ANIM_USE_UNK` ×86 on one kit** — Choso uses animation indices far
@@ -1598,7 +1709,10 @@ Scale notes: FCS 1,066,499 is the corpus's **5th-biggest payload** (after
    SKILL/WAIT/SPECIAL); Space's Meguna (§21) sits mid-high at **×103
    across 53 distinct pairs with known ×9 only** — `[12,3]×6` and
    `[12,5]×6` leading, reaching out to `[10,36]` — while its 115 ANIM
-   nodes generate 44 `W_ANIM_CUT` on top.
+   nodes generate 44 `W_ANIM_CUT` on top. Spider-Man (§22) sits
+   mid-pack at **×49 across 23 distinct pairs with known ×8** —
+   `[3,7]×7` and `[1,9]×5` leading — from 59 ANIM nodes that also
+   generate 24 `W_ANIM_CUT`.
    Community kits
    are the best source of *new* ANIM rows: harvest them into
    `lib/gamedata.ts` when an index shows up repeatedly.
@@ -1623,7 +1737,9 @@ Scale notes: FCS 1,066,499 is the corpus's **5th-biggest payload** (after
    and yuji black flashes (§17) clear back-to-back, the latter with
    **154 names — the biggest VISUAL volume of round 2** (§16 had 29);
    Space's Meguna (§21) then clears at scale — `dbg_eff` `unknown: []`
-   across its **968 VISUAL nodes**, every effect name inside the 48-list.
+   across its **968 VISUAL nodes**, every effect name inside the 48-list —
+   and Spider-Man (§22) keeps the streak alive at mid volume: **zero
+   unknown effects across 91 VISUAL nodes**.
    Any
    repeated unknown effect name on the hub is a candidate addition.
 6. **Merge-in library kits are a first-class community pattern** (Kenjaku):
@@ -1664,7 +1780,11 @@ Scale notes: FCS 1,066,499 is the corpus's **5th-biggest payload** (after
    skills' keys 1–4 (`AWK`) and AWK2 set's keys 1–4 are complementary
    twins, so `dbg_dupkey` reports each key ×2 while lint stays at zero
    `E_DUPLICATE_KEY` — the rule now holds across five kits from four
-   different authors.
+   different authors. Spider-Man (§22) is the §14 mirror image: its
+   passive `Suit` entry pins KEY 1 with **both** `AWK` and `AWK2` and
+   so trips `E_DUPLICATE_KEY ×2` — one per layer twin (`Web Shooters`,
+   `Web Launch`) — the double-flag collision again, where the error
+   count tracks the number of twins the lone flagged entry hits.
 7. **KluvDoc JSON key order is not canonical — and that is how you
    catch duplicate listings** (§20): Loki (§13) and Meguna(shadow
    vessel) (§20) are two hub pages for *one* kit — same creator slug,
@@ -1681,7 +1801,7 @@ Scale notes: FCS 1,066,499 is the corpus's **5th-biggest payload** (after
    semantics are what tests should canonicalize (already how the
    oracles behave).
 
-## 23. Leads still open (hub page 1 of 12, 267 kits)
+## 24. Leads still open (hub page 1 of 12, 267 kits)
 
 - ~~`code-dessert-dots-ryu-ishigori-jjs-skill-builder` + the NPC-converted
   variant `community-1433a0b4-…`~~ — **done, §5**: original repaired against
@@ -1796,11 +1916,12 @@ Scale notes: FCS 1,066,499 is the corpus's **5th-biggest payload** (after
   `devstrike-meguna` — the ecosystem has three more kits to decode
   after §4 and §13; a search for YouTube-sourced kits also surfaced a
   fifth, `meguna-ten-shadows-moveset` (Source 📌 Discord, 2026-03-23).
-- **Video-channel leads — see docs 19** (YouTube research pass): three
-  hub kits whose `Source` is YouTube (`spider-man-jjs-moveset-code`,
-  `particle-vfx-library`, `high-quality-yuta-okkotsu-moveset`), plus
-  video-only kits blocked from fetch (Google-Doc-hosted Dot's Sukuna,
-  comment-gated Skeptical Meguna).
+- **Video-channel leads — see docs 19** (YouTube research pass): ~~`spider-man-jjs-moveset-code`~~ (**done, §22** —
+  the source video's own code link is Google-Doc-gated but the hub
+  carried the full string); still open: `particle-vfx-library`,
+  `high-quality-yuta-okkotsu-moveset`, plus video-only kits blocked
+  from fetch (Google-Doc-hosted Dot's Sukuna, comment-gated Skeptical
+  Meguna).
 
 ## Open questions (carried + new)
 
