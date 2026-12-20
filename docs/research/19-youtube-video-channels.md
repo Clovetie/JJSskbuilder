@@ -79,9 +79,9 @@ on jjsbuilder.com and are hub-capture candidates (docs 18's recipe):
 Plus one adjacent non-video lead found in the same searches:
 `meguna-ten-shadows-moveset` (Source 📌 Discord, 2026-03-23, full KLUv on
 the page) — **decoded as docs 18 §25 (Kit X)**; its More-Meguna strip
-re-confirms lead state (`community-2378f3d0-…` nunyaboi and
-`meguna-heian-sukuna` since **decoded as docs 18 §27 / §26**;
-`devstrike-meguna` still open) beyond docs 18 §29's list.
+re-confirms lead state (`community-2378f3d0-…` nunyaboi,
+`meguna-heian-sukuna` and `devstrike-meguna` since **decoded as docs 18 §27 / §26 / §28**)
+beyond docs 18 §30's list.
 
 ## 4. Video inventory examined
 
@@ -123,8 +123,7 @@ Reddit" (more docs-4 competitive detail warranted on a later pass).
   fully decoded (`high-quality-yuta-okkotsu-moveset` — docs 18 §24,
   `spider-man-jjs-moveset-code` — §22, `particle-vfx-library` — §23;
   the adjacent Discord kit `meguna-ten-shadows-moveset` — §25). The
-  open hub leads now live in docs 18 §29: `devstrike-meguna`,
-  plus the
+  open hub leads now live in docs 18 §30: the
   16F-strip pair `izseals-heian-sukuna-jjs-moveset-code` and
   `pre-shinjuku-sukuna`.
 - **Video-only follow-ups:** 0sugars' code playlists (§4) — the
