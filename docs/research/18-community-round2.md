@@ -1,6 +1,6 @@
-# 18 — Community round 2: Kenjaku, Choso, Meguna swap, Dot's Ryu, IDK Sukuna, UNLICENSED ROBOT, CorvusYT, Byb's Shinjuku Gojo, Kiryu Kazuma, Byb's Yuji WIP, M1 Killer, Loki, 16F sukuna, Rose's 15F, 15-Finger Sukuna, yuji black flashes, Honored vessel, Yuji itadori v2.5, Meguna(shadow vessel), Space's Meguna (WIP), Spider-Man, Ferv´s Particle Library, High Quality Yuka Okkotsu, Meguna Ten Shadows, Meguna/Heian Sukuna & nunyaboi's Meguna & devstrike meguna, decoded
+# 18 — Community round 2: Kenjaku, Choso, Meguna swap, Dot's Ryu, IDK Sukuna, UNLICENSED ROBOT, CorvusYT, Byb's Shinjuku Gojo, Kiryu Kazuma, Byb's Yuji WIP, M1 Killer, Loki, 16F sukuna, Rose's 15F, 15-Finger Sukuna, yuji black flashes, Honored vessel, Yuji itadori v2.5, Meguna(shadow vessel), Space's Meguna (WIP), Spider-Man, Ferv´s Particle Library, High Quality Yuka Okkotsu, Meguna Ten Shadows, Meguna/Heian Sukuna & nunyaboi's Meguna & devstrike meguna & IZSeal's Heian Sukuna, decoded
 
-Twenty-seven more public jjsbuilder.com kits fetched, byte-verified, decoded with our
+Twenty-eight more public jjsbuilder.com kits fetched, byte-verified, decoded with our
 own `decodeCode`, dumped and linted: a **visuals-only asset library** (Kenjaku),
 a **full playable WIP moveset** (Choso), the **SWITCH/awakening template**
 (Meguna Move Swap), a **full playable kit that needed two independent
@@ -50,7 +50,7 @@ library, cleanest yet** (`- Ferv´s Particle Library -`, §23 — fervente
 *aka* Omori, 447 `PARTICLE` nodes, `ok=true` at 0 errors / 31 warnings).
 Together they
 add the entry-schema facts we were missing, grow the `RUN IN SERVER` corpus
-to ten kits / 633 nodes (Dot's Ryu, CorvusYT, Kiryu, M1 Killer, Loki,
+to eleven kits / 688 nodes (Dot's Ryu, CorvusYT, Kiryu, M1 Killer, Loki,
 16F sukuna, Rose's 15F, 15-Finger, Honored vessel, Yuji itadori,
 Space's Meguna, Spider-Man and Ferv's Particle Library
 contribute none — the first two use only the known `RUN ON SERVER`, or
@@ -63,11 +63,12 @@ Killer's six, 16F's two, Rose's 41
 and Space's Meguna's 336
 carry only the known key;
 Shinjuku Gojo adds ×49, Byb's Yuji
-×69, yuji black flashes ×4 of 73 nodes), and give us **twenty-six
+×69, yuji black flashes ×4 of 73 nodes, IZSeal's Heian
+Sukuna ×55 of 267 nodes), and give us **twenty-seven
 distinct import-lint baselines** — only the 20th page, Meguna(shadow
 vessel), canonical-equals §13 (finding 7).
 
-Sources: full URLs and retrieval dates in [SOURCES](./SOURCES.md) (rows 29–60 and 65–69).
+Sources: full URLs and retrieval dates in [SOURCES](./SOURCES.md) (rows 29–60 and 65–70).
 All decoding used `lib/klvu.ts` — never a hand decoder. Probes live in
 `tmp/` (gitignored): `zstd_locate.ts` (frame walker + FCS oracle + prefix probe),
 `dump_kit.ts` (entry/branch/event dump), `profile_kit.ts` (per-kind field profile
@@ -521,7 +522,7 @@ mode switches, and weapon meshes. The import credits henry's server and
 truaks."* The single page comment (movesetmaker, 54 days): *"literally just
 copied from the vfx library map"* — a **harvest of the game's own in-game
 VFX library map**, which explains the whole profile below. Second VFX pack
-after Kenjaku (§2); the direct pattern comparison the §30 lead asked for.
+after Kenjaku (§2); the direct pattern comparison the §31 lead asked for.
 
 ### Capture
 
@@ -936,7 +937,7 @@ smallest: Kiryu, 21 entries / 352 events):
   Movesets" strip that surfaces two not-yet-decoded kits — *Honored
   vessel* `community-8382426e-…` and *Yuji itadori*
   `community-ad442f22-…` — alongside Kit J, Modulo Yuji and Shinjuku
-  Yuji (leads, §30).
+  Yuji (leads, §31).
 
 ## 13. Kit L — Loki (Meguna ecosystem)
 
@@ -1007,7 +1008,7 @@ every kind.
 - Page: **0 comments**; the generic **Recommended Sound IDs** block (9
   shown — including Gojo's `Lapse Blue Pull` and a `Black Flash Hit`
   recommended onto a Meguna kit), and a **"More Meguna Movesets" strip
-  that dumps four new leads** (§30): *Space's Meguna (WIP)*
+  that dumps four new leads** (§31): *Space's Meguna (WIP)*
   `community-81325e11-…`, *nunyaboi's Meguna*
   `community-2378f3d0-…`, *Meguna/Heian Sukuna* `meguna-heian-sukuna`,
   *devstrike meguna* `devstrike-meguna` — plus the already-known
@@ -1077,7 +1078,7 @@ SETCD ×1`:
 - Page: **0 comments**; footer the **Heian Sukuna Sound IDs** block (8
   shown / 43 total — Strong Dismantle/Furnace/Fuga sounds) + **Sukuna
   Mesh IDs (5)** (Incomplete Shrine, Sukuna Mouth, Kamutoke, Hiten),
-  and a "More Sukuna Movesets" strip adding **two new leads** (§30):
+  and a "More Sukuna Movesets" strip adding **two new leads** (§31):
   *IZSeal's Heian Sukuna* `izseals-heian-sukuna-jjs-moveset-code` and
   *Pre-Shinjuku Sukuna* `pre-shinjuku-sukuna`.
 
@@ -1153,7 +1154,7 @@ top kind at 35 %, all known fields):
   W_HITBOX_NO_STUN ×1, W_STUN_GAP ×1, W_VISUAL_UNKNOWN_EFFECT ×1`.
 - Page footer: the same **Heian Sukuna Sound IDs** (8/43) + **Sukuna
   Mesh IDs (5)** blocks as §14, and the same "More Sukuna Movesets"
-  strip (leads already recorded in §30).
+  strip (leads already recorded in §31).
 
 ## 16. Kit O — 15-Finger Sukuna (base only)
 
@@ -1211,7 +1212,7 @@ entire M1 chain), the `CHASE "How Fast"`, and the awakening itself:
   green).
 - Page footer: the same **Heian Sukuna Sound IDs** (8/43) + **Sukuna
   Mesh IDs (5)** blocks and "More Sukuna Movesets" strip as §14/§15
-  (leads already recorded, §30).
+  (leads already recorded, §31).
 
 ## 17. Kit P — yuji black flashes
 
@@ -1433,7 +1434,7 @@ exactly §13's — this page is that kit under another title.
 - Footer: **generic "Recommended Sound IDs"** (9 rows incl.
   `Black Flash Hit`) — the first non-character sound block seen — and
   a "More Meguna Movesets" strip whose six entries are all already
-  recorded (§4, §13, and the four open §30 leads).
+  recorded (§4, §13, and the four open §31 leads).
 
 ## 21. Kit T — Space's Meguna (WIP)
 
@@ -1779,7 +1780,7 @@ exactly what the kit is (below). Footer = 3D Studio editor link, 9
 recommended sound IDs (incl. `Domain Open 3059775781`, `Lapse Blue
 Pull 411286671`), and a 6-kit "More Meguna Movesets" strip — four are
 already-decoded kits (§4, §13, §20, §21) and **two leads remain**:
-nunyaboi's `community-2378f3d0-…` and `meguna-heian-sukuna` (§30).
+nunyaboi's `community-2378f3d0-…` and `meguna-heian-sukuna` (§31).
 
 ### Capture
 
@@ -1853,7 +1854,7 @@ four "fire/good/Nice" against five "ass/bad/mid" including a reply war
 Sukuna's takeover of Megumi Fushiguro and his true four-armed Heian
 form."* Footer = editor ref link, the generic 9-sound "Recommended"
 block (identical on §25 — site default, not per-kit), and the 6-kit
-More-Meguna strip (leads recorded in §30).
+More-Meguna strip (leads recorded in §31).
 
 ### Capture
 
@@ -1976,7 +1977,7 @@ updated 2026-06-27, **1,799 copies / Shared ×6**, 5 comments — and the
 comment section spends them disputing the kit's identity: *"It's
 literally just the [Strongest of Tomorrow]"*, *"is not meguna but is
 peak yuji 100/10 :)"*, *"this is just modulo yuji bro but i will use
-it"* (Modulo Yuji is itself still an open §30 lead), *"not like the
+it"* (Modulo Yuji is itself still an open §31 lead), *"not like the
 actual one in the workshop but still good honestly"*, *"CRAZY
 MOVESET"*. The description is hub-generic (*"…using the Ten Shadows
 base, featuring Sukuna's Meguna form with Mahoraga and Agito from
@@ -2057,12 +2058,123 @@ then `W_STUN_GAP ×5`, `W_ANIM_BAD_PREVIEW ×5`, `W_BRANCH_SPACES ×3`
 `warn()`, so it lands in the warning tally (errors total 35 =
 26 + 7 + 2 confirms).
 
-## 29. Cross-kit findings
+## 29. Kit AB — IZSeal's Heian Sukuna (Heian Sukuna base, first-try-clean 16-chunk capture)
 
-1. **`RUN IN SERVER` (PARTICLE) corpus: now 10 kits / 633 nodes** —
+Page `izseals-heian-sukuna-jjs-moveset-code`, **Credit @IZSeal**, Source
+**YouTube** (linked video `youtube.com/watch?v=GlOZZeL81VY`, flagged
+*"📹Video demonstration from creator"*), updated 2026-09-29, **1,734
+copies / Shared ×5**, 4 comments — and unlike §28 the comments dispute
+nothing about identity: two praise it (*"Absolute peak … I've been
+living for 1,500 Years"*, *"is peak"*) while two report the import
+failing (*"Code not working"*, *"i put the code then trynna click
+finish and the game lags and nothing happens"*). The description
+matches the entries one for one — *"…delivers custom M1s, Incomplete
+Shrine, Strong Dismantle, Physical Prowess, Drastic Rush, Cursed
+Arsenal, and an Open FURNACE special sequence."* — so the only reader
+friction is import UX, not the wrong-character confusion finding 8(c)
+predicts elsewhere.
+
+### Capture
+
+- 16-chunk fence (`totalChunks=16`, plain ``` fence): chunk0 = page
+  text + fence start (7,318 b64 chars), chunks 1–14 pure code at 8,000
+  chars each, chunk15 = a 106-char tail + closing fence + the page
+  tail (comments, sound IDs, mesh IDs, More-Sukuna strip):
+  7,318 + 14×8,000 + 106 = **119,424 b64 chars → 89,566 bytes**, magic
+  `28 B5 2F FD`, **FCS 1,412,301** — declared content size equals the
+  decompressed size exactly, and `JSON.parse` walks all 12 entries.
+- **First try, no repairs**: every part seam-checked by file length
+  (each middle chunk written as exactly 8,001 B including its newline)
+  before concat, then the zstd frame validated at the declared FCS —
+  the length-check-plus-frame-oracle discipline that caught §28's
+  single-char corruption had nothing to catch across all 16 chunks.
+- Oracles: `validate_code` (ok=false — **13 errors / 247 warnings**),
+  `dump_kit` (12 entries / 3,134 events), `profile_kit` (21 kinds,
+  novel field: **`RUN IN SERVER` ×55 on `PARTICLE`**).
+
+### Kit profile
+
+- **12 entries / 3,134 events, 21 kinds** — VISUAL-heavy at scale:
+  `VISUAL ×1772, WAIT ×331, PARTICLE ×267, SFX ×206, ANIM ×131, VELO
+  ×110, STATE ×104, HITBOX ×51, LOOP ×38, SKILL ×34, BRANCH ×32, TAG
+  ×30, GRAB ×7, HITCNCL ×6, SPECIAL ×4, EVGIB ×3, PROJECTILE ×2,
+  TELEPORT ×2, SETCD ×2, HPGIB ×1, ULTGIB ×1`.
+- Five combat skills + the awakening pair: `Spawn` (KEY 6, CD 0,
+  `USE/AWK/NOCANCEL/AWK2/INV`), `Strong dismantle` (KEY 1, CD 14,
+  `NOCANCEL`), `Physical prowess` (KEY 2, CD 18,
+  `REP/INV/NOCANCEL/REP2`, `KNOCK 6`/`DMG 1`), `Drastic Rush` (KEY 3,
+  CD 33, `REP/REP2`, `DMG 1`/`KNOCK .5`), `Cursed Arsenal` (KEY 4, CD
+  33, `INV`), plus an `Unnamed` SKILL on **KEY 100000000** (CD 0) —
+  all six keys distinct, so **no `E_DUPLICATE_KEY`** (§28's shared-slot
+  collision does not recur). `Incomplete Shrine` AWAKENING
+  (`DURATION 0`/`DELAY 0`, `REP/REP2/NOCANCEL/NOSTUN/AWK2/INV/KEEP`)
+  carries the entry-level `COLOR` — a 14-stop red ramp
+  `255,0,0 … 120,0,0`; `Unnamed` SPECIAL (CD 0, `INV`) fires `SPEC
+  Incantation ×3` + `SPEC Instant Transmission ×1`; the description's
+  "custom M1s" are **four `MELEE` entries `1`–`4`**, with entry `4`
+  opening a deep branch zoo (`Uppercut`, `Downslam`, `True stun`,
+  `evasive…`, `bf`…).
+- **`MOVE` histogram: 34/34 SKILL events, 8 distinct targets** —
+  `Cancel ×14, Veilstep ×6, Takedown ×5, Open FURNACE ×4, Strong
+  Dismantle ×2, Blood Rain / Lapse Blue MAX / Pebble Throw ×1` —
+  finding 8's **seventh data point** and AA's scale twin: same
+  eight-target count, same `Cancel` backbone (×14 vs ×15); only
+  `Cancel` and `Strong Dismantle` overlap the two vocabularies, with
+  `Open FURNACE` verbatim from the page's own description, `Strong
+  Dismantle` case-shifting this kit's own `Strong dismantle` entry, and
+  `Lapse Blue MAX` pulling Gojo into a Heian Sukuna page.
+- **Domain by hitbox**: six `HITBOX` nodes carry `ATTACK TYPE "Domain"`
+  (samples: size `600, 600, 600`, `BRANCH TARGET "ow"`) while the kit
+  ships no `DOMAIN` node — §28's Domain-without-a-domain-node shape,
+  moved from `PROJECTILE` to `HITBOX`; the full `ATTACK TYPE` spread is
+  Melee ×21, Explosion ×12, Domain ×6, Swarm ×5, Bullet ×3.
+- Entry fields: `NAME/K_NAME ×12`, `COOLDOWN ×7` (0–33), `ADD ×6`,
+  `KEY ×6`, `TOOL TIP ×4`, `DURATION/DELAY/COLOR ×1`; gibs of both
+  signs (`HPGIB.AMOUNT -5`, `ULTGIB.AMOUNT +10`); two `SETCD` nodes
+  (KEY 5 → CD 5). **`RUN IN SERVER` ×55 of the 267 `PARTICLE` nodes**
+  grows finding 1's corpus to **11 kits / 688 nodes**, and alongside it
+  **`RUN ON SERVER` ×1,577** on VISUAL (of 1,772) + ×265 on PARTICLE —
+  the known key at volume (§28: ×511).
+
+### Lint baseline
+
+`ok=false` — **13 errors / 247 warnings**: `E_VISUAL_BAD_COLOR ×7`
+(out-of-range VISUAL colors: `2555, 0, 0` in `Spawn`'s `A`; `-255,
+255, 255` and `255, -255, 255` in `Incomplete Shrine`'s `WCS`; `255,
+255, 2550` in `Drastic Rush`'s `cont`; `255, 255, 2255` ×3 in `Cursed
+Arsenal`), `E_BRANCH_MISSING ×4` (`Physical prowess` `wind2` → `csont`,
+`Drastic Rush` `stunn1` → `nil`, entry `4`'s `bf` → `Down` and `Up`),
+`E_EMPTY_BRANCH ×2` (a `Cooldown` branch in both `Cursed Arsenal` and
+the `Unnamed` SPECIAL). Warnings led by `W_ANIM_USE_UNK ×99` (by
+design, docs 17 §12) and `W_UNKNOWN_FIELD ×55` — those 55 warnings *are*
+the 55 `RUN IN SERVER` nodes (finding 1's mechanism,
+`validate.ts:118`) — then `W_ANIM_CUT ×33`, `W_VELO_ZERO ×14` (mostly
+`Physical prowess`), `W_STUN_GAP ×13` (worst: `Physical prowess`
+`Finisher`, 1 s stun against a 21.30 s tail), `W_HITBOX_NO_STUN ×10`,
+`W_HITBOX_NO_DMG ×9`, `W_TAG_NOOP ×5` (four on entry `4`'s `bfh`),
+`W_VISUAL_NO_LIFETIME ×4`, `W_ZERO_COOLDOWN ×2` (`Spawn`, `Unnamed`),
+`W_BRANCH_SPACES ×2` (both `RANDOM` lists with spaces — `Drastic Rush`
+`stunn1` and entry `4`), `W_VISUAL_ZERO_SIZE ×1` (`Strong dismantle`
+`hit`, `SIZE -5`).
+
+### Footer
+
+The same Heian Sukuna footer §14 saw: **Sound IDs 8 shown / 43 total**
+(Strong Dismantle Start/Fire/Hit, Dismantle Voice (Kai), Open Furnace
+Hands/Clap/Voice, Fuga Voice), **Sukuna Mesh IDs ×5** (Incomplete
+Shrine, Sukuna Mouth Open/Closed, Kamutoke, Hiten), and a "More Sukuna
+Movesets" strip — IDK Sukuna, 16F sukuna, Takeover, Rose's 15F and
+15-Finger all already decoded (§6, §14, docs 16, §15, §16) — so it
+adds no lead beyond the one those pages already recorded,
+`pre-shinjuku-sukuna` (§31).
+
+## 30. Cross-kit findings
+
+1. **`RUN IN SERVER` (PARTICLE) corpus: now 11 kits / 688 nodes** —
    Dio ×99, Overdrive ×278, yuji ×4 (docs 15), **Kenjaku ×34, Choso ×74,
    IDK Sukuna ×12, UNLICENSED ROBOT ×10, Byb's Shinjuku Gojo ×49 (§9),
-   Byb's Yuji ×69 (§11), yuji black flashes ×4 of its 73 nodes (§17)**
+   Byb's Yuji ×69 (§11), yuji black flashes ×4 of its 73 nodes (§17),
+   IZSeal's Heian Sukuna ×55 of 267 nodes (§29)**
    (the docs-15 four-kit corpus also includes Meguna, which has zero;
    Dot's Ryu, CorvusYT, Kiryu (§10), M1 Killer (§12), Loki (§13),
    16F sukuna (§14), Rose's 15F (§15), 15-Finger (§16), Honored
@@ -2078,17 +2190,18 @@ then `W_STUN_GAP ×5`, `W_ANIM_BAD_PREVIEW ×5`, `W_BRANCH_SPACES ×3`
    and M1
    Killer's six, 16F's two and Rose's 41
    carry only the known key). It is the *only* field in any of the
-   twenty-seven round-2 pages outside `BLOCKS` (`profile_kit.ts` novel-field diff:
+   twenty-eight round-2 pages outside `BLOCKS` (`profile_kit.ts` novel-field diff:
    everything else matches — CorvusYT, Kiryu and Spider-Man contribute zero novel
    fields, Shinjuku Gojo's ×49 `RUN IN SERVER` is its sole novelty, and
-   Byb's Yuji's ×69 is its only novel field too (§11)). Five more
+   Byb's Yuji's ×69 is its only novel field too (§11)). Six more
    independent community authors emit it (Byb's Yuji is a second kit from
    the §9 author, so the field repeats within one author's work as well),
    which weighs toward "legacy key the runtime accepts" over one author's
    typo — still open for an in-game A/B (docs 15, open question 1). It
    accounts for the validator's `W_UNKNOWN_FIELD` counts exactly
-   (34/74/12/10/49/69/4 — the last is yuji black flashes §17, whose
-   warning *message* names the field explicitly). The three VFX libraries
+   (34/74/12/10/49/69/4/55 — the last is IZSeal's Heian Sukuna §29;
+   the 4 is yuji black flashes §17, whose warning *message* names the
+   field explicitly). The three VFX libraries
    diverge outright (Kenjaku ×34, CorvusYT zero at 300 nodes §8, Ferv's
    library zero at **447** nodes §23), so it is not a property of library
    kits as such — node volume makes Ferv's the strongest zero data point;
@@ -2283,8 +2396,8 @@ then `W_STUN_GAP ×5`, `W_ANIM_BAD_PREVIEW ×5`, `W_BRANCH_SPACES ×3`
    semantics are what tests should canonicalize (already how the
    oracles behave).
 
-8. **Cross-move `SKILL.MOVE` is a remix engine — six kits prove it**
-   (§4, §24, §25, §26, §27, §28): Kit C first used `MOVE:"Dismantle"` as a swap slot;
+8. **Cross-move `SKILL.MOVE` is a remix engine — seven kits prove it**
+   (§4, §24, §25, §26, §27, §28, §29): Kit C first used `MOVE:"Dismantle"` as a swap slot;
    Kit W runs it on all 20 SKILL events with **9 targets**
    (Mahoraga/World Slash/Adaptation — Sukuna–Megumi vocabulary inside
    a "Yuka" kit, which is what the *"literally Megumi moveset"* comment
@@ -2294,7 +2407,15 @@ then `W_STUN_GAP ×5`, `W_ANIM_BAD_PREVIEW ×5`, `W_BRANCH_SPACES ×3`
    other characters' canon moves; Kit Y (§26) sits mid-scale
    (24/24 events, 13 targets) and adds the first `MOVE: undefined`
    events; Kit Z (§27) is the purest form — 10 entries, 9 events,
-   every skill a single `MOVE` invocation (8 targets, one each). Kit AA (§28) sits mid-scale beside it: 25/25 events over 8 targets, `Cancel` ×15 as the utility backbone and the rest a cross-character vocabulary (`Piercing Blood`, `Rapid Punches`, `Strong Dismantle`, `Ratio Breaker`, `Sacrilege`, `Execution`, `Rush`). The
+   every skill a single `MOVE` invocation (8 targets, one each). Kit AA (§28) sits mid-scale beside it: 25/25 events over 8 targets, `Cancel` ×15 as the utility backbone and the rest a cross-character vocabulary (`Piercing Blood`, `Rapid Punches`, `Strong Dismantle`, `Ratio Breaker`, `Sacrilege`, `Execution`, `Rush`). Kit AB (§29) is AA's scale twin:
+   34/34 events over the same eight-target count and the same `Cancel`
+   backbone (×14 vs ×15); only `Cancel` and `Strong Dismantle` overlap
+   the two vocabularies — `Veilstep ×6, Takedown ×5, Open FURNACE ×4,
+   Strong Dismantle ×2` and one each of `Blood Rain`, `Lapse Blue MAX`,
+   `Pebble Throw`. `Open FURNACE` is verbatim from the page's own
+   description, `Strong Dismantle` case-shifts this kit's own `Strong
+   dismantle` entry, and `Lapse Blue MAX` pulls Gojo vocabulary into a
+   Heian Sukuna page. The
    builder UI ships this as a
    *feature* (docs 17 §12: Popzzyy's Hollow Purple ↔ Fire Arrow demo;
    Stove's timeline chaining), so foreign `MOVE`/`ANIM_USE` targets are
@@ -2305,7 +2426,7 @@ then `W_STUN_GAP ×5`, `W_ANIM_BAD_PREVIEW ×5`, `W_BRANCH_SPACES ×3`
    entries/props, not from the moves it invokes; (c) cross-character
    references explain most "wrong character" viewer comments.
 
-## 30. Leads still open (hub page 1 of 12, 267 kits)
+## 31. Leads still open (hub page 1 of 12, 267 kits)
 
 - ~~`code-dessert-dots-ryu-ishigori-jjs-skill-builder` + the NPC-converted
   variant `community-1433a0b4-…`~~ — **done, §5**: original repaired against
@@ -2409,8 +2530,9 @@ then `W_STUN_GAP ×5`, `W_ANIM_BAD_PREVIEW ×5`, `W_BRANCH_SPACES ×3`
   captured first-try clean (2 chunks, FCS 75,090) — turned out to be
   a **re-serialization of §13's Loki** (deep-canonical equal, finding
   7), not an independent kit.
-- **Two new from 16F's "More Sukuna Movesets" strip (§14)**: IZSeal's
-  Heian Sukuna `izseals-heian-sukuna-jjs-moveset-code` and Pre-Shinjuku
+- **Two new from 16F's "More Sukuna Movesets" strip (§14)**: ~~IZSeal's
+  Heian Sukuna `izseals-heian-sukuna-jjs-moveset-code`~~ (**done, §29**)
+  and Pre-Shinjuku
   Sukuna `pre-shinjuku-sukuna` — alongside the already-listed Rose's
   15F and 15-Finger Sukuna.
 - **Four new from Loki's "More Meguna Movesets" strip (§13)** — one now
@@ -2432,7 +2554,7 @@ then `W_STUN_GAP ×5`, `W_ANIM_BAD_PREVIEW ×5`, `W_BRANCH_SPACES ×3`
 
 ## Open questions (carried + new)
 
-1. `RUN IN SERVER` — typo or legacy key? Now 633 nodes across 10 kits; in-game
+1. `RUN IN SERVER` — typo or legacy key? Now 688 nodes across 11 kits; in-game
    A/B still pending (docs 15 Q1).
 2. Should the roster/importer model `TOOL TIP`, entry
    `MELEE`/`CHASE`/`SPECIAL`/`AWAKENING` kinds (+ `DURATION/DELAY/COLOR`),
