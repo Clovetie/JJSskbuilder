@@ -1,6 +1,6 @@
-# 18 — Community round 2: Kenjaku, Choso, Meguna swap, Dot's Ryu, IDK Sukuna, UNLICENSED ROBOT, CorvusYT, Byb's Shinjuku Gojo, Kiryu Kazuma, Byb's Yuji WIP, M1 Killer, Loki, 16F sukuna, Rose's 15F, 15-Finger Sukuna, yuji black flashes, Honored vessel & Yuji itadori v2.5, decoded
+# 18 — Community round 2: Kenjaku, Choso, Meguna swap, Dot's Ryu, IDK Sukuna, UNLICENSED ROBOT, CorvusYT, Byb's Shinjuku Gojo, Kiryu Kazuma, Byb's Yuji WIP, M1 Killer, Loki, 16F sukuna, Rose's 15F, 15-Finger Sukuna, yuji black flashes, Honored vessel, Yuji itadori v2.5 & Meguna(shadow vessel), decoded
 
-Eighteen more public jjsbuilder.com kits fetched, byte-verified, decoded with our
+Nineteen more public jjsbuilder.com kits fetched, byte-verified, decoded with our
 own `decodeCode`, dumped and linted: a **visuals-only asset library** (Kenjaku),
 a **full playable WIP moveset** (Choso), the **SWITCH/awakening template**
 (Meguna Move Swap), a **full playable kit that needed two independent
@@ -33,7 +33,10 @@ nodes push the corpus to ten kits** (yuji black flashes, §17), and a
 **15-entry Gojo-moveset-on-a-Yuji-body kit that lints fully clean —
 the first `ok=true` kit of round 2** (Honored vessel, §18), and its
 **same-author sibling — a 20-entry three-kind skeleton with zero
-warnings and a `v2.5` version note** (Yuji itadori, §19).
+warnings and a `v2.5` version note** (Yuji itadori, §19), and a
+**duplicate listing that turned out to be a byte-length-preserving
+re-serialization of §13's Loki — the key-order non-canonicity
+finding** (Meguna(shadow vessel), §20).
 Together they
 add the entry-schema facts we were missing, grow the `RUN IN SERVER` corpus
 to ten kits / 633 nodes (Dot's Ryu, CorvusYT, Kiryu, M1 Killer, Loki,
@@ -44,9 +47,11 @@ M1
 Killer's six, 16F's two and Rose's 41
 carry only the known key;
 Shinjuku Gojo adds ×49, Byb's Yuji
-×69, yuji black flashes ×4 of 73 nodes), and give us eighteen import-lint baselines for community code.
+×69, yuji black flashes ×4 of 73 nodes), and give us **eighteen
+distinct import-lint baselines** — the 19th page, Meguna(shadow
+vessel), canonical-equals §13 (finding 7).
 
-Sources: full URLs and retrieval dates in [SOURCES](./SOURCES.md) (rows 29–46).
+Sources: full URLs and retrieval dates in [SOURCES](./SOURCES.md) (rows 29–47).
 All decoding used `lib/klvu.ts` — never a hand decoder. Probes live in
 `tmp/` (gitignored): `zstd_locate.ts` (frame walker + FCS oracle + prefix probe),
 `dump_kit.ts` (entry/branch/event dump), `profile_kit.ts` (per-kind field profile
@@ -84,6 +89,7 @@ charset ⊆ base64, len % 4 == 0   →  structure walk (frame/blocks end exactly
 | yuji black flashes | 7,637 / 5,619 | 13,256 | 159,346 | **FULL DECODE OK** first try — no repairs at all |
 | Honored vessel | 1,180 (single chunk) | 1,180 | 3,789 | **FULL DECODE OK** first try — no repairs at all |
 | Yuji itadori v2.5 | 1,192 (single chunk) | 1,192 | 4,728 | **FULL DECODE OK** first try — no repairs at all |
+| Meguna(shadow vessel) ≡ §13 | 7,470 / 1,806 | 9,276 | 75,090 | **FULL DECODE OK** first try — no repairs at all |
 
 FCS gotcha: a 1- or 2-byte FCS field stores `contentSize − 256`
 (`zstd_locate.ts` applies it) — a raw `readUInt16LE` looks like a mismatch
@@ -489,7 +495,7 @@ mode switches, and weapon meshes. The import credits henry's server and
 truaks."* The single page comment (movesetmaker, 54 days): *"literally just
 copied from the vfx library map"* — a **harvest of the game's own in-game
 VFX library map**, which explains the whole profile below. Second VFX pack
-after Kenjaku (§2); the direct pattern comparison the §21 lead asked for.
+after Kenjaku (§2); the direct pattern comparison the §22 lead asked for.
 
 ### Capture
 
@@ -904,7 +910,7 @@ smallest: Kiryu, 21 entries / 352 events):
   Movesets" strip that surfaces two not-yet-decoded kits — *Honored
   vessel* `community-8382426e-…` and *Yuji itadori*
   `community-ad442f22-…` — alongside Kit J, Modulo Yuji and Shinjuku
-  Yuji (leads, §21).
+  Yuji (leads, §22).
 
 ## 13. Kit L — Loki (Meguna ecosystem)
 
@@ -975,7 +981,7 @@ every kind.
 - Page: **0 comments**; the generic **Recommended Sound IDs** block (9
   shown — including Gojo's `Lapse Blue Pull` and a `Black Flash Hit`
   recommended onto a Meguna kit), and a **"More Meguna Movesets" strip
-  that dumps four new leads** (§21): *Space's Meguna (WIP)*
+  that dumps four new leads** (§22): *Space's Meguna (WIP)*
   `community-81325e11-…`, *nunyaboi's Meguna*
   `community-2378f3d0-…`, *Meguna/Heian Sukuna* `meguna-heian-sukuna`,
   *devstrike meguna* `devstrike-meguna` — plus the already-known
@@ -1045,7 +1051,7 @@ SETCD ×1`:
 - Page: **0 comments**; footer the **Heian Sukuna Sound IDs** block (8
   shown / 43 total — Strong Dismantle/Furnace/Fuga sounds) + **Sukuna
   Mesh IDs (5)** (Incomplete Shrine, Sukuna Mouth, Kamutoke, Hiten),
-  and a "More Sukuna Movesets" strip adding **two new leads** (§21):
+  and a "More Sukuna Movesets" strip adding **two new leads** (§22):
   *IZSeal's Heian Sukuna* `izseals-heian-sukuna-jjs-moveset-code` and
   *Pre-Shinjuku Sukuna* `pre-shinjuku-sukuna`.
 
@@ -1121,7 +1127,7 @@ top kind at 35 %, all known fields):
   W_HITBOX_NO_STUN ×1, W_STUN_GAP ×1, W_VISUAL_UNKNOWN_EFFECT ×1`.
 - Page footer: the same **Heian Sukuna Sound IDs** (8/43) + **Sukuna
   Mesh IDs (5)** blocks as §14, and the same "More Sukuna Movesets"
-  strip (leads already recorded in §21).
+  strip (leads already recorded in §22).
 
 ## 16. Kit O — 15-Finger Sukuna (base only)
 
@@ -1179,7 +1185,7 @@ entire M1 chain), the `CHASE "How Fast"`, and the awakening itself:
   green).
 - Page footer: the same **Heian Sukuna Sound IDs** (8/43) + **Sukuna
   Mesh IDs (5)** blocks and "More Sukuna Movesets" strip as §14/§15
-  (leads already recorded, §21).
+  (leads already recorded, §22).
 
 ## 17. Kit P — yuji black flashes
 
@@ -1348,7 +1354,62 @@ SFX, no ANIM, no HITBOX, no VISUAL at all):
   "More Yuji Movesets" strip as §18 (its three leads already
   recorded).
 
-## 20. Cross-kit findings
+## 20. Kit S — Meguna(shadow vessel) — a duplicate listing of §13
+
+`community-848ddc93-e14f-4e27-97b9-bdd24db834a0` — title *"Meguna
+(shadow vessel)"*, Theme **Meguna**, Base **Vessel**, Series *Jujutsu
+Kaisen*, credit @chayalopchaisri — **creator slug `loki-0cf2e58f`,
+identical to §13's Loki**, Source: user submission, updated 2026-11-29
+(same day as §13), description = the same summon instructions
+("mahorga use 2+4 in tens shadow mode… upload my map"), **0 comments**
+/ 312 copies, no shares.
+
+### Capture
+
+2 chunks (`7,470 / 1,806` = 9,276 b64 chars → 6,956 bytes) — **first
+try, zero repairs**: WALK OK, FULL DECODE == FCS (**75,090** —
+*byte-for-byte the same content size as §13's Loki*), `decodeCode`
+clean. Single block (`FHD=0xa0`, `fcsFlag=2`).
+
+### The finding: same kit, different key order
+
+Every observable agrees with §13 — **identical 10-entry dump**
+(`Cleave/Nue` … `Kamutoke`, `Heian Era` DUR 600 with
+`Req [{FLIP,ULT},{BAR 99}]`), **identical lint histogram (1E/36W with
+the same warning breakdown)**, identical event/kind profile (265
+events / 15 kinds), identical FCS (75,090) — yet the compressed
+strings differ (9,276 vs §13's 9,388 b64 chars). The proof of
+equivalence: **recursively canonicalizing both documents (sort every
+object's keys, including inside the nested JSON payload strings)
+yields byte-identical output — 65,352 chars, `equal: true`**.
+
+So the only difference is **JSON key order**: the editor re-serialized
+the same document with a different field order between saves (raw
+diffs are pure permutations — `GLOBAL`/`VOLUME` swapped inside an SFX
+node, `TAG` node fields reordered — every permutation length-
+preserving, hence the shared FCS). **KluvDoc key order is not
+canonical** (new finding 7): zstd frame size is invariant under key
+permutation while the compressed bytes are not, and *canonical deep-
+sort + FCS equality is a duplicate-listing detector* — the hub's 267
+kits include at least one pair of re-serializations of one kit under
+two titles.
+
+### Kit profile (shared with §13, recorded here for the page)
+
+**10 entries, 265 events, 15 kinds** (`VISUAL ×100 WAIT ×40 ANIM ×21
+STATE ×21 SFX ×19 TAG ×18 HITBOX ×15 SKILL ×13 HPGIB ×4 VELO ×4
+CONNECT ×3 SPECIAL ×2 GRAB ×2 LOOP ×2 BRANCH ×1`); no `PARTICLE`
+(finding 1); lint **1E/36W** — `E_WAIT_NAN ×1` on `Heian Era` (the
+sixth WAIT-NAN kit) + `W_ANIM_USE_UNK ×20, W_ANIM_CUT ×8,
+W_HITBOX_NO_DMG ×4, W_VELO_ZERO ×2, W_STUN_GAP ×1, W_LOOP_NOOP ×1`.
+The VAR switcher (`tw`/`use`/`mahoraga`) and slash-paired slots are
+exactly §13's — this page is that kit under another title.
+- Footer: **generic "Recommended Sound IDs"** (9 rows incl.
+  `Black Flash Hit`) — the first non-character sound block seen — and
+  a "More Meguna Movesets" strip whose six entries are all already
+  recorded (§4, §13, and the four open §22 leads).
+
+## 21. Cross-kit findings
 
 1. **`RUN IN SERVER` (PARTICLE) corpus: now 10 kits / 633 nodes** —
    Dio ×99, Overdrive ×278, yuji ×4 (docs 15), **Kenjaku ×34, Choso ×74,
@@ -1357,7 +1418,8 @@ SFX, no ANIM, no HITBOX, no VISUAL at all):
    (the docs-15 four-kit corpus also includes Meguna, which has zero;
    Dot's Ryu, CorvusYT, Kiryu (§10), M1 Killer (§12), Loki (§13),
    16F sukuna (§14), Rose's 15F (§15), 15-Finger (§16), Honored
-   vessel (§18) and Yuji itadori (§19)
+   vessel (§18) and Yuji itadori (§19) — plus §20, whose content
+   canonical-equals §13 —
    also have none —
    Dot's uses only
    the known `RUN ON SERVER`, CorvusYT's PARTICLE nodes carry no such key
@@ -1365,7 +1427,7 @@ SFX, no ANIM, no HITBOX, no VISUAL at all):
    and M1
    Killer's six, 16F's two and Rose's 41
    carry only the known key). It is the *only* field in any of the
-   eighteen round-2 kits outside `BLOCKS` (`profile_kit.ts` novel-field diff:
+   nineteen round-2 pages outside `BLOCKS` (`profile_kit.ts` novel-field diff:
    everything else matches — CorvusYT and Kiryu contribute zero novel
    fields, Shinjuku Gojo's ×49 `RUN IN SERVER` is its sole novelty, and
    Byb's Yuji's ×69 is its only novel field too (§11)). Five more
@@ -1421,6 +1483,7 @@ SFX, no ANIM, no HITBOX, no VISUAL at all):
    | yuji black flashes | 5 | 32 | ANIM_USE_UNK×16, ANIM_CUT×6, UNKNOWN_FIELD×4 |
    | Honored vessel (Yuji+Gojo WIP) | **0** | 6 | — (first `ok=true` kit) |
    | Yuji itadori v2.5 (same author) | 3 | **0** | — (first zero-warning kit) |
+   | Meguna(shadow vessel) | ≡ §13 | ≡ §13 | duplicate content (finding 7) |
    | (docs 15: Meguna / Overdrive / yuji / Dio) | 0 / 2 / 5 / 16 | — | — |
 
 4. **`W_ANIM_USE_UNK` ×86 on one kit** — Choso uses animation indices far
@@ -1506,8 +1569,23 @@ SFX, no ANIM, no HITBOX, no VISUAL at all):
    duplicate errors — and its same-author sibling Yuji itadori v2.5
    (§19) repeats the pattern with keys 1–9/1–10: the shared
    two-form layout is one author's house style, not an accident.
+7. **KluvDoc JSON key order is not canonical — and that is how you
+   catch duplicate listings** (§20): Loki (§13) and Meguna(shadow
+   vessel) (§20) are two hub pages for *one* kit — same creator slug,
+   same summon copy, **identical deep-canonical JSON (65,352 chars
+   byte-equal after recursive key-sorting), identical FCS 75,090,
+   identical lint 1E/36W** — yet different compressed strings (9,388
+   vs 9,276 b64 chars) because the editor re-saved with a different
+   object-key order. Every raw diff is a length-preserving
+   permutation, which is exactly why FCS matches while zstd output
+   does not. Practical rules: (a) compare kits canonically, never by
+   code string or frame size alone; (b) the hub's 267 kits include at
+   least one such pair, so *kit counts on the site are page counts,
+   not content counts*; (c) our exporter may emit any key order —
+   semantics are what tests should canonicalize (already how the
+   oracles behave).
 
-## 21. Leads still open (hub page 1 of 12, 267 kits)
+## 22. Leads still open (hub page 1 of 12, 267 kits)
 
 - ~~`code-dessert-dots-ryu-ishigori-jjs-skill-builder` + the NPC-converted
   variant `community-1433a0b4-…`~~ — **done, §5**: original repaired against
@@ -1585,6 +1663,12 @@ SFX, no ANIM, no HITBOX, no VISUAL at all):
   §18, **first zero-warning kit (3E/0W)**, 20 entries / 3 kinds only,
   second `Req [AIM]` + `Req [ULT]`, `E_EMPTY_BRANCH` on
   `Malevolent Shrine`, guest comment drama on the no-steal note.
+- ~~`community-848ddc93-…`~~ — **done, §20**: Meguna(shadow vessel)
+  captured first-try clean (2 chunks, FCS 75,090) — proven a
+  **re-serialization of §13's Loki**: deep-canonical JSON byte-equal
+  (65,352 chars), identical lint 1E/36W, only JSON key order differs
+  (finding 7: KluvDoc key order is not canonical; canonical sort +
+  FCS equality = duplicate-listing detector).
 
 **Still open (hub page 1 of 12):**
 
@@ -1594,9 +1678,10 @@ SFX, no ANIM, no HITBOX, no VISUAL at all):
   Modulo Yuji `modulo-yuji-jjs-moveset-code` (Blood Manipulator), and
   two same-titled **Shinjuku Yuji** kits — `shinjuku-yuji-1` and
   `shinjuku-yuji` (distinct slugs, likely author variants).
-- Meguna(shadow vessel) `community-848ddc93-e14f-4e27-97b9-bdd24db834a0`
-  — @chayalopchaisri, the cutscene kit (hub page 1 desc already in §4's
-  lineage).
+- ~~Meguna(shadow vessel) `community-848ddc93-…`~~ — **done, §20**:
+  captured first-try clean (2 chunks, FCS 75,090) — turned out to be
+  a **re-serialization of §13's Loki** (deep-canonical equal, finding
+  7), not an independent kit.
 - **Two new from 16F's "More Sukuna Movesets" strip (§14)**: IZSeal's
   Heian Sukuna `izseals-heian-sukuna-jjs-moveset-code` and Pre-Shinjuku
   Sukuna `pre-shinjuku-sukuna` — alongside the already-listed Rose's
@@ -1610,7 +1695,7 @@ SFX, no ANIM, no HITBOX, no VISUAL at all):
 
 ## Open questions (carried + new)
 
-1. `RUN IN SERVER` — typo or legacy key? Now 629 nodes across 9 kits; in-game
+1. `RUN IN SERVER` — typo or legacy key? Now 633 nodes across 10 kits; in-game
    A/B still pending (docs 15 Q1).
 2. Should the roster/importer model `TOOL TIP`, entry
    `MELEE`/`CHASE`/`SPECIAL`/`AWAKENING` kinds (+ `DURATION/DELAY/COLOR`),
