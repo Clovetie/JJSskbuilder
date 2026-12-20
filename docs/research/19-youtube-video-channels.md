@@ -98,6 +98,17 @@ four.
 | [SKILL BUILDER Movesets playlist](https://www.youtube.com/playlist?list=PLRF4CbGalX_anZMTR1-QQ_DdMVYZ_pL2g) | — | — | — | multi-video "movesets you can use" series — candidate for a follow-up pass |
 | [Builder UPD3 \| Gmod in JJS](https://www.youtube.com/watch?v=GbZDcrasuhA) (`GbZDcrasuhA`) | — | 2026-07-09 | — | "Gmod-like Q-menu" custom-weapon moveset, Discord in description |
 
+**Tutorial transcripts** (the four videos embedded on
+`jjsbuilder.com/builds/` — transcripts fetched and distilled into
+docs 17 §12; SOURCES rows 61–64):
+
+| Video | Channel | Uploaded | Views | Transcript takeaway |
+|---|---|---|---|---|
+| [How to make CUSTOM MOVESETS](https://www.youtube.com/watch?v=oP2chO50b6U) (`oP2chO50b6U`) | @cesarsalad | 2024-12-07 | 440,084 | pre-builder block-graph recipe: pressure plate → moveset block → erase-over-spawn → teleport |
+| [CREATE YOUR OWN MOVESET!!!](https://www.youtube.com/watch?v=lCo8f4_yEjs) (`lCo8f4_yEjs`) | @popzzyy | 2025-06-02 | 133,299 | Skill Builder launch; cross-move animation swap as a headline feature |
+| [ULTIMATE SKILL BUILDER TUTORIAL](https://www.youtube.com/watch?v=wCRl6Ekn7mk) (`wCRl6Ekn7mk`) | @Stovvee | 2025-07-02 | 25,511 | full walkthrough — every UI control mapped to our JSON keys |
+| [HOW TO MAKE a custom ultimate …](https://www.youtube.com/watch?v=1WbNk-lLyXw) (`1WbNk-lLyXw`) | @TheRealYermy | 2025-08-13 | 19,312 | **Skill Builder V2** named; awakening-layer checkbox recipe |
+
 Also reviewed (site-side): `jjsbuilder.com/builds/` (video embeds, no codes
 on page) and the search results for jjsskillbuilder.com — a competitor
 running **28 "Zstd-verified" kits**, a browser editor and an AI Moveset

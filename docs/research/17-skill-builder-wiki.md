@@ -7,6 +7,10 @@ where it conflicts with game-export evidence, the export wins (see
 §Conflicts). This doc is the transcription we build against; it fills
 references the builder previously lacked (full State list, variant timings,
 skill timings, property/condition semantics, game bug list).
+Second source (§12): the transcripts of the four skill-builder tutorial
+videos embedded on `jjsbuilder.com/builds/` — builder version timeline,
+UI-key mappings, the chained-move recipe, and why foreign ANIM pairs are
+by design.
 
 ## 1. Builder anatomy
 
@@ -307,3 +311,89 @@ Format: seconds from embed start. Use these to place WAIT/HITBOX after a
 Older handbook/docs11–15 findings (Arayashiki datamine, game exports) keep
 precedence over this page wherever they disagree; this page fills what those
 sources never covered (variants, timings, conditions/properties, bug list).
+
+## 12. Tutorial-video transcripts (the four jjsbuilder-embedded videos)
+
+`fetch_page` returns YouTube transcripts when the uploader left them on;
+the four tutorials embedded on `jjsbuilder.com/builds/` were fetched
+2026-12-15 and distilled here (URLs in SOURCES rows 61–64; channel
+inventory in docs 19 §4):
+
+| Video | Channel | Uploaded | Views | Focus |
+|---|---|---|---|---|
+| [How to make CUSTOM MOVESETS](https://www.youtube.com/watch?v=oP2chO50b6U) (`oP2chO50b6U`) | @cesarsalad | 2024-12-07 | **440,084** / 4,726 | block-graph era recipe (pre-Skill-Builder) |
+| [CREATE YOUR OWN MOVESET!!!](https://www.youtube.com/watch?v=lCo8f4_yEjs) (`lCo8f4_yEjs`) | @popzzyy | 2025-06-02 | 133,299 / 3,116 | Skill Builder launch — cross-move animation swap |
+| [ULTIMATE SKILL BUILDER TUTORIAL](https://www.youtube.com/watch?v=wCRl6Ekn7mk) (`wCRl6Ekn7mk`) | @Stovvee | 2025-07-02 | 25,511 / 402 | full walkthrough: skills, animations, variants, timeline |
+| [HOW TO MAKE a custom ultimate …](https://www.youtube.com/watch?v=1WbNk-lLyXw) (`1WbNk-lLyXw`) | @TheRealYermy | 2025-08-13 | 19,312 / 255 | **Skill Builder V2** + awakening-layer recipe |
+
+### Builder version timeline (new fact)
+
+Three eras are visible in the transcripts alone: the **block-graph
+method** (cesarsalad, Dec 2024 — Build Mode blocks wiring movesets
+together), the **Skill Builder** proper (Popzzyy's June-2025 update
+video — "the new Skill Builder feature in Build Mode"), and
+**Skill Builder V2** (Yermy, Aug 2025 — "the new skill builder V2").
+The fandom wiki (§1) documents the V2-era UI; anything older in
+docs 10 predates the builder entirely.
+
+### Block-graph era recipe (cesarsalad — the pre-Kluv distribution)
+
+Spawn platform → **pressure plate** → **move set block** on top (moves
+copied onto move keys 1–4: Divergent Fist, Dismantle, Piercing Blood,
+Takedown) → **erase block** covering the spawn point (players spawn
+move-less) → **teleport block** with `Input ID = move set` firing off
+the same plate to drop the player into the map. A **not gate** sits
+under it all as the trigger. This is "moveset vending" — how custom
+kits were handed out before import codes existed, and why early
+community kits are keyed to specific arena wiring.
+
+### Skill Builder UI → our JSON keys (Stove, corroborated field by field)
+
+- **not gate = infinite power source** for the move-set block: walking
+  into the block grants the moveset with no `E` press — the canonical
+  trigger wiring (cesarsalad uses the same trick).
+- **Startup bar drag** (lower = faster start) → the SKILL node's
+  `START`.
+- **Cancel Last** — creator's own words: "cancels the other animations
+  before this one to match this prompt or key frame" → `SKILL.CANCEL
+  LAST`, now with a human definition.
+- **Animation trim** — "select or trim a certain part of the
+  animation" → that *is* `ANIM.PREVIEW [start, end]`; **speed dial**
+  (he raises it to 1.2 so the borrowed anim matches rapid punches'
+  cadence) → `ANIM.SPEED`.
+- **Timeline bar chaining** — the key trick: watch the bar's
+  timestamps, note when the first animation finishes (~1.52 s), place
+  a hold keyframe there, and drop a second move in (his example:
+  Reversal Red **+ Cleave in one move slot**). In our JSON that is
+  `WAIT TIME` + a second `SKILL` node on the same line — the tutorial
+  is the recipe behind every multi-hit entry we have dumped.
+- **Variants tab** exposes variant moves; he notes some variants want
+  a timing "like 0.9" — corroborates §6's variant-timing tables. The
+  `release` property he pokes at ("does two in terms of attack?") he
+  himself cannot explain — remains open (§11).
+- **SFX import**: sound IDs come from the Roblox create page
+  (Roblox-approved audio only) → the provenance of every `SFX.ID`.
+- **Update gotcha**: to make an edit actually take, "step in the
+  eraser block and then grab the move again — otherwise it just won't
+  change" (re-grab refreshes the granted copy).
+- Test loop: spawn a dummy, make it **immortal**, iterate.
+
+### Why the corpus is full of foreign ANIM pairs (Popzzyy)
+
+The launch video's headline demo: **swap one move's animation onto a
+different move** — Hollow Purple with Fire Arrow's animation and the
+reverse, "if the timing looks off, just tweak it." The builder UI
+*advertises* cross-move animation borrowing, which is exactly why our
+lint sees `W_ANIM_USE_UNK` pairs far outside any character's natural
+set (finding 4 in docs 18): unknown pairs are the feature working as
+designed, not corruption.
+
+### Awakening-layer recipe (Yermy, V2)
+
+Build the moveset normally (one move is enough — he uses True Love
+Beam), then in the move's slot checkboxes **"click everything except
+hide and awakening"**; entering the move and pressing the awakening
+key shows it "right there at the bottom" of the awakened bar. That is
+the UI face of our `AWK`/`AWK2` Prop flags + `KEY` slots on awakening
+entries — the three-layer base/AWK/AWK2 model in docs 18 finding 2 has
+a direct on-screen recipe.
