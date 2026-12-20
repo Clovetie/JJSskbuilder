@@ -1,6 +1,6 @@
 # 18 — Community round 2: Kenjaku, Choso, Meguna swap, Dot's Ryu, IDK Sukuna, UNLICENSED ROBOT, CorvusYT, Byb's Shinjuku Gojo, Kiryu Kazuma, Byb's Yuji WIP, M1 Killer, Loki, 16F sukuna, Rose's 15F, 15-Finger Sukuna, yuji black flashes, Honored vessel, Yuji itadori v2.5, Meguna(shadow vessel), Space's Meguna (WIP) & Spider-Man, decoded
 
-Twenty-one more public jjsbuilder.com kits fetched, byte-verified, decoded with our
+Twenty-two more public jjsbuilder.com kits fetched, byte-verified, decoded with our
 own `decodeCode`, dumped and linted: a **visuals-only asset library** (Kenjaku),
 a **full playable WIP moveset** (Choso), the **SWITCH/awakening template**
 (Meguna Move Swap), a **full playable kit that needed two independent
@@ -44,25 +44,30 @@ lexicographic-concat bug before decoding clean at FCS 1,066,499**
 `Suit` passive, and six author-lint errors that decode perfectly fine**
 (Spider-Man, §22 — round 2's second non-JJK theme after Kiryu, source-credited to
 YouTube where the video's own code link is Google-Doc-gated but the hub
-page carries the full string).
+page carries the full string), and a **30-effect particle library whose
+entire lint surface is zero-cooldown-by-design — the third merge-in
+library, cleanest yet** (`- Ferv´s Particle Library -`, §23 — fervente
+*aka* Omori, 447 `PARTICLE` nodes, `ok=true` at 0 errors / 31 warnings).
 Together they
 add the entry-schema facts we were missing, grow the `RUN IN SERVER` corpus
 to ten kits / 633 nodes (Dot's Ryu, CorvusYT, Kiryu, M1 Killer, Loki,
 16F sukuna, Rose's 15F, 15-Finger, Honored vessel, Yuji itadori,
-Space's Meguna and Spider-Man
+Space's Meguna, Spider-Man and Ferv's Particle Library
 contribute none — the first two use only the known `RUN ON SERVER`, or
 nothing at all, Kiryu, Loki, 15-Finger, Honored vessel, Yuji itadori and
-Spider-Man ship no PARTICLE nodes at all,
+Spider-Man ship no PARTICLE nodes at all, while Ferv's 447 PARTICLE
+nodes carry no `RUN IN SERVER` either (CorvusYT's zero-key precedent,
+now at 10× the node count),
 M1
 Killer's six, 16F's two, Rose's 41
 and Space's Meguna's 336
 carry only the known key;
 Shinjuku Gojo adds ×49, Byb's Yuji
-×69, yuji black flashes ×4 of 73 nodes), and give us **twenty
-distinct import-lint baselines** — only the 21st page, Meguna(shadow
+×69, yuji black flashes ×4 of 73 nodes), and give us **twenty-two
+distinct import-lint baselines** — only the 20th page, Meguna(shadow
 vessel), canonical-equals §13 (finding 7).
 
-Sources: full URLs and retrieval dates in [SOURCES](./SOURCES.md) (rows 29–58).
+Sources: full URLs and retrieval dates in [SOURCES](./SOURCES.md) (rows 29–60).
 All decoding used `lib/klvu.ts` — never a hand decoder. Probes live in
 `tmp/` (gitignored): `zstd_locate.ts` (frame walker + FCS oracle + prefix probe),
 `dump_kit.ts` (entry/branch/event dump), `profile_kit.ts` (per-kind field profile
@@ -516,7 +521,7 @@ mode switches, and weapon meshes. The import credits henry's server and
 truaks."* The single page comment (movesetmaker, 54 days): *"literally just
 copied from the vfx library map"* — a **harvest of the game's own in-game
 VFX library map**, which explains the whole profile below. Second VFX pack
-after Kenjaku (§2); the direct pattern comparison the §24 lead asked for.
+after Kenjaku (§2); the direct pattern comparison the §25 lead asked for.
 
 ### Capture
 
@@ -931,7 +936,7 @@ smallest: Kiryu, 21 entries / 352 events):
   Movesets" strip that surfaces two not-yet-decoded kits — *Honored
   vessel* `community-8382426e-…` and *Yuji itadori*
   `community-ad442f22-…` — alongside Kit J, Modulo Yuji and Shinjuku
-  Yuji (leads, §24).
+  Yuji (leads, §25).
 
 ## 13. Kit L — Loki (Meguna ecosystem)
 
@@ -1002,7 +1007,7 @@ every kind.
 - Page: **0 comments**; the generic **Recommended Sound IDs** block (9
   shown — including Gojo's `Lapse Blue Pull` and a `Black Flash Hit`
   recommended onto a Meguna kit), and a **"More Meguna Movesets" strip
-  that dumps four new leads** (§24): *Space's Meguna (WIP)*
+  that dumps four new leads** (§25): *Space's Meguna (WIP)*
   `community-81325e11-…`, *nunyaboi's Meguna*
   `community-2378f3d0-…`, *Meguna/Heian Sukuna* `meguna-heian-sukuna`,
   *devstrike meguna* `devstrike-meguna` — plus the already-known
@@ -1072,7 +1077,7 @@ SETCD ×1`:
 - Page: **0 comments**; footer the **Heian Sukuna Sound IDs** block (8
   shown / 43 total — Strong Dismantle/Furnace/Fuga sounds) + **Sukuna
   Mesh IDs (5)** (Incomplete Shrine, Sukuna Mouth, Kamutoke, Hiten),
-  and a "More Sukuna Movesets" strip adding **two new leads** (§24):
+  and a "More Sukuna Movesets" strip adding **two new leads** (§25):
   *IZSeal's Heian Sukuna* `izseals-heian-sukuna-jjs-moveset-code` and
   *Pre-Shinjuku Sukuna* `pre-shinjuku-sukuna`.
 
@@ -1148,7 +1153,7 @@ top kind at 35 %, all known fields):
   W_HITBOX_NO_STUN ×1, W_STUN_GAP ×1, W_VISUAL_UNKNOWN_EFFECT ×1`.
 - Page footer: the same **Heian Sukuna Sound IDs** (8/43) + **Sukuna
   Mesh IDs (5)** blocks as §14, and the same "More Sukuna Movesets"
-  strip (leads already recorded in §24).
+  strip (leads already recorded in §25).
 
 ## 16. Kit O — 15-Finger Sukuna (base only)
 
@@ -1206,7 +1211,7 @@ entire M1 chain), the `CHASE "How Fast"`, and the awakening itself:
   green).
 - Page footer: the same **Heian Sukuna Sound IDs** (8/43) + **Sukuna
   Mesh IDs (5)** blocks and "More Sukuna Movesets" strip as §14/§15
-  (leads already recorded, §24).
+  (leads already recorded, §25).
 
 ## 17. Kit P — yuji black flashes
 
@@ -1428,7 +1433,7 @@ exactly §13's — this page is that kit under another title.
 - Footer: **generic "Recommended Sound IDs"** (9 rows incl.
   `Black Flash Hit`) — the first non-character sound block seen — and
   a "More Meguna Movesets" strip whose six entries are all already
-  recorded (§4, §13, and the four open §24 leads).
+  recorded (§4, §13, and the four open §25 leads).
 
 ## 21. Kit T — Space's Meguna (WIP)
 
@@ -1586,15 +1591,86 @@ warranted, unlike §5/§8/§20/§21):
   `W_ANIM_BAD_PREVIEW×2` (PREVIEW ends >1, e.g. `[0.769,1.0119]`),
   `W_HITBOX_NO_DMG×1`. **Zero `W_VISUAL_UNKNOWN_EFFECT`** — every
   effect name in the 48-list.
-
-## 23. Cross-kit findings
-
-1. **`RUN IN SERVER` (PARTICLE) corpus: now 10 kits / 633 nodes** —
 - `E_DUPLICATE_KEY ×2`: `Suit` (KEY 1 with **both** `AWK` and `AWK2`)
   collides with each layer twin — `Web Shooters` (AWK) and `Web
   Launch` (AWK2) — the §14 `shrine_test` mirror-image, one error per
   layer (see finding 6).
 
+## 23. Kit V — Ferv´s Particle Library (Vessel, third merge-in library)
+
+`- Ferv´s Particle Library -` — a **30-effect particle/VFX library**
+published by @Omori (page credit) whose awakening-marker entry names
+the real author: **fervente aka omori** (resolved by the source video's
+description, below). Page updated 2026-09-13, **1,156 copies / Shared
+×3**, 0 comments; `Source 📺 YouTube` →
+*["AMAZING PARTICLE EMITTER CODE … PART 2"](https://www.youtube.com/watch?v=yjqClqtTp_c)*
+(@dbslavras / 0sugars, 2026-09-06, 8,907 views / 196 likes), whose
+description again puts the code behind a Google Doc
+(`1WaxmDkbMbdoIuUcIWP5pZx0WqXOKiwx_t7EwsBgKN-Q`, HTTP 500) — the hub
+page mirrors it a second time for docs 19's pattern 6. The video also
+advertises two code-playlist leads (docs 19 §4). Footer = the generic
+**Gojo Sound IDs** block ("1,346 total" — the §17 observation, now
+explicitly titled per-character).
+
+### Capture
+
+- `https://jjsbuilder.com/moveset-codes/particle-vfx-library/` —
+  4 page chunks → **4 code chunks** (`pv_p0`–`pv_p3` →
+  `tmp/community_codes/pv_full.txt`), python-checked numeric concat:
+  **25,808 b64 → 19,354 bytes**, trailing double pad (`…URTcDeiqg==`),
+  magic `28 B5 2F FD`, descriptor `0xA0` → **FCS 296,185**.
+  **Decode first try**, `JSON.parse` clean, no repair.
+- Oracles: `validate_code` (**ok=true, 0 errors / 31 warnings** —
+  the warnings are *all* `W_ZERO_COOLDOWN`), `dump_kit` (32 entries /
+  479 events), `profile_kit` (novel fields: **none**, on all four
+  kinds), `dbg_anim` (0 ANIM nodes), `dbg_eff` (0 VISUAL nodes,
+  `unknown: []`), `dbg_tags` (no tags).
+
+### Kit profile
+
+- **32 entries — the library layout, third instance** (Kenjaku §2,
+  CorvusYT §8): **30 named effect skills** `KEY 1–30`, all `CD 0`,
+  all `Branch -` (no sub-timelines), each a self-contained VFX
+  recipe — `Speed/Wind Lines`, `Generic Aura`, `Dark Energy/Explosion`,
+  `Ground Burn`, `Flipbook Example`, `Defense`, `Glitch`, `Rising
+  Light`, `Cool Energy Blast Thing`, `Punch/Impact`, `Hellish Orb`,
+  `Radiance`, `Death Effect`, **`Truth-Seeking Orbs/Orb Template`
+  (89 lines — the largest single skill)**, `Power-Up/Armageddon Aura`
+  (44), `Kaio-ken/EVIL Aura`, `Spores Aura`, `Digital/Glitch Effect`,
+  `Energy Glow/Ultra Instict(?)`, `Gravity Flare`, `Cool Pressure
+  Aura`, `Jinwoo´s Aura` (Solo-Leveling nod), `Confetti`,
+  `Ketchup (Trust)`, `Cosmic Flare`, `Spreading Smoke/Mist`,
+  `Binary Spec`, `Maniac Aura`, `Pixel Spec`, `Explosion`;
+- plus the **section-marker-as-AWAKENING** idiom (`- Ferv´s Particle
+  Library -`, `DURATION 0`, `DELAY 0`, `Req [{K_NAME:"ULT"}]` —
+  CorvusYT's `[MESHS]` marker in AWAKENING clothing, gated on the ult
+  trigger) and **`Give Ult` on `KEY 0`** — the corpus's first `KEY 0`
+  (§15's `KEY 999` and §16's `KEY 6` were the out-of-range notes
+  before it), the utility that opens the marker.
+- Entry fields: `NAME/K_NAME ×32`, `ADD/KEY/TOOL TIP/COOLDOWN ×31`,
+  `DURATION/DELAY ×1` (the marker) — `COOLDOWN` absent on the marker,
+  hence 31 zero-cooldown warnings for 31 entries carrying `CD 0`.
+- **479 events / 4 kinds only**: `PARTICLE 447, CONNECT 30, SKILL 1,
+  ULTGIB 1`. The PARTICLE vocabulary is deep and all-known (38 fields):
+  `TEXTURE×447, COLOR×446, FLIPBOOK SIZE×445, EMIT COUNT/CANCEL TAG/
+  LIFETIME/FLIPBOOK FRAMERATE/RATE/SHAPE PARTIAL/PROJECTILE TAG×443,
+  TRANSPARENCY×442, SIZE×440, DURATION×435, SPEED×434, FLIPBOOK
+  MODE×405, LOCK TO PART×365, LIGHT EMISSION×337, ZOFFSET×321 …
+  SIGNAL×30` (the `CONNECT` nodes), down to `SHAPE×8, MOVE×1,
+  AMOUNT×1`. **447 `PARTICLE` nodes — the third-largest round-2 count
+  (Dot's Ryu 850, Byb's Yuji 656)** — and *none* carries
+  `RUN IN SERVER` (finding 1). No `VISUAL`, no `ANIM`, no tags: an
+  effects kit built purely from emitters.
+
+### Lint baseline
+
+`ok=true` — **0 errors / 31 warnings**, and every warning is
+`W_ZERO_COOLDOWN` (one per `CD 0` skill) — the library
+zero-cooldown-by-design surface (finding 6) at its purest: no
+`DUP_KEY` (31 distinct keys), no dangling branches (none exist), no
+anim/effect warnings by construction.
+
+## 24. Cross-kit findings
 
 1. **`RUN IN SERVER` (PARTICLE) corpus: now 10 kits / 633 nodes** —
    Dio ×99, Overdrive ×278, yuji ×4 (docs 15), **Kenjaku ×34, Choso ×74,
@@ -1610,11 +1686,12 @@ warranted, unlike §5/§8/§20/§21):
    Dot's uses only
    the known `RUN ON SERVER`, CorvusYT's PARTICLE nodes carry no such key
    at all, Kiryu, Loki, 15-Finger, Honored vessel, Yuji itadori and
-   Spider-Man ship no PARTICLE nodes whatsoever,
+   Spider-Man ship no PARTICLE nodes whatsoever, CorvusYT's *and Ferv's*
+   PARTICLE nodes (300 / 447) carry no such key at all,
    and M1
    Killer's six, 16F's two and Rose's 41
    carry only the known key). It is the *only* field in any of the
-   twenty-one round-2 pages outside `BLOCKS` (`profile_kit.ts` novel-field diff:
+   twenty-three round-2 pages outside `BLOCKS` (`profile_kit.ts` novel-field diff:
    everything else matches — CorvusYT, Kiryu and Spider-Man contribute zero novel
    fields, Shinjuku Gojo's ×49 `RUN IN SERVER` is its sole novelty, and
    Byb's Yuji's ×69 is its only novel field too (§11)). Five more
@@ -1624,8 +1701,10 @@ warranted, unlike §5/§8/§20/§21):
    typo — still open for an in-game A/B (docs 15, open question 1). It
    accounts for the validator's `W_UNKNOWN_FIELD` counts exactly
    (34/74/12/10/49/69/4 — the last is yuji black flashes §17, whose
-   warning *message* names the field explicitly). The two VFX libraries diverge outright (Kenjaku ×34,
-   CorvusYT zero — §8), so it is not a property of library kits as such;
+   warning *message* names the field explicitly). The three VFX libraries
+   diverge outright (Kenjaku ×34, CorvusYT zero at 300 nodes §8, Ferv's
+   library zero at **447** nodes §23), so it is not a property of library
+   kits as such — node volume makes Ferv's the strongest zero data point;
    §21's Space's Meguna is the twentieth round-2 page and adds a 336-node
    PARTICLE kit that still ships none; §22's Spider-Man is the
    twenty-first page and, having no PARTICLE nodes at all, adds none either.
@@ -1633,16 +1712,20 @@ warranted, unlike §5/§8/§20/§21):
    KluvDoc entries use `SKILL / SPECIAL / CHASE / MELEE / AWAKENING` as entry
    kinds; only skills carry `KEY`; `COOLDOWN` appears on 11/15 Choso entries;
    `TOOL TIP` and `ADD` ride along; `DURATION/DELAY/COLOR` belong to the
-   AWAKENING entry — now confirmed by fourteen authors (Meguna, Dot's Ryu, IDK
+   AWAKENING entry — now confirmed by fifteen authors (Meguna, Dot's Ryu, IDK
    Sukuna, UNLICENSED ROBOT, CorvusYT, Byb's Shinjuku Gojo, Kiryu
    §10, Byb's Yuji §11, Loki §13, 16F sukuna §14, Rose's 15F §15,
-   15-Finger §16, Space's Meguna §21, Spider-Man §22 — the
+   15-Finger §16, Space's Meguna §21, Spider-Man §22, Ferv's library
+   §23 — the
    two Rose's/15-Finger cases
    shipping it all as stubs: `<PLACEHOLDER>` and `"No Ult Because im
    lazy"`, both `DURATION 0`, while §21 ships a real
-   `DURATION 150` + `COLOR "100,30,30 0,0,0"` and §22 ships
-   `DURATION 60` + `DELAY 0` with **no** `COLOR` key at all). Worth mirroring on import so round-trips keep
-   them. CorvusYT also shows the ceiling of the pattern: a credit
+   `DURATION 150` + `COLOR "100,30,30 0,0,0"`, §22 ships
+   `DURATION 60` + `DELAY 0` with **no** `COLOR` key at all, and §23's
+   section-marker AWAKENING ships `DURATION 0` + `DELAY 0` with
+   `Req [{ULT}]` — the marker *and* an ult gate in one entry). Worth mirroring on import so round-trips keep
+   them. §23 also contributes the first `KEY 0` (`Give Ult`), the
+   zero-end of the key range opposite §15's `KEY 999`. CorvusYT also shows the ceiling of the pattern: a credit
    AWAKENING with `KEY` undefined and every skill carrying `TOOL TIP ×51`.
    `ULTGIB.AMOUNT` needs a number | typed-object union; Shinjuku Gojo's
    `CONNECT.RANGE` adds another such envelope the importer must keep
@@ -1681,6 +1764,7 @@ warranted, unlike §5/§8/§20/§21):
    | Meguna(shadow vessel) | ≡ §13 | ≡ §13 | duplicate content (finding 7) |
    | Space's Meguna (WIP) | 11 | 213 | ANIM_USE_UNK×103, ANIM_CUT×44, HITBOX_NO_DMG×29 |
    | Spider-Man (Vessel, crossover) | **6** | 95 | ANIM_USE_UNK×49, ANIM_CUT×24, ZERO_COOLDOWN×9 |
+   | Ferv's Particle Library (library) | **0** | 31 | — (all ZERO_COOLDOWN, by design) |
    | (docs 15: Meguna / Overdrive / yuji / Dio) | 0 / 2 / 5 / 16 | — | — |
 
 4. **`W_ANIM_USE_UNK` ×86 on one kit** — Choso uses animation indices far
@@ -1706,7 +1790,9 @@ warranted, unlike §5/§8/§20/§21):
    8 pairs with a rare known ×3 partial match** (§17); Honored vessel
    bottoms out at **×2 across 1 pair** (§18); Yuji itadori v2.5 (§19)
    ships **no ANIM nodes at all** (its three kinds are
-   SKILL/WAIT/SPECIAL); Space's Meguna (§21) sits mid-high at **×103
+   SKILL/WAIT/SPECIAL); Ferv's library (§23) ships **no ANIM nodes at
+   all** either (four kinds: PARTICLE/CONNECT/SKILL/ULTGIB);
+   Space's Meguna (§21) sits mid-high at **×103
    across 53 distinct pairs with known ×9 only** — `[12,3]×6` and
    `[12,5]×6` leading, reaching out to `[10,36]` — while its 115 ANIM
    nodes generate 44 `W_ANIM_CUT` on top. Spider-Man (§22) sits
@@ -1739,7 +1825,9 @@ warranted, unlike §5/§8/§20/§21):
    Space's Meguna (§21) then clears at scale — `dbg_eff` `unknown: []`
    across its **968 VISUAL nodes**, every effect name inside the 48-list —
    and Spider-Man (§22) keeps the streak alive at mid volume: **zero
-   unknown effects across 91 VISUAL nodes**.
+   unknown effects across 91 VISUAL nodes** — then Ferv's library
+   (§23) clears by construction: **0 VISUAL nodes** in the whole kit,
+   every effect a `PARTICLE`.
    Any
    repeated unknown effect name on the hub is a candidate addition.
 6. **Merge-in library kits are a first-class community pattern** (Kenjaku):
@@ -1754,6 +1842,11 @@ warranted, unlike §5/§8/§20/§21):
    one-node mesh entries, a `TOOL TIP` on every skill, and branch labels
    that dangle back into the source map. Only the genuinely broken bits
    (bad colors, `WAIT` without a time) are real lint debt there.
+   Ferv's library (§23) is the third full-size instance and the
+   cleanest: 30 effect skills, zero branches, the section marker worn
+   as an `AWAKENING` with an `ULT` gate, a `Give Ult` utility parked
+   on `KEY 0` — lint `0E/31W` with every warning a by-design zero
+   cooldown.
    Playable kits duplicate keys too, for the *opposite* reason: Shinjuku
    Gojo's base/MAX forms legally share keys 1–8 (complementary `AWK`/`AWK2`
    pairs pass lint) and park eleven utility skills on KEY 1 behind them —
@@ -1770,7 +1863,9 @@ warranted, unlike §5/§8/§20/§21):
    Rose's 15F `Spawn` sets the same double flag on the unique
    **`KEY 999`** (first out-of-range key in the corpus) and passes
    clean (§15), as does 15-Finger's `Spawn Animatione` on its unique
-   KEY 6 (§16): the collision needs shared keys, not shared flags.
+   KEY 6 (§16), and §23's `Give Ult` on the unique **`KEY 0`** (the
+   first zero key) the same: the collision needs shared keys, not
+   shared flags.
    Honored vessel (§18) is the positive control — keys 1–5 duplicated
    *across* the AWK/AWK2 rows (never within one entry) lint at zero
    duplicate errors — and its same-author sibling Yuji itadori v2.5
@@ -1801,7 +1896,7 @@ warranted, unlike §5/§8/§20/§21):
    semantics are what tests should canonicalize (already how the
    oracles behave).
 
-## 24. Leads still open (hub page 1 of 12, 267 kits)
+## 25. Leads still open (hub page 1 of 12, 267 kits)
 
 - ~~`code-dessert-dots-ryu-ishigori-jjs-skill-builder` + the NPC-converted
   variant `community-1433a0b4-…`~~ — **done, §5**: original repaired against
@@ -1916,12 +2011,14 @@ warranted, unlike §5/§8/§20/§21):
   `devstrike-meguna` — the ecosystem has three more kits to decode
   after §4 and §13; a search for YouTube-sourced kits also surfaced a
   fifth, `meguna-ten-shadows-moveset` (Source 📌 Discord, 2026-03-23).
-- **Video-channel leads — see docs 19** (YouTube research pass): ~~`spider-man-jjs-moveset-code`~~ (**done, §22** —
-  the source video's own code link is Google-Doc-gated but the hub
-  carried the full string); still open: `particle-vfx-library`,
-  `high-quality-yuta-okkotsu-moveset`, plus video-only kits blocked
+- **Video-channel leads — see docs 19** (YouTube research pass): ~~`spider-man-jjs-moveset-code`~~ (**done, §22**) and
+  ~~`particle-vfx-library`~~ (**done, §23** — both had Google-Doc-gated
+  source videos while the hub carried the full string: docs 19's
+  pattern 6, proven twice); still open: `high-quality-yuta-okkotsu-moveset`,
+  plus video-only kits blocked
   from fetch (Google-Doc-hosted Dot's Sukuna, comment-gated Skeptical
-  Meguna).
+  Meguna), and docs 19 §4's 0sugars code-playlist videos
+  (`PoZJX_1M7eM`, `r4HGMrVJiNQ`).
 
 ## Open questions (carried + new)
 
