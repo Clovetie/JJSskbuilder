@@ -74,11 +74,11 @@ on jjsbuilder.com and are hub-capture candidates (docs 18's recipe):
 |---|---|---|---|---|
 | `spider-man-jjs-moveset-code` | Spider-Man / Vessel | @Will The Conqueror | 2026-09-29 | custom M1s, Web Swing, Spider Sense, Web Shooters, Web Trap, "No Holding Back" awakening; video demonstration credited — **decoded as docs 18 §22 (Kit U)** |
 | `particle-vfx-library` | Vessel (library) | @Omori | 2026-09-13 | reusable particle/VFX building blocks — same merge-in library pattern as Kenjaku (§2) / CorvusYT (§8) — **decoded as docs 18 §23 (Kit V)**; source video resolves the author as *fervente aka omori* |
-| `high-quality-yuta-okkotsu-moveset` | Yuta / Vessel | (YouTube source) | 2026-05-05 | "high quality version" Yuta kit |
+| `high-quality-yuta-okkotsu-moveset` | Yuka (page-titled) / Vessel | (YouTube source) | 2026-05-05 | "high quality version" kit — **decoded as docs 18 §24 (Kit W)**; code's `inYukaUlt` VAR settles the Yuta/Yuka comment dispute |
 
 Plus one adjacent non-video lead found in the same searches:
 `meguna-ten-shadows-moveset` (Source 📌 Discord, 2026-03-23, full KLUv on
-the page) — the Meguna strip gains a fifth open kit beyond docs 18 §25's
+the page) — the Meguna strip gains a fifth open kit beyond docs 18 §26's
 four.
 
 ## 4. Video inventory examined
@@ -118,8 +118,9 @@ Reddit" (more docs-4 competitive detail warranted on a later pass).
 ## 5. Where this leaves the lead list
 
 - **Next captures (hub pages, docs-18 recipe):**
-  `high-quality-yuta-okkotsu-moveset`, `meguna-ten-shadows-moveset`
-  (§3 table; `spider-man-jjs-moveset-code` is done — docs 18 §22;
+  `meguna-ten-shadows-moveset`
+  (§3 table; `high-quality-yuta-okkotsu-moveset` is done — docs 18 §24;
+  `spider-man-jjs-moveset-code` is done — docs 18 §22;
   `particle-vfx-library` is done — docs 18 §23).
 - **Video-only follow-ups:** 0sugars' code playlists (§4) — the
   playlist/compilation videos themselves are unfetched; one watch page
