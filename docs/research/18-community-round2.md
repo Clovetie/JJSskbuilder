@@ -1,6 +1,6 @@
-# 18 — Community round 2: Kenjaku, Choso, Meguna swap, Dot's Ryu, IDK Sukuna, UNLICENSED ROBOT, CorvusYT, Byb's Shinjuku Gojo, Kiryu Kazuma, Byb's Yuji WIP, M1 Killer, Loki, 16F sukuna & Rose's 15F, decoded
+# 18 — Community round 2: Kenjaku, Choso, Meguna swap, Dot's Ryu, IDK Sukuna, UNLICENSED ROBOT, CorvusYT, Byb's Shinjuku Gojo, Kiryu Kazuma, Byb's Yuji WIP, M1 Killer, Loki, 16F sukuna, Rose's 15F & 15-Finger Sukuna, decoded
 
-Fourteen more public jjsbuilder.com kits fetched, byte-verified, decoded with our
+Fifteen more public jjsbuilder.com kits fetched, byte-verified, decoded with our
 own `decodeCode`, dumped and linted: a **visuals-only asset library** (Kenjaku),
 a **full playable WIP moveset** (Choso), the **SWITCH/awakening template**
 (Meguna Move Swap), a **full playable kit that needed two independent
@@ -25,18 +25,21 @@ mode-switcher whose awakening demands a full bar plus the ULT trigger**
 ships a debug-looking `shrine_test` skill and a 219-node domain**
 (16F sukuna, §14), and a **WIP kit whose awakening is still a
 `<PLACEHOLDER>` and whose author's fixed code is truncated in the
-comments** (Rose's 15F Sukuna, §15).
+comments** (Rose's 15F Sukuna, §15), and a **single-chunk, half-empty base-only
+kit whose awakening is named `"No Ult Because im lazy"`**
+(15-Finger Sukuna, §16 — the corpus's smallest capture).
 Together they
 add the entry-schema facts we were missing, grow the `RUN IN SERVER` corpus
 to nine kits / 629 nodes (Dot's Ryu, CorvusYT, Kiryu, M1 Killer, Loki,
-16F sukuna and Rose's 15F
+16F sukuna, Rose's 15F and 15-Finger
 contribute none — the first two use only the known `RUN ON SERVER`, or
 nothing at all, Kiryu and Loki ship no PARTICLE nodes at all, M1
 Killer's six, 16F's two and Rose's 41
-carry only the known key too; Shinjuku Gojo adds ×49, Byb's Yuji
-×69), and give us fourteen import-lint baselines for community code.
+carry only the known key, and 15-Finger ships none at all;
+Shinjuku Gojo adds ×49, Byb's Yuji
+×69), and give us fifteen import-lint baselines for community code.
 
-Sources: full URLs and retrieval dates in [SOURCES](./SOURCES.md) (rows 29–42).
+Sources: full URLs and retrieval dates in [SOURCES](./SOURCES.md) (rows 29–43).
 All decoding used `lib/klvu.ts` — never a hand decoder. Probes live in
 `tmp/` (gitignored): `zstd_locate.ts` (frame walker + FCS oracle + prefix probe),
 `dump_kit.ts` (entry/branch/event dump), `profile_kit.ts` (per-kind field profile
@@ -70,6 +73,7 @@ charset ⊆ base64, len % 4 == 0   →  structure walk (frame/blocks end exactly
 | Loki (Meguna ecosystem) | 7,503 / 1,885 | 9,388 | 75,090 | **FULL DECODE OK** first try — no repairs at all |
 | 16F sukuna | 7,587 / 8,000 / 3,601 | 19,188 | 135,228 | **FULL DECODE OK** first try — no repairs at all |
 | Rose's 15F Sukuna (W.I.P) | 7,456 / 788 | 8,244 | 53,248 | **FULL DECODE OK** first try — no repairs at all |
+| 15-Finger Sukuna (base only) | 3,912 (single chunk) | 3,912 | 14,151 | **FULL DECODE OK** first try — no repairs at all |
 
 FCS gotcha: a 1- or 2-byte FCS field stores `contentSize − 256`
 (`zstd_locate.ts` applies it) — a raw `readUInt16LE` looks like a mismatch
@@ -475,7 +479,7 @@ mode switches, and weapon meshes. The import credits henry's server and
 truaks."* The single page comment (movesetmaker, 54 days): *"literally just
 copied from the vfx library map"* — a **harvest of the game's own in-game
 VFX library map**, which explains the whole profile below. Second VFX pack
-after Kenjaku (§2); the direct pattern comparison the §17 lead asked for.
+after Kenjaku (§2); the direct pattern comparison the §18 lead asked for.
 
 ### Capture
 
@@ -890,7 +894,7 @@ smallest: Kiryu, 21 entries / 352 events):
   Movesets" strip that surfaces two not-yet-decoded kits — *Honored
   vessel* `community-8382426e-…` and *Yuji itadori*
   `community-ad442f22-…` — alongside Kit J, Modulo Yuji and Shinjuku
-  Yuji (leads, §17).
+  Yuji (leads, §18).
 
 ## 13. Kit L — Loki (Meguna ecosystem)
 
@@ -961,7 +965,7 @@ every kind.
 - Page: **0 comments**; the generic **Recommended Sound IDs** block (9
   shown — including Gojo's `Lapse Blue Pull` and a `Black Flash Hit`
   recommended onto a Meguna kit), and a **"More Meguna Movesets" strip
-  that dumps four new leads** (§17): *Space's Meguna (WIP)*
+  that dumps four new leads** (§18): *Space's Meguna (WIP)*
   `community-81325e11-…`, *nunyaboi's Meguna*
   `community-2378f3d0-…`, *Meguna/Heian Sukuna* `meguna-heian-sukuna`,
   *devstrike meguna* `devstrike-meguna` — plus the already-known
@@ -1031,7 +1035,7 @@ SETCD ×1`:
 - Page: **0 comments**; footer the **Heian Sukuna Sound IDs** block (8
   shown / 43 total — Strong Dismantle/Furnace/Fuga sounds) + **Sukuna
   Mesh IDs (5)** (Incomplete Shrine, Sukuna Mouth, Kamutoke, Hiten),
-  and a "More Sukuna Movesets" strip adding **two new leads** (§17):
+  and a "More Sukuna Movesets" strip adding **two new leads** (§18):
   *IZSeal's Heian Sukuna* `izseals-heian-sukuna-jjs-moveset-code` and
   *Pre-Shinjuku Sukuna* `pre-shinjuku-sukuna`.
 
@@ -1107,9 +1111,67 @@ top kind at 35 %, all known fields):
   W_HITBOX_NO_STUN ×1, W_STUN_GAP ×1, W_VISUAL_UNKNOWN_EFFECT ×1`.
 - Page footer: the same **Heian Sukuna Sound IDs** (8/43) + **Sukuna
   Mesh IDs (5)** blocks as §14, and the same "More Sukuna Movesets"
-  strip (leads already recorded in §17).
+  strip (leads already recorded in §18).
 
-## 16. Cross-kit findings
+## 16. Kit O — 15-Finger Sukuna (base only)
+
+`community-74cf42f7-6429-4c32-96ff-aa9782e235b5` — title *"15-Finger
+Sukuna"*, Theme **Ryomen Sukuna**, Base **Mahoraga** (the corpus's
+first Mahoraga-base kit), Series *Jujutsu Kaisen*, credit @Muhahaqq
+(creator slug `muhahaqq-89be5d97`), Source: user submission, updated
+2026-11-09, description *"Just a Simple Sukuna Moveset Base Only And Own
+Work"*, **0 comments** / 533 copies / Shared ×1 — the most-copied kit
+in round 2 — and the **smallest capture in the corpus**: the whole
+page is a single chunk.
+
+### Capture
+
+**1 chunk, single fetch** (`3,912` b64 chars → 2,932 bytes; code and
+footer share the page's only chunk) — **first try, zero repairs**:
+WALK OK, FULL DECODE == FCS (**14,151**), `decodeCode` clean.
+Single-block frame (`FHD=0x60`, `fcsFlag=1`). Less than half of M1
+Killer's 8,376 — the smallest kit yet by a wide margin.
+
+### Kit profile
+
+**12 entries, but only ~5 have content — 81 events across 11 kinds**
+(`VISUAL ×29 WAIT ×11 ANIM ×9 SFX ×8 STATE ×7 VELO ×6 HITBOX ×5
+HPGIB ×3 BRANCH ×1 LOOP ×1 HITCNCL ×1`). **Half the kit is empty
+shells: `E_EMPTY_LINE ×6` — a record** — `Melee 1`–`Melee 4` (the
+entire M1 chain), the `CHASE "How Fast"`, and the awakening itself:
+
+- **`AWAKENING` is named `"No Ult Because im lazy"`** — `Line=0`,
+  `DURATION 0`, `DELAY 0`, `COLOR "255,255,255"` (pure white): the
+  twelfth `DURATION/DELAY/COLOR` author (finding 2), second stub after
+  §15, and the most honest WIP label in the corpus.
+- Content that *is* there: `Dismantle` (K1, CD 4.25 — the only
+  non-zero cooldown; its branch target `finisherr` [sic] dangles,
+  `E_BRANCH_MISSING ×1`), `Guts Impact` (K2, 17 nodes), `True Curse`
+  (K3, 17 nodes), `sukuna's waist` (K4, a single node), `SPECIAL
+  "Slash"` (CD 0, `Req [{DUR, DURABILITY: 200}]` — the documented
+  durability amount riding inside a Req envelope, docs 14/`lib`), and
+  **`Spawn Animatione` [sic] (K6 — keys skip 5 — `ADD`,
+  `Req [{DUR}]`, `Prop {USE, AWK, AWK2}`, the corpus's third
+  both-flags utility after §14/§15, passing because K6 is unique)**.
+- **No `PARTICLE` at all** → `RUN IN SERVER` corpus stays **9 kits /
+  629 nodes** (finding 1); `profile_kit.ts` novel: none on every
+  kind; no `CONNECT`/`SPEC`.
+- **VISUAL clear**: all 29 `EFFECT` names in the 48-list (`dbg_eff`
+  unknown: []) — the second consecutive clear after §15 (finding 5).
+- ANIM: `W_ANIM_USE_UNK ×9 across 7 pairs` (known ×0, `[2,11] ×3`
+  leading, finding 4); `W_ANIM_CUT ×5, W_ZERO_COOLDOWN ×4,
+  W_HITBOX_NO_STUN ×1, W_HITBOX_NO_DMG ×1`.
+- Lint baseline: **7 errors / 20 warnings** — `E_EMPTY_LINE ×6,
+  E_BRANCH_MISSING ×1; W_ANIM_USE_UNK ×9, W_ANIM_CUT ×5,
+  W_ZERO_COOLDOWN ×4, W_HITBOX_NO_STUN ×1, W_HITBOX_NO_DMG ×1` — the
+  highest error count since CorvusYT's library pack, and every one of
+  them a WIP placeholder rather than corruption (every frame gate
+  green).
+- Page footer: the same **Heian Sukuna Sound IDs** (8/43) + **Sukuna
+  Mesh IDs (5)** blocks and "More Sukuna Movesets" strip as §14/§15
+  (leads already recorded, §18).
+
+## 17. Cross-kit findings
 
 1. **`RUN IN SERVER` (PARTICLE) corpus: now 9 kits / 629 nodes** —
    Dio ×99, Overdrive ×278, yuji ×4 (docs 15), **Kenjaku ×34, Choso ×74,
@@ -1117,14 +1179,15 @@ top kind at 35 %, all known fields):
    Byb's Yuji ×69 (§11)**
    (the docs-15 four-kit corpus also includes Meguna, which has zero;
    Dot's Ryu, CorvusYT, Kiryu (§10), M1 Killer (§12), Loki (§13),
-   16F sukuna (§14) and Rose's 15F (§15)
+   16F sukuna (§14), Rose's 15F (§15) and 15-Finger (§16)
    also have none —
    Dot's uses only
    the known `RUN ON SERVER`, CorvusYT's PARTICLE nodes carry no such key
-   at all, Kiryu and Loki ship no PARTICLE nodes whatsoever, and M1
+   at all, Kiryu, Loki and 15-Finger ship no PARTICLE nodes whatsoever,
+   and M1
    Killer's six, 16F's two and Rose's 41
    carry only the known key). It is the *only* field in any of the
-   fourteen round-2 kits outside `BLOCKS` (`profile_kit.ts` novel-field diff:
+   fifteen round-2 kits outside `BLOCKS` (`profile_kit.ts` novel-field diff:
    everything else matches — CorvusYT and Kiryu contribute zero novel
    fields, Shinjuku Gojo's ×49 `RUN IN SERVER` is its sole novelty, and
    Byb's Yuji's ×69 is its only novel field too (§11)). Five more
@@ -1139,11 +1202,12 @@ top kind at 35 %, all known fields):
    KluvDoc entries use `SKILL / SPECIAL / CHASE / MELEE / AWAKENING` as entry
    kinds; only skills carry `KEY`; `COOLDOWN` appears on 11/15 Choso entries;
    `TOOL TIP` and `ADD` ride along; `DURATION/DELAY/COLOR` belong to the
-   AWAKENING entry — now confirmed by eleven authors (Meguna, Dot's Ryu, IDK
+   AWAKENING entry — now confirmed by twelve authors (Meguna, Dot's Ryu, IDK
    Sukuna, UNLICENSED ROBOT, CorvusYT, Byb's Shinjuku Gojo, Kiryu
-   §10, Byb's Yuji §11, Loki §13, 16F sukuna §14, Rose's 15F §15 — the
-   last one shipping it all as a `<PLACEHOLDER>` stub with `DURATION
-   0`). Worth mirroring on import so round-trips keep
+   §10, Byb's Yuji §11, Loki §13, 16F sukuna §14, Rose's 15F §15,
+   15-Finger §16 — the last two
+   shipping it all as stubs: `<PLACEHOLDER>` and `"No Ult Because im
+   lazy"`, both `DURATION 0`). Worth mirroring on import so round-trips keep
    them. CorvusYT also shows the ceiling of the pattern: a credit
    AWAKENING with `KEY` undefined and every skill carrying `TOOL TIP ×51`.
    `ULTGIB.AMOUNT` needs a number | typed-object union; Shinjuku Gojo's
@@ -1173,6 +1237,7 @@ top kind at 35 %, all known fields):
    | Loki (Meguna ecosystem) | 1 | 36 | ANIM_USE_UNK×20, ANIM_CUT×8, HITBOX_NO_DMG×4 |
    | 16F sukuna (playable) | 4 | 65 | ANIM_USE_UNK×37, ANIM_CUT×13, STUN_GAP×8 |
    | Rose's 15F (WIP) | 3 | 15 | ZERO_COOLDOWN×6, ANIM_USE_UNK×4, ANIM_CUT×2 |
+   | 15-Finger Sukuna (base only) | 7 | 20 | ANIM_USE_UNK×9, ANIM_CUT×5, ZERO_COOLDOWN×4 |
    | (docs 15: Meguna / Overdrive / yuji / Dio) | 0 / 2 / 5 / 16 | — | — |
 
 4. **`W_ANIM_USE_UNK` ×86 on one kit** — Choso uses animation indices far
@@ -1193,7 +1258,8 @@ top kind at 35 %, all known fields):
    pairs with known ×0** (§13), every single ANIM use uncataloged;
    16F sukuna adds **×37 across 20 pairs** (known ×10, §14) — back to
    the mid-volume spread; Rose's 15F is the quietest yet at **×4 across
-   3 pairs** (§15).
+   3 pairs** (§15); 15-Finger stays thin at **×9 across 7 pairs**
+   (known ×0, §16).
    Community kits
    are the best source of *new* ANIM rows: harvest them into
    `lib/gamedata.ts` when an index shows up repeatedly.
@@ -1214,7 +1280,8 @@ top kind at 35 %, all known fields):
    `HighlightCore` ×1 — and Rose's 15F (§15) hits **`HighlightOutline`
    again**: the name §11 introduced now counts ×2 across two kits, the
    corpus's first *doubled* unknown effect, confirming it as a real
-   catalog candidate rather than a one-kit typo.
+   catalog candidate rather than a one-kit typo — then 15-Finger (§16)
+   makes it two clears in a row, all 29 of its VISUAL names known.
    Any
    repeated unknown effect name on the hub is a candidate addition.
 6. **Merge-in library kits are a first-class community pattern** (Kenjaku):
@@ -1244,9 +1311,10 @@ top kind at 35 %, all known fields):
    with both twins and trips `E_DUPLICATE_KEY ×1` anyway (§14) — while
    Rose's 15F `Spawn` sets the same double flag on the unique
    **`KEY 999`** (first out-of-range key in the corpus) and passes
-   clean (§15): the collision needs shared keys, not shared flags.
+   clean (§15), as does 15-Finger's `Spawn Animatione` on its unique
+   KEY 6 (§16): the collision needs shared keys, not shared flags.
 
-## 17. Leads still open (hub page 1 of 12, 267 kits)
+## 18. Leads still open (hub page 1 of 12, 267 kits)
 
 - ~~`code-dessert-dots-ryu-ishigori-jjs-skill-builder` + the NPC-converted
   variant `community-1433a0b4-…`~~ — **done, §5**: original repaired against
@@ -1300,6 +1368,12 @@ top kind at 35 %, all known fields):
   doubled unknown effect), and a capture-forensics note — the author's
   newer fixed code sits in a comment **truncated by the site**,
   unrecoverable via page fetch; lint 3E/15W.
+- ~~`community-74cf42f7-…`~~ — **done, §16**: 15-Finger Sukuna
+  captured first-try clean in a **single chunk** (corpus-smallest:
+  3,912 b64 / FCS 14,151), Base Mahoraga: `E_EMPTY_LINE ×6` record
+  (all four Melee slots + the awakening named `"No Ult Because im
+  lazy"` + a chase), `DURABILITY: 200` inside a `Slash` Req, VISUAL
+  clear; lint 7E/20W.
 
 **Still open (hub page 1 of 12):**
 

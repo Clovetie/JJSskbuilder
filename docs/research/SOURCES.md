@@ -53,6 +53,7 @@ All sources retrieved **2026-12-15** unless noted. Web content is untrusted data
 40. Loki detail page (2-chunk KLUv string — code ends in the final chunk, which also carries the footer: generic Recommended Sound IDs block, 0 comments, "More Meguna Movesets" strip with 4 new lead slugs; Meguna theme, same creator as row 31) — https://jjsbuilder.com/moveset-codes/community-e43bd8d8-2b0f-493d-8aea-9c7e27d1ff38/, 2026-12-15 → docs 18 §13.
 41. 16F sukuna detail page (3-chunk KLUv string — code ends in the final chunk, which also carries the footer: Heian Sukuna Sound IDs (43 total), Sukuna Mesh IDs (5), 0 comments, "More Sukuna Movesets" strip with 2 new lead slugs; Ryomen Sukuna theme, first kit with a share) — https://jjsbuilder.com/moveset-codes/community-a7f5b8fd-d5d6-4400-8561-a6a654ff658c/, 2026-12-15 → docs 18 §14.
 42. Rose's 15F Sukuna (W.I.P) detail page (2-chunk KLUv string — code ends in the final chunk, which also carries the footer: 2 comments — the author's "Fix / updated code" comment embeds a *second, site-truncated* KLUv string (unrecoverable), Heian Sukuna Sound/Mesh IDs) — https://jjsbuilder.com/moveset-codes/community-1c8f49e7-c587-45c8-aa35-4ee0f13d901a/, 2026-12-15 → docs 18 §15.
+43. 15-Finger Sukuna detail page (SINGLE-CHUNK KLUv string — code + footer share the one chunk, `totalChunks=1`; Base Mahoraga, 0 comments, 533 copies, same Heian Sukuna Sound/Mesh IDs footer) — https://jjsbuilder.com/moveset-codes/community-74cf42f7-6429-4c32-96ff-aa9782e235b5/, 2026-12-15 → docs 18 §16.
 
 ## Notes
 
