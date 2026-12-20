@@ -49,6 +49,7 @@ All sources retrieved **2026-12-15** unless noted. Web content is untrusted data
 36. Byb's Shinjuku Gojo detail page (31-chunk page / 30-chunk KLUv string — code in chunks 0–29, footer in 30, Honored One base, Gojo Sound-ID footer, one comment) — https://jjsbuilder.com/moveset-codes/community-81a9150f-ff3e-406a-a350-71b109b106f2/, 2026-12-15 → docs 18 §9.
 37. Kiryu Kazuma (Dragon Style) 2.0 detail page (2-chunk KLUv string, Blood Manipulator base, "Authorized repost · Original creator: Funkeepie", Gojo Sound-ID footer) — https://jjsbuilder.com/moveset-codes/community-07df71cf-185b-471f-b531-b3a2e2d1a48c/, 2026-12-15 → docs 18 §10.
 38. Byb's Yuji Itadori WIP detail page (21-chunk KLUv string — code fence ends in the final chunk, which also carries the footer: Yuji Sound IDs (51 total), Yuji Mesh IDs (13), 2 comments; Vessel base, same creator as row 36) — https://jjsbuilder.com/moveset-codes/community-fa2bc1e4-e012-4cb7-8302-7018238e0687/, 2026-12-15 → docs 18 §11.
+39. M1 Killer detail page (2-chunk KLUv string — code ends in the final chunk, which also carries the footer: Yuji Sound/Mesh IDs, 0 comments; Vessel base, Jujutsu Kaisen series) + the moveset-codes hub page 1 re-fetch for full lead slugs (16F sukuna, Loki, Rose's 15F, yuji black flashes, 15-Finger Sukuna) — https://jjsbuilder.com/moveset-codes/community-233a2e55-bb84-4ace-9dc1-13754bd419d5/ + https://jjsbuilder.com/moveset-codes/, 2026-12-15 → docs 18 §12.
 
 ## Notes
 
