@@ -9226,8 +9226,11 @@
     },
     {
       "name": "Chloē",
-      "slot": "SPECIAL",
-      "cooldown": 3,
+      "key": null,
+      "cd": 3,
+      "extra": {
+        "TOOL TIP": ""
+      },
       "line": [
         {
           "K_NAME": "SFX",
@@ -9254,7 +9257,7 @@
           "CHECK": ">=3",
           "TIME": 0,
           "ADD/REMOVE": "Add",
-          "BRANCH": "Lyssa",
+          "BRANCH": "Reset",
           "LAST HIT": -1
         },
         {
@@ -9264,7 +9267,7 @@
           "CHECK": ">=2",
           "TIME": 0,
           "ADD/REMOVE": "Add",
-          "BRANCH": "Dendron",
+          "BRANCH": "Shift Dendron",
           "LAST HIT": -1
         },
         {
@@ -9274,15 +9277,7 @@
           "CHECK": ">=1",
           "TIME": 0,
           "ADD/REMOVE": "Add",
-          "BRANCH": "Toxos",
-          "LAST HIT": -1
-        },
-        {
-          "K_NAME": "TAG",
-          "TAG": "Mode",
-          "VALUE": 0,
-          "TIME": 0,
-          "SET": true,
+          "BRANCH": "Shift Toxos",
           "LAST HIT": -1
         },
         {
@@ -9290,7 +9285,7 @@
           "TAG": "Mode",
           "VALUE": 1,
           "TIME": 60,
-          "SET": true,
+          "ADD/REMOVE": "Add",
           "LAST HIT": -1
         },
         {
@@ -9357,7 +9352,7 @@
       "req": [],
       "prop": [],
       "branches": {
-        "Lyssa": {
+        "Reset": {
           "Line": [
             {
               "K_NAME": "TAG",
@@ -9370,7 +9365,7 @@
             {
               "K_NAME": "TAG",
               "TAG": "Mode",
-              "VALUE": 1,
+              "VALUE": 0,
               "TIME": 60,
               "SET": true,
               "LAST HIT": -1
@@ -9438,103 +9433,14 @@
           ],
           "Req": []
         },
-        "Toxos": {
+        "Shift Dendron": {
           "Line": [
             {
               "K_NAME": "TAG",
               "TAG": "Mode",
-              "VALUE": 0,
-              "TIME": 0,
-              "SET": true,
-              "LAST HIT": -1
-            },
-            {
-              "K_NAME": "TAG",
-              "TAG": "Mode",
-              "VALUE": 2,
+              "VALUE": 1,
               "TIME": 60,
-              "SET": true,
-              "LAST HIT": -1
-            },
-            {
-              "K_NAME": "SFX",
-              "ID": 138900923687635,
-              "SPEED": 1.1,
-              "VOLUME": 2,
-              "END": 5,
-              "START": 0,
-              "FADE IN": 0,
-              "FADE OUT": 0,
-              "CANCEL": false,
-              "GLOBAL": false,
-              "CLIENT SIDED": false
-            },
-            {
-              "K_NAME": "VISUAL",
-              "EFFECT": "Whirl Slash",
-              "COLOR": "52, 168, 136",
-              "ALT COLOR": "205, 255, 238",
-              "TIME": 0.4,
-              "OPACITY": 0,
-              "ALT OPACITY": 100,
-              "SIZE": 4,
-              "BODY PART": "HumanoidRootPart",
-              "LAST HIT": -1
-            },
-            {
-              "K_NAME": "VISUAL",
-              "EFFECT": "Sparks",
-              "COLOR": "205, 255, 238",
-              "ALT COLOR": "52, 168, 136",
-              "TIME": 0.55,
-              "OPACITY": 0,
-              "ALT OPACITY": 100,
-              "SIZE": 2,
-              "BODY PART": "HumanoidRootPart",
-              "LAST HIT": -1
-            },
-            {
-              "K_NAME": "VISUAL",
-              "EFFECT": "Afterimage",
-              "COLOR": "52, 168, 136",
-              "ALT COLOR": "205, 255, 238",
-              "TIME": 1,
-              "OPACITY": 0,
-              "ALT OPACITY": 100,
-              "SIZE": 1.5,
-              "BODY PART": "HumanoidRootPart",
-              "LAST HIT": -1
-            },
-            {
-              "K_NAME": "PARTICLE",
-              "COLOR": "52, 168, 136",
-              "SPEED": "0, 0",
-              "TEXTURE": 7814053668,
-              "ROTATION": "0, 360"
-            },
-            {
-              "K_NAME": "WAIT",
-              "TIME": 0.35
-            }
-          ],
-          "Req": []
-        },
-        "Dendron": {
-          "Line": [
-            {
-              "K_NAME": "TAG",
-              "TAG": "Mode",
-              "VALUE": 0,
-              "TIME": 0,
-              "SET": true,
-              "LAST HIT": -1
-            },
-            {
-              "K_NAME": "TAG",
-              "TAG": "Mode",
-              "VALUE": 3,
-              "TIME": 60,
-              "SET": true,
+              "ADD/REMOVE": "Add",
               "LAST HIT": -1
             },
             {
@@ -9588,7 +9494,80 @@
             },
             {
               "K_NAME": "PARTICLE",
-              "COLOR": "74, 128, 92",
+              "COLOR": "130, 235, 195",
+              "SPEED": "0, 0",
+              "TEXTURE": 7814053668,
+              "ROTATION": "0, 360"
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.35
+            }
+          ],
+          "Req": []
+        },
+        "Shift Toxos": {
+          "Line": [
+            {
+              "K_NAME": "TAG",
+              "TAG": "Mode",
+              "VALUE": 1,
+              "TIME": 60,
+              "ADD/REMOVE": "Add",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 138900923687635,
+              "SPEED": 1.1,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Whirl Slash",
+              "COLOR": "52, 168, 136",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 0.4,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 4,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Sparks",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "52, 168, 136",
+              "TIME": 0.55,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 2,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Afterimage",
+              "COLOR": "52, 168, 136",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 1.5,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "130, 235, 195",
               "SPEED": "0, 0",
               "TEXTURE": 7814053668,
               "ROTATION": "0, 360"
@@ -9600,9 +9579,6 @@
           ],
           "Req": []
         }
-      },
-      "extra": {
-        "TOOL TIP": ""
       }
     },
     {
@@ -9611,6 +9587,76 @@
       "duration": 60,
       "delay": 0,
       "line": [
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Screen Color",
+          "COLOR": "0, 0, 0",
+          "ALT COLOR": "0, 0, 0",
+          "TIME": 1.3,
+          "OPACITY": 0.6,
+          "ALT OPACITY": 0,
+          "SIZE": 1,
+          "BODY PART": "HumanoidRootPart",
+          "LAST HIT": -1,
+          "RUN ON SERVER": true
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Billboard",
+          "COLOR": "0, 0, 0",
+          "ALT COLOR": "0, 0, 0",
+          "TIME": 1.3,
+          "OPACITY": 0,
+          "ALT OPACITY": 100,
+          "SIZE": 4,
+          "BODY PART": "HumanoidRootPart",
+          "LAST HIT": -1,
+          "POSITION": "0, 3, -1",
+          "ALT POSITION": "0, -6, -1",
+          "RUN ON SERVER": true
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Billboard",
+          "COLOR": "0, 0, 0",
+          "ALT COLOR": "0, 0, 0",
+          "TIME": 1.3,
+          "OPACITY": 0,
+          "ALT OPACITY": 100,
+          "SIZE": 4,
+          "BODY PART": "HumanoidRootPart",
+          "LAST HIT": -1,
+          "POSITION": "0, -3, -1",
+          "ALT POSITION": "0, 6, -1",
+          "RUN ON SERVER": true
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 3778609188,
+          "SPEED": 1,
+          "VOLUME": 2,
+          "END": 5,
+          "START": 0,
+          "FADE IN": 0,
+          "FADE OUT": 0,
+          "CANCEL": false,
+          "GLOBAL": true,
+          "CLIENT SIDED": false
+        },
+        {
+          "K_NAME": "LOOK",
+          "TIME": 1,
+          "SMOOTHNESS": 40,
+          "HORIZONTAL ONLY": false,
+          "LAST HIT": -1,
+          "CAMERA DIRECTION": true,
+          "GROUNDED": false,
+          "RELATIVE FROM BRANCH": false
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.35
+        },
         {
           "K_NAME": "TAG",
           "TAG": "Mode",
