@@ -96,6 +96,11 @@ passive loops and use-twice; these add the rest:
   hitboxes `7,7,6` at `0,0.7,4` (3 dmg, 0.75 stun) → `WAIT 0.16`; dash =
   `VELO 0,0,80` 0.5 s + detector (`STUN -1`) + `HitCheck` → real 4-dmg hit;
   finishers `0,0,40` knockback / uppercut `0,36,3` / downslam `0,-50,3`.
+- **Hit-confirm** (`HITCNCL`): looks *backward* — hits/stun dealt in the
+  last `TIME` s; green `FLIP` = pass on hit (jump `BRANCH`), else `ENDLAG`
+  halt. Wiki: it can register hits from **outside** the move — pad with a
+  `WAIT` = startup, the same value in `TIME`, then another `WAIT` after
+  (ashborn pads with same-duration `VISUAL`/`TAG` nodes instead).
 
 ## Numbers worth keeping
 
@@ -128,3 +133,7 @@ no export yet — documented, untested.
    Gojo.HollowPurple) — in-game verification.
 4. Does the game ignore unknown node fields entirely (their claim) —
    would make `RUN IN SERVER` inert.
+5. ashborn Cinder Slam: the hitbox's `BRANCH "Down Hit"` should move the
+   line on a real hit (§6), yet `HITCNCL → "Cinder Confirm"` sits *after*
+   it — reachable only if that jump doesn't fire or branches return (and a
+   return would blow the 0.25 s window). Which is it in-game?

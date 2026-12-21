@@ -12,7 +12,7 @@ import { parseTagCheck, evalTagCheck, applyTagMutation } from "../lib/tags";
 import { parseTagString } from "../lib/tagstring";
 import { decodeToSkills } from "../lib/klvu";
 import { branchLine } from "../lib/types";
-import type { Character, ParsedSkill } from "../lib/types";
+import type { Block, Character, ParsedSkill } from "../lib/types";
 
 const DEMO_PATH = path.join(process.cwd(), "characters", "ashborn-flame-sorcerer.json");
 const ROSTERS = path.join(process.cwd(), "characters");
@@ -314,4 +314,49 @@ test("roster exports use only real game values (48 effects, 5 attack types)", ()
       }
     }
   }
+});
+
+// ── v5 probe guard: routing targets must resolve inside their own skill ────
+// Sim and the builder's preview resolve BRANCH labels per skill, so a target
+// defined only in another entry is inert or truncating in-game even when a
+// kit-wide scan passes. v5 found 13 chloros probes jumping to a "Blocked"
+// branch only other entries defined — this test keeps that class from
+// coming back anywhere in the roster.
+
+test("every skill's routing targets resolve within its own entry", () => {
+  const dir = path.join(process.cwd(), "characters");
+  const files = fs.readdirSync(dir).filter((f) => f.endsWith(".json"));
+  // The one shipped cross-entry jump: authorjjs routes Inevitable
+  // Termination's uptilt into Pursuit's "0uptilthit" label. Pooled
+  // validation (E_BRANCH_MISSING) keeps that green; this test only
+  // forbids NEW dangling targets.
+  const KNOWN_CROSS_ENTRY = "authorjjs.json|Inevitable Termination|0uptilthit";
+  const dangling = new Set<string>();
+  for (const file of files) {
+    const c = JSON.parse(fs.readFileSync(path.join(dir, file), "utf8")) as Character;
+    for (const s of c.skills) {
+      const labels = new Set(Object.keys(s.branches ?? {}));
+      const scan = (nodes: Block[]) => {
+        for (const n of nodes) {
+          for (const field of ["BRANCH", "BRANCH TARGET", "RANDOM"]) {
+            const raw = n[field];
+            if (typeof raw !== "string") continue;
+            for (const target of raw.split(",").map((t) => t.trim())) {
+              // "nil" = builder absent-sentinel; ">Label" = comment no-op (docs15 §6)
+              if (!target || target === "nil" || target.startsWith(">")) continue;
+              if (!labels.has(target)) dangling.add(`${file}|${s.name}|${target}`);
+            }
+          }
+        }
+      };
+      scan(s.line);
+      for (const b of Object.values(s.branches ?? {})) scan(branchLine(b));
+    }
+  }
+  const unexpected = [...dangling].filter((d) => d !== KNOWN_CROSS_ENTRY).sort();
+  assert.deepEqual(
+    unexpected,
+    [],
+    `dangling routing targets (cross-entry allowed only for ${KNOWN_CROSS_ENTRY}): ${unexpected.join(", ")}`
+  );
 });
