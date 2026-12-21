@@ -101,6 +101,20 @@ passive loops and use-twice; these add the rest:
   halt. Wiki: it can register hits from **outside** the move — pad with a
   `WAIT` = startup, the same value in `TIME`, then another `WAIT` after
   (ashborn pads with same-duration `VISUAL`/`TAG` nodes instead).
+- **Mode cycle with a cap reset** (Chloē's special, shipped): the ladder
+  checks run **before** the mutation — `gte3 → Reset` (clear-then-set back
+  to 0 + base burst), and the fallthrough `ADD +1` picks its landing burst
+  from the *pre-add* state. Order matters: an add-then-check reads its own
+  result and would skip the cap (and every `>=3` gate with it). `ADD` is
+  the shipped stack primitive (ashborn Flames, kairo Focus); a clear-then-
+  `SET` ladder was the in-game suspect it replaced. Cycle
+  unset→1→2→3→0→… with every variant still reachable.
+- **Both-players cutscene** (ult opener, shipped on Ánthema): insert the
+  block **before the mode gates** so every variant inherits it — `Screen
+  Color` wash (ten-shadows Lurking Shadow curve), two black `Billboard`
+  letterbox bars (`ALT POSITION y = -2y` cancels the sign slip, `z = -1`
+  front layer), `GLOBAL` whoosh, opening `LOOK`, `WAIT` beat. `RUN ON
+  SERVER: true` on every VISUAL = the opponent's client renders it too.
 
 ## Numbers worth keeping
 
