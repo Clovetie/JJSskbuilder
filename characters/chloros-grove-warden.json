@@ -4612,7 +4612,7 @@
         }
       },
       "extra": {
-        "TOOL TIP": "Lyssa: root-dash claw · Toxos: three-seed spread · Dendron: plant a grove seed (20 awk, max 3) that grows over 15s into a tree bursting every 2s for 30s."
+        "TOOL TIP": ""
       }
     },
     {
@@ -5665,7 +5665,7 @@
         }
       },
       "extra": {
-        "TOOL TIP": "Lyssa: thorn flurry · Toxos: charged thorn lance · Dendron: Grove Surge — every living tree bursts with roots."
+        "TOOL TIP": ""
       }
     },
     {
@@ -6599,7 +6599,7 @@
         }
       },
       "extra": {
-        "TOOL TIP": "Lyssa: 360° root rake · Toxos: six-second snare zone · Dendron: Verdant Mend — the grove empowers your speed and force."
+        "TOOL TIP": ""
       }
     },
     {
@@ -7661,7 +7661,7 @@
         }
       },
       "extra": {
-        "TOOL TIP": "Lyssa: leaping grove-slam · Toxos: piercing thorn wall · Dendron: Xýlon Rupture — every planted tree erupts at once."
+        "TOOL TIP": ""
       }
     },
     {
@@ -7994,7 +7994,7 @@
         }
       },
       "extra": {
-        "TOOL TIP": "Awakened charge — a wider root eruption in every mode."
+        "TOOL TIP": ""
       }
     },
     {
@@ -8379,7 +8379,7 @@
         }
       },
       "extra": {
-        "TOOL TIP": "Awakened volley — thorn storms in every mode."
+        "TOOL TIP": ""
       }
     },
     {
@@ -8708,7 +8708,7 @@
         }
       },
       "extra": {
-        "TOOL TIP": "Awakened rake — the ground itself splits in every mode."
+        "TOOL TIP": ""
       }
     },
     {
@@ -9078,7 +9078,7 @@
         }
       },
       "extra": {
-        "TOOL TIP": "Awakened fall — the grove answers with ruin in every mode."
+        "TOOL TIP": ""
       }
     },
     {
@@ -9098,6 +9098,11 @@
           "CANCEL": false,
           "GLOBAL": false,
           "CLIENT SIDED": false
+        },
+        {
+          "K_NAME": "SETCD",
+          "KEY": 1,
+          "COOLDOWN": 0
         },
         {
           "K_NAME": "TAG",
@@ -9454,7 +9459,7 @@
         }
       },
       "extra": {
-        "TOOL TIP": "Shift modes: Lyssa (rushdown, green wind) → Toxos (zoner, thorn sparks) → Dendron (specialist, earth pulse). Each mode carries its own M1 chain, its own cooldowns and its own awakening."
+        "TOOL TIP": ""
       }
     },
     {
@@ -10272,6 +10277,16 @@
           "FADE OUT": 0,
           "LOOPED": false,
           "LAST HIT": -1
+        },
+        {
+          "K_NAME": "LOOK",
+          "TIME": 1,
+          "SMOOTHNESS": 40,
+          "HORIZONTAL ONLY": false,
+          "LAST HIT": -1,
+          "CAMERA DIRECTION": true,
+          "GROUNDED": false,
+          "RELATIVE FROM BRANCH": false
         },
         {
           "K_NAME": "HITBOX",
@@ -11283,7 +11298,7 @@
         }
       },
       "extra": {
-        "TOOL TIP": "Lyssa — Ákanthoploía (Grove Rapture): grab-launch into an aerial combo — ten rising juggle beats and a slam finisher (1+30+7 dmg, hyperarmored). Toxos — Péras Tóxou: rings of thorn pillars. Dendron — Pándendron: three groves erupt at once."
+        "TOOL TIP": ""
       }
     },
     {
@@ -13132,7 +13147,7 @@
         }
       },
       "extra": {
-        "TOOL TIP": "Vault through brambles — the airborne version climbs, the ground version lunges with a thorn swipe."
+        "TOOL TIP": ""
       }
     }
   ]
