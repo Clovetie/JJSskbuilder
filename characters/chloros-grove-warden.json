@@ -13,7 +13,8 @@
           "K_NAME": "TAG",
           "TAG": "Mode",
           "VALUE": 2,
-          "CHECK": "true",
+          "CHECK": "==2",
+          "TIME": 0,
           "BRANCH": "M1 Toxos",
           "LAST HIT": -1
         },
@@ -21,7 +22,8 @@
           "K_NAME": "TAG",
           "TAG": "Mode",
           "VALUE": 3,
-          "CHECK": "true",
+          "CHECK": "==3",
+          "TIME": 0,
           "BRANCH": "M1 Dendron",
           "LAST HIT": -1
         },
@@ -346,6 +348,22 @@
               "CLIENT SIDED": false
             },
             {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                1,
+                13
+              ],
+              "PREVIEW": [
+                0,
+                0.3
+              ],
+              "SPEED": 1.25,
+              "FADE IN": 0.1,
+              "FADE OUT": 0,
+              "LOOPED": false,
+              "LAST HIT": -1
+            },
+            {
               "K_NAME": "PROJECTILE",
               "PROJECTILE TAG": "m1s00",
               "SPEED": 72,
@@ -388,8 +406,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "205, 255, 238",
               "TIME": 0.25,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 0.95,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": 1
@@ -567,7 +585,8 @@
           "K_NAME": "TAG",
           "TAG": "Mode",
           "VALUE": 2,
-          "CHECK": "true",
+          "CHECK": "==2",
+          "TIME": 0,
           "BRANCH": "M1 Toxos",
           "LAST HIT": -1
         },
@@ -575,7 +594,8 @@
           "K_NAME": "TAG",
           "TAG": "Mode",
           "VALUE": 3,
-          "CHECK": "true",
+          "CHECK": "==3",
+          "TIME": 0,
           "BRANCH": "M1 Dendron",
           "LAST HIT": -1
         },
@@ -906,6 +926,22 @@
               "CLIENT SIDED": false
             },
             {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                1,
+                13
+              ],
+              "PREVIEW": [
+                0,
+                0.3
+              ],
+              "SPEED": 1.25,
+              "FADE IN": 0.1,
+              "FADE OUT": 0,
+              "LOOPED": false,
+              "LAST HIT": -1
+            },
+            {
               "K_NAME": "PROJECTILE",
               "PROJECTILE TAG": "m1s11",
               "SPEED": 72,
@@ -948,8 +984,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "205, 255, 238",
               "TIME": 0.25,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 0.95,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": 1
@@ -1000,7 +1036,8 @@
           "K_NAME": "TAG",
           "TAG": "Mode",
           "VALUE": 2,
-          "CHECK": "true",
+          "CHECK": "==2",
+          "TIME": 0,
           "BRANCH": "M1 Toxos",
           "LAST HIT": -1
         },
@@ -1008,7 +1045,8 @@
           "K_NAME": "TAG",
           "TAG": "Mode",
           "VALUE": 3,
-          "CHECK": "true",
+          "CHECK": "==3",
+          "TIME": 0,
           "BRANCH": "M1 Dendron",
           "LAST HIT": -1
         },
@@ -1502,7 +1540,8 @@
           "K_NAME": "TAG",
           "TAG": "Mode",
           "VALUE": 2,
-          "CHECK": "true",
+          "CHECK": "==2",
+          "TIME": 0,
           "BRANCH": "M1 Toxos",
           "LAST HIT": -1
         },
@@ -1510,7 +1549,8 @@
           "K_NAME": "TAG",
           "TAG": "Mode",
           "VALUE": 3,
-          "CHECK": "true",
+          "CHECK": "==3",
+          "TIME": 0,
           "BRANCH": "M1 Dendron",
           "LAST HIT": -1
         },
@@ -2642,8 +2682,8 @@
               "COLOR": "205, 255, 238",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.3,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 1,
               "BODY PART": "Right Arm",
               "LAST HIT": -1
@@ -2654,8 +2694,8 @@
               "COLOR": "205, 255, 238",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.3,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 1,
               "BODY PART": "Left Arm",
               "LAST HIT": -1
@@ -2715,8 +2755,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "205, 255, 238",
               "TIME": 0.25,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 0.95,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": 1
@@ -2727,8 +2767,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.4,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 6,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1
@@ -2797,7 +2837,8 @@
           "K_NAME": "TAG",
           "TAG": "Mode",
           "VALUE": 2,
-          "CHECK": "true",
+          "CHECK": "==2",
+          "TIME": 0,
           "BRANCH": "Toxos",
           "LAST HIT": -1
         },
@@ -2805,7 +2846,8 @@
           "K_NAME": "TAG",
           "TAG": "Mode",
           "VALUE": 3,
-          "CHECK": "true",
+          "CHECK": "==3",
+          "TIME": 0,
           "BRANCH": "Dendron",
           "LAST HIT": -1
         },
@@ -2814,6 +2856,7 @@
           "TAG": "CD1L",
           "VALUE": 1,
           "CHECK": ">=1",
+          "TIME": 0,
           "BRANCH": "CD Fail",
           "LAST HIT": -1
         },
@@ -2842,6 +2885,7 @@
           "TAG": "Bloom",
           "VALUE": 4,
           "CHECK": ">=4",
+          "TIME": 0,
           "BRANCH": "Fin",
           "LAST HIT": -1
         },
@@ -2891,8 +2935,8 @@
           "COLOR": "205, 255, 238",
           "ALT COLOR": "52, 168, 136",
           "TIME": 0.3,
-          "OPACITY": 1,
-          "ALT OPACITY": 1,
+          "OPACITY": 0,
+          "ALT OPACITY": 100,
           "SIZE": 1,
           "BODY PART": "Right Arm",
           "LAST HIT": -1
@@ -2903,11 +2947,24 @@
           "COLOR": "205, 255, 238",
           "ALT COLOR": "52, 168, 136",
           "TIME": 0.3,
-          "OPACITY": 1,
-          "ALT OPACITY": 1,
+          "OPACITY": 0,
+          "ALT OPACITY": 100,
           "SIZE": 1,
           "BODY PART": "Left Arm",
           "LAST HIT": -1
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Wind Streak",
+          "COLOR": "130, 235, 195",
+          "ALT COLOR": "205, 255, 238",
+          "TIME": 0.3,
+          "OPACITY": 0,
+          "ALT OPACITY": 100,
+          "SIZE": 2.6,
+          "BODY PART": "HumanoidRootPart",
+          "LAST HIT": -1,
+          "POSITION": "0, 1, 2"
         },
         {
           "K_NAME": "WAIT",
@@ -2951,8 +3008,8 @@
           "COLOR": "130, 235, 195",
           "ALT COLOR": "205, 255, 238",
           "TIME": 0.25,
-          "OPACITY": 1,
-          "ALT OPACITY": 1,
+          "OPACITY": 0,
+          "ALT OPACITY": 100,
           "SIZE": 0.95,
           "BODY PART": "HumanoidRootPart",
           "LAST HIT": 1
@@ -3057,8 +3114,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.5,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 4,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1,
@@ -3089,8 +3146,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "205, 255, 238",
               "TIME": 0.25,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 0.95,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": 1
@@ -3108,8 +3165,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.3,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 1,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1
@@ -3188,8 +3245,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "205, 255, 238",
               "TIME": 0.25,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 0.95,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": 1
@@ -3263,8 +3320,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "205, 255, 238",
               "TIME": 0.25,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 0.95,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": 1
@@ -3321,8 +3378,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "205, 255, 238",
               "TIME": 0.25,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 0.95,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": 1
@@ -3333,8 +3390,8 @@
               "COLOR": "52, 168, 136",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.3,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 2,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1,
@@ -3352,546 +3409,46 @@
             }
           ]
         },
-        "Slot B": {
-          "Line": [
-            {
-              "K_NAME": "TAG",
-              "TAG": "GroveB",
-              "VALUE": 1,
-              "CHECK": ">=1",
-              "BRANCH": "Slot C",
-              "LAST HIT": -1
-            },
-            {
-              "K_NAME": "ULTGIB",
-              "AMOUNT": -20
-            },
-            {
-              "K_NAME": "TAG",
-              "TAG": "GroveB",
-              "VALUE": 0,
-              "TIME": 0,
-              "SET": true,
-              "LAST HIT": -1
-            },
-            {
-              "K_NAME": "TAG",
-              "TAG": "GroveB",
-              "VALUE": 1,
-              "TIME": 47,
-              "SET": true,
-              "LAST HIT": -1
-            },
-            {
-              "K_NAME": "TAG",
-              "TAG": "Trees",
-              "VALUE": 1,
-              "TIME": 1000000000,
-              "ADD/REMOVE": "Add",
-              "LAST HIT": -1
-            },
-            {
-              "K_NAME": "SFX",
-              "ID": 123389986399408,
-              "SPEED": 1,
-              "VOLUME": 2,
-              "END": 5,
-              "START": 0,
-              "FADE IN": 0,
-              "FADE OUT": 0,
-              "CANCEL": false,
-              "GLOBAL": false,
-              "CLIENT SIDED": false
-            },
-            {
-              "K_NAME": "PROJECTILE",
-              "PROJECTILE TAG": "oakB",
-              "SPEED": 0,
-              "TIME": 47,
-              "DAMAGE": 0,
-              "SIZE": "1, 1, 1",
-              "ATTACK TYPE": "Melee",
-              "STUN": 0,
-              "POSITION": "6, 0, -4",
-              "CANCEL ENEMY": false,
-              "CAN KILL": false,
-              "FILTER INTERVAL": 99,
-              "STUN ANIM": false,
-              "IGNORE WAKEUP": true,
-              "DEBREE": 0,
-              "BLOCKABLE": false
-            },
-            {
-              "K_NAME": "VISUAL",
-              "EFFECT": "Glow",
-              "COLOR": "52, 168, 136",
-              "ALT COLOR": "52, 168, 136",
-              "TIME": 0.5,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
-              "SIZE": 0.7,
-              "BODY PART": "HumanoidRootPart",
-              "LAST HIT": -1,
-              "POSITION": "6, 0, -4",
-              "PROJECTILE TAG": "oakB"
-            },
-            {
-              "K_NAME": "PARTICLE",
-              "COLOR": "205, 255, 238",
-              "SPEED": "0, 0",
-              "TEXTURE": 7814053668,
-              "ROTATION": "0, 360"
-            },
-            {
-              "K_NAME": "WAIT",
-              "TIME": 7
-            },
-            {
-              "K_NAME": "VISUAL",
-              "EFFECT": "Cylinder",
-              "COLOR": "52, 168, 136",
-              "ALT COLOR": "130, 235, 195",
-              "TIME": 0.6,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
-              "SIZE": 1.6,
-              "BODY PART": "HumanoidRootPart",
-              "LAST HIT": -1,
-              "POSITION": "6, 0, -4",
-              "PROJECTILE TAG": "oakB"
-            },
-            {
-              "K_NAME": "SFX",
-              "ID": 123389986399408,
-              "SPEED": 0.9,
-              "VOLUME": 1,
-              "END": 5,
-              "START": 0,
-              "FADE IN": 0,
-              "FADE OUT": 0,
-              "CANCEL": false,
-              "GLOBAL": false,
-              "CLIENT SIDED": false
-            },
-            {
-              "K_NAME": "WAIT",
-              "TIME": 8
-            },
-            {
-              "K_NAME": "VISUAL",
-              "EFFECT": "Cylinder",
-              "COLOR": "74, 128, 92",
-              "ALT COLOR": "52, 168, 136",
-              "TIME": 0.7,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
-              "SIZE": 3.4,
-              "BODY PART": "HumanoidRootPart",
-              "LAST HIT": -1,
-              "POSITION": "6, 0, -4",
-              "PROJECTILE TAG": "oakB"
-            },
-            {
-              "K_NAME": "VISUAL",
-              "EFFECT": "Sphere",
-              "COLOR": "130, 235, 195",
-              "ALT COLOR": "205, 255, 238",
-              "TIME": 0.7,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
-              "SIZE": 5,
-              "BODY PART": "HumanoidRootPart",
-              "LAST HIT": -1,
-              "POSITION": "6, 8, -4",
-              "PROJECTILE TAG": "oakB"
-            },
-            {
-              "K_NAME": "SFX",
-              "ID": 133755966655233,
-              "SPEED": 1,
-              "VOLUME": 2,
-              "END": 5,
-              "START": 0,
-              "FADE IN": 0,
-              "FADE OUT": 0,
-              "CANCEL": false,
-              "GLOBAL": false,
-              "CLIENT SIDED": false
-            },
-            {
-              "K_NAME": "WAIT",
-              "TIME": 0.5
-            },
-            {
-              "K_NAME": "WAIT",
-              "TIME": 2
-            },
-            {
-              "K_NAME": "HITBOX",
-              "SIZE": "16, 14, 16",
-              "POSITION": "6, 8, -4",
-              "DAMAGE": 5,
-              "STUN": 0.6,
-              "ATTACK TYPE": "Swarm",
-              "SINGLE TARGET": false,
-              "IGNORE WAKEUP": false,
-              "STUN ANIM": true,
-              "PREVIEW": [
-                0,
-                15
-              ],
-              "PROJECTILE TAG": "oakB"
-            },
-            {
-              "K_NAME": "VISUAL",
-              "EFFECT": "Wind Expand",
-              "COLOR": "130, 235, 195",
-              "ALT COLOR": "52, 168, 136",
-              "TIME": 0.45,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
-              "SIZE": 5,
-              "BODY PART": "HumanoidRootPart",
-              "LAST HIT": -1,
-              "POSITION": "6, 8, -4",
-              "PROJECTILE TAG": "oakB"
-            },
-            {
-              "K_NAME": "LOOP",
-              "LOOP BACK": 3,
-              "LOOP AMOUNT": 14,
-              "HOLD": false
-            },
-            {
-              "K_NAME": "VISUAL",
-              "EFFECT": "Cancel",
-              "COLOR": "52, 168, 136",
-              "ALT COLOR": "52, 168, 136",
-              "TIME": 0.8,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
-              "SIZE": 3,
-              "BODY PART": "HumanoidRootPart",
-              "LAST HIT": -1,
-              "POSITION": "6, 8, -4",
-              "PROJECTILE TAG": "oakB"
-            },
-            {
-              "K_NAME": "TAG",
-              "TAG": "Trees",
-              "VALUE": 1,
-              "TIME": 1000000000,
-              "ADD/REMOVE": "Remove",
-              "LAST HIT": -1
-            },
-            {
-              "K_NAME": "SFX",
-              "ID": 3778609188,
-              "SPEED": 0.8,
-              "VOLUME": 1,
-              "END": 5,
-              "START": 0,
-              "FADE IN": 0,
-              "FADE OUT": 0,
-              "CANCEL": false,
-              "GLOBAL": false,
-              "CLIENT SIDED": false
-            },
-            {
-              "K_NAME": "WAIT",
-              "TIME": 0.35
-            }
-          ],
-          "Req": []
-        },
-        "Slot C": {
-          "Line": [
-            {
-              "K_NAME": "TAG",
-              "TAG": "GroveC",
-              "VALUE": 1,
-              "CHECK": ">=1",
-              "BRANCH": "Grove Full",
-              "LAST HIT": -1
-            },
-            {
-              "K_NAME": "ULTGIB",
-              "AMOUNT": -20
-            },
-            {
-              "K_NAME": "TAG",
-              "TAG": "GroveC",
-              "VALUE": 0,
-              "TIME": 0,
-              "SET": true,
-              "LAST HIT": -1
-            },
-            {
-              "K_NAME": "TAG",
-              "TAG": "GroveC",
-              "VALUE": 1,
-              "TIME": 47,
-              "SET": true,
-              "LAST HIT": -1
-            },
-            {
-              "K_NAME": "TAG",
-              "TAG": "Trees",
-              "VALUE": 1,
-              "TIME": 1000000000,
-              "ADD/REMOVE": "Add",
-              "LAST HIT": -1
-            },
-            {
-              "K_NAME": "SFX",
-              "ID": 123389986399408,
-              "SPEED": 1,
-              "VOLUME": 2,
-              "END": 5,
-              "START": 0,
-              "FADE IN": 0,
-              "FADE OUT": 0,
-              "CANCEL": false,
-              "GLOBAL": false,
-              "CLIENT SIDED": false
-            },
-            {
-              "K_NAME": "PROJECTILE",
-              "PROJECTILE TAG": "oakC",
-              "SPEED": 0,
-              "TIME": 47,
-              "DAMAGE": 0,
-              "SIZE": "1, 1, 1",
-              "ATTACK TYPE": "Melee",
-              "STUN": 0,
-              "POSITION": "-5, 0, 5",
-              "CANCEL ENEMY": false,
-              "CAN KILL": false,
-              "FILTER INTERVAL": 99,
-              "STUN ANIM": false,
-              "IGNORE WAKEUP": true,
-              "DEBREE": 0,
-              "BLOCKABLE": false
-            },
-            {
-              "K_NAME": "VISUAL",
-              "EFFECT": "Glow",
-              "COLOR": "52, 168, 136",
-              "ALT COLOR": "52, 168, 136",
-              "TIME": 0.5,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
-              "SIZE": 0.7,
-              "BODY PART": "HumanoidRootPart",
-              "LAST HIT": -1,
-              "POSITION": "-5, 0, 5",
-              "PROJECTILE TAG": "oakC"
-            },
-            {
-              "K_NAME": "PARTICLE",
-              "COLOR": "205, 255, 238",
-              "SPEED": "0, 0",
-              "TEXTURE": 7814053668,
-              "ROTATION": "0, 360"
-            },
-            {
-              "K_NAME": "WAIT",
-              "TIME": 7
-            },
-            {
-              "K_NAME": "VISUAL",
-              "EFFECT": "Cylinder",
-              "COLOR": "52, 168, 136",
-              "ALT COLOR": "130, 235, 195",
-              "TIME": 0.6,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
-              "SIZE": 1.6,
-              "BODY PART": "HumanoidRootPart",
-              "LAST HIT": -1,
-              "POSITION": "-5, 0, 5",
-              "PROJECTILE TAG": "oakC"
-            },
-            {
-              "K_NAME": "SFX",
-              "ID": 123389986399408,
-              "SPEED": 0.9,
-              "VOLUME": 1,
-              "END": 5,
-              "START": 0,
-              "FADE IN": 0,
-              "FADE OUT": 0,
-              "CANCEL": false,
-              "GLOBAL": false,
-              "CLIENT SIDED": false
-            },
-            {
-              "K_NAME": "WAIT",
-              "TIME": 8
-            },
-            {
-              "K_NAME": "VISUAL",
-              "EFFECT": "Cylinder",
-              "COLOR": "74, 128, 92",
-              "ALT COLOR": "52, 168, 136",
-              "TIME": 0.7,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
-              "SIZE": 3.4,
-              "BODY PART": "HumanoidRootPart",
-              "LAST HIT": -1,
-              "POSITION": "-5, 0, 5",
-              "PROJECTILE TAG": "oakC"
-            },
-            {
-              "K_NAME": "VISUAL",
-              "EFFECT": "Sphere",
-              "COLOR": "130, 235, 195",
-              "ALT COLOR": "205, 255, 238",
-              "TIME": 0.7,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
-              "SIZE": 5,
-              "BODY PART": "HumanoidRootPart",
-              "LAST HIT": -1,
-              "POSITION": "-5, 7, 5",
-              "PROJECTILE TAG": "oakC"
-            },
-            {
-              "K_NAME": "SFX",
-              "ID": 133755966655233,
-              "SPEED": 1,
-              "VOLUME": 2,
-              "END": 5,
-              "START": 0,
-              "FADE IN": 0,
-              "FADE OUT": 0,
-              "CANCEL": false,
-              "GLOBAL": false,
-              "CLIENT SIDED": false
-            },
-            {
-              "K_NAME": "WAIT",
-              "TIME": 0.5
-            },
-            {
-              "K_NAME": "WAIT",
-              "TIME": 2
-            },
-            {
-              "K_NAME": "HITBOX",
-              "SIZE": "16, 14, 16",
-              "POSITION": "-5, 7, 5",
-              "DAMAGE": 5,
-              "STUN": 0.6,
-              "ATTACK TYPE": "Swarm",
-              "SINGLE TARGET": false,
-              "IGNORE WAKEUP": false,
-              "STUN ANIM": true,
-              "PREVIEW": [
-                0,
-                15
-              ],
-              "PROJECTILE TAG": "oakC"
-            },
-            {
-              "K_NAME": "VISUAL",
-              "EFFECT": "Wind Expand",
-              "COLOR": "130, 235, 195",
-              "ALT COLOR": "52, 168, 136",
-              "TIME": 0.45,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
-              "SIZE": 5,
-              "BODY PART": "HumanoidRootPart",
-              "LAST HIT": -1,
-              "POSITION": "-5, 7, 5",
-              "PROJECTILE TAG": "oakC"
-            },
-            {
-              "K_NAME": "LOOP",
-              "LOOP BACK": 3,
-              "LOOP AMOUNT": 14,
-              "HOLD": false
-            },
-            {
-              "K_NAME": "VISUAL",
-              "EFFECT": "Cancel",
-              "COLOR": "52, 168, 136",
-              "ALT COLOR": "52, 168, 136",
-              "TIME": 0.8,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
-              "SIZE": 3,
-              "BODY PART": "HumanoidRootPart",
-              "LAST HIT": -1,
-              "POSITION": "-5, 7, 5",
-              "PROJECTILE TAG": "oakC"
-            },
-            {
-              "K_NAME": "TAG",
-              "TAG": "Trees",
-              "VALUE": 1,
-              "TIME": 1000000000,
-              "ADD/REMOVE": "Remove",
-              "LAST HIT": -1
-            },
-            {
-              "K_NAME": "SFX",
-              "ID": 3778609188,
-              "SPEED": 0.8,
-              "VOLUME": 1,
-              "END": 5,
-              "START": 0,
-              "FADE IN": 0,
-              "FADE OUT": 0,
-              "CANCEL": false,
-              "GLOBAL": false,
-              "CLIENT SIDED": false
-            },
-            {
-              "K_NAME": "WAIT",
-              "TIME": 0.35
-            }
-          ],
-          "Req": []
-        },
-        "Grove Full": {
-          "Line": [
-            {
-              "K_NAME": "WAIT",
-              "TIME": 0.12
-            },
-            {
-              "K_NAME": "SFX",
-              "ID": 411286671,
-              "SPEED": 1,
-              "VOLUME": 1,
-              "END": 5,
-              "START": 0,
-              "FADE IN": 0,
-              "FADE OUT": 0,
-              "CANCEL": false,
-              "GLOBAL": false,
-              "CLIENT SIDED": false
-            },
-            {
-              "K_NAME": "VISUAL",
-              "EFFECT": "Cancel",
-              "COLOR": "52, 168, 136",
-              "ALT COLOR": "52, 168, 136",
-              "TIME": 0.2,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
-              "SIZE": 1,
-              "BODY PART": "HumanoidRootPart",
-              "LAST HIT": -1
-            }
-          ],
-          "Req": []
-        },
         "Toxos": {
           "Line": [
+            {
+              "K_NAME": "TAG",
+              "TAG": "CD1T",
+              "VALUE": 1,
+              "CHECK": ">=1",
+              "TIME": 0,
+              "BRANCH": "CD Fail",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "CD1T",
+              "VALUE": 0,
+              "TIME": 0,
+              "SET": true,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "CD1T",
+              "VALUE": 6,
+              "TIME": 6,
+              "SET": true,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "BRANCH",
+              "BRANCH": "Air Toxos"
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Bloom",
+              "VALUE": 4,
+              "CHECK": ">=4",
+              "TIME": 0,
+              "BRANCH": "Fin",
+              "LAST HIT": -1
+            },
             {
               "K_NAME": "SFX",
               "ID": 139795256698131,
@@ -3919,6 +3476,18 @@
               "FADE IN": 0.1,
               "FADE OUT": 0,
               "LOOPED": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Slash",
+              "COLOR": "52, 168, 136",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.28,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 2.6,
+              "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1
             },
             {
@@ -4000,8 +3569,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "205, 255, 238",
               "TIME": 0.25,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 0.95,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": 1
@@ -4020,13 +3589,706 @@
           ],
           "Req": []
         },
+        "Slot B": {
+          "Line": [
+            {
+              "K_NAME": "TAG",
+              "TAG": "GroveB",
+              "VALUE": 1,
+              "CHECK": ">=1",
+              "TIME": 0,
+              "BRANCH": "Slot C",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "ULTGIB",
+              "AMOUNT": -20
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "GroveB",
+              "VALUE": 0,
+              "TIME": 0,
+              "SET": true,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "GroveB",
+              "VALUE": 1,
+              "TIME": 47,
+              "SET": true,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Trees",
+              "VALUE": 1,
+              "TIME": 1e+38,
+              "ADD/REMOVE": "Add",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123389986399408,
+              "SPEED": 1,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "PROJECTILE",
+              "PROJECTILE TAG": "oakB",
+              "SPEED": 0.0001,
+              "TIME": 47,
+              "DAMAGE": 0,
+              "SIZE": "1, 1, 1",
+              "ATTACK TYPE": "Swarm",
+              "STUN": 0,
+              "POSITION": "6, 0, -4",
+              "CANCEL ENEMY": false,
+              "CAN KILL": false,
+              "FILTER INTERVAL": 99,
+              "STUN ANIM": false,
+              "IGNORE WAKEUP": true,
+              "DEBREE": 0,
+              "BLOCKABLE": false
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Glow",
+              "COLOR": "52, 168, 136",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.9,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 1.1,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "POSITION": "6, 0, -4",
+              "PROJECTILE TAG": "oakB"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "52, 168, 136",
+              "TIME": 1.1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 1.6,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "POSITION": "6, 0, -4",
+              "PROJECTILE TAG": "oakB"
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "205, 255, 238",
+              "SPEED": "0, 0",
+              "TEXTURE": 7814053668,
+              "ROTATION": "0, 360"
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 7
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Cylinder",
+              "COLOR": "52, 168, 136",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.9,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 1.1,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 1.9,
+              "POSITION": "6, 0, -4",
+              "PROJECTILE TAG": "oakB"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wind Expand",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "52, 168, 136",
+              "TIME": 0.5,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 2.6,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "POSITION": "6, 0, -4",
+              "PROJECTILE TAG": "oakB"
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123389986399408,
+              "SPEED": 0.9,
+              "VOLUME": 1,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 8
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Cylinder",
+              "COLOR": "74, 128, 92",
+              "ALT COLOR": "52, 168, 136",
+              "TIME": 0.8,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 3.4,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "POSITION": "6, 0, -4",
+              "PROJECTILE TAG": "oakB"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Sphere",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 0.8,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 5,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "POSITION": "6, 8, -4",
+              "PROJECTILE TAG": "oakB"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Sphere",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.6,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 2.2,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "POSITION": "6, 8, -4",
+              "PROJECTILE TAG": "oakB"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "52, 168, 136",
+              "TIME": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 6.5,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "POSITION": "6, 8, -4",
+              "PROJECTILE TAG": "oakB"
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 133755966655233,
+              "SPEED": 1,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.5
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 2
+            },
+            {
+              "K_NAME": "HITBOX",
+              "SIZE": "16, 14, 16",
+              "POSITION": "6, 8, -4",
+              "DAMAGE": 5,
+              "STUN": 0.6,
+              "ATTACK TYPE": "Swarm",
+              "SINGLE TARGET": false,
+              "IGNORE WAKEUP": false,
+              "STUN ANIM": true,
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "PROJECTILE TAG": "oakB"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wind Expand",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "52, 168, 136",
+              "TIME": 0.45,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 5,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "POSITION": "6, 8, -4",
+              "PROJECTILE TAG": "oakB"
+            },
+            {
+              "K_NAME": "LOOP",
+              "LOOP BACK": 3,
+              "LOOP AMOUNT": 14,
+              "HOLD": false
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Cancel",
+              "COLOR": "52, 168, 136",
+              "ALT COLOR": "52, 168, 136",
+              "TIME": 0.8,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 3,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "POSITION": "6, 8, -4",
+              "PROJECTILE TAG": "oakB"
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Trees",
+              "VALUE": 1,
+              "TIME": 1e+38,
+              "ADD/REMOVE": "Remove",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 3778609188,
+              "SPEED": 0.8,
+              "VOLUME": 1,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.35
+            }
+          ],
+          "Req": []
+        },
+        "Slot C": {
+          "Line": [
+            {
+              "K_NAME": "TAG",
+              "TAG": "GroveC",
+              "VALUE": 1,
+              "CHECK": ">=1",
+              "TIME": 0,
+              "BRANCH": "Grove Full",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "ULTGIB",
+              "AMOUNT": -20
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "GroveC",
+              "VALUE": 0,
+              "TIME": 0,
+              "SET": true,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "GroveC",
+              "VALUE": 1,
+              "TIME": 47,
+              "SET": true,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Trees",
+              "VALUE": 1,
+              "TIME": 1e+38,
+              "ADD/REMOVE": "Add",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123389986399408,
+              "SPEED": 1,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "PROJECTILE",
+              "PROJECTILE TAG": "oakC",
+              "SPEED": 0.0001,
+              "TIME": 47,
+              "DAMAGE": 0,
+              "SIZE": "1, 1, 1",
+              "ATTACK TYPE": "Swarm",
+              "STUN": 0,
+              "POSITION": "-5, 0, 5",
+              "CANCEL ENEMY": false,
+              "CAN KILL": false,
+              "FILTER INTERVAL": 99,
+              "STUN ANIM": false,
+              "IGNORE WAKEUP": true,
+              "DEBREE": 0,
+              "BLOCKABLE": false
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Glow",
+              "COLOR": "52, 168, 136",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.9,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 1.1,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "POSITION": "-5, 0, 5",
+              "PROJECTILE TAG": "oakC"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "52, 168, 136",
+              "TIME": 1.1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 1.6,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "POSITION": "-5, 0, 5",
+              "PROJECTILE TAG": "oakC"
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "205, 255, 238",
+              "SPEED": "0, 0",
+              "TEXTURE": 7814053668,
+              "ROTATION": "0, 360"
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 7
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Cylinder",
+              "COLOR": "52, 168, 136",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.9,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 1.1,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 1.9,
+              "POSITION": "-5, 0, 5",
+              "PROJECTILE TAG": "oakC"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wind Expand",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "52, 168, 136",
+              "TIME": 0.5,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 2.6,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "POSITION": "-5, 0, 5",
+              "PROJECTILE TAG": "oakC"
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123389986399408,
+              "SPEED": 0.9,
+              "VOLUME": 1,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 8
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Cylinder",
+              "COLOR": "74, 128, 92",
+              "ALT COLOR": "52, 168, 136",
+              "TIME": 0.8,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 3.4,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "POSITION": "-5, 0, 5",
+              "PROJECTILE TAG": "oakC"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Sphere",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 0.8,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 5,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "POSITION": "-5, 7, 5",
+              "PROJECTILE TAG": "oakC"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Sphere",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.6,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 2.2,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "POSITION": "-5, 7, 5",
+              "PROJECTILE TAG": "oakC"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "52, 168, 136",
+              "TIME": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 6.5,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "POSITION": "-5, 7, 5",
+              "PROJECTILE TAG": "oakC"
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 133755966655233,
+              "SPEED": 1,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.5
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 2
+            },
+            {
+              "K_NAME": "HITBOX",
+              "SIZE": "16, 14, 16",
+              "POSITION": "-5, 7, 5",
+              "DAMAGE": 5,
+              "STUN": 0.6,
+              "ATTACK TYPE": "Swarm",
+              "SINGLE TARGET": false,
+              "IGNORE WAKEUP": false,
+              "STUN ANIM": true,
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "PROJECTILE TAG": "oakC"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wind Expand",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "52, 168, 136",
+              "TIME": 0.45,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 5,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "POSITION": "-5, 7, 5",
+              "PROJECTILE TAG": "oakC"
+            },
+            {
+              "K_NAME": "LOOP",
+              "LOOP BACK": 3,
+              "LOOP AMOUNT": 14,
+              "HOLD": false
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Cancel",
+              "COLOR": "52, 168, 136",
+              "ALT COLOR": "52, 168, 136",
+              "TIME": 0.8,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 3,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "POSITION": "-5, 7, 5",
+              "PROJECTILE TAG": "oakC"
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Trees",
+              "VALUE": 1,
+              "TIME": 1e+38,
+              "ADD/REMOVE": "Remove",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 3778609188,
+              "SPEED": 0.8,
+              "VOLUME": 1,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.35
+            }
+          ],
+          "Req": []
+        },
+        "Grove Full": {
+          "Line": [
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.12
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 411286671,
+              "SPEED": 1,
+              "VOLUME": 1,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Cancel",
+              "COLOR": "52, 168, 136",
+              "ALT COLOR": "52, 168, 136",
+              "TIME": 0.2,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 1,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1
+            }
+          ],
+          "Req": []
+        },
         "Dendron": {
           "Line": [
+            {
+              "K_NAME": "TAG",
+              "TAG": "CD1D",
+              "VALUE": 1,
+              "CHECK": ">=1",
+              "TIME": 0,
+              "BRANCH": "CD Fail",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "CD1D",
+              "VALUE": 0,
+              "TIME": 0,
+              "SET": true,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "CD1D",
+              "VALUE": 8,
+              "TIME": 8,
+              "SET": true,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "BRANCH",
+              "BRANCH": "Air Dendron"
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Bloom",
+              "VALUE": 4,
+              "CHECK": ">=4",
+              "TIME": 0,
+              "BRANCH": "Fin",
+              "LAST HIT": -1
+            },
             {
               "K_NAME": "TAG",
               "TAG": "GroveA",
               "VALUE": 1,
               "CHECK": ">=1",
+              "TIME": 0,
               "BRANCH": "Slot B",
               "LAST HIT": -1
             },
@@ -4054,7 +4316,7 @@
               "K_NAME": "TAG",
               "TAG": "Trees",
               "VALUE": 1,
-              "TIME": 1000000000,
+              "TIME": 1e+38,
               "ADD/REMOVE": "Add",
               "LAST HIT": -1
             },
@@ -4074,11 +4336,11 @@
             {
               "K_NAME": "PROJECTILE",
               "PROJECTILE TAG": "oakA",
-              "SPEED": 0,
+              "SPEED": 0.0001,
               "TIME": 47,
               "DAMAGE": 0,
               "SIZE": "1, 1, 1",
-              "ATTACK TYPE": "Melee",
+              "ATTACK TYPE": "Swarm",
               "STUN": 0,
               "POSITION": "0, 0, 0",
               "CANCEL ENEMY": false,
@@ -4093,11 +4355,25 @@
               "K_NAME": "VISUAL",
               "EFFECT": "Glow",
               "COLOR": "52, 168, 136",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.9,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 1.1,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "POSITION": "0, 0, 0",
+              "PROJECTILE TAG": "oakA"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "130, 235, 195",
               "ALT COLOR": "52, 168, 136",
-              "TIME": 0.5,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
-              "SIZE": 0.7,
+              "TIME": 1.1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 1.6,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1,
               "POSITION": "0, 0, 0",
@@ -4119,10 +4395,25 @@
               "EFFECT": "Cylinder",
               "COLOR": "52, 168, 136",
               "ALT COLOR": "130, 235, 195",
-              "TIME": 0.6,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
-              "SIZE": 1.6,
+              "TIME": 0.9,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 1.1,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 1.9,
+              "POSITION": "0, 0, 0",
+              "PROJECTILE TAG": "oakA"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wind Expand",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "52, 168, 136",
+              "TIME": 0.5,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 2.6,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1,
               "POSITION": "0, 0, 0",
@@ -4150,9 +4441,9 @@
               "EFFECT": "Cylinder",
               "COLOR": "74, 128, 92",
               "ALT COLOR": "52, 168, 136",
-              "TIME": 0.7,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "TIME": 0.8,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 3.4,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1,
@@ -4164,10 +4455,38 @@
               "EFFECT": "Sphere",
               "COLOR": "130, 235, 195",
               "ALT COLOR": "205, 255, 238",
-              "TIME": 0.7,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "TIME": 0.8,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 5,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "POSITION": "0, 6, 0",
+              "PROJECTILE TAG": "oakA"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Sphere",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.6,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 2.2,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "POSITION": "0, 6, 0",
+              "PROJECTILE TAG": "oakA"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "52, 168, 136",
+              "TIME": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 6.5,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1,
               "POSITION": "0, 6, 0",
@@ -4216,8 +4535,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.45,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 5,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1,
@@ -4236,8 +4555,8 @@
               "COLOR": "52, 168, 136",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.8,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 3,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1,
@@ -4248,7 +4567,7 @@
               "K_NAME": "TAG",
               "TAG": "Trees",
               "VALUE": 1,
-              "TIME": 1000000000,
+              "TIME": 1e+38,
               "ADD/REMOVE": "Remove",
               "LAST HIT": -1
             },
@@ -4287,7 +4606,8 @@
           "K_NAME": "TAG",
           "TAG": "Mode",
           "VALUE": 2,
-          "CHECK": "true",
+          "CHECK": "==2",
+          "TIME": 0,
           "BRANCH": "Toxos",
           "LAST HIT": -1
         },
@@ -4295,7 +4615,8 @@
           "K_NAME": "TAG",
           "TAG": "Mode",
           "VALUE": 3,
-          "CHECK": "true",
+          "CHECK": "==3",
+          "TIME": 0,
           "BRANCH": "Dendron",
           "LAST HIT": -1
         },
@@ -4304,6 +4625,7 @@
           "TAG": "CD2L",
           "VALUE": 1,
           "CHECK": ">=1",
+          "TIME": 0,
           "BRANCH": "CD Fail",
           "LAST HIT": -1
         },
@@ -4332,6 +4654,7 @@
           "TAG": "Bloom",
           "VALUE": 4,
           "CHECK": ">=4",
+          "TIME": 0,
           "BRANCH": "Fin",
           "LAST HIT": -1
         },
@@ -4351,14 +4674,14 @@
         {
           "K_NAME": "ANIM",
           "ANIM_USE": [
-            1,
-            13
+            8,
+            5
           ],
           "PREVIEW": [
             0,
-            0.33
+            1
           ],
-          "SPEED": 1.2,
+          "SPEED": 1.1,
           "FADE IN": 0.1,
           "FADE OUT": 0,
           "LOOPED": false,
@@ -4385,8 +4708,8 @@
           "COLOR": "130, 235, 195",
           "ALT COLOR": "205, 255, 238",
           "TIME": 0.25,
-          "OPACITY": 1,
-          "ALT OPACITY": 1,
+          "OPACITY": 0,
+          "ALT OPACITY": 100,
           "SIZE": 0.95,
           "BODY PART": "HumanoidRootPart",
           "LAST HIT": 1
@@ -4442,8 +4765,8 @@
           "COLOR": "130, 235, 195",
           "ALT COLOR": "205, 255, 238",
           "TIME": 0.25,
-          "OPACITY": 1,
-          "ALT OPACITY": 1,
+          "OPACITY": 0,
+          "ALT OPACITY": 100,
           "SIZE": 0.95,
           "BODY PART": "HumanoidRootPart",
           "LAST HIT": 1
@@ -4467,15 +4790,15 @@
           "COLOR": "130, 235, 195",
           "ALT COLOR": "52, 168, 136",
           "TIME": 0.35,
-          "OPACITY": 1,
-          "ALT OPACITY": 1,
+          "OPACITY": 0,
+          "ALT OPACITY": 100,
           "SIZE": 3,
           "BODY PART": "HumanoidRootPart",
           "LAST HIT": -1
         },
         {
           "K_NAME": "WAIT",
-          "TIME": 0.45
+          "TIME": 0.62
         }
       ],
       "req": [],
@@ -4553,8 +4876,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.5,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 8,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1
@@ -4584,8 +4907,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "205, 255, 238",
               "TIME": 0.25,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 0.95,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": 1
@@ -4603,8 +4926,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.3,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 1,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1
@@ -4687,8 +5010,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "205, 255, 238",
               "TIME": 0.25,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 0.95,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": 1
@@ -4781,8 +5104,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "205, 255, 238",
               "TIME": 0.25,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 0.95,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": 1
@@ -4839,8 +5162,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "205, 255, 238",
               "TIME": 0.25,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 0.95,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": 1
@@ -4851,8 +5174,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.35,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 3,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1,
@@ -4870,180 +5193,46 @@
             }
           ]
         },
-        "Go": {
-          "Line": [
-            {
-              "K_NAME": "SFX",
-              "ID": 3059775624,
-              "SPEED": 1,
-              "VOLUME": 2,
-              "END": 5,
-              "START": 0,
-              "FADE IN": 0,
-              "FADE OUT": 0,
-              "CANCEL": false,
-              "GLOBAL": false,
-              "CLIENT SIDED": false
-            },
-            {
-              "K_NAME": "HITBOX",
-              "SIZE": "15, 13, 15",
-              "POSITION": "0, 6, 0",
-              "DAMAGE": 6,
-              "STUN": 0.7,
-              "ATTACK TYPE": "Swarm",
-              "SINGLE TARGET": false,
-              "IGNORE WAKEUP": false,
-              "STUN ANIM": true,
-              "PREVIEW": [
-                0,
-                15
-              ],
-              "PROJECTILE TAG": "oakA"
-            },
-            {
-              "K_NAME": "VISUAL",
-              "EFFECT": "Wind Expand",
-              "COLOR": "130, 235, 195",
-              "ALT COLOR": "52, 168, 136",
-              "TIME": 0.4,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
-              "SIZE": 5,
-              "BODY PART": "HumanoidRootPart",
-              "LAST HIT": -1,
-              "POSITION": "0, 7, 0",
-              "PROJECTILE TAG": "oakA"
-            },
-            {
-              "K_NAME": "PARTICLE",
-              "COLOR": "130, 235, 195",
-              "SPEED": "0, 0",
-              "TEXTURE": 7814053668,
-              "ROTATION": "0, 360"
-            },
-            {
-              "K_NAME": "SFX",
-              "ID": 3059775624,
-              "SPEED": 1,
-              "VOLUME": 2,
-              "END": 5,
-              "START": 0,
-              "FADE IN": 0,
-              "FADE OUT": 0,
-              "CANCEL": false,
-              "GLOBAL": false,
-              "CLIENT SIDED": false
-            },
-            {
-              "K_NAME": "HITBOX",
-              "SIZE": "15, 13, 15",
-              "POSITION": "0, 6, 0",
-              "DAMAGE": 6,
-              "STUN": 0.7,
-              "ATTACK TYPE": "Swarm",
-              "SINGLE TARGET": false,
-              "IGNORE WAKEUP": false,
-              "STUN ANIM": true,
-              "PREVIEW": [
-                0,
-                15
-              ],
-              "PROJECTILE TAG": "oakB"
-            },
-            {
-              "K_NAME": "VISUAL",
-              "EFFECT": "Wind Expand",
-              "COLOR": "130, 235, 195",
-              "ALT COLOR": "52, 168, 136",
-              "TIME": 0.4,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
-              "SIZE": 5,
-              "BODY PART": "HumanoidRootPart",
-              "LAST HIT": -1,
-              "POSITION": "0, 7, 0",
-              "PROJECTILE TAG": "oakB"
-            },
-            {
-              "K_NAME": "PARTICLE",
-              "COLOR": "130, 235, 195",
-              "SPEED": "0, 0",
-              "TEXTURE": 7814053668,
-              "ROTATION": "0, 360"
-            },
-            {
-              "K_NAME": "SFX",
-              "ID": 3059775624,
-              "SPEED": 1,
-              "VOLUME": 2,
-              "END": 5,
-              "START": 0,
-              "FADE IN": 0,
-              "FADE OUT": 0,
-              "CANCEL": false,
-              "GLOBAL": false,
-              "CLIENT SIDED": false
-            },
-            {
-              "K_NAME": "HITBOX",
-              "SIZE": "15, 13, 15",
-              "POSITION": "0, 6, 0",
-              "DAMAGE": 6,
-              "STUN": 0.7,
-              "ATTACK TYPE": "Swarm",
-              "SINGLE TARGET": false,
-              "IGNORE WAKEUP": false,
-              "STUN ANIM": true,
-              "PREVIEW": [
-                0,
-                15
-              ],
-              "PROJECTILE TAG": "oakC"
-            },
-            {
-              "K_NAME": "VISUAL",
-              "EFFECT": "Wind Expand",
-              "COLOR": "130, 235, 195",
-              "ALT COLOR": "52, 168, 136",
-              "TIME": 0.4,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
-              "SIZE": 5,
-              "BODY PART": "HumanoidRootPart",
-              "LAST HIT": -1,
-              "POSITION": "0, 7, 0",
-              "PROJECTILE TAG": "oakC"
-            },
-            {
-              "K_NAME": "PARTICLE",
-              "COLOR": "130, 235, 195",
-              "SPEED": "0, 0",
-              "TEXTURE": 7814053668,
-              "ROTATION": "0, 360"
-            },
-            {
-              "K_NAME": "SFX",
-              "ID": 3059775781,
-              "SPEED": 1,
-              "VOLUME": 1,
-              "END": 5,
-              "START": 0,
-              "FADE IN": 0,
-              "FADE OUT": 0,
-              "CANCEL": false,
-              "GLOBAL": false,
-              "CLIENT SIDED": false
-            },
-            {
-              "K_NAME": "WAIT",
-              "TIME": 0.2
-            }
-          ],
-          "Req": []
-        },
         "Toxos": {
           "Line": [
+            {
+              "K_NAME": "TAG",
+              "TAG": "CD2T",
+              "VALUE": 1,
+              "CHECK": ">=1",
+              "TIME": 0,
+              "BRANCH": "CD Fail",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "CD2T",
+              "VALUE": 0,
+              "TIME": 0,
+              "SET": true,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "CD2T",
+              "VALUE": 5,
+              "TIME": 5,
+              "SET": true,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "BRANCH",
+              "BRANCH": "Air Toxos"
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Bloom",
+              "VALUE": 4,
+              "CHECK": ">=4",
+              "TIME": 0,
+              "BRANCH": "Fin",
+              "LAST HIT": -1
+            },
             {
               "K_NAME": "SFX",
               "ID": 91186117342,
@@ -5083,8 +5272,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.4,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 1,
               "BODY PART": "Right Arm",
               "LAST HIT": -1
@@ -5130,8 +5319,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "205, 255, 238",
               "TIME": 0.25,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 0.95,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": 1
@@ -5160,8 +5349,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.3,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 3,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1
@@ -5173,13 +5362,224 @@
           ],
           "Req": []
         },
+        "Go": {
+          "Line": [
+            {
+              "K_NAME": "SFX",
+              "ID": 3059775624,
+              "SPEED": 1,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "HITBOX",
+              "SIZE": "15, 13, 15",
+              "POSITION": "0, 6, 0",
+              "DAMAGE": 6,
+              "STUN": 0.7,
+              "ATTACK TYPE": "Swarm",
+              "SINGLE TARGET": false,
+              "IGNORE WAKEUP": false,
+              "STUN ANIM": true,
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "PROJECTILE TAG": "oakA"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wind Expand",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "52, 168, 136",
+              "TIME": 0.4,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 5,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "POSITION": "0, 7, 0",
+              "PROJECTILE TAG": "oakA"
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "130, 235, 195",
+              "SPEED": "0, 0",
+              "TEXTURE": 7814053668,
+              "ROTATION": "0, 360"
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 3059775624,
+              "SPEED": 1,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "HITBOX",
+              "SIZE": "15, 13, 15",
+              "POSITION": "0, 6, 0",
+              "DAMAGE": 6,
+              "STUN": 0.7,
+              "ATTACK TYPE": "Swarm",
+              "SINGLE TARGET": false,
+              "IGNORE WAKEUP": false,
+              "STUN ANIM": true,
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "PROJECTILE TAG": "oakB"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wind Expand",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "52, 168, 136",
+              "TIME": 0.4,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 5,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "POSITION": "0, 7, 0",
+              "PROJECTILE TAG": "oakB"
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "130, 235, 195",
+              "SPEED": "0, 0",
+              "TEXTURE": 7814053668,
+              "ROTATION": "0, 360"
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 3059775624,
+              "SPEED": 1,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "HITBOX",
+              "SIZE": "15, 13, 15",
+              "POSITION": "0, 6, 0",
+              "DAMAGE": 6,
+              "STUN": 0.7,
+              "ATTACK TYPE": "Swarm",
+              "SINGLE TARGET": false,
+              "IGNORE WAKEUP": false,
+              "STUN ANIM": true,
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "PROJECTILE TAG": "oakC"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wind Expand",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "52, 168, 136",
+              "TIME": 0.4,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 5,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "POSITION": "0, 7, 0",
+              "PROJECTILE TAG": "oakC"
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "130, 235, 195",
+              "SPEED": "0, 0",
+              "TEXTURE": 7814053668,
+              "ROTATION": "0, 360"
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 3059775781,
+              "SPEED": 1,
+              "VOLUME": 1,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.2
+            }
+          ],
+          "Req": []
+        },
         "Dendron": {
           "Line": [
+            {
+              "K_NAME": "TAG",
+              "TAG": "CD2D",
+              "VALUE": 1,
+              "CHECK": ">=1",
+              "TIME": 0,
+              "BRANCH": "CD Fail",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "CD2D",
+              "VALUE": 0,
+              "TIME": 0,
+              "SET": true,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "CD2D",
+              "VALUE": 9,
+              "TIME": 9,
+              "SET": true,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "BRANCH",
+              "BRANCH": "Air Dendron"
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Bloom",
+              "VALUE": 4,
+              "CHECK": ">=4",
+              "TIME": 0,
+              "BRANCH": "Fin",
+              "LAST HIT": -1
+            },
             {
               "K_NAME": "TAG",
               "TAG": "GroveA",
               "VALUE": 1,
               "CHECK": ">=1",
+              "TIME": 0,
               "BRANCH": "Go",
               "LAST HIT": -1
             },
@@ -5188,6 +5588,7 @@
               "TAG": "GroveB",
               "VALUE": 1,
               "CHECK": ">=1",
+              "TIME": 0,
               "BRANCH": "Go",
               "LAST HIT": -1
             },
@@ -5196,6 +5597,7 @@
               "TAG": "GroveC",
               "VALUE": 1,
               "CHECK": ">=1",
+              "TIME": 0,
               "BRANCH": "Go",
               "LAST HIT": -1
             },
@@ -5222,8 +5624,8 @@
               "COLOR": "52, 168, 136",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.2,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 1,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1
@@ -5246,7 +5648,8 @@
           "K_NAME": "TAG",
           "TAG": "Mode",
           "VALUE": 2,
-          "CHECK": "true",
+          "CHECK": "==2",
+          "TIME": 0,
           "BRANCH": "Toxos",
           "LAST HIT": -1
         },
@@ -5254,7 +5657,8 @@
           "K_NAME": "TAG",
           "TAG": "Mode",
           "VALUE": 3,
-          "CHECK": "true",
+          "CHECK": "==3",
+          "TIME": 0,
           "BRANCH": "Dendron",
           "LAST HIT": -1
         },
@@ -5263,6 +5667,7 @@
           "TAG": "CD3L",
           "VALUE": 1,
           "CHECK": ">=1",
+          "TIME": 0,
           "BRANCH": "CD Fail",
           "LAST HIT": -1
         },
@@ -5291,6 +5696,7 @@
           "TAG": "Bloom",
           "VALUE": 4,
           "CHECK": ">=4",
+          "TIME": 0,
           "BRANCH": "Fin",
           "LAST HIT": -1
         },
@@ -5329,8 +5735,8 @@
           "COLOR": "205, 255, 238",
           "ALT COLOR": "52, 168, 136",
           "TIME": 0.3,
-          "OPACITY": 1,
-          "ALT OPACITY": 1,
+          "OPACITY": 0,
+          "ALT OPACITY": 100,
           "SIZE": 1,
           "BODY PART": "Right Arm",
           "LAST HIT": -1
@@ -5341,8 +5747,8 @@
           "COLOR": "205, 255, 238",
           "ALT COLOR": "52, 168, 136",
           "TIME": 0.3,
-          "OPACITY": 1,
-          "ALT OPACITY": 1,
+          "OPACITY": 0,
+          "ALT OPACITY": 100,
           "SIZE": 1,
           "BODY PART": "Left Arm",
           "LAST HIT": -1
@@ -5372,8 +5778,8 @@
           "COLOR": "130, 235, 195",
           "ALT COLOR": "205, 255, 238",
           "TIME": 0.25,
-          "OPACITY": 1,
-          "ALT OPACITY": 1,
+          "OPACITY": 0,
+          "ALT OPACITY": 100,
           "SIZE": 0.95,
           "BODY PART": "HumanoidRootPart",
           "LAST HIT": 1
@@ -5384,8 +5790,8 @@
           "COLOR": "130, 235, 195",
           "ALT COLOR": "52, 168, 136",
           "TIME": 0.45,
-          "OPACITY": 1,
-          "ALT OPACITY": 1,
+          "OPACITY": 0,
+          "ALT OPACITY": 100,
           "SIZE": 7,
           "BODY PART": "HumanoidRootPart",
           "LAST HIT": -1
@@ -5475,10 +5881,10 @@
                 3
               ],
               "PREVIEW": [
-                0,
-                1.2
+                3.95,
+                5.36
               ],
-              "SPEED": 1,
+              "SPEED": 1.1,
               "FADE IN": 0.1,
               "FADE OUT": 0,
               "LOOPED": false,
@@ -5490,8 +5896,8 @@
               "COLOR": "52, 168, 136",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.5,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 5,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1
@@ -5521,8 +5927,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "205, 255, 238",
               "TIME": 0.25,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 0.95,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": 1
@@ -5533,15 +5939,15 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.4,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 3,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1
             },
             {
               "K_NAME": "WAIT",
-              "TIME": 0.9
+              "TIME": 1.1
             }
           ],
           "Req": []
@@ -5613,8 +6019,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "205, 255, 238",
               "TIME": 0.25,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 0.95,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": 1
@@ -5625,8 +6031,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.35,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 4,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1
@@ -5661,11 +6067,11 @@
             {
               "K_NAME": "PROJECTILE",
               "PROJECTILE TAG": "air3",
-              "SPEED": 0,
+              "SPEED": 0.0001,
               "TIME": 4,
               "DAMAGE": 0,
               "SIZE": "1, 1, 1",
-              "ATTACK TYPE": "Melee",
+              "ATTACK TYPE": "Swarm",
               "STUN": 0,
               "POSITION": "0, -7, 2",
               "CANCEL ENEMY": false,
@@ -5698,8 +6104,8 @@
               "COLOR": "52, 168, 136",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.4,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 4,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1,
@@ -5712,8 +6118,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "205, 255, 238",
               "TIME": 0.25,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 0.95,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": 1
@@ -5770,8 +6176,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "205, 255, 238",
               "TIME": 0.25,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 0.95,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": 1
@@ -5794,6 +6200,191 @@
               "FLIP": false
             }
           ]
+        },
+        "Toxos": {
+          "Line": [
+            {
+              "K_NAME": "TAG",
+              "TAG": "CD3T",
+              "VALUE": 1,
+              "CHECK": ">=1",
+              "TIME": 0,
+              "BRANCH": "CD Fail",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "CD3T",
+              "VALUE": 0,
+              "TIME": 0,
+              "SET": true,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "CD3T",
+              "VALUE": 8,
+              "TIME": 8,
+              "SET": true,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "BRANCH",
+              "BRANCH": "Air Toxos"
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Bloom",
+              "VALUE": 4,
+              "CHECK": ">=4",
+              "TIME": 0,
+              "BRANCH": "Fin",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 91186117342,
+              "SPEED": 1,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                2,
+                8
+              ],
+              "PREVIEW": [
+                0,
+                0.95
+              ],
+              "SPEED": 1,
+              "FADE IN": 0.1,
+              "FADE OUT": 0,
+              "LOOPED": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PROJECTILE",
+              "PROJECTILE TAG": "snare",
+              "SPEED": 0.0001,
+              "TIME": 6.6,
+              "DAMAGE": 0,
+              "SIZE": "1, 1, 1",
+              "ATTACK TYPE": "Swarm",
+              "STUN": 0,
+              "POSITION": "0, 0, 9",
+              "CANCEL ENEMY": false,
+              "CAN KILL": false,
+              "FILTER INTERVAL": 99,
+              "STUN ANIM": false,
+              "IGNORE WAKEUP": true,
+              "DEBREE": 0,
+              "BLOCKABLE": false
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Ring",
+              "COLOR": "52, 168, 136",
+              "ALT COLOR": "52, 168, 136",
+              "TIME": 0.5,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 4,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "POSITION": "0, 0, 9",
+              "PROJECTILE TAG": "snare"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Whirl Slash",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "52, 168, 136",
+              "TIME": 0.7,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 3.4,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "POSITION": "0, 1, 9",
+              "PROJECTILE TAG": "snare"
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3
+            },
+            {
+              "K_NAME": "HITBOX",
+              "SIZE": "10, 6, 10",
+              "POSITION": "0, 2, 9",
+              "DAMAGE": 2,
+              "STUN": 1.9,
+              "ATTACK TYPE": "Swarm",
+              "SINGLE TARGET": false,
+              "IGNORE WAKEUP": false,
+              "STUN ANIM": true,
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "PROJECTILE TAG": "snare"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Glow",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 0.25,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 0.95,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": 1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wind Expand",
+              "COLOR": "52, 168, 136",
+              "ALT COLOR": "52, 168, 136",
+              "TIME": 0.4,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 3,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "POSITION": "0, 2, 9",
+              "PROJECTILE TAG": "snare"
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "205, 255, 238",
+              "SPEED": "0, 0",
+              "TEXTURE": 7814053668,
+              "ROTATION": "0, 360"
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 1.5
+            },
+            {
+              "K_NAME": "LOOP",
+              "LOOP BACK": 5,
+              "LOOP AMOUNT": 3,
+              "HOLD": false
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.25
+            }
+          ],
+          "Req": []
         },
         "Go": {
           "Line": [
@@ -5834,8 +6425,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "205, 255, 238",
               "TIME": 0.6,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 2.2,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1
@@ -5846,8 +6437,8 @@
               "COLOR": "205, 255, 238",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.5,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 1.4,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1
@@ -5866,132 +6457,52 @@
           ],
           "Req": []
         },
-        "Toxos": {
+        "Dendron": {
           "Line": [
             {
-              "K_NAME": "SFX",
-              "ID": 91186117342,
-              "SPEED": 1,
-              "VOLUME": 2,
-              "END": 5,
-              "START": 0,
-              "FADE IN": 0,
-              "FADE OUT": 0,
-              "CANCEL": false,
-              "GLOBAL": false,
-              "CLIENT SIDED": false
-            },
-            {
-              "K_NAME": "ANIM",
-              "ANIM_USE": [
-                1,
-                0
-              ],
-              "PREVIEW": [
-                0,
-                0.4
-              ],
-              "SPEED": 1,
-              "FADE IN": 0.1,
-              "FADE OUT": 0,
-              "LOOPED": false,
+              "K_NAME": "TAG",
+              "TAG": "CD3D",
+              "VALUE": 1,
+              "CHECK": ">=1",
+              "TIME": 0,
+              "BRANCH": "CD Fail",
               "LAST HIT": -1
             },
             {
-              "K_NAME": "PROJECTILE",
-              "PROJECTILE TAG": "snare",
-              "SPEED": 0,
-              "TIME": 6.6,
-              "DAMAGE": 0,
-              "SIZE": "1, 1, 1",
-              "ATTACK TYPE": "Melee",
-              "STUN": 0,
-              "POSITION": "0, 0, 9",
-              "CANCEL ENEMY": false,
-              "CAN KILL": false,
-              "FILTER INTERVAL": 99,
-              "STUN ANIM": false,
-              "IGNORE WAKEUP": true,
-              "DEBREE": 0,
-              "BLOCKABLE": false
+              "K_NAME": "TAG",
+              "TAG": "CD3D",
+              "VALUE": 0,
+              "TIME": 0,
+              "SET": true,
+              "LAST HIT": -1
             },
             {
-              "K_NAME": "VISUAL",
-              "EFFECT": "Ring",
-              "COLOR": "52, 168, 136",
-              "ALT COLOR": "52, 168, 136",
-              "TIME": 0.5,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
-              "SIZE": 4,
-              "BODY PART": "HumanoidRootPart",
-              "LAST HIT": -1,
-              "POSITION": "0, 0, 9",
-              "PROJECTILE TAG": "snare"
+              "K_NAME": "TAG",
+              "TAG": "CD3D",
+              "VALUE": 6,
+              "TIME": 6,
+              "SET": true,
+              "LAST HIT": -1
             },
             {
-              "K_NAME": "WAIT",
-              "TIME": 0.3
+              "K_NAME": "BRANCH",
+              "BRANCH": "Air Dendron"
             },
             {
-              "K_NAME": "HITBOX",
-              "SIZE": "10, 6, 10",
-              "POSITION": "0, 2, 9",
-              "DAMAGE": 2,
-              "STUN": 1.9,
-              "ATTACK TYPE": "Swarm",
-              "SINGLE TARGET": false,
-              "IGNORE WAKEUP": false,
-              "STUN ANIM": true,
-              "PREVIEW": [
-                0,
-                15
-              ],
-              "PROJECTILE TAG": "snare"
+              "K_NAME": "TAG",
+              "TAG": "Bloom",
+              "VALUE": 4,
+              "CHECK": ">=4",
+              "TIME": 0,
+              "BRANCH": "Fin",
+              "LAST HIT": -1
             },
-            {
-              "K_NAME": "VISUAL",
-              "EFFECT": "Glow",
-              "COLOR": "130, 235, 195",
-              "ALT COLOR": "205, 255, 238",
-              "TIME": 0.25,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
-              "SIZE": 0.95,
-              "BODY PART": "HumanoidRootPart",
-              "LAST HIT": 1
-            },
-            {
-              "K_NAME": "PARTICLE",
-              "COLOR": "205, 255, 238",
-              "SPEED": "0, 0",
-              "TEXTURE": 7814053668,
-              "ROTATION": "0, 360"
-            },
-            {
-              "K_NAME": "WAIT",
-              "TIME": 1.5
-            },
-            {
-              "K_NAME": "LOOP",
-              "LOOP BACK": 4,
-              "LOOP AMOUNT": 3,
-              "HOLD": false
-            },
-            {
-              "K_NAME": "WAIT",
-              "TIME": 0.25
-            }
-          ],
-          "Req": []
-        },
-        "Dendron": {
-          "Line": [
             {
               "K_NAME": "TAG",
               "TAG": "GroveA",
               "VALUE": 1,
               "CHECK": ">=1",
+              "TIME": 0,
               "BRANCH": "Go",
               "LAST HIT": -1
             },
@@ -6000,6 +6511,7 @@
               "TAG": "GroveB",
               "VALUE": 1,
               "CHECK": ">=1",
+              "TIME": 0,
               "BRANCH": "Go",
               "LAST HIT": -1
             },
@@ -6008,6 +6520,7 @@
               "TAG": "GroveC",
               "VALUE": 1,
               "CHECK": ">=1",
+              "TIME": 0,
               "BRANCH": "Go",
               "LAST HIT": -1
             },
@@ -6034,8 +6547,8 @@
               "COLOR": "52, 168, 136",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.2,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 1,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1
@@ -6058,7 +6571,8 @@
           "K_NAME": "TAG",
           "TAG": "Mode",
           "VALUE": 2,
-          "CHECK": "true",
+          "CHECK": "==2",
+          "TIME": 0,
           "BRANCH": "Toxos",
           "LAST HIT": -1
         },
@@ -6066,7 +6580,8 @@
           "K_NAME": "TAG",
           "TAG": "Mode",
           "VALUE": 3,
-          "CHECK": "true",
+          "CHECK": "==3",
+          "TIME": 0,
           "BRANCH": "Dendron",
           "LAST HIT": -1
         },
@@ -6075,6 +6590,7 @@
           "TAG": "CD4L",
           "VALUE": 1,
           "CHECK": ">=1",
+          "TIME": 0,
           "BRANCH": "CD Fail",
           "LAST HIT": -1
         },
@@ -6103,6 +6619,7 @@
           "TAG": "Bloom",
           "VALUE": 4,
           "CHECK": ">=4",
+          "TIME": 0,
           "BRANCH": "Fin",
           "LAST HIT": -1
         },
@@ -6133,12 +6650,12 @@
         {
           "K_NAME": "ANIM",
           "ANIM_USE": [
-            1,
-            18
+            2,
+            3
           ],
           "PREVIEW": [
             0,
-            0.5
+            0.8
           ],
           "SPEED": 1,
           "FADE IN": 0.1,
@@ -6156,8 +6673,8 @@
           "COLOR": "205, 255, 238",
           "ALT COLOR": "52, 168, 136",
           "TIME": 0.3,
-          "OPACITY": 1,
-          "ALT OPACITY": 1,
+          "OPACITY": 0,
+          "ALT OPACITY": 100,
           "SIZE": 1,
           "BODY PART": "Right Arm",
           "LAST HIT": -1
@@ -6168,8 +6685,8 @@
           "COLOR": "205, 255, 238",
           "ALT COLOR": "52, 168, 136",
           "TIME": 0.3,
-          "OPACITY": 1,
-          "ALT OPACITY": 1,
+          "OPACITY": 0,
+          "ALT OPACITY": 100,
           "SIZE": 1,
           "BODY PART": "Left Arm",
           "LAST HIT": -1
@@ -6212,8 +6729,8 @@
           "COLOR": "130, 235, 195",
           "ALT COLOR": "205, 255, 238",
           "TIME": 0.25,
-          "OPACITY": 1,
-          "ALT OPACITY": 1,
+          "OPACITY": 0,
+          "ALT OPACITY": 100,
           "SIZE": 0.95,
           "BODY PART": "HumanoidRootPart",
           "LAST HIT": 1
@@ -6231,8 +6748,8 @@
           "COLOR": "130, 235, 195",
           "ALT COLOR": "52, 168, 136",
           "TIME": 0.4,
-          "OPACITY": 1,
-          "ALT OPACITY": 1,
+          "OPACITY": 0,
+          "ALT OPACITY": 100,
           "SIZE": 1,
           "BODY PART": "HumanoidRootPart",
           "LAST HIT": -1
@@ -6243,8 +6760,8 @@
           "COLOR": "205, 255, 238",
           "ALT COLOR": "52, 168, 136",
           "TIME": 0.4,
-          "OPACITY": 1,
-          "ALT OPACITY": 1,
+          "OPACITY": 0,
+          "ALT OPACITY": 100,
           "SIZE": 5,
           "BODY PART": "HumanoidRootPart",
           "LAST HIT": -1,
@@ -6330,8 +6847,8 @@
               "COLOR": "205, 255, 238",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.4,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 6,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1
@@ -6361,8 +6878,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "205, 255, 238",
               "TIME": 0.25,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 0.95,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": 1
@@ -6380,8 +6897,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.4,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 1,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1
@@ -6460,8 +6977,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "205, 255, 238",
               "TIME": 0.25,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 0.95,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": 1
@@ -6472,8 +6989,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.3,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 1,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1
@@ -6547,8 +7064,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "205, 255, 238",
               "TIME": 0.25,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 0.95,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": 1
@@ -6605,8 +7122,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "205, 255, 238",
               "TIME": 0.25,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 0.95,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": 1
@@ -6617,8 +7134,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.3,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 1,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1
@@ -6635,216 +7152,46 @@
             }
           ]
         },
-        "Go": {
-          "Line": [
-            {
-              "K_NAME": "SFX",
-              "ID": 133755966655233,
-              "SPEED": 1,
-              "VOLUME": 2,
-              "END": 5,
-              "START": 0,
-              "FADE IN": 0,
-              "FADE OUT": 0,
-              "CANCEL": false,
-              "GLOBAL": false,
-              "CLIENT SIDED": false
-            },
-            {
-              "K_NAME": "HITBOX",
-              "SIZE": "17, 15, 17",
-              "POSITION": "0, 6, 0",
-              "DAMAGE": 8,
-              "STUN": 1.1,
-              "ATTACK TYPE": "Swarm",
-              "SINGLE TARGET": false,
-              "IGNORE WAKEUP": false,
-              "STUN ANIM": true,
-              "PREVIEW": [
-                0,
-                15
-              ],
-              "PROJECTILE TAG": "oakA"
-            },
-            {
-              "K_NAME": "VISUAL",
-              "EFFECT": "Burst",
-              "COLOR": "205, 255, 238",
-              "ALT COLOR": "52, 168, 136",
-              "TIME": 0.45,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
-              "SIZE": 6,
-              "BODY PART": "HumanoidRootPart",
-              "LAST HIT": -1,
-              "POSITION": "0, 7, 0",
-              "PROJECTILE TAG": "oakA"
-            },
-            {
-              "K_NAME": "VISUAL",
-              "EFFECT": "Shake Medium",
-              "COLOR": "130, 235, 195",
-              "ALT COLOR": "52, 168, 136",
-              "TIME": 0.3,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
-              "SIZE": 1,
-              "BODY PART": "HumanoidRootPart",
-              "LAST HIT": -1
-            },
-            {
-              "K_NAME": "PARTICLE",
-              "COLOR": "130, 235, 195",
-              "SPEED": "0, 0",
-              "TEXTURE": 7814053668,
-              "ROTATION": "0, 360"
-            },
-            {
-              "K_NAME": "SFX",
-              "ID": 133755966655233,
-              "SPEED": 1,
-              "VOLUME": 2,
-              "END": 5,
-              "START": 0,
-              "FADE IN": 0,
-              "FADE OUT": 0,
-              "CANCEL": false,
-              "GLOBAL": false,
-              "CLIENT SIDED": false
-            },
-            {
-              "K_NAME": "HITBOX",
-              "SIZE": "17, 15, 17",
-              "POSITION": "0, 6, 0",
-              "DAMAGE": 8,
-              "STUN": 1.1,
-              "ATTACK TYPE": "Swarm",
-              "SINGLE TARGET": false,
-              "IGNORE WAKEUP": false,
-              "STUN ANIM": true,
-              "PREVIEW": [
-                0,
-                15
-              ],
-              "PROJECTILE TAG": "oakB"
-            },
-            {
-              "K_NAME": "VISUAL",
-              "EFFECT": "Burst",
-              "COLOR": "205, 255, 238",
-              "ALT COLOR": "52, 168, 136",
-              "TIME": 0.45,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
-              "SIZE": 6,
-              "BODY PART": "HumanoidRootPart",
-              "LAST HIT": -1,
-              "POSITION": "0, 7, 0",
-              "PROJECTILE TAG": "oakB"
-            },
-            {
-              "K_NAME": "VISUAL",
-              "EFFECT": "Shake Medium",
-              "COLOR": "130, 235, 195",
-              "ALT COLOR": "52, 168, 136",
-              "TIME": 0.3,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
-              "SIZE": 1,
-              "BODY PART": "HumanoidRootPart",
-              "LAST HIT": -1
-            },
-            {
-              "K_NAME": "PARTICLE",
-              "COLOR": "130, 235, 195",
-              "SPEED": "0, 0",
-              "TEXTURE": 7814053668,
-              "ROTATION": "0, 360"
-            },
-            {
-              "K_NAME": "SFX",
-              "ID": 133755966655233,
-              "SPEED": 1,
-              "VOLUME": 2,
-              "END": 5,
-              "START": 0,
-              "FADE IN": 0,
-              "FADE OUT": 0,
-              "CANCEL": false,
-              "GLOBAL": false,
-              "CLIENT SIDED": false
-            },
-            {
-              "K_NAME": "HITBOX",
-              "SIZE": "17, 15, 17",
-              "POSITION": "0, 6, 0",
-              "DAMAGE": 8,
-              "STUN": 1.1,
-              "ATTACK TYPE": "Swarm",
-              "SINGLE TARGET": false,
-              "IGNORE WAKEUP": false,
-              "STUN ANIM": true,
-              "PREVIEW": [
-                0,
-                15
-              ],
-              "PROJECTILE TAG": "oakC"
-            },
-            {
-              "K_NAME": "VISUAL",
-              "EFFECT": "Burst",
-              "COLOR": "205, 255, 238",
-              "ALT COLOR": "52, 168, 136",
-              "TIME": 0.45,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
-              "SIZE": 6,
-              "BODY PART": "HumanoidRootPart",
-              "LAST HIT": -1,
-              "POSITION": "0, 7, 0",
-              "PROJECTILE TAG": "oakC"
-            },
-            {
-              "K_NAME": "VISUAL",
-              "EFFECT": "Shake Medium",
-              "COLOR": "130, 235, 195",
-              "ALT COLOR": "52, 168, 136",
-              "TIME": 0.3,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
-              "SIZE": 1,
-              "BODY PART": "HumanoidRootPart",
-              "LAST HIT": -1
-            },
-            {
-              "K_NAME": "PARTICLE",
-              "COLOR": "130, 235, 195",
-              "SPEED": "0, 0",
-              "TEXTURE": 7814053668,
-              "ROTATION": "0, 360"
-            },
-            {
-              "K_NAME": "SFX",
-              "ID": 3059775781,
-              "SPEED": 1,
-              "VOLUME": 1,
-              "END": 5,
-              "START": 0,
-              "FADE IN": 0,
-              "FADE OUT": 0,
-              "CANCEL": false,
-              "GLOBAL": false,
-              "CLIENT SIDED": false
-            },
-            {
-              "K_NAME": "WAIT",
-              "TIME": 0.2
-            }
-          ],
-          "Req": []
-        },
         "Toxos": {
           "Line": [
+            {
+              "K_NAME": "TAG",
+              "TAG": "CD4T",
+              "VALUE": 1,
+              "CHECK": ">=1",
+              "TIME": 0,
+              "BRANCH": "CD Fail",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "CD4T",
+              "VALUE": 0,
+              "TIME": 0,
+              "SET": true,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "CD4T",
+              "VALUE": 11,
+              "TIME": 11,
+              "SET": true,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "BRANCH",
+              "BRANCH": "Air Toxos"
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Bloom",
+              "VALUE": 4,
+              "CHECK": ">=4",
+              "TIME": 0,
+              "BRANCH": "Fin",
+              "LAST HIT": -1
+            },
             {
               "K_NAME": "SFX",
               "ID": 3778609188,
@@ -6861,14 +7208,14 @@
             {
               "K_NAME": "ANIM",
               "ANIM_USE": [
-                1,
-                17
+                8,
+                2
               ],
               "PREVIEW": [
                 0,
-                0.33
+                1.1
               ],
-              "SPEED": 1.1,
+              "SPEED": 1.05,
               "FADE IN": 0.1,
               "FADE OUT": 0,
               "LOOPED": false,
@@ -6920,8 +7267,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "205, 255, 238",
               "TIME": 0.25,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 0.95,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": 1
@@ -6932,8 +7279,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.4,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 4,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1,
@@ -6948,7 +7295,215 @@
             },
             {
               "K_NAME": "WAIT",
-              "TIME": 0.55
+              "TIME": 0.9
+            }
+          ],
+          "Req": []
+        },
+        "Go": {
+          "Line": [
+            {
+              "K_NAME": "SFX",
+              "ID": 133755966655233,
+              "SPEED": 1,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "HITBOX",
+              "SIZE": "17, 15, 17",
+              "POSITION": "0, 6, 0",
+              "DAMAGE": 8,
+              "STUN": 1.1,
+              "ATTACK TYPE": "Swarm",
+              "SINGLE TARGET": false,
+              "IGNORE WAKEUP": false,
+              "STUN ANIM": true,
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "PROJECTILE TAG": "oakA"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Burst",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "52, 168, 136",
+              "TIME": 0.45,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 6,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "POSITION": "0, 7, 0",
+              "PROJECTILE TAG": "oakA"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Medium",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "52, 168, 136",
+              "TIME": 0.3,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 1,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "130, 235, 195",
+              "SPEED": "0, 0",
+              "TEXTURE": 7814053668,
+              "ROTATION": "0, 360"
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 133755966655233,
+              "SPEED": 1,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "HITBOX",
+              "SIZE": "17, 15, 17",
+              "POSITION": "0, 6, 0",
+              "DAMAGE": 8,
+              "STUN": 1.1,
+              "ATTACK TYPE": "Swarm",
+              "SINGLE TARGET": false,
+              "IGNORE WAKEUP": false,
+              "STUN ANIM": true,
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "PROJECTILE TAG": "oakB"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Burst",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "52, 168, 136",
+              "TIME": 0.45,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 6,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "POSITION": "0, 7, 0",
+              "PROJECTILE TAG": "oakB"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Medium",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "52, 168, 136",
+              "TIME": 0.3,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 1,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "130, 235, 195",
+              "SPEED": "0, 0",
+              "TEXTURE": 7814053668,
+              "ROTATION": "0, 360"
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 133755966655233,
+              "SPEED": 1,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "HITBOX",
+              "SIZE": "17, 15, 17",
+              "POSITION": "0, 6, 0",
+              "DAMAGE": 8,
+              "STUN": 1.1,
+              "ATTACK TYPE": "Swarm",
+              "SINGLE TARGET": false,
+              "IGNORE WAKEUP": false,
+              "STUN ANIM": true,
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "PROJECTILE TAG": "oakC"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Burst",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "52, 168, 136",
+              "TIME": 0.45,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 6,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "POSITION": "0, 7, 0",
+              "PROJECTILE TAG": "oakC"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Medium",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "52, 168, 136",
+              "TIME": 0.3,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 1,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "130, 235, 195",
+              "SPEED": "0, 0",
+              "TEXTURE": 7814053668,
+              "ROTATION": "0, 360"
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 3059775781,
+              "SPEED": 1,
+              "VOLUME": 1,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.2
             }
           ],
           "Req": []
@@ -6957,9 +7512,48 @@
           "Line": [
             {
               "K_NAME": "TAG",
+              "TAG": "CD4D",
+              "VALUE": 1,
+              "CHECK": ">=1",
+              "TIME": 0,
+              "BRANCH": "CD Fail",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "CD4D",
+              "VALUE": 0,
+              "TIME": 0,
+              "SET": true,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "CD4D",
+              "VALUE": 12,
+              "TIME": 12,
+              "SET": true,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "BRANCH",
+              "BRANCH": "Air Dendron"
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Bloom",
+              "VALUE": 4,
+              "CHECK": ">=4",
+              "TIME": 0,
+              "BRANCH": "Fin",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "TAG",
               "TAG": "GroveA",
               "VALUE": 1,
               "CHECK": ">=1",
+              "TIME": 0,
               "BRANCH": "Go",
               "LAST HIT": -1
             },
@@ -6968,6 +7562,7 @@
               "TAG": "GroveB",
               "VALUE": 1,
               "CHECK": ">=1",
+              "TIME": 0,
               "BRANCH": "Go",
               "LAST HIT": -1
             },
@@ -6976,6 +7571,7 @@
               "TAG": "GroveC",
               "VALUE": 1,
               "CHECK": ">=1",
+              "TIME": 0,
               "BRANCH": "Go",
               "LAST HIT": -1
             },
@@ -7002,8 +7598,8 @@
               "COLOR": "52, 168, 136",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.2,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 1,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1
@@ -7026,7 +7622,8 @@
           "K_NAME": "TAG",
           "TAG": "Mode",
           "VALUE": 2,
-          "CHECK": "true",
+          "CHECK": "==2",
+          "TIME": 0,
           "BRANCH": "Toxos",
           "LAST HIT": -1
         },
@@ -7034,7 +7631,8 @@
           "K_NAME": "TAG",
           "TAG": "Mode",
           "VALUE": 3,
-          "CHECK": "true",
+          "CHECK": "==3",
+          "TIME": 0,
           "BRANCH": "Dendron",
           "LAST HIT": -1
         },
@@ -7120,8 +7718,8 @@
           "COLOR": "130, 235, 195",
           "ALT COLOR": "205, 255, 238",
           "TIME": 0.25,
-          "OPACITY": 1,
-          "ALT OPACITY": 1,
+          "OPACITY": 0,
+          "ALT OPACITY": 100,
           "SIZE": 0.95,
           "BODY PART": "HumanoidRootPart",
           "LAST HIT": 1
@@ -7132,8 +7730,8 @@
           "COLOR": "205, 255, 238",
           "ALT COLOR": "52, 168, 136",
           "TIME": 0.4,
-          "OPACITY": 1,
-          "ALT OPACITY": 1,
+          "OPACITY": 0,
+          "ALT OPACITY": 100,
           "SIZE": 5,
           "BODY PART": "HumanoidRootPart",
           "LAST HIT": -1
@@ -7252,8 +7850,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "205, 255, 238",
               "TIME": 0.25,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 0.95,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": 1
@@ -7308,8 +7906,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "205, 255, 238",
               "TIME": 0.25,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 0.95,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": 1
@@ -7320,8 +7918,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.4,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 6,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1
@@ -7355,7 +7953,8 @@
           "K_NAME": "TAG",
           "TAG": "Mode",
           "VALUE": 2,
-          "CHECK": "true",
+          "CHECK": "==2",
+          "TIME": 0,
           "BRANCH": "Toxos",
           "LAST HIT": -1
         },
@@ -7363,7 +7962,8 @@
           "K_NAME": "TAG",
           "TAG": "Mode",
           "VALUE": 3,
-          "CHECK": "true",
+          "CHECK": "==3",
+          "TIME": 0,
           "BRANCH": "Dendron",
           "LAST HIT": -1
         },
@@ -7417,8 +8017,8 @@
           "COLOR": "130, 235, 195",
           "ALT COLOR": "205, 255, 238",
           "TIME": 0.25,
-          "OPACITY": 1,
-          "ALT OPACITY": 1,
+          "OPACITY": 0,
+          "ALT OPACITY": 100,
           "SIZE": 0.95,
           "BODY PART": "HumanoidRootPart",
           "LAST HIT": 1
@@ -7474,8 +8074,8 @@
           "COLOR": "130, 235, 195",
           "ALT COLOR": "205, 255, 238",
           "TIME": 0.25,
-          "OPACITY": 1,
-          "ALT OPACITY": 1,
+          "OPACITY": 0,
+          "ALT OPACITY": 100,
           "SIZE": 0.95,
           "BODY PART": "HumanoidRootPart",
           "LAST HIT": 1
@@ -7486,8 +8086,8 @@
           "COLOR": "130, 235, 195",
           "ALT COLOR": "52, 168, 136",
           "TIME": 0.4,
-          "OPACITY": 1,
-          "ALT OPACITY": 1,
+          "OPACITY": 0,
+          "ALT OPACITY": 100,
           "SIZE": 4,
           "BODY PART": "HumanoidRootPart",
           "LAST HIT": -1
@@ -7603,8 +8203,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "205, 255, 238",
               "TIME": 0.25,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 0.95,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": 1
@@ -7689,8 +8289,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "205, 255, 238",
               "TIME": 0.25,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 0.95,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": 1
@@ -7701,8 +8301,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.35,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 1,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1
@@ -7736,7 +8336,8 @@
           "K_NAME": "TAG",
           "TAG": "Mode",
           "VALUE": 2,
-          "CHECK": "true",
+          "CHECK": "==2",
+          "TIME": 0,
           "BRANCH": "Toxos",
           "LAST HIT": -1
         },
@@ -7744,7 +8345,8 @@
           "K_NAME": "TAG",
           "TAG": "Mode",
           "VALUE": 3,
-          "CHECK": "true",
+          "CHECK": "==3",
+          "TIME": 0,
           "BRANCH": "Dendron",
           "LAST HIT": -1
         },
@@ -7802,8 +8404,8 @@
           "COLOR": "130, 235, 195",
           "ALT COLOR": "205, 255, 238",
           "TIME": 0.25,
-          "OPACITY": 1,
-          "ALT OPACITY": 1,
+          "OPACITY": 0,
+          "ALT OPACITY": 100,
           "SIZE": 0.95,
           "BODY PART": "HumanoidRootPart",
           "LAST HIT": 1
@@ -7814,8 +8416,8 @@
           "COLOR": "130, 235, 195",
           "ALT COLOR": "52, 168, 136",
           "TIME": 0.5,
-          "OPACITY": 1,
-          "ALT OPACITY": 1,
+          "OPACITY": 0,
+          "ALT OPACITY": 100,
           "SIZE": 8,
           "BODY PART": "HumanoidRootPart",
           "LAST HIT": -1
@@ -7826,8 +8428,8 @@
           "COLOR": "130, 235, 195",
           "ALT COLOR": "52, 168, 136",
           "TIME": 0.3,
-          "OPACITY": 1,
-          "ALT OPACITY": 1,
+          "OPACITY": 0,
+          "ALT OPACITY": 100,
           "SIZE": 1,
           "BODY PART": "HumanoidRootPart",
           "LAST HIT": -1
@@ -7870,11 +8472,11 @@
             {
               "K_NAME": "PROJECTILE",
               "PROJECTILE TAG": "w3s",
-              "SPEED": 0,
+              "SPEED": 0.0001,
               "TIME": 7,
               "DAMAGE": 0,
               "SIZE": "1, 1, 1",
-              "ATTACK TYPE": "Melee",
+              "ATTACK TYPE": "Swarm",
               "STUN": 0,
               "POSITION": "0, 0, 10",
               "CANCEL ENEMY": false,
@@ -7891,8 +8493,8 @@
               "COLOR": "52, 168, 136",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.5,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 5,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1,
@@ -7925,8 +8527,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "205, 255, 238",
               "TIME": 0.25,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 0.95,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": 1
@@ -8014,8 +8616,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "205, 255, 238",
               "TIME": 0.25,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 0.95,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": 1
@@ -8026,8 +8628,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.4,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 1,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1
@@ -8061,7 +8663,8 @@
           "K_NAME": "TAG",
           "TAG": "Mode",
           "VALUE": 2,
-          "CHECK": "true",
+          "CHECK": "==2",
+          "TIME": 0,
           "BRANCH": "Toxos",
           "LAST HIT": -1
         },
@@ -8069,7 +8672,8 @@
           "K_NAME": "TAG",
           "TAG": "Mode",
           "VALUE": 3,
-          "CHECK": "true",
+          "CHECK": "==3",
+          "TIME": 0,
           "BRANCH": "Dendron",
           "LAST HIT": -1
         },
@@ -8155,8 +8759,8 @@
           "COLOR": "130, 235, 195",
           "ALT COLOR": "205, 255, 238",
           "TIME": 0.25,
-          "OPACITY": 1,
-          "ALT OPACITY": 1,
+          "OPACITY": 0,
+          "ALT OPACITY": 100,
           "SIZE": 0.95,
           "BODY PART": "HumanoidRootPart",
           "LAST HIT": 1
@@ -8167,8 +8771,8 @@
           "COLOR": "130, 235, 195",
           "ALT COLOR": "52, 168, 136",
           "TIME": 0.45,
-          "OPACITY": 1,
-          "ALT OPACITY": 1,
+          "OPACITY": 0,
+          "ALT OPACITY": 100,
           "SIZE": 1,
           "BODY PART": "HumanoidRootPart",
           "LAST HIT": -1
@@ -8179,8 +8783,8 @@
           "COLOR": "205, 255, 238",
           "ALT COLOR": "52, 168, 136",
           "TIME": 0.45,
-          "OPACITY": 1,
-          "ALT OPACITY": 1,
+          "OPACITY": 0,
+          "ALT OPACITY": 100,
           "SIZE": 6,
           "BODY PART": "HumanoidRootPart",
           "LAST HIT": -1
@@ -8282,8 +8886,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "205, 255, 238",
               "TIME": 0.25,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 0.95,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": 1
@@ -8294,8 +8898,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.45,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 5,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1
@@ -8380,8 +8984,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "205, 255, 238",
               "TIME": 0.25,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 0.95,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": 1
@@ -8392,8 +8996,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.45,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 1,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1
@@ -8439,7 +9043,8 @@
           "K_NAME": "TAG",
           "TAG": "Mode",
           "VALUE": 1,
-          "CHECK": "true",
+          "CHECK": "==1",
+          "TIME": 0,
           "BRANCH": "Toxos",
           "LAST HIT": -1
         },
@@ -8447,7 +9052,8 @@
           "K_NAME": "TAG",
           "TAG": "Mode",
           "VALUE": 2,
-          "CHECK": "true",
+          "CHECK": "==2",
+          "TIME": 0,
           "BRANCH": "Dendron",
           "LAST HIT": -1
         },
@@ -8455,7 +9061,8 @@
           "K_NAME": "TAG",
           "TAG": "Mode",
           "VALUE": 3,
-          "CHECK": "true",
+          "CHECK": "==3",
+          "TIME": 0,
           "BRANCH": "Lyssa",
           "LAST HIT": -1
         },
@@ -8471,7 +9078,7 @@
           "K_NAME": "TAG",
           "TAG": "Mode",
           "VALUE": 1,
-          "TIME": 1000000000,
+          "TIME": 1e+38,
           "SET": true,
           "LAST HIT": -1
         },
@@ -8492,10 +9099,10 @@
           "K_NAME": "VISUAL",
           "EFFECT": "360 Wind",
           "COLOR": "130, 235, 195",
-          "ALT COLOR": "52, 168, 136",
+          "ALT COLOR": "205, 255, 238",
           "TIME": 0.45,
-          "OPACITY": 1,
-          "ALT OPACITY": 1,
+          "OPACITY": 0,
+          "ALT OPACITY": 100,
           "SIZE": 5,
           "BODY PART": "HumanoidRootPart",
           "LAST HIT": -1
@@ -8504,11 +9111,23 @@
           "K_NAME": "VISUAL",
           "EFFECT": "Wind Ring",
           "COLOR": "205, 255, 238",
-          "ALT COLOR": "52, 168, 136",
+          "ALT COLOR": "130, 235, 195",
           "TIME": 0.4,
-          "OPACITY": 1,
-          "ALT OPACITY": 1,
-          "SIZE": 3,
+          "OPACITY": 0,
+          "ALT OPACITY": 100,
+          "SIZE": 3.4,
+          "BODY PART": "HumanoidRootPart",
+          "LAST HIT": -1
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Afterimage",
+          "COLOR": "130, 235, 195",
+          "ALT COLOR": "205, 255, 238",
+          "TIME": 1,
+          "OPACITY": 0,
+          "ALT OPACITY": 100,
+          "SIZE": 1.5,
           "BODY PART": "HumanoidRootPart",
           "LAST HIT": -1
         },
@@ -8541,7 +9160,7 @@
               "K_NAME": "TAG",
               "TAG": "Mode",
               "VALUE": 1,
-              "TIME": 1000000000,
+              "TIME": 1e+38,
               "SET": true,
               "LAST HIT": -1
             },
@@ -8562,10 +9181,10 @@
               "K_NAME": "VISUAL",
               "EFFECT": "360 Wind",
               "COLOR": "130, 235, 195",
-              "ALT COLOR": "52, 168, 136",
+              "ALT COLOR": "205, 255, 238",
               "TIME": 0.45,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 5,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1
@@ -8574,11 +9193,23 @@
               "K_NAME": "VISUAL",
               "EFFECT": "Wind Ring",
               "COLOR": "205, 255, 238",
-              "ALT COLOR": "52, 168, 136",
+              "ALT COLOR": "130, 235, 195",
               "TIME": 0.4,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
-              "SIZE": 3,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 3.4,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Afterimage",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 1.5,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1
             },
@@ -8610,7 +9241,7 @@
               "K_NAME": "TAG",
               "TAG": "Mode",
               "VALUE": 2,
-              "TIME": 1000000000,
+              "TIME": 1e+38,
               "SET": true,
               "LAST HIT": -1
             },
@@ -8629,31 +9260,43 @@
             },
             {
               "K_NAME": "VISUAL",
-              "EFFECT": "360 Wind",
-              "COLOR": "130, 235, 195",
-              "ALT COLOR": "52, 168, 136",
-              "TIME": 0.45,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
-              "SIZE": 5,
+              "EFFECT": "Whirl Slash",
+              "COLOR": "52, 168, 136",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 0.4,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 4,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1
             },
             {
               "K_NAME": "VISUAL",
-              "EFFECT": "Wind Ring",
+              "EFFECT": "Sparks",
               "COLOR": "205, 255, 238",
               "ALT COLOR": "52, 168, 136",
-              "TIME": 0.4,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
-              "SIZE": 3,
+              "TIME": 0.55,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 2,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Afterimage",
+              "COLOR": "52, 168, 136",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 1.5,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1
             },
             {
               "K_NAME": "PARTICLE",
-              "COLOR": "130, 235, 195",
+              "COLOR": "52, 168, 136",
               "SPEED": "0, 0",
               "TEXTURE": 7814053668,
               "ROTATION": "0, 360"
@@ -8679,7 +9322,7 @@
               "K_NAME": "TAG",
               "TAG": "Mode",
               "VALUE": 3,
-              "TIME": 1000000000,
+              "TIME": 1e+38,
               "SET": true,
               "LAST HIT": -1
             },
@@ -8698,31 +9341,43 @@
             },
             {
               "K_NAME": "VISUAL",
-              "EFFECT": "360 Wind",
-              "COLOR": "130, 235, 195",
-              "ALT COLOR": "52, 168, 136",
-              "TIME": 0.45,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
-              "SIZE": 5,
+              "EFFECT": "Cylinder",
+              "COLOR": "74, 128, 92",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.5,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 2.6,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1
             },
             {
               "K_NAME": "VISUAL",
-              "EFFECT": "Wind Ring",
-              "COLOR": "205, 255, 238",
-              "ALT COLOR": "52, 168, 136",
-              "TIME": 0.4,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
-              "SIZE": 3,
+              "EFFECT": "Ring",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "74, 128, 92",
+              "TIME": 0.5,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 4.4,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Afterimage",
+              "COLOR": "74, 128, 92",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 1.5,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1
             },
             {
               "K_NAME": "PARTICLE",
-              "COLOR": "130, 235, 195",
+              "COLOR": "74, 128, 92",
               "SPEED": "0, 0",
               "TEXTURE": 7814053668,
               "ROTATION": "0, 360"
@@ -8736,7 +9391,7 @@
         }
       },
       "extra": {
-        "TOOL TIP": "Shift modes: Lyssa (rushdown) → Toxos (zoner) → Dendron (specialist). Each mode carries its own M1 chain, its own cooldowns and its own awakening."
+        "TOOL TIP": "Shift modes: Lyssa (rushdown, green wind) → Toxos (zoner, thorn sparks) → Dendron (specialist, earth pulse). Each mode carries its own M1 chain, its own cooldowns and its own awakening."
       }
     },
     {
@@ -8749,7 +9404,8 @@
           "K_NAME": "TAG",
           "TAG": "Mode",
           "VALUE": 2,
-          "CHECK": "true",
+          "CHECK": "==2",
+          "TIME": 0,
           "BRANCH": "Toxos",
           "LAST HIT": -1
         },
@@ -8757,7 +9413,8 @@
           "K_NAME": "TAG",
           "TAG": "Mode",
           "VALUE": 3,
-          "CHECK": "true",
+          "CHECK": "==3",
+          "TIME": 0,
           "BRANCH": "Dendron",
           "LAST HIT": -1
         },
@@ -8804,8 +9461,8 @@
           "COLOR": "205, 255, 238",
           "ALT COLOR": "130, 235, 195",
           "TIME": 0.5,
-          "OPACITY": 1,
-          "ALT OPACITY": 1,
+          "OPACITY": 0,
+          "ALT OPACITY": 100,
           "SIZE": 3,
           "BODY PART": "HumanoidRootPart",
           "LAST HIT": -1
@@ -8870,8 +9527,8 @@
           "COLOR": "130, 235, 195",
           "ALT COLOR": "205, 255, 238",
           "TIME": 0.3,
-          "OPACITY": 1,
-          "ALT OPACITY": 1,
+          "OPACITY": 0,
+          "ALT OPACITY": 100,
           "SIZE": 1.4,
           "BODY PART": "HumanoidRootPart",
           "LAST HIT": -1,
@@ -8887,8 +9544,8 @@
           "COLOR": "130, 235, 195",
           "ALT COLOR": "205, 255, 238",
           "TIME": 0.3,
-          "OPACITY": 1,
-          "ALT OPACITY": 1,
+          "OPACITY": 0,
+          "ALT OPACITY": 100,
           "SIZE": 1.8,
           "BODY PART": "HumanoidRootPart",
           "LAST HIT": -1,
@@ -8904,8 +9561,8 @@
           "COLOR": "205, 255, 238",
           "ALT COLOR": "130, 235, 195",
           "TIME": 0.3,
-          "OPACITY": 1,
-          "ALT OPACITY": 1,
+          "OPACITY": 0,
+          "ALT OPACITY": 100,
           "SIZE": 2.4,
           "BODY PART": "HumanoidRootPart",
           "LAST HIT": -1,
@@ -8921,8 +9578,8 @@
           "COLOR": "205, 255, 238",
           "ALT COLOR": "130, 235, 195",
           "TIME": 0.45,
-          "OPACITY": 1,
-          "ALT OPACITY": 1,
+          "OPACITY": 0,
+          "ALT OPACITY": 100,
           "SIZE": 9,
           "BODY PART": "HumanoidRootPart",
           "LAST HIT": -1,
@@ -8934,8 +9591,8 @@
           "COLOR": "130, 235, 195",
           "ALT COLOR": "52, 168, 136",
           "TIME": 0.4,
-          "OPACITY": 1,
-          "ALT OPACITY": 1,
+          "OPACITY": 0,
+          "ALT OPACITY": 100,
           "SIZE": 1,
           "BODY PART": "HumanoidRootPart",
           "LAST HIT": -1
@@ -8967,8 +9624,8 @@
           "COLOR": "130, 235, 195",
           "ALT COLOR": "205, 255, 238",
           "TIME": 0.45,
-          "OPACITY": 1,
-          "ALT OPACITY": 1,
+          "OPACITY": 0,
+          "ALT OPACITY": 100,
           "SIZE": 3,
           "BODY PART": "HumanoidRootPart",
           "LAST HIT": -1,
@@ -9063,8 +9720,8 @@
               "COLOR": "205, 255, 238",
               "ALT COLOR": "130, 235, 195",
               "TIME": 0.5,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 3,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1
@@ -9100,8 +9757,8 @@
               "COLOR": "52, 168, 136",
               "ALT COLOR": "130, 235, 195",
               "TIME": 0.5,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 12,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1
@@ -9131,8 +9788,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.55,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 2.2,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1,
@@ -9159,8 +9816,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.55,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 2.2,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1,
@@ -9187,8 +9844,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.55,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 2.2,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1,
@@ -9215,8 +9872,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.55,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 2.2,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1,
@@ -9243,8 +9900,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.55,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 2.2,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1,
@@ -9271,8 +9928,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.55,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 2.2,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1,
@@ -9316,8 +9973,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.55,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 2.2,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1,
@@ -9344,8 +10001,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.55,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 2.2,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1,
@@ -9372,8 +10029,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.55,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 2.2,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1,
@@ -9400,8 +10057,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.55,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 2.2,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1,
@@ -9428,8 +10085,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.55,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 2.2,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1,
@@ -9456,8 +10113,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.55,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 2.2,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1,
@@ -9473,8 +10130,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.35,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 1,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1
@@ -9531,8 +10188,8 @@
               "COLOR": "205, 255, 238",
               "ALT COLOR": "130, 235, 195",
               "TIME": 0.5,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 3,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1
@@ -9553,7 +10210,7 @@
               "K_NAME": "TAG",
               "TAG": "Trees",
               "VALUE": 3,
-              "TIME": 1000000000,
+              "TIME": 1e+38,
               "SET": true,
               "LAST HIT": -1
             },
@@ -9589,11 +10246,11 @@
             {
               "K_NAME": "PROJECTILE",
               "PROJECTILE TAG": "oakA",
-              "SPEED": 0,
+              "SPEED": 0.0001,
               "TIME": 34,
               "DAMAGE": 0,
               "SIZE": "1, 1, 1",
-              "ATTACK TYPE": "Melee",
+              "ATTACK TYPE": "Swarm",
               "STUN": 0,
               "POSITION": "0, 0, 0",
               "CANCEL ENEMY": false,
@@ -9610,8 +10267,8 @@
               "COLOR": "74, 128, 92",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.5,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 3,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1,
@@ -9624,8 +10281,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "205, 255, 238",
               "TIME": 0.5,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 4.5,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1,
@@ -9651,11 +10308,11 @@
             {
               "K_NAME": "PROJECTILE",
               "PROJECTILE TAG": "oakB",
-              "SPEED": 0,
+              "SPEED": 0.0001,
               "TIME": 34,
               "DAMAGE": 0,
               "SIZE": "1, 1, 1",
-              "ATTACK TYPE": "Melee",
+              "ATTACK TYPE": "Swarm",
               "STUN": 0,
               "POSITION": "7, 0, -5",
               "CANCEL ENEMY": false,
@@ -9672,8 +10329,8 @@
               "COLOR": "74, 128, 92",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.5,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 3,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1,
@@ -9686,8 +10343,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "205, 255, 238",
               "TIME": 0.5,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 4.5,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1,
@@ -9713,11 +10370,11 @@
             {
               "K_NAME": "PROJECTILE",
               "PROJECTILE TAG": "oakC",
-              "SPEED": 0,
+              "SPEED": 0.0001,
               "TIME": 34,
               "DAMAGE": 0,
               "SIZE": "1, 1, 1",
-              "ATTACK TYPE": "Melee",
+              "ATTACK TYPE": "Swarm",
               "STUN": 0,
               "POSITION": "-6, 0, 6",
               "CANCEL ENEMY": false,
@@ -9734,8 +10391,8 @@
               "COLOR": "74, 128, 92",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.5,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 3,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1,
@@ -9748,8 +10405,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "205, 255, 238",
               "TIME": 0.5,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 4.5,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1,
@@ -9795,8 +10452,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.4,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 5,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1,
@@ -9829,8 +10486,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.4,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 5,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1,
@@ -9863,8 +10520,8 @@
               "COLOR": "130, 235, 195",
               "ALT COLOR": "52, 168, 136",
               "TIME": 0.4,
-              "OPACITY": 1,
-              "ALT OPACITY": 1,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
               "SIZE": 5,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1,
@@ -9889,7 +10546,7 @@
               "K_NAME": "TAG",
               "TAG": "Trees",
               "VALUE": 1,
-              "TIME": 1000000000,
+              "TIME": 1e+38,
               "ADD/REMOVE": "Remove",
               "LAST HIT": -1
             },
@@ -9897,7 +10554,7 @@
               "K_NAME": "TAG",
               "TAG": "Trees",
               "VALUE": 1,
-              "TIME": 1000000000,
+              "TIME": 1e+38,
               "ADD/REMOVE": "Remove",
               "LAST HIT": -1
             },
@@ -9905,7 +10562,7 @@
               "K_NAME": "TAG",
               "TAG": "Trees",
               "VALUE": 1,
-              "TIME": 1000000000,
+              "TIME": 1e+38,
               "ADD/REMOVE": "Remove",
               "LAST HIT": -1
             },
