@@ -9656,6 +9656,10 @@
           "LAST HIT": -1
         },
         {
+          "K_NAME": "HPGIB",
+          "AMOUNT": 30
+        },
+        {
           "K_NAME": "SFX",
           "ID": 137627287963839,
           "SPEED": 1,
@@ -10555,6 +10559,10 @@
               "LAST HIT": -1
             },
             {
+              "K_NAME": "HPGIB",
+              "AMOUNT": 30
+            },
+            {
               "K_NAME": "SFX",
               "ID": 137627287963839,
               "SPEED": 1,
@@ -11021,6 +11029,10 @@
               "TIME": 60,
               "SET": true,
               "LAST HIT": -1
+            },
+            {
+              "K_NAME": "HPGIB",
+              "AMOUNT": 30
             },
             {
               "K_NAME": "SFX",
