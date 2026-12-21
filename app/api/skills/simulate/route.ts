@@ -7,7 +7,7 @@ export const runtime = "nodejs";
 
 /** POST /api/skills/simulate — deterministic event log for one skill. */
 export async function POST(req: Request) {
-  let body: { skill?: ParsedSkill; assumeHit?: boolean };
+  let body: { skill?: ParsedSkill; assumeHit?: boolean; tags?: Record<string, number> };
   try {
     body = (await req.json()) as { skill?: ParsedSkill; assumeHit?: boolean };
   } catch {
@@ -20,6 +20,9 @@ export async function POST(req: Request) {
     );
   }
   const report = validateSkills([body.skill]);
-  const sim = simulateSkill(body.skill, { assumeHit: body.assumeHit === true });
+  const sim = simulateSkill(body.skill, {
+    assumeHit: body.assumeHit === true,
+    tags: body.tags && typeof body.tags === "object" ? body.tags : undefined,
+  });
   return NextResponse.json({ ok: true, report, sim });
 }

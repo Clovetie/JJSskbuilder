@@ -11,6 +11,7 @@ import { Canvas } from "@react-three/fiber";
 import { OrbitControls, Grid } from "@react-three/drei";
 import * as THREE from "three";
 import type { SimEvent, SimResult } from "@/lib/types";
+import { screenFxAt, rgbCss } from "@/lib/screenfx";
 
 interface Props {
   sim: SimResult;
@@ -161,6 +162,9 @@ function HitboxFX({ ev, time }: { ev: SimEvent; time: number }) {
 function VisualFX({ ev, time }: { ev: SimEvent; time: number }) {
   const p = prog(ev, time);
   if (p < 0) return null;
+  // screen-space fxs (wash + letterbox bars) render as DOM overlays in the
+  // wrap — no world sprite for them
+  if (ev.effect === "Screen Color" || ev.effect === "Billboard") return null;
   // LAST HIT 1 → on the dummy; otherwise the limb frame = user + POSITION.
   const pos: [number, number, number] = ev.lastHit
     ? [0, 1.6, 6]
@@ -270,6 +274,7 @@ export default function Viewport3D({ sim }: Props) {
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
   const duration = Math.max(sim.durationSec, 0.001);
+  const screenFx = screenFxAt(sim.events, time);
 
   // restart when the simulated skill changes
   useEffect(() => {
@@ -305,6 +310,26 @@ export default function Viewport3D({ sim }: Props) {
         <Canvas dpr={[1, 2]} camera={{ position: [7, 5, 8.5], fov: 42 }} gl={{ antialias: true }}>
           <Scene sim={sim} time={time} />
         </Canvas>
+        {screenFx.map((fx, i) =>
+          fx.type === "tint" ? (
+            <div
+              key={`sx${i}`}
+              className="screenfx-tint"
+              style={{ background: rgbCss(fx.color) ?? "#000", opacity: fx.alpha }}
+            />
+          ) : (
+            <div
+              key={`sx${i}`}
+              className="screenfx-bar"
+              style={{
+                ...(fx.top ? { top: 0 } : { bottom: 0 }),
+                height: `${fx.thicknessPct}%`,
+                background: rgbCss(fx.color) ?? "#000",
+                opacity: fx.alpha,
+              }}
+            />
+          )
+        )}
         <div className="v3d-hint">drag to orbit · scroll to zoom</div>
       </div>
       <div className="transport">
