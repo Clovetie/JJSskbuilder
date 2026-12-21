@@ -176,6 +176,16 @@ export function validateSkills(skills: ParsedSkill[]): ValidationReport {
           // HITBOX (DMG 0 / STUN -1) whose only job is to route the Blocked
           // branch — it is not a utility hitbox, so no damage warning.
           const isRoutingProbe = dmg <= 0 && typeof node.BRANCH === "string" && node.BRANCH.trim() !== "";
+          // branch-on-hit must resolve somewhere in this character — HITBOX
+          // jumps were the one BRANCH surface never checked (skill probes
+          // pointed at labels their own entries never defined)
+          const hitBranch = typeof node.BRANCH === "string" ? node.BRANCH.trim() : "";
+          if (hitBranch && !targets.has(hitBranch)) {
+            err("E_BRANCH_MISSING", `${where}HITBOX branch-on-hit "${hitBranch}" does not match any skill or branch label`, {
+              skill: sName, node: idx,
+              hint: "Define the label in this skill's branches map — the jump resolves only against labels that exist in this character",
+            });
+          }
           if (dmg <= 0 && !isRoutingProbe) {
             warn("W_HITBOX_NO_DMG", `${where}HITBOX has no damage (stun-only utility hitbox?)`, { skill: sName, node: idx });
           }

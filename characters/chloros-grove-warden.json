@@ -2995,7 +2995,8 @@
           "PREVIEW": [
             0,
             15
-          ]
+          ],
+          "BRANCH": "Hit"
         },
         {
           "K_NAME": "HITBOX",
@@ -3015,40 +3016,8 @@
           ]
         },
         {
-          "K_NAME": "VISUAL",
-          "EFFECT": "Glow",
-          "COLOR": "130, 235, 195",
-          "ALT COLOR": "205, 255, 238",
-          "TIME": 0.25,
-          "OPACITY": 0,
-          "ALT OPACITY": 100,
-          "SIZE": 0.95,
-          "BODY PART": "HumanoidRootPart",
-          "LAST HIT": 1
-        },
-        {
-          "K_NAME": "PARTICLE",
-          "COLOR": "130, 235, 195",
-          "SPEED": "0, 0",
-          "TEXTURE": 7814053668,
-          "ROTATION": "0, 360"
-        },
-        {
-          "K_NAME": "SFX",
-          "ID": 8595975878,
-          "SPEED": 1,
-          "VOLUME": 2,
-          "END": 5,
-          "START": 0,
-          "FADE IN": 0,
-          "FADE OUT": 0,
-          "CANCEL": false,
-          "GLOBAL": false,
-          "CLIENT SIDED": false
-        },
-        {
           "K_NAME": "WAIT",
-          "TIME": 0.4
+          "TIME": 0.3
         }
       ],
       "req": [],
@@ -3310,23 +3279,6 @@
               "DEBREE": 2
             },
             {
-              "K_NAME": "HITBOX",
-              "SIZE": "8, 8, 8",
-              "POSITION": "0, 0, 4",
-              "DAMAGE": 0,
-              "STUN": -1,
-              "BRANCH": "Blocked",
-              "BRANCH TARGET": "nil",
-              "CANCEL ENEMY": false,
-              "BLOCKABLE": false,
-              "IGNORE WAKEUP": false,
-              "CAN KILL": false,
-              "PREVIEW": [
-                0,
-                15
-              ]
-            },
-            {
               "K_NAME": "VISUAL",
               "EFFECT": "Glow",
               "COLOR": "130, 235, 195",
@@ -3420,6 +3372,112 @@
               "FLIP": false
             }
           ]
+        },
+        "Hit": {
+          "Line": [
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Glow",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 0.25,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 0.95,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": 1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "130, 235, 195",
+              "SPEED": "0, 0",
+              "TEXTURE": 7814053668,
+              "ROTATION": "0, 360"
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 8595975878,
+              "SPEED": 1,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.4
+            }
+          ],
+          "Req": []
+        },
+        "Blocked": {
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "NoM1",
+              "TIME": 0.24,
+              "VALUE": 1,
+              "LAST HIT": -1,
+              "CANCEL ON END": false,
+              "DISABLE BURST": false,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "STATE",
+              "STATE": "NoSprint",
+              "TIME": 0.24,
+              "VALUE": 1,
+              "LAST HIT": -1,
+              "CANCEL ON END": false,
+              "DISABLE BURST": false,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "STATE",
+              "STATE": "NoJump",
+              "TIME": 0.35,
+              "VALUE": 1,
+              "LAST HIT": -1,
+              "CANCEL ON END": false,
+              "DISABLE BURST": false,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "STATE",
+              "STATE": "NoBlock",
+              "TIME": 0.2,
+              "VALUE": 1,
+              "LAST HIT": -1,
+              "CANCEL ON END": false,
+              "DISABLE BURST": false,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                1,
+                13
+              ],
+              "PREVIEW": [
+                0.2,
+                0.3333333432674408
+              ],
+              "SPEED": 0.5,
+              "FADE IN": 0.1,
+              "FADE OUT": 0,
+              "LOOPED": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.15
+            }
+          ],
+          "Req": []
         },
         "Toxos": {
           "Line": [
@@ -3559,23 +3617,6 @@
               "IGNORE WAKEUP": false,
               "CAN KILL": true,
               "DEBREE": 2
-            },
-            {
-              "K_NAME": "HITBOX",
-              "SIZE": "8, 8, 8",
-              "POSITION": "0, 0, 4",
-              "DAMAGE": 0,
-              "STUN": -1,
-              "BRANCH": "Blocked",
-              "BRANCH TARGET": "nil",
-              "CANCEL ENEMY": false,
-              "BLOCKABLE": false,
-              "IGNORE WAKEUP": false,
-              "CAN KILL": false,
-              "PREVIEW": [
-                0,
-                15
-              ]
             },
             {
               "K_NAME": "VISUAL",
@@ -5105,23 +5146,6 @@
               "DEBREE": 2
             },
             {
-              "K_NAME": "HITBOX",
-              "SIZE": "8, 8, 8",
-              "POSITION": "0, 0, 4",
-              "DAMAGE": 0,
-              "STUN": -1,
-              "BRANCH": "Blocked",
-              "BRANCH TARGET": "nil",
-              "CANCEL ENEMY": false,
-              "BLOCKABLE": false,
-              "IGNORE WAKEUP": false,
-              "CAN KILL": false,
-              "PREVIEW": [
-                0,
-                15
-              ]
-            },
-            {
               "K_NAME": "VISUAL",
               "EFFECT": "Glow",
               "COLOR": "130, 235, 195",
@@ -5320,23 +5344,6 @@
               "IGNORE WAKEUP": false,
               "CAN KILL": true,
               "DEBREE": 2
-            },
-            {
-              "K_NAME": "HITBOX",
-              "SIZE": "8, 8, 8",
-              "POSITION": "0, 0, 4",
-              "DAMAGE": 0,
-              "STUN": -1,
-              "BRANCH": "Blocked",
-              "BRANCH TARGET": "nil",
-              "CANCEL ENEMY": false,
-              "BLOCKABLE": false,
-              "IGNORE WAKEUP": false,
-              "CAN KILL": false,
-              "PREVIEW": [
-                0,
-                15
-              ]
             },
             {
               "K_NAME": "VISUAL",
@@ -6749,7 +6756,8 @@
           "PREVIEW": [
             0,
             15
-          ]
+          ],
+          "BRANCH": "Hit"
         },
         {
           "K_NAME": "HITBOX",
@@ -6769,52 +6777,8 @@
           ]
         },
         {
-          "K_NAME": "VISUAL",
-          "EFFECT": "Glow",
-          "COLOR": "130, 235, 195",
-          "ALT COLOR": "205, 255, 238",
-          "TIME": 0.25,
-          "OPACITY": 0,
-          "ALT OPACITY": 100,
-          "SIZE": 0.95,
-          "BODY PART": "HumanoidRootPart",
-          "LAST HIT": 1
-        },
-        {
-          "K_NAME": "PARTICLE",
-          "COLOR": "130, 235, 195",
-          "SPEED": "0, 0",
-          "TEXTURE": 7814053668,
-          "ROTATION": "0, 360"
-        },
-        {
-          "K_NAME": "VISUAL",
-          "EFFECT": "Shake Heavy",
-          "COLOR": "130, 235, 195",
-          "ALT COLOR": "52, 168, 136",
-          "TIME": 0.4,
-          "OPACITY": 0,
-          "ALT OPACITY": 100,
-          "SIZE": 1,
-          "BODY PART": "HumanoidRootPart",
-          "LAST HIT": -1
-        },
-        {
-          "K_NAME": "VISUAL",
-          "EFFECT": "Burst",
-          "COLOR": "205, 255, 238",
-          "ALT COLOR": "52, 168, 136",
-          "TIME": 0.4,
-          "OPACITY": 0,
-          "ALT OPACITY": 100,
-          "SIZE": 5,
-          "BODY PART": "HumanoidRootPart",
-          "LAST HIT": -1,
-          "POSITION": "0, -3, 0"
-        },
-        {
           "K_NAME": "WAIT",
-          "TIME": 0.6
+          "TIME": 0.25
         }
       ],
       "req": [],
@@ -7087,23 +7051,6 @@
               "DEBREE": 2
             },
             {
-              "K_NAME": "HITBOX",
-              "SIZE": "8, 8, 8",
-              "POSITION": "0, 0, 4",
-              "DAMAGE": 0,
-              "STUN": -1,
-              "BRANCH": "Blocked",
-              "BRANCH TARGET": "nil",
-              "CANCEL ENEMY": false,
-              "BLOCKABLE": false,
-              "IGNORE WAKEUP": false,
-              "CAN KILL": false,
-              "PREVIEW": [
-                0,
-                15
-              ]
-            },
-            {
               "K_NAME": "VISUAL",
               "EFFECT": "Glow",
               "COLOR": "130, 235, 195",
@@ -7196,6 +7143,124 @@
               "FLIP": false
             }
           ]
+        },
+        "Hit": {
+          "Line": [
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Glow",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 0.25,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 0.95,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": 1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "130, 235, 195",
+              "SPEED": "0, 0",
+              "TEXTURE": 7814053668,
+              "ROTATION": "0, 360"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "52, 168, 136",
+              "TIME": 0.4,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 1,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Burst",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "52, 168, 136",
+              "TIME": 0.4,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 5,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "POSITION": "0, -3, 0"
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.6
+            }
+          ],
+          "Req": []
+        },
+        "Blocked": {
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "NoM1",
+              "TIME": 0.24,
+              "VALUE": 1,
+              "LAST HIT": -1,
+              "CANCEL ON END": false,
+              "DISABLE BURST": false,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "STATE",
+              "STATE": "NoSprint",
+              "TIME": 0.24,
+              "VALUE": 1,
+              "LAST HIT": -1,
+              "CANCEL ON END": false,
+              "DISABLE BURST": false,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "STATE",
+              "STATE": "NoJump",
+              "TIME": 0.35,
+              "VALUE": 1,
+              "LAST HIT": -1,
+              "CANCEL ON END": false,
+              "DISABLE BURST": false,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "STATE",
+              "STATE": "NoBlock",
+              "TIME": 0.2,
+              "VALUE": 1,
+              "LAST HIT": -1,
+              "CANCEL ON END": false,
+              "DISABLE BURST": false,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                1,
+                13
+              ],
+              "PREVIEW": [
+                0.2,
+                0.3333333432674408
+              ],
+              "SPEED": 0.5,
+              "FADE IN": 0.1,
+              "FADE OUT": 0,
+              "LOOPED": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.15
+            }
+          ],
+          "Req": []
         },
         "Toxos": {
           "Line": [
@@ -7290,23 +7355,6 @@
               "IGNORE WAKEUP": false,
               "CAN KILL": true,
               "DEBREE": 2
-            },
-            {
-              "K_NAME": "HITBOX",
-              "SIZE": "8, 8, 8",
-              "POSITION": "0, 0, 4",
-              "DAMAGE": 0,
-              "STUN": -1,
-              "BRANCH": "Blocked",
-              "BRANCH TARGET": "nil",
-              "CANCEL ENEMY": false,
-              "BLOCKABLE": false,
-              "IGNORE WAKEUP": false,
-              "CAN KILL": false,
-              "PREVIEW": [
-                0,
-                15
-              ]
             },
             {
               "K_NAME": "VISUAL",
@@ -7747,7 +7795,8 @@
           "PREVIEW": [
             0,
             15
-          ]
+          ],
+          "BRANCH": "Hit"
         },
         {
           "K_NAME": "HITBOX",
@@ -7767,37 +7816,6 @@
           ]
         },
         {
-          "K_NAME": "VISUAL",
-          "EFFECT": "Glow",
-          "COLOR": "130, 235, 195",
-          "ALT COLOR": "205, 255, 238",
-          "TIME": 0.25,
-          "OPACITY": 0,
-          "ALT OPACITY": 100,
-          "SIZE": 0.95,
-          "BODY PART": "HumanoidRootPart",
-          "LAST HIT": 1
-        },
-        {
-          "K_NAME": "VISUAL",
-          "EFFECT": "Burst",
-          "COLOR": "205, 255, 238",
-          "ALT COLOR": "52, 168, 136",
-          "TIME": 0.4,
-          "OPACITY": 0,
-          "ALT OPACITY": 100,
-          "SIZE": 5,
-          "BODY PART": "HumanoidRootPart",
-          "LAST HIT": -1
-        },
-        {
-          "K_NAME": "PARTICLE",
-          "COLOR": "130, 235, 195",
-          "SPEED": "0, 0",
-          "TEXTURE": 7814053668,
-          "ROTATION": "0, 360"
-        },
-        {
           "K_NAME": "WAIT",
           "TIME": 0.9
         }
@@ -7810,6 +7828,111 @@
         "REP2": true
       },
       "branches": {
+        "Hit": {
+          "Line": [
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Glow",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 0.25,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 0.95,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": 1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Burst",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "52, 168, 136",
+              "TIME": 0.4,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 5,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "130, 235, 195",
+              "SPEED": "0, 0",
+              "TEXTURE": 7814053668,
+              "ROTATION": "0, 360"
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.9
+            }
+          ],
+          "Req": []
+        },
+        "Blocked": {
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "NoM1",
+              "TIME": 0.24,
+              "VALUE": 1,
+              "LAST HIT": -1,
+              "CANCEL ON END": false,
+              "DISABLE BURST": false,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "STATE",
+              "STATE": "NoSprint",
+              "TIME": 0.24,
+              "VALUE": 1,
+              "LAST HIT": -1,
+              "CANCEL ON END": false,
+              "DISABLE BURST": false,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "STATE",
+              "STATE": "NoJump",
+              "TIME": 0.35,
+              "VALUE": 1,
+              "LAST HIT": -1,
+              "CANCEL ON END": false,
+              "DISABLE BURST": false,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "STATE",
+              "STATE": "NoBlock",
+              "TIME": 0.2,
+              "VALUE": 1,
+              "LAST HIT": -1,
+              "CANCEL ON END": false,
+              "DISABLE BURST": false,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                1,
+                13
+              ],
+              "PREVIEW": [
+                0.2,
+                0.3333333432674408
+              ],
+              "SPEED": 0.5,
+              "FADE IN": 0.1,
+              "FADE OUT": 0,
+              "LOOPED": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.15
+            }
+          ],
+          "Req": []
+        },
         "Toxos": {
           "Line": [
             {
@@ -7880,23 +8003,6 @@
               "IGNORE WAKEUP": false,
               "CAN KILL": true,
               "DEBREE": 2
-            },
-            {
-              "K_NAME": "HITBOX",
-              "SIZE": "8, 8, 8",
-              "POSITION": "0, 0, 4",
-              "DAMAGE": 0,
-              "STUN": -1,
-              "BRANCH": "Blocked",
-              "BRANCH TARGET": "nil",
-              "CANCEL ENEMY": false,
-              "BLOCKABLE": false,
-              "IGNORE WAKEUP": false,
-              "CAN KILL": false,
-              "PREVIEW": [
-                0,
-                15
-              ]
             },
             {
               "K_NAME": "VISUAL",
@@ -8235,23 +8341,6 @@
               "IGNORE WAKEUP": false,
               "CAN KILL": true,
               "DEBREE": 2
-            },
-            {
-              "K_NAME": "HITBOX",
-              "SIZE": "8, 8, 8",
-              "POSITION": "0, 0, 4",
-              "DAMAGE": 0,
-              "STUN": -1,
-              "BRANCH": "Blocked",
-              "BRANCH TARGET": "nil",
-              "CANCEL ENEMY": false,
-              "BLOCKABLE": false,
-              "IGNORE WAKEUP": false,
-              "CAN KILL": false,
-              "PREVIEW": [
-                0,
-                15
-              ]
             },
             {
               "K_NAME": "VISUAL",
@@ -8794,7 +8883,8 @@
           "PREVIEW": [
             0,
             15
-          ]
+          ],
+          "BRANCH": "Hit"
         },
         {
           "K_NAME": "HITBOX",
@@ -8812,53 +8902,6 @@
             0,
             15
           ]
-        },
-        {
-          "K_NAME": "VISUAL",
-          "EFFECT": "Glow",
-          "COLOR": "130, 235, 195",
-          "ALT COLOR": "205, 255, 238",
-          "TIME": 0.25,
-          "OPACITY": 0,
-          "ALT OPACITY": 100,
-          "SIZE": 0.95,
-          "BODY PART": "HumanoidRootPart",
-          "LAST HIT": 1
-        },
-        {
-          "K_NAME": "VISUAL",
-          "EFFECT": "Shake Heavy",
-          "COLOR": "130, 235, 195",
-          "ALT COLOR": "52, 168, 136",
-          "TIME": 0.45,
-          "OPACITY": 0,
-          "ALT OPACITY": 100,
-          "SIZE": 1,
-          "BODY PART": "HumanoidRootPart",
-          "LAST HIT": -1
-        },
-        {
-          "K_NAME": "VISUAL",
-          "EFFECT": "Burst",
-          "COLOR": "205, 255, 238",
-          "ALT COLOR": "52, 168, 136",
-          "TIME": 0.45,
-          "OPACITY": 0,
-          "ALT OPACITY": 100,
-          "SIZE": 6,
-          "BODY PART": "HumanoidRootPart",
-          "LAST HIT": -1
-        },
-        {
-          "K_NAME": "PARTICLE",
-          "COLOR": "130, 235, 195",
-          "SPEED": "0, 0",
-          "TEXTURE": 7814053668,
-          "ROTATION": "0, 360"
-        },
-        {
-          "K_NAME": "WAIT",
-          "TIME": 0.65
         }
       ],
       "req": [],
@@ -8869,6 +8912,123 @@
         "REP2": true
       },
       "branches": {
+        "Hit": {
+          "Line": [
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Glow",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 0.25,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 0.95,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": 1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "52, 168, 136",
+              "TIME": 0.45,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 1,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Burst",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "52, 168, 136",
+              "TIME": 0.45,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 6,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "130, 235, 195",
+              "SPEED": "0, 0",
+              "TEXTURE": 7814053668,
+              "ROTATION": "0, 360"
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.65
+            }
+          ],
+          "Req": []
+        },
+        "Blocked": {
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "NoM1",
+              "TIME": 0.24,
+              "VALUE": 1,
+              "LAST HIT": -1,
+              "CANCEL ON END": false,
+              "DISABLE BURST": false,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "STATE",
+              "STATE": "NoSprint",
+              "TIME": 0.24,
+              "VALUE": 1,
+              "LAST HIT": -1,
+              "CANCEL ON END": false,
+              "DISABLE BURST": false,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "STATE",
+              "STATE": "NoJump",
+              "TIME": 0.35,
+              "VALUE": 1,
+              "LAST HIT": -1,
+              "CANCEL ON END": false,
+              "DISABLE BURST": false,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "STATE",
+              "STATE": "NoBlock",
+              "TIME": 0.2,
+              "VALUE": 1,
+              "LAST HIT": -1,
+              "CANCEL ON END": false,
+              "DISABLE BURST": false,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                1,
+                13
+              ],
+              "PREVIEW": [
+                0.2,
+                0.3333333432674408
+              ],
+              "SPEED": 0.5,
+              "FADE IN": 0.1,
+              "FADE OUT": 0,
+              "LOOPED": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.15
+            }
+          ],
+          "Req": []
+        },
         "Toxos": {
           "Line": [
             {
@@ -8922,23 +9082,6 @@
               "IGNORE WAKEUP": false,
               "CAN KILL": true,
               "DEBREE": 2
-            },
-            {
-              "K_NAME": "HITBOX",
-              "SIZE": "8, 8, 8",
-              "POSITION": "0, 0, 4",
-              "DAMAGE": 0,
-              "STUN": -1,
-              "BRANCH": "Blocked",
-              "BRANCH TARGET": "nil",
-              "CANCEL ENEMY": false,
-              "BLOCKABLE": false,
-              "IGNORE WAKEUP": false,
-              "CAN KILL": false,
-              "PREVIEW": [
-                0,
-                15
-              ]
             },
             {
               "K_NAME": "VISUAL",
