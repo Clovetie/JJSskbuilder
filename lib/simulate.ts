@@ -167,6 +167,9 @@ export function simulateSkill(skill: ParsedSkill, opts: SimOptions = {}): SimRes
               color,
               pos: vec(node.POSITION) ?? undefined,
               lastHit: node["LAST HIT"] === 1,
+              opacity: typeof node.OPACITY === "number" ? node.OPACITY : undefined,
+              altOpacity: typeof node["ALT OPACITY"] === "number" ? node["ALT OPACITY"] : undefined,
+              sizeMul: typeof node.SIZE === "number" ? node.SIZE : undefined,
             },
             notes
           );

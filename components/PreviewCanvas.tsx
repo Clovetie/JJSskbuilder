@@ -5,6 +5,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { SimEvent, SimResult } from "@/lib/types";
+import { screenFxOf } from "@/lib/screenfx";
 
 interface Props {
   sim: SimResult;
@@ -219,19 +220,32 @@ export default function PreviewCanvas({ sim }: Props) {
       if (ev.kind === "VISUAL" && active) {
         const span = (ev.end ?? ev.t + 1) - ev.t;
         const p = (t - ev.t) / Math.max(span, 0.001);
-        // authored COLOR wins over the per-effect default
-        const color = rgbHex(ev.color) ?? EFFECT_COLOR[ev.effect ?? ""] ?? "#fb923c";
-        // LAST HIT 1 → on the dummy; otherwise the limb frame = user + POSITION offset
-        const [vx, vz] = px(ux + (ev.pos?.[0] ?? 0), uz + (ev.pos?.[2] ?? 0));
-        const target = ev.lastHit ? [dxs, dys] : [vx, vz];
-        const r = 14 + p * 46;
-        const grad = ctx.createRadialGradient(target[0], target[1], 2, target[0], target[1], r);
-        grad.addColorStop(0, hexA(color, 0.75 * (1 - p)));
-        grad.addColorStop(1, hexA(color, 0));
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(target[0], target[1], r, 0, Math.PI * 2);
-        ctx.fill();
+        // screen-space fxs (the ult cutscene): wash + letterbox bars cover
+        // the field instead of blooming at a limb
+        const screen = screenFxOf(ev, t);
+        if (screen) {
+          ctx.fillStyle = hexA(rgbHex(ev.color) ?? "#000000", screen.alpha);
+          if (screen.type === "tint") {
+            ctx.fillRect(0, 0, cssW, FIELD_H);
+          } else {
+            const h = (screen.thicknessPct / 100) * FIELD_H;
+            ctx.fillRect(0, screen.top ? 0 : FIELD_H - h, cssW, h);
+          }
+        } else {
+          // authored COLOR wins over the per-effect default
+          const color = rgbHex(ev.color) ?? EFFECT_COLOR[ev.effect ?? ""] ?? "#fb923c";
+          // LAST HIT 1 → on the dummy; otherwise the limb frame = user + POSITION offset
+          const [vx, vz] = px(ux + (ev.pos?.[0] ?? 0), uz + (ev.pos?.[2] ?? 0));
+          const target = ev.lastHit ? [dxs, dys] : [vx, vz];
+          const r = 14 + p * 46;
+          const grad = ctx.createRadialGradient(target[0], target[1], 2, target[0], target[1], r);
+          grad.addColorStop(0, hexA(color, 0.75 * (1 - p)));
+          grad.addColorStop(1, hexA(color, 0));
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(target[0], target[1], r, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
       if (ev.kind === "SFX" && age >= 0 && age < 0.5) {
         const p = age / 0.5;

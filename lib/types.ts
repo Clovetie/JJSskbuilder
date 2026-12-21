@@ -130,6 +130,11 @@ export interface SimEvent {
   color?: string;
   /** VISUAL spawned on the enemy hit within 1s (LAST HIT 1) vs the user. */
   lastHit?: boolean;
+  /** VISUAL OPACITY start + ALT OPACITY fade target (screen-fx overlays). */
+  opacity?: number;
+  altOpacity?: number;
+  /** VISUAL SIZE multiplier (letterbox bar scale in the overlays). */
+  sizeMul?: number;
   sfx?: number;
   branch?: string;
 }

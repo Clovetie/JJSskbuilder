@@ -12,6 +12,7 @@ import { parseTagCheck, evalTagCheck, applyTagMutation } from "../lib/tags";
 import { parseTagString } from "../lib/tagstring";
 import { decodeToSkills } from "../lib/klvu";
 import { branchLine } from "../lib/types";
+import { screenFxAt } from "../lib/screenfx";
 import type { Block, Character, ParsedSkill } from "../lib/types";
 
 const DEMO_PATH = path.join(process.cwd(), "characters", "ashborn-flame-sorcerer.json");
@@ -541,6 +542,36 @@ test("Ánthema opens with a both-players cutscene before the mode gates", () => 
       `${name} branch inherits the cutscene, does not repeat it`
     );
   }
+
+test("sim carries the screen-fx fields the preview overlays read", () => {
+  const c = JSON.parse(
+    fs.readFileSync(path.join(ROSTERS, "chloros-grove-warden.json"), "utf8")
+  ) as Character;
+  const anth = c.skills.find((s) => s.name === "Ánthema")!;
+  const r = simulateSkill(anth, {});
+
+  const wash = r.events.find((e) => e.kind === "VISUAL" && e.effect === "Screen Color");
+  assert.ok(wash, "Screen Color wash emitted");
+  assert.equal(wash.color, "0, 0, 0", "authored black");
+  assert.equal(wash.opacity, 0.6, "tint strength start");
+  assert.equal(wash.altOpacity, 0, "fades to clear");
+  assert.ok(wash.end !== undefined && wash.end > wash.t, "spans TIME");
+
+  const bars = r.events.filter((e) => e.kind === "VISUAL" && e.effect === "Billboard");
+  assert.equal(bars.length, 2, "two letterbox bars");
+  assert.ok((bars[0].pos?.[1] ?? 0) * (bars[1].pos?.[1] ?? 0) < 0, "opposite edges of the screen");
+  assert.ok((bars[0].pos?.[2] ?? 0) < 0 && (bars[1].pos?.[2] ?? 0) < 0, "front draw layer (z < 0)");
+  assert.equal(bars[0].sizeMul, 4, "SIZE multiplier passes through");
+
+  // the overlay helper: active during the beat, gone once TIME elapses
+  const mid = wash.t + Math.min(0.3, ((wash.end ?? 0) - wash.t) / 2);
+  const during = screenFxAt(r.events, mid);
+  assert.ok(during.some((f) => f.type === "tint"), "tint active during the beat");
+  assert.equal(during.filter((f) => f.type === "bar").length, 2, "both bars active");
+  const lastEnd = Math.max(...[wash, ...bars].map((e) => e.end ?? 0));
+  const after = screenFxAt(r.events, lastEnd + 0.01);
+  assert.equal(after.length, 0, "screen fxs gone after TIME");
+});
 
   const build = buildCharacter(c);
   assert.equal(build.ok, true, JSON.stringify(build.issues.filter((i) => i.severity === "error"), null, 2));
