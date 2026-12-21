@@ -434,3 +434,115 @@ test("simulate HITCNCL: ENDLAG on the miss path, confirm branch under assumeHit"
     "confirm branch content runs after the hit-cancel node"
   );
 });
+
+// ── Chloē's special: the user spec — +1 per cast, reset to 0 at 3 ──────
+
+test("Chloē's special adds +1 per cast and resets the tag to 0 at 3", () => {
+  const c = JSON.parse(
+    fs.readFileSync(path.join(ROSTERS, "chloros-grove-warden.json"), "utf8")
+  ) as Character;
+  const sp = c.skills.find((s) => s.name === "Chloē")!;
+
+  // The climb uses the shipped ADD primitive; the main line never SETs Mode
+  // (the old clear-then-SET ladder was the in-game suspect).
+  const modeNodes = sp.line.filter((b) => b.K_NAME === "TAG" && b.TAG === "Mode");
+  const climbAdd = modeNodes.find((b) => b.CHECK === undefined && b["ADD/REMOVE"] === "Add");
+  assert.ok(climbAdd, "main line mutates Mode with ADD +1");
+  assert.ok(
+    !modeNodes.some((b) => b.SET === true),
+    "no SET on the main line — SET only lives in the Reset branch"
+  );
+  assert.ok(sp.branches && "Reset" in sp.branches, "Reset branch exists");
+  assert.ok(
+    branchLine(sp.branches.Reset).some((b) => b.K_NAME === "TAG" && b.TAG === "Mode" && b.SET === true),
+    "Reset branch clears/sets Mode back to 0"
+  );
+  for (const name of ["Shift Dendron", "Shift Toxos"]) {
+    assert.ok(sp.branches && name in sp.branches, `${name} branch exists`);
+    assert.ok(
+      branchLine(sp.branches[name]).some(
+        (b) => b.K_NAME === "TAG" && b.TAG === "Mode" && b.CHECK === undefined && b["ADD/REMOVE"] === "Add"
+      ),
+      `${name} climbs with ADD +1`
+    );
+  }
+
+  // The cycle itself: unset → 1 → 2 → 3 → 0 → 1 (sim-verified this session).
+  const step = (tags: Record<string, number>) => simulateSkill(sp, { tags });
+  const s1 = step({});
+  assert.equal(s1.tags.Mode, 1, "unset → 1");
+  const s2 = step({ Mode: s1.tags.Mode });
+  assert.equal(s2.tags.Mode, 2, "1 → 2");
+  const s3 = step({ Mode: s2.tags.Mode });
+  assert.equal(s3.tags.Mode, 3, "2 → 3");
+  const s4 = step({ Mode: s3.tags.Mode });
+  assert.ok(
+    s4.events.some((e) => e.kind === "TAG" && e.branch === "Reset" && e.label.includes("PASS")),
+    "gte3 routes into Reset"
+  );
+  assert.equal(s4.tags.Mode, 0, "3 → 0 (reset, user spec)");
+  const s5 = step({ Mode: s4.tags.Mode });
+  assert.equal(s5.tags.Mode, 1, "0 → 1 — the cycle starts over");
+
+  // Dendron (>= 3) must stay reachable — that is why checks run before the add.
+  const anth = c.skills.find((s) => s.name === "Ánthema")!;
+  const d3 = simulateSkill(anth, { tags: { Mode: 3 } });
+  assert.ok(
+    d3.events.some((e) => e.kind === "TAG" && e.branch === "Dendron" && e.label.includes("PASS")),
+    "Mode 3 still unlocks the Dendron ult variant"
+  );
+  const t2 = simulateSkill(anth, { tags: { Mode: 2 } });
+  assert.ok(
+    t2.events.some((e) => e.kind === "TAG" && e.branch === "Toxos" && e.label.includes("PASS")),
+    "Mode 2 still unlocks the Toxos ult variant"
+  );
+
+  const build = buildCharacter(c);
+  assert.equal(build.ok, true, JSON.stringify(build.issues.filter((i) => i.severity === "error"), null, 2));
+  assert.ok(build.code?.startsWith("KLUv/"));
+});
+
+test("Ánthema opens with a both-players cutscene before the mode gates", () => {
+  const c = JSON.parse(
+    fs.readFileSync(path.join(ROSTERS, "chloros-grove-warden.json"), "utf8")
+  ) as Character;
+  const anth = c.skills.find((s) => s.name === "Ánthema")!;
+
+  const [screen, barTop, barBot, whoosh, look, beat, firstGate] = anth.line;
+  // wash + two letterbox bars, all replicated so the OPPONENT's client sees them
+  assert.equal(screen.K_NAME, "VISUAL");
+  assert.equal(screen.EFFECT, "Screen Color");
+  for (const bar of [barTop, barBot]) {
+    assert.equal(bar.K_NAME, "VISUAL");
+    assert.equal(bar.EFFECT, "Billboard");
+    assert.equal(bar["RUN ON SERVER"], true, "letterbox replicates to both players");
+  }
+  assert.equal(screen["RUN ON SERVER"], true, "screen wash replicates to both players");
+  // docs15 sign-slip: ALT POSITION y must be -2×y or the bar drifts
+  for (const bar of [barTop, barBot]) {
+    const y = parseFloat(String(bar.POSITION).split(",")[1]);
+    const altY = parseFloat(String(bar["ALT POSITION"]).split(",")[1]);
+    assert.ok(Math.abs(altY - -2 * y) < 1e-9, `ALT y ${altY} = -2×${y} (sign-slip cancel)`);
+    assert.ok(parseFloat(String(bar.POSITION).split(",")[2]) < 0, "z < 0 = front draw layer");
+  }
+  assert.equal(whoosh.K_NAME, "SFX");
+  assert.equal(whoosh.GLOBAL, true, "shared sound for both players");
+  assert.equal(look.K_NAME, "LOOK", "opening camera swing");
+  assert.equal(beat.K_NAME, "WAIT", "the cinematic beat");
+
+  // Placed BEFORE the mode gates so all three ult variants inherit it…
+  assert.equal(firstGate.K_NAME, "TAG");
+  assert.equal(firstGate.CHECK, ">=3");
+  // …and not duplicated inside the variant branches.
+  for (const name of ["Toxos", "Dendron"]) {
+    const line = branchLine(anth.branches?.[name]);
+    assert.ok(
+      !line.some((b) => b.EFFECT === "Screen Color"),
+      `${name} branch inherits the cutscene, does not repeat it`
+    );
+  }
+
+  const build = buildCharacter(c);
+  assert.equal(build.ok, true, JSON.stringify(build.issues.filter((i) => i.severity === "error"), null, 2));
+  assert.ok(build.code?.startsWith("KLUv/"));
+});
