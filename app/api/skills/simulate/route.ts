@@ -7,9 +7,9 @@ export const runtime = "nodejs";
 
 /** POST /api/skills/simulate — deterministic event log for one skill. */
 export async function POST(req: Request) {
-  let body: { skill?: ParsedSkill };
+  let body: { skill?: ParsedSkill; assumeHit?: boolean };
   try {
-    body = (await req.json()) as { skill?: ParsedSkill };
+    body = (await req.json()) as { skill?: ParsedSkill; assumeHit?: boolean };
   } catch {
     return NextResponse.json({ ok: false, error: { code: "E_BAD_BODY", message: "Body must be JSON" } }, { status: 400 });
   }
@@ -20,6 +20,6 @@ export async function POST(req: Request) {
     );
   }
   const report = validateSkills([body.skill]);
-  const sim = simulateSkill(body.skill);
+  const sim = simulateSkill(body.skill, { assumeHit: body.assumeHit === true });
   return NextResponse.json({ ok: true, report, sim });
 }

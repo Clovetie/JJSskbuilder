@@ -44,6 +44,10 @@ function label(node: Block): string {
       return `branch → ${String(node.BRANCH || node.RANDOM || "?")}`;
     case "HITCNCL":
       return `hit-cancel ${num(node.TIME, 0)}s (${node.FLIP ? "pass on hit" : "pass on miss"})`;
+    case "LOOK":
+      return `camera look ${num(node.TIME, 0.3)}s · smooth ${num(node.SMOOTHNESS, 40)}`;
+    case "GRAB":
+      return `grab ${num(node.TIME, 0.5)}s`;
     case "LOOP":
       return `loop back ${num(node["LOOP BACK"], 0)} × ${num(node["LOOP AMOUNT"], 0)}`;
     default: {
@@ -101,6 +105,35 @@ export function simulateSkill(skill: ParsedSkill, opts: SimOptions = {}): SimRes
             { t: start, kind: "HITBOX", node: i, label: label(node), damage: dmg, pos, size },
             notes
           );
+          // branch-on-hit: the routing surface the model used to skip silently.
+          // Default = whiff path (line continues past the hitbox); assumeHit
+          // takes the jump — a taken branch replaces the rest of the line.
+          const hitTarget = typeof node.BRANCH === "string" ? node.BRANCH.trim() : "";
+          if (hitTarget && !hitTarget.startsWith(">")) {
+            const bdef = skill.branches?.[hitTarget];
+            const req = branchReq(bdef);
+            if (!bdef) {
+              if (opts.assumeHit) notes.push(`Hit branch "${hitTarget}" not present in this skill`);
+            } else if (req.length) {
+              if (opts.assumeHit) {
+                const conds = req.map((r) => String((r as Block)?.K_NAME ?? "?")).join(", ");
+                notes.push(
+                  `Hit branch "${hitTarget}" gated by ${conds} — preview can't evaluate player state; line continues`
+                );
+              }
+            } else if (opts.assumeHit) {
+              if (depth < 4) {
+                notes.push(`Hit at ${start.toFixed(2)}s — branch "${hitTarget}" taken (assumed hit, inlined)`);
+                walk(branchLine(bdef), depth + 1);
+                return;
+              }
+              notes.push(`Hit branch "${hitTarget}" not expanded (depth cap)`);
+            } else if (dmg > 0) {
+              notes.push(
+                `Hitbox ${dmg} dmg → branch "${hitTarget}" on hit (assumed miss — line continues; enable "assume hits land" to take it)`
+              );
+            }
+          }
           break;
         }
         case "SFX":
@@ -193,17 +226,52 @@ export function simulateSkill(skill: ParsedSkill, opts: SimOptions = {}): SimRes
           break;
         }
         case "HITCNCL": {
-          t += BUFFER;
+          const win = num(node.TIME, 0);
+          const endlag = Math.max(0, num(node.ENDLAG, 0));
           const br = String(node.BRANCH ?? "").trim();
+          // green FLIP = pass on hit; assumeHit decides which side is "true".
+          // Default (miss assumed): FLIP-true windows fail → whiff ENDLAG.
+          const pass = Boolean(node.FLIP) === Boolean(opts.assumeHit);
+          const failLag = pass ? 0 : endlag;
+          t += BUFFER + failLag;
           push(
             events,
-            { t: start, kind: "HITCNCL", node: i, label: label(node), branch: br || undefined },
+            {
+              t: start,
+              ...(failLag > 0 ? { end: t } : {}),
+              kind: "HITCNCL",
+              node: i,
+              label: label(node),
+              branch: br || undefined,
+            },
             notes
           );
-          if (br) {
-            notes.push(
-              `Hit-cancel window ${num(node.TIME, 0)}s → branch "${br}" fires only ${node.FLIP ? "on hit" : "on miss"} (not simulated without hit state)`
-            );
+          if (pass) {
+            const bdef = br ? skill.branches?.[br] : undefined;
+            if (bdef && !branchReq(bdef).length && depth < 4) {
+              notes.push(
+                `Hit-cancel window ${win}s passed (assumed ${node.FLIP ? "hit" : "miss"}) — branch "${br}" inlined`
+              );
+              walk(branchLine(bdef), depth + 1);
+              return;
+            }
+            if (br) {
+              notes.push(
+                `Hit-cancel passed — branch "${br}" ${bdef ? "gated, not expanded" : "not present in this skill"}`
+              );
+            }
+          } else {
+            if (br) {
+              notes.push(
+                opts.assumeHit
+                  ? `Hit-cancel window ${win}s failed (assumed ${node.FLIP ? "hit" : "miss"}) → ENDLAG ${endlag}s; branch "${br}" fires ${node.FLIP ? "on hit" : "on miss"}`
+                  : `Hit-cancel window ${win}s → branch "${br}" fires only ${node.FLIP ? "on hit" : "on miss"} (not simulated without hit state)`
+              );
+            } else if (failLag > 0) {
+              notes.push(
+                `Hit-cancel failed (assumed ${node.FLIP ? "hit" : "miss"}) — ENDLAG ${endlag}s applied`
+              );
+            }
           }
           break;
         }
@@ -307,6 +375,20 @@ export function simulateSkill(skill: ParsedSkill, opts: SimOptions = {}): SimRes
             },
             notes
           );
+          break;
+        }
+        case "LOOK": {
+          // camera tween — spans like ANIM (does not block the timeline);
+          // sequence shots with explicit WAITs when cutscene timing matters.
+          const time = Math.max(0, num(node.TIME, 0.3));
+          t += BUFFER;
+          push(events, { t: start, end: start + time, kind: "LOOK", node: i, label: label(node) }, notes);
+          break;
+        }
+        case "GRAB": {
+          const time = Math.max(0, num(node.TIME, 0.5));
+          t += BUFFER;
+          push(events, { t: start, end: start + time, kind: "GRAB", node: i, label: label(node) }, notes);
           break;
         }
         case "SKILL":

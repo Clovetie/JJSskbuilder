@@ -6,6 +6,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import PreviewCanvas from "./PreviewCanvas";
+import CutsceneMaker from "./CutsceneMaker";
 import dynamic from "next/dynamic";
 
 // three.js viewport — client-only (WebGL), loaded lazily.
@@ -23,7 +24,7 @@ import type { Block, ParsedSkill, SimResult, SlotType, ValidationReport } from "
 
 const STORAGE_KEY = "jjs-studio-v1";
 const SLOTS: SlotType[] = ["SKILL", "SPECIAL", "AWAKENING", "MELEE", "CHASE"];
-type Tab = "preview" | "test" | "code";
+type Tab = "preview" | "test" | "code" | "cutscene";
 
 const emptySim: SimResult = { events: [], durationSec: 0, totalDamage: 0, hits: 0, dps: 0, tags: {}, notes: [] };
 
@@ -78,6 +79,8 @@ export default function Studio() {
   // character state
   const [charMeta, setCharMeta] = useState<CharMeta>(EMPTY_META);
   const [tagStr, setTagStr] = useState("");
+  /** Assume every hitbox lands — takes HITBOX/HITCNCL branch-on-hit paths in sim. */
+  const [assumeHit, setAssumeHit] = useState(false);
   const [charList, setCharList] = useState<
     { slug: string; name: string; base: string; author?: string; skills: number }[] | null
   >(null);
@@ -92,6 +95,7 @@ export default function Studio() {
           activeSkill?: number;
           charMeta?: Partial<CharMeta>;
           tagStr?: string;
+          assumeHit?: boolean;
         };
         if (Array.isArray(saved.skills) && saved.skills.length) {
           setSkills(saved.skills);
@@ -99,6 +103,7 @@ export default function Studio() {
         }
         if (saved.charMeta) setCharMeta({ ...EMPTY_META, ...saved.charMeta });
         if (typeof saved.tagStr === "string") setTagStr(saved.tagStr);
+        if (typeof saved.assumeHit === "boolean") setAssumeHit(saved.assumeHit);
       }
     } catch {
       /* ignore corrupt state */
@@ -109,18 +114,21 @@ export default function Studio() {
   useEffect(() => {
     if (!hydrated) return;
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ skills, activeSkill, charMeta, tagStr }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ skills, activeSkill, charMeta, tagStr, assumeHit }));
     } catch {
       /* quota */
     }
-  }, [skills, activeSkill, charMeta, tagStr, hydrated]);
+  }, [skills, activeSkill, charMeta, tagStr, assumeHit, hydrated]);
 
   const idx = Math.min(activeSkill, Math.max(0, skills.length - 1));
   const skill: ParsedSkill | undefined = skills[idx];
 
   const tags = useMemo(() => parseTagString(tagStr), [tagStr]);
   const report: ValidationReport = useMemo(() => validateSkills(skills), [skills]);
-  const sim: SimResult = useMemo(() => (skill ? simulateSkill(skill, { tags }) : emptySim), [skill, tags]);
+  const sim: SimResult = useMemo(
+    () => (skill ? simulateSkill(skill, { tags, assumeHit }) : emptySim),
+    [skill, tags, assumeHit]
+  );
   const errors = report.issues.filter((i) => i.severity === "error");
   const warnings = report.issues.filter((i) => i.severity === "warning");
 
@@ -738,6 +746,9 @@ export default function Studio() {
           <button className={`tab ${tab === "code" ? "active" : ""}`} onClick={() => setTab("code")}>
             {"</>"} Code
           </button>
+          <button className={`tab ${tab === "cutscene" ? "active" : ""}`} onClick={() => setTab("cutscene")} title="Letterboxed camera-cutscene composer">
+            🎞 Cutscene
+          </button>
         </div>
 
         {tab === "preview" && (
@@ -812,6 +823,21 @@ export default function Studio() {
             <div className="hint" style={{ marginBottom: 8 }}>
               Seed the opponent&apos;s tag store before the cast — try <code>Flames=5</code> on Ember Lance, Cinder Nova
               or Flame Step to watch the CHECK pass into the <b>Empowered …</b> branch.
+            </div>
+            <label
+              className="field"
+              style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer" }}
+            >
+              <input
+                type="checkbox"
+                checked={assumeHit}
+                onChange={(e) => setAssumeHit(e.target.checked)}
+              />
+              assume hits land
+            </label>
+            <div className="hint" style={{ marginBottom: 8 }}>
+              Takes HITBOX branch-on-hit and hit-cancel windows as if the attack connected — watch the{" "}
+              <b>Hit</b>/<b>Blocked</b> response branches play in Preview. Off = the whiff path.
             </div>
             <div className="stat-chips" style={{ padding: "0 0 12px", borderBottom: "none" }}>
               <span className="stat">
@@ -939,6 +965,14 @@ export default function Studio() {
             )}
           </>
         )}
+
+        {tab === "cutscene" && (
+          <CutsceneMaker
+            skillName={skill?.name ?? ""}
+            branchName={activeBranch}
+            onInsert={(nodes) => mutate((prev) => setActiveLine(prev, [...activeLine, ...nodes]))}
+          />
+        )}
       </div>
     </div>
   );
@@ -957,6 +991,8 @@ function kindColor(kind: string): string {
     HITCNCL: "#f472b6",
     COUNTER: "#f472b6",
     LOOP: "#2dd4bf",
+    LOOK: "#e879f9",
+    GRAB: "#a3e635",
   };
   return map[kind] ?? "#94a3b8";
 }

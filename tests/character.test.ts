@@ -360,3 +360,77 @@ test("every skill's routing targets resolve within its own entry", () => {
     `dangling routing targets (cross-entry allowed only for ${KNOWN_CROSS_ENTRY}): ${unexpected.join(", ")}`
   );
 });
+
+// ── simulate: branch-on-hit routing + hit-cancel windows ──────────────────
+
+test("simulate assumeHit takes HITBOX branch-on-hit (v5 hit routing)", () => {
+  const kit = JSON.parse(
+    fs.readFileSync(path.join(ROSTERS, "chloros-grove-warden.json"), "utf8")
+  ) as Character;
+  const charge = kit.skills.find((s) => s.name === "Rhízōma Charge")!;
+
+  const miss = simulateSkill(charge, {});
+  assert.ok(
+    miss.notes.some((n) => n.includes('branch "Hit"') && n.includes("assumed miss")),
+    `default sim should note the untaken hit path: ${JSON.stringify(miss.notes)}`
+  );
+  assert.ok(
+    !miss.events.some((e) => e.label === "wait 0.4s"),
+    "flourish wait stays off the whiff path"
+  );
+
+  const hit = simulateSkill(charge, { assumeHit: true });
+  assert.ok(
+    hit.notes.some((n) => n.includes('branch "Hit" taken')),
+    `assumeHit should inline the Hit branch: ${JSON.stringify(hit.notes)}`
+  );
+  assert.ok(
+    hit.events.some((e) => e.label === "wait 0.4s"),
+    "flourish wait runs on the hit path"
+  );
+});
+
+test("simulate HITCNCL: ENDLAG on the miss path, confirm branch under assumeHit", () => {
+  const slam = loadDemo().skills.find((s) => s.name === "Cinder Slam")!;
+  const down = branchLine(slam.branches?.DownSlam);
+  const lineWithLag = (lag: number) =>
+    down.map((n) => (n.K_NAME === "HITCNCL" ? { ...n, ENDLAG: lag } : n));
+
+  const whiff = simulateSkill({ ...slam, line: lineWithLag(0.25) }, {});
+  const noLag = simulateSkill({ ...slam, line: lineWithLag(0) }, {});
+  assert.ok(
+    Math.abs(whiff.durationSec - (noLag.durationSec + 0.25)) < 0.02,
+    `whiff ENDLAG adds its 0.25s (got ${whiff.durationSec} vs ${noLag.durationSec})`
+  );
+  assert.ok(
+    whiff.notes.some((n) => n.includes("Cinder Confirm") && n.includes("on hit")),
+    `default keeps the conditional note: ${JSON.stringify(whiff.notes)}`
+  );
+
+  const hit = simulateSkill({ ...slam, line: down }, { assumeHit: true });
+  assert.ok(
+    hit.notes.some((n) => n.includes('branch "Down Hit" taken')),
+    `assumeHit takes the hitbox's own branch first: ${JSON.stringify(hit.notes)}`
+  );
+  // docs15 open question 5, now modelled: behind a branching hitbox the
+  // confirm is unreachable — the jump replaces the rest of the line.
+  assert.ok(
+    !hit.notes.some((n) => n.includes("Cinder Confirm") && n.includes("inlined")),
+    "confirm stays unreachable behind a branching hitbox"
+  );
+
+  // With a non-branching hitbox the window IS reachable and takes the confirm.
+  const noJump = down.map((n) =>
+    n.K_NAME === "HITBOX" && n.BRANCH === "Down Hit" ? { ...n, BRANCH: "" } : n
+  );
+  const reachable = simulateSkill({ ...slam, line: noJump }, { assumeHit: true });
+  assert.ok(
+    reachable.notes.some((n) => n.includes('branch "Cinder Confirm"') && n.includes("inlined")),
+    `assumeHit takes the confirm when the hitbox doesn't jump: ${JSON.stringify(reachable.notes)}`
+  );
+  const hcIdx = reachable.events.findIndex((e) => e.kind === "HITCNCL");
+  assert.ok(
+    hcIdx >= 0 && reachable.events.slice(hcIdx + 1).some((e) => e.kind === "VISUAL"),
+    "confirm branch content runs after the hit-cancel node"
+  );
+});

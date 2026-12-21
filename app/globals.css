@@ -799,3 +799,49 @@ canvas {
     max-height: none;
   }
 }
+
+/* cutscene maker — letterboxed camera composer */
+.cutscene-stage {
+  position: relative;
+  height: 300px;
+  background: #07090c;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+.cutscene-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.letterbox {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: #000;
+  z-index: 4;
+  pointer-events: none;
+  transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.letterbox.top {
+  top: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+.letterbox.bottom {
+  bottom: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+.cutscene-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: 10px;
+}
+.cutscene-shots input[type="number"] {
+  width: 62px;
+}
+.cutscene-shots select {
+  max-width: 130px;
+}
+.cutscene-wrap .transport input[type="range"] {
+  accent-color: var(--accent);
+}

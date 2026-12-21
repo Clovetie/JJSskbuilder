@@ -149,6 +149,10 @@ export interface SimResult {
 export interface SimOptions {
   /** Starting tag store — e.g. { "Flames": 5 } to preview empowered paths. */
   tags?: Record<string, number>;
+  /** Assume every hitbox contact lands: HITBOX branch-on-hit and HITCNCL
+   *  pass-on-hit paths are taken (inlined, replace the rest of the line).
+   *  Default false = the whiff/miss path — line continues past the hitbox. */
+  assumeHit?: boolean;
 }
 
 /** A full character: metadata + the skill document agents assemble. */
