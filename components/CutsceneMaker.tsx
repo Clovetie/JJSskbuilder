@@ -323,9 +323,24 @@ export default function CutsceneMaker({ skillName, branchName, onInsert }: Props
 
   const copyNodes = async () => {
     if (!shots.length) return;
+    const payload = JSON.stringify(shots.flatMap(shotNodes), null, 2);
     try {
-      await navigator.clipboard.writeText(JSON.stringify(shots.flatMap(shotNodes), null, 2));
+      await navigator.clipboard.writeText(payload);
       notify("LOOK + WAIT nodes copied as JSON");
+      return;
+    } catch {
+      /* permissions policy may block the async clipboard API — legacy fallback */
+    }
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = payload;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      ta.remove();
+      notify(ok ? "LOOK + WAIT nodes copied as JSON" : "Clipboard unavailable — use Insert instead");
     } catch {
       notify("Clipboard unavailable — use Insert instead");
     }

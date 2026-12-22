@@ -114,6 +114,14 @@ export default function Studio() {
     setHydrated(true);
   }, []);
 
+  // deep link — /studio?character=chloros-grove-warden opens that kit on load
+  useEffect(() => {
+    if (!hydrated) return;
+    const slug = new URLSearchParams(window.location.search).get("character");
+    if (slug && /^[a-z0-9][a-z0-9-]*$/.test(slug)) void openCharacter(slug);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hydrated]);
+
   useEffect(() => {
     if (!hydrated) return;
     try {
@@ -353,6 +361,25 @@ export default function Studio() {
     try {
       await navigator.clipboard.writeText(text);
       setCodeStatus({ kind: "good", msg: okMsg });
+      return;
+    } catch {
+      /* the preview iframe's permissions policy blocks the async clipboard
+         API — fall back to the legacy sync path before giving up */
+    }
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      ta.remove();
+      setCodeStatus(
+        ok
+          ? { kind: "good", msg: okMsg }
+          : { kind: "bad", msg: "Clipboard unavailable — select and copy manually" }
+      );
     } catch {
       setCodeStatus({ kind: "bad", msg: "Clipboard unavailable — select and copy manually" });
     }
@@ -401,6 +428,9 @@ export default function Studio() {
         kind: errs ? "bad" : "good",
         msg: `Opened “${data.character.name}” — ${data.character.skills.length} slots, ${errs} validation error(s).`,
       });
+      // make the URL shareable and the tab identifiable
+      window.history.replaceState(null, "", `?character=${slug}`);
+      document.title = `${data.character.name} — JJS Skill Studio`;
     } catch (e) {
       setCodeStatus({ kind: "bad", msg: e instanceof Error ? e.message : "Failed to open character" });
     } finally {
