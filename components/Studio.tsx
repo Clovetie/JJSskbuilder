@@ -23,6 +23,9 @@ import { BASES } from "@/lib/gamedata";
 import type { Block, ParsedSkill, SimResult, SlotType, ValidationReport } from "@/lib/types";
 
 const STORAGE_KEY = "jjs-studio-v1";
+/** The in-game import box accepts ≤20K characters at a time — longer KLUv
+ * codes are offered as copyable chunks of at most this size. */
+const CODE_CHUNK = 20_000;
 const SLOTS: SlotType[] = ["SKILL", "SPECIAL", "AWAKENING", "MELEE", "CHASE"];
 type Tab = "preview" | "test" | "code" | "cutscene";
 
@@ -356,6 +359,10 @@ export default function Studio() {
   };
 
   const characterJson = () => JSON.stringify({ ...charMeta, skills }, null, 2);
+
+  /** Long codes split into ≤20K copyable chunks (empty when no code). */
+  const codeChunks: string[] = [];
+  for (let i = 0; i < codeText.length; i += CODE_CHUNK) codeChunks.push(codeText.slice(i, i + CODE_CHUNK));
 
   const loadCharList = async () => {
     if (charList) return;
@@ -954,6 +961,31 @@ export default function Studio() {
                 }}
                 spellCheck={false}
               />
+              {codeChunks.length > 1 && (
+                <div className="code-chunks">
+                  <label className="field">
+                    Over the 20K import limit — copy in {codeChunks.length} chunks, in order
+                  </label>
+                  {codeChunks.map((chunk, i) => (
+                    <div key={i} className="code-chunk">
+                      <div className="chunk-head">
+                        <span className="chunk-meta">
+                          chunk {i + 1}/{codeChunks.length} · {chunk.length.toLocaleString("en-US")} chars
+                        </span>
+                        <button
+                          className="btn small"
+                          onClick={() =>
+                            void copy(chunk, `Chunk ${i + 1} copied (${chunk.length.toLocaleString("en-US")} chars)`)
+                          }
+                        >
+                          ⧉ Copy chunk {i + 1}
+                        </button>
+                      </div>
+                      <textarea rows={3} readOnly value={chunk} spellCheck={false} />
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
             <div className="code-actions" style={{ paddingTop: 0 }}>
               <button className="btn small ghost" onClick={() => setShowJson((v) => !v)}>

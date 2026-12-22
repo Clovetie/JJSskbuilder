@@ -707,6 +707,28 @@ canvas {
   max-height: 260px;
   overflow: auto;
 }
+/* chunked copy fields for codes over the 20K import limit */
+.code-chunks {
+  margin-top: 10px;
+}
+.code-chunk {
+  margin-top: 8px;
+}
+.code-chunk .chunk-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.code-chunk .chunk-meta {
+  font-size: 11px;
+  color: var(--muted);
+}
+.code-chunk textarea {
+  font-size: 11px;
+  resize: none;
+}
 
 /* docs page */
 .docs {
