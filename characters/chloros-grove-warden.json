@@ -6015,7 +6015,7 @@
           "TIME": 0.55,
           "STUN": 1.2,
           "CANCEL ENEMY": true,
-          "BRANCH": "Rake Riposte"
+          "BRANCH": "Katápates"
         },
         {
           "K_NAME": "WAIT",
@@ -6091,7 +6091,8 @@
           "PREVIEW": [
             0,
             15
-          ]
+          ],
+          "BRANCH": "Rake Rekka"
         },
         {
           "K_NAME": "VISUAL",
@@ -6522,11 +6523,94 @@
             }
           ]
         },
-        "Rake Riposte": {
+        "Katápates": {
           "Line": [
             {
               "K_NAME": "WAIT",
               "TIME": 0.15
+            },
+            {
+              "K_NAME": "VELO",
+              "FORCE": "0, 0, -12",
+              "TIME": 0.25,
+              "FADE": false,
+              "TRACK": false,
+              "TRUE RAGDOLL": false,
+              "RAGDOLL": 0,
+              "RELATIVE FROM BRANCH": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 4909206080,
+              "SPEED": 1.15,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "HITBOX",
+              "SIZE": "14, 6, 14",
+              "POSITION": "0, -1, 2",
+              "DAMAGE": 8,
+              "STUN": 1.6,
+              "ATTACK TYPE": "Melee",
+              "SINGLE TARGET": false,
+              "IGNORE WAKEUP": false,
+              "STUN ANIM": true,
+              "PREVIEW": [
+                0,
+                15
+              ]
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Burst",
+              "COLOR": "52, 168, 136",
+              "ALT COLOR": "74, 128, 92",
+              "TIME": 0.4,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 4,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "POSITION": "0, -2, 1"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Medium",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "52, 168, 136",
+              "TIME": 0.3,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 1,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Glow",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 0.25,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 0.95,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": 1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "130, 235, 195",
+              "SPEED": "0, 0",
+              "TEXTURE": 7814053668,
+              "ROTATION": "0, 360"
             },
             {
               "K_NAME": "TAG",
@@ -6543,7 +6627,7 @@
               "CHECK": ">=3",
               "TIME": 0,
               "ADD/REMOVE": "Add",
-              "BRANCH": "Riposte Dendron",
+              "BRANCH": "Katápates Dendron",
               "LAST HIT": -1
             },
             {
@@ -6553,7 +6637,7 @@
               "CHECK": ">=2",
               "TIME": 0,
               "ADD/REMOVE": "Add",
-              "BRANCH": "Riposte Toxos",
+              "BRANCH": "Katápates Toxos",
               "LAST HIT": -1
             },
             {
@@ -6571,10 +6655,10 @@
             },
             {
               "K_NAME": "HITBOX",
-              "SIZE": "12, 9, 12",
-              "POSITION": "0, 0, 4",
-              "DAMAGE": 9,
-              "STUN": 0.9,
+              "SIZE": "16, 9, 16",
+              "POSITION": "0, 0, 3",
+              "DAMAGE": 7,
+              "STUN": 0.6,
               "ATTACK TYPE": "Melee",
               "SINGLE TARGET": false,
               "IGNORE WAKEUP": false,
@@ -6597,20 +6681,8 @@
               "LAST HIT": 1
             },
             {
-              "K_NAME": "VISUAL",
-              "EFFECT": "360 Wind",
-              "COLOR": "130, 235, 195",
-              "ALT COLOR": "205, 255, 238",
-              "TIME": 0.4,
-              "OPACITY": 0,
-              "ALT OPACITY": 100,
-              "SIZE": 4,
-              "BODY PART": "HumanoidRootPart",
-              "LAST HIT": -1
-            },
-            {
               "K_NAME": "PARTICLE",
-              "COLOR": "130, 235, 195",
+              "COLOR": "205, 255, 238",
               "SPEED": "0, 0",
               "TEXTURE": 7814053668,
               "ROTATION": "0, 360"
@@ -6622,7 +6694,7 @@
           ],
           "Req": []
         },
-        "Riposte Toxos": {
+        "Katápates Toxos": {
           "Line": [
             {
               "K_NAME": "SFX",
@@ -6710,7 +6782,7 @@
           ],
           "Req": []
         },
-        "Riposte Dendron": {
+        "Katápates Dendron": {
           "Line": [
             {
               "K_NAME": "SFX",
@@ -6790,6 +6862,181 @@
           ],
           "Req": []
         },
+        "Rake Rekka": {
+          "Line": [
+            {
+              "K_NAME": "SFX",
+              "ID": 139795256698131,
+              "SPEED": 1.1,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Melee Trail",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "52, 168, 136",
+              "TIME": 0.3,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 1,
+              "BODY PART": "Right Arm",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "SIZE": "14, 9, 14",
+              "POSITION": "0, 0, 3",
+              "DAMAGE": 5,
+              "STUN": 0.6,
+              "ATTACK TYPE": "Melee",
+              "SINGLE TARGET": false,
+              "IGNORE WAKEUP": false,
+              "STUN ANIM": true,
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "BRANCH": "Rake Rekka 2"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Glow",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 0.25,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 0.95,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": 1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Slash",
+              "COLOR": "52, 168, 136",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.28,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 2.6,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.22
+            }
+          ],
+          "Req": []
+        },
+        "Rake Rekka 2": {
+          "Line": [
+            {
+              "K_NAME": "SFX",
+              "ID": 8595975458,
+              "SPEED": 1.15,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Melee Trail",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "52, 168, 136",
+              "TIME": 0.3,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 1,
+              "BODY PART": "Left Arm",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "SIZE": "16, 11, 16",
+              "POSITION": "0, 0, 2",
+              "DAMAGE": 7,
+              "STUN": 1.3,
+              "ATTACK TYPE": "Melee",
+              "SINGLE TARGET": false,
+              "IGNORE WAKEUP": false,
+              "STUN ANIM": true,
+              "PREVIEW": [
+                0,
+                15
+              ]
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Bloom",
+              "VALUE": 1,
+              "TIME": 60,
+              "ADD/REMOVE": "Add",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Glow",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 0.25,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 0.95,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": 1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "130, 235, 195",
+              "SPEED": "0, 0",
+              "TEXTURE": 7814053668,
+              "ROTATION": "0, 360"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "360 Wind",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 0.4,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 5,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 8595975878,
+              "SPEED": 1,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.5
+            }
+          ],
+          "Req": []
+        },
         "Toxos": {
           "Line": [
             {
@@ -6846,7 +7093,7 @@
               "TIME": 0.55,
               "STUN": 1.2,
               "CANCEL ENEMY": true,
-              "BRANCH": "Rake Riposte"
+              "BRANCH": "Katápates"
             },
             {
               "K_NAME": "WAIT",
@@ -7124,7 +7371,7 @@
               "TIME": 0.55,
               "STUN": 1.2,
               "CANCEL ENEMY": true,
-              "BRANCH": "Rake Riposte"
+              "BRANCH": "Katápates"
             },
             {
               "K_NAME": "WAIT",
@@ -7332,20 +7579,38 @@
           "LAST HIT": -1
         },
         {
-          "K_NAME": "HITBOX",
-          "SIZE": "8, 7, 8",
+          "K_NAME": "SFX",
+          "ID": 139795256698131,
+          "SPEED": 1.2,
+          "VOLUME": 2,
+          "END": 5,
+          "START": 0,
+          "FADE IN": 0,
+          "FADE OUT": 0,
+          "CANCEL": false,
+          "GLOBAL": false,
+          "CLIENT SIDED": false
+        },
+        {
+          "K_NAME": "PROJECTILE",
+          "PROJECTILE TAG": "k4hook",
+          "SPEED": 55,
+          "TIME": 1.1,
+          "DAMAGE": 3,
+          "SIZE": "2, 2, 11",
+          "ATTACK TYPE": "Bullet",
+          "STUN": 0.4,
           "POSITION": "0, 1, 3",
-          "DAMAGE": 0,
-          "STUN": 0.5,
-          "ATTACK TYPE": "Melee",
-          "SINGLE TARGET": false,
-          "IGNORE WAKEUP": false,
+          "ROTATION": "-35, 0, 0",
+          "BLOCKABLE": false,
+          "CONTINUE": true,
+          "CANCEL ENEMY": false,
+          "FILTER INTERVAL": 0.6,
           "STUN ANIM": true,
-          "PREVIEW": [
-            0,
-            15
-          ],
-          "BRANCH": "Vine Snare"
+          "IGNORE WAKEUP": false,
+          "CAN KILL": true,
+          "DEBREE": 2,
+          "BRANCH": "Agkístra"
         },
         {
           "K_NAME": "HITBOX",
@@ -7866,12 +8131,12 @@
           ],
           "Req": []
         },
-        "Vine Snare": {
+        "Agkístra": {
           "Line": [
             {
               "K_NAME": "SFX",
               "ID": 139795256698131,
-              "SPEED": 1.15,
+              "SPEED": 1.25,
               "VOLUME": 2,
               "END": 5,
               "START": 0,
@@ -7880,17 +8145,6 @@
               "CANCEL": false,
               "GLOBAL": false,
               "CLIENT SIDED": false
-            },
-            {
-              "K_NAME": "VELO",
-              "FORCE": "0, 0, -14",
-              "TIME": 0.3,
-              "FADE": false,
-              "TRACK": false,
-              "TRUE RAGDOLL": false,
-              "RAGDOLL": 0,
-              "RELATIVE FROM BRANCH": false,
-              "LAST HIT": -1
             },
             {
               "K_NAME": "GRAB",
@@ -7903,12 +8157,27 @@
             },
             {
               "K_NAME": "WAIT",
-              "TIME": 0.5
+              "TIME": 0.3
+            },
+            {
+              "K_NAME": "VELO",
+              "FORCE": "0, 0, 10",
+              "TIME": 0.3,
+              "FADE": false,
+              "TRACK": false,
+              "TRUE RAGDOLL": false,
+              "RAGDOLL": 0,
+              "RELATIVE FROM BRANCH": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.15
             },
             {
               "K_NAME": "STATE",
               "STATE": "Stun",
-              "TIME": 0.6,
+              "TIME": 0.7,
               "LAST HIT": -1,
               "CANCEL ON END": true,
               "DISABLE BURST": false
@@ -7934,7 +8203,7 @@
               "CHECK": ">=3",
               "TIME": 0,
               "ADD/REMOVE": "Add",
-              "BRANCH": "Snare Dendron",
+              "BRANCH": "Agkístra Dendron",
               "LAST HIT": -1
             },
             {
@@ -7944,14 +8213,14 @@
               "CHECK": ">=2",
               "TIME": 0,
               "ADD/REMOVE": "Add",
-              "BRANCH": "Snare Toxos",
+              "BRANCH": "Agkístra Toxos",
               "LAST HIT": -1
             },
             {
               "K_NAME": "SFX",
-              "ID": 3059775624,
-              "SPEED": 1,
-              "VOLUME": 1.5,
+              "ID": 8595975458,
+              "SPEED": 1.1,
+              "VOLUME": 2,
               "END": 5,
               "START": 0,
               "FADE IN": 0,
@@ -7961,31 +8230,52 @@
               "CLIENT SIDED": false
             },
             {
+              "K_NAME": "HITBOX",
+              "SIZE": "15, 9, 15",
+              "POSITION": "0, 0, 3",
+              "DAMAGE": 7,
+              "STUN": 0.6,
+              "ATTACK TYPE": "Melee",
+              "SINGLE TARGET": false,
+              "IGNORE WAKEUP": false,
+              "STUN ANIM": true,
+              "PREVIEW": [
+                0,
+                15
+              ]
+            },
+            {
               "K_NAME": "VISUAL",
-              "EFFECT": "Cylinder",
+              "EFFECT": "Glow",
               "COLOR": "130, 235, 195",
               "ALT COLOR": "205, 255, 238",
-              "TIME": 0.5,
+              "TIME": 0.25,
               "OPACITY": 0,
               "ALT OPACITY": 100,
-              "SIZE": 2.6,
+              "SIZE": 0.95,
               "BODY PART": "HumanoidRootPart",
-              "LAST HIT": -1,
-              "POSITION": "0, 1, 2"
+              "LAST HIT": 1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "130, 235, 195",
+              "SPEED": "0, 0",
+              "TEXTURE": 7814053668,
+              "ROTATION": "0, 360"
             },
             {
               "K_NAME": "WAIT",
-              "TIME": 0.3
+              "TIME": 0.4
             }
           ],
           "Req": []
         },
-        "Snare Toxos": {
+        "Agkístra Toxos": {
           "Line": [
             {
               "K_NAME": "SFX",
-              "ID": 8595975458,
-              "SPEED": 1.1,
+              "ID": 139795256698131,
+              "SPEED": 1.15,
               "VOLUME": 2,
               "END": 5,
               "START": 0,
@@ -8061,7 +8351,7 @@
           ],
           "Req": []
         },
-        "Snare Dendron": {
+        "Agkístra Dendron": {
           "Line": [
             {
               "K_NAME": "SFX",

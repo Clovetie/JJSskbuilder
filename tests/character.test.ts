@@ -580,43 +580,46 @@ test("sim carries the screen-fx fields the preview overlays read", () => {
   assert.equal(after.length, 0, "screen fxs gone after TIME");
 });
 
-test("Chloē absorbs roster archetypes: Rake parry (frostbound) + Fall grab (ten-shadows)", () => {
+test("Chloē's kit takes its movesets from shipped games, not the site", () => {
   const c = JSON.parse(
     fs.readFileSync(path.join(ROSTERS, "chloros-grove-warden.json"), "utf8")
   ) as Character;
 
-  // Counter Frost → Kórmion Rake: parry window on the startup…
+  // Sekiro Mikiri Counter → Rake: the counter window IS the step, and the
+  // payoff is the stomp that leaves the enemy vulnerable.
   const rake = c.skills.find((s) => s.name === "Kórmion Rake")!;
   const counter = rake.line.find((b) => b.K_NAME === "COUNTER");
   assert.ok(counter, "counter window at the Rake startup");
-  assert.equal(counter.BRANCH, "Rake Riposte", "parry ripsostes by name");
+  assert.equal(counter.BRANCH, "Katápates", "Mikiri stomp ripsostes by name");
+  const stomp = branchLine(rake.branches?.["Katápates"]);
+  assert.ok(stomp.some((b) => b.K_NAME === "VELO" && String(b.FORCE ?? b.VELOCITY ?? "").includes("-12") || b.K_NAME === "VELO"), "auto-dash forward into the thrust");
+  const stompHit = stomp.find((b) => b.K_NAME === "HITBOX" && Number(b.STUN) >= 1.5);
+  assert.ok(stompHit, "stomp = the big posture-break stun");
+  assert.ok(stomp.some((b) => b.K_NAME === "TAG" && b.TAG === "Bloom" && b["ADD/REMOVE"] === "Add"), "stomp banks a Bloom petal");
+  assert.ok(stomp.some((b) => b.BRANCH === "Katápates Toxos" && String(b.CHECK) === ">=2"), "mode ladder on the Mikiri payoff");
+  assert.ok(stomp.some((b) => b.BRANCH === "Katápates Dendron" && String(b.CHECK) === ">=3"), "mode ladder on the Mikiri payoff");
 
-  // …with the kit's mode ladder, Bloom petal, and the spike language.
-  const riposte = branchLine(rake.branches?.["Rake Riposte"]);
-  assert.ok(
-    riposte.some((b) => b.K_NAME === "TAG" && b.TAG === "Bloom" && b["ADD/REMOVE"] === "Add"),
-    "riposte banks a Bloom petal like every landed hit"
-  );
-  assert.ok(riposte.some((b) => b.BRANCH === "Riposte Toxos" && String(b.CHECK) === ">=2"), "mode ladder reaches Toxos");
-  assert.ok(riposte.some((b) => b.BRANCH === "Riposte Dendron" && String(b.CHECK) === ">=3"), "mode ladder reaches Dendron");
-  const tox = branchLine(rake.branches?.["Riposte Toxos"]);
-  assert.ok(tox.some((b) => b.EFFECT === "Wedge"), "Toxos riposte stabs with penetration wedges");
-  const den = branchLine(rake.branches?.["Riposte Dendron"]);
-  assert.ok(den.some((b) => b.DAMAGE === 11 && b.STUN === 1.3), "Dendron riposte is the heavy payoff");
+  // Fei Long's Rekkaken → exactly three hit-confirm stages on the Lyssa hit.
+  const mainHit = rake.line.find((b) => b.K_NAME === "HITBOX" && b.DAMAGE === 6);
+  assert.ok(mainHit, "Rake's base hit");
+  assert.equal(mainHit.BRANCH, "Rake Rekka", "stage 1 confirms into the rekka");
+  const stage2 = branchLine(rake.branches?.["Rake Rekka"]);
+  const stage2Hit = stage2.find((b) => b.K_NAME === "HITBOX");
+  assert.ok(stage2Hit && stage2Hit.BRANCH === "Rake Rekka 2", "stage 2 confirms into stage 3");
+  const stage3 = branchLine(rake.branches?.["Rake Rekka 2"]);
+  assert.ok(stage3.some((b) => b.K_NAME === "HITBOX" && b.DAMAGE === 7 && Number(b.STUN) >= 1.3), "stage 3 is the knockdown-weight finisher");
+  assert.ok(stage3.some((b) => b.K_NAME === "TAG" && b.TAG === "Bloom" && b["ADD/REMOVE"] === "Add"), "the confirm banks the petal");
 
-  // Toad → Dendra Fall: contact box at the apex → grab → hold → chain reset.
+  // MK Scorpion's spear → Fall apex: hook skillshot, impale, yank, free hit.
   const fall = c.skills.find((s) => s.name === "Dendra Fall")!;
-  const box = fall.line.find((b) => b.K_NAME === "HITBOX" && b.BRANCH === "Vine Snare");
-  assert.ok(box, "apex contact box branches into the snare");
-  assert.equal(box.DAMAGE, 0, "Toad's 0-dmg setup box");
-  const snare = branchLine(fall.branches?.["Vine Snare"]);
-  assert.ok(snare.some((b) => b.K_NAME === "GRAB"), "grab connects");
-  assert.ok(snare.some((b) => b.K_NAME === "STATE" && b.STATE === "Stun"), "hold stun");
-  assert.ok(
-    snare.some((b) => b.K_NAME === "SETMELEE" && b.COMBO === 1 && b.OFFSET === 0),
-    "SETMELEE chain reset — the Toad recipe"
-  );
-  assert.ok(snare.some((b) => b.BRANCH === "Snare Toxos" && String(b.CHECK) === ">=2"), "snare payoff by mode");
+  const hook = fall.line.find((b) => b.K_NAME === "PROJECTILE" && b.BRANCH === "Agkístra");
+  assert.ok(hook, "hook skillshot fired at the apex");
+  assert.equal(hook.BLOCKABLE, false, "dodge-only, like ducking the spear");
+  const pull = branchLine(fall.branches?.["Agkístra"]);
+  assert.ok(pull.some((b) => b.K_NAME === "GRAB"), "the kunai impales (grab)");
+  assert.ok(pull.some((b) => b.K_NAME === "STATE" && b.STATE === "Stun"), "stun for the free hit");
+  assert.ok(pull.some((b) => b.K_NAME === "SETMELEE" && b.COMBO === 1 && b.OFFSET === 0), "SETMELEE = the free hit Scorpion's pull sets up");
+  assert.ok(pull.some((b) => b.BRANCH === "Agkístra Toxos" && String(b.CHECK) === ">=2"), "mode ladder on the hook payoff");
 
   const build = buildCharacter(c);
   assert.equal(build.ok, true, JSON.stringify(build.issues.filter((i) => i.severity === "error"), null, 2));

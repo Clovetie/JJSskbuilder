@@ -152,39 +152,47 @@ no export yet — documented, untested.
    it — reachable only if that jump doesn't fire or branches return (and a
    return would blow the 0.25 s window). Which is it in-game?
 
-## Chloē archetype ports (roster → Chloē)
+## Chloē moveset sourcing (internet games, not the site)
 
-Skill `key`s cap at 4 across the roster (census: 1×26, 2×12, 3×12, 4×8;
-nothing ships a key5+), and Chloē's four keys are already double-bound
-(base + Bloom≥4 finisher). So foreign skills **merge into existing
-entries** instead of taking new keys. Sources are `characters/*.json`
-kits only — never `lib/presets.ts` (the site starters = "inbreeding").
-The user's framing: other characters' skills smushed in for polish.
+Rule (user): **nothing from the site** — neither `lib/presets.ts` nor
+`characters/*.json` kits. The whole site is the previous agent's content;
+copying its kits into Chloē is "inbreeding", and stacking site-on-site is
+"slop onto slop". Design provenance must be *other shipped games*,
+scoured from the internet, then retheme-locked to SEA/PALE/DEEP/BARK,
+Greek naming, the mode ladder (Lyssa/Toxos/Dendron), and the Bloom
+economy. Node **fields** are still evidenced by roster JSON — that is
+engine syntax documentation, not moveset design.
 
-1. **frostbound Counter Frost → Kórmion Rake's startup** (`parryWindow`):
-   `STATE IFrame 0.55` + `COUNTER {ATTACK TYPE2: Melee, TIME 0.55, STUN: 1.2,
-   CANCEL ENEMY: true, BRANCH: "Rake Riposte"}` + `WAIT 0.1`, prepended to
-   every mode's ground line (after the CD/fin gates — finisher casts skip
-   it, as intended). The riposte branch carries the kit's mode ladder
-   (Lyssa wind lash / Toxos `spikeStab` wedges / Dendron Swarm+Cylinder)
-   plus a Bloom petal, so the counter feeds the same economy as every hit.
-   frostbound's own counter used matched IFrame/TIME (0.85/0.85); the port
-   keeps the 1:1 window at Rake's faster tempo.
-2. **ten-shadows Toad → Dendra Fall's apex** (`snareSetup`): a 0-dmg,
-   stun-0.5 contact `HITBOX` spliced in at line index 6 (between the
-   vine-trail visuals and the slam hit) with `BRANCH: "Vine Snare"`. The
-   branch is Toad's exact recipe — thorn SFX → `VELO 0,0,-14` yank →
-   `GRAB RightHand→Head TIME 0.5 LAST HIT 1` → `WAIT 0.5` →
-   `STATE Stun 0.6` → `SETMELEE COMBO 1 OFFSET 0` (chain reset) — then the
-   mode ladder pays out (Lyssa root-cage Cylinder / Toxos spikeStab /
-   Dendron Swarm + Wind Expand) with a Bloom petal.
-   On a missed box the line falls through to the normal slam (branch only
-   fires on a real hit), and the Toxos/Dendron mode branches never run the
-   L line, so the grab is exclusive to base Lyssa — same double-bind shape
-   as the rest of the kit.
+Three ports (skill `key`s cap at 4 roster-wide, so everything merges into
+existing entries):
 
-Sim/validator support for the ported nodes already existed (`COUNTER`,
-`GRAB`, `SETMELEE` cases in `simulate.ts`; the COUNTER branch-target check
-in `validate.ts`), so the ports needed no tool changes — only the kit and
-the archetype regression test (parry window, riposte ladder, snare chain,
-both by name).
+1. **Sekiro: Shadows Die Twice → Mikiri Counter → Kórmion Rake.** The
+   parry window is the step: `STATE IFrame` spans `COUNTER` (TIME 0.55),
+   success branches to `Katápates` — an auto-dash forward (`VELO 0,0,-12`
+   = Wolf's auto-step into the thrust), the stomp (`HITBOX` STUN 1.6 =
+   the posture break that leaves the enemy "vulnerable to a followup"),
+   ground-burst + Shake, Bloom petal, then the mode ladder (free claw /
+   thorn `spikeStab` / Swarm roots). Sources: fextralife Mikiri Counter
+   wiki ("stomping down on an enemy's weapon… large amount of damage to
+   Posture"), the Reddit mechanics breakdown (auto-dash forward, step-
+   dodge window), Fandom wiki.
+2. **Mortal Kombat → Scorpion's spear ("Get over here!") → Dendra Fall's
+   apex.** A dodge-only `PROJECTILE` hook skillshot (`BLOCKABLE:false` =
+   duck/jump it, per Ed Boon's original design notes), `BRANCH` on hit →
+   `Agkístra`: `GRAB` (the kunai impales) → `VELO 0,0,10` (the yank,
+   reeling back with them) → Stun → `SETMELEE COMBO 1` = the free hit the
+   pull sets up → mode ladder. Miss falls through to the normal slam.
+   Sources: Mortal Kombat Wiki (impale → pull through the air → free
+   hit), VGCDatabase Wiki, Glitched on Ed Boon's origin story.
+3. **Street Fighter II → Fei Long's Rekkaken → FGC "rekka" → Kórmion
+   Rake's Lyssa hit.** Exactly three stages, later stages only on hit-
+   confirm (infil's Fighting Game Glossary definition; first part safe on
+   miss). Stage 1 = Rake's base hit (`BRANCH "Rake Rekka"`), stage 2 =
+   thorn claw confirming into `Rake Rekka 2`, stage 3 = the STUN 1.3
+   finisher that banks the Bloom petal. Sources: infil.net Fighting Game
+   Glossary (Rekka), M.U.G.E.N wiki (Rekkaken — up to 3 inputs,
+   third strike knockdown).
+
+Regression test: "Chloē's kit takes its movesets from shipped games, not
+the site" pins all three by name (counter branch, hook branch, rekka
+stages) plus the build contract.
