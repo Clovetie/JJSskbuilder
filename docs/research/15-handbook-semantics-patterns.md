@@ -151,3 +151,40 @@ no export yet — documented, untested.
    line on a real hit (§6), yet `HITCNCL → "Cinder Confirm"` sits *after*
    it — reachable only if that jump doesn't fire or branches return (and a
    return would blow the 0.25 s window). Which is it in-game?
+
+## Chloē archetype ports (roster → Chloē)
+
+Skill `key`s cap at 4 across the roster (census: 1×26, 2×12, 3×12, 4×8;
+nothing ships a key5+), and Chloē's four keys are already double-bound
+(base + Bloom≥4 finisher). So foreign skills **merge into existing
+entries** instead of taking new keys. Sources are `characters/*.json`
+kits only — never `lib/presets.ts` (the site starters = "inbreeding").
+The user's framing: other characters' skills smushed in for polish.
+
+1. **frostbound Counter Frost → Kórmion Rake's startup** (`parryWindow`):
+   `STATE IFrame 0.55` + `COUNTER {ATTACK TYPE2: Melee, TIME 0.55, STUN: 1.2,
+   CANCEL ENEMY: true, BRANCH: "Rake Riposte"}` + `WAIT 0.1`, prepended to
+   every mode's ground line (after the CD/fin gates — finisher casts skip
+   it, as intended). The riposte branch carries the kit's mode ladder
+   (Lyssa wind lash / Toxos `spikeStab` wedges / Dendron Swarm+Cylinder)
+   plus a Bloom petal, so the counter feeds the same economy as every hit.
+   frostbound's own counter used matched IFrame/TIME (0.85/0.85); the port
+   keeps the 1:1 window at Rake's faster tempo.
+2. **ten-shadows Toad → Dendra Fall's apex** (`snareSetup`): a 0-dmg,
+   stun-0.5 contact `HITBOX` spliced in at line index 6 (between the
+   vine-trail visuals and the slam hit) with `BRANCH: "Vine Snare"`. The
+   branch is Toad's exact recipe — thorn SFX → `VELO 0,0,-14` yank →
+   `GRAB RightHand→Head TIME 0.5 LAST HIT 1` → `WAIT 0.5` →
+   `STATE Stun 0.6` → `SETMELEE COMBO 1 OFFSET 0` (chain reset) — then the
+   mode ladder pays out (Lyssa root-cage Cylinder / Toxos spikeStab /
+   Dendron Swarm + Wind Expand) with a Bloom petal.
+   On a missed box the line falls through to the normal slam (branch only
+   fires on a real hit), and the Toxos/Dendron mode branches never run the
+   L line, so the grab is exclusive to base Lyssa — same double-bind shape
+   as the rest of the kit.
+
+Sim/validator support for the ported nodes already existed (`COUNTER`,
+`GRAB`, `SETMELEE` cases in `simulate.ts`; the COUNTER branch-target check
+in `validate.ts`), so the ports needed no tool changes — only the kit and
+the archetype regression test (parry window, riposte ladder, snare chain,
+both by name).
