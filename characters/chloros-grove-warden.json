@@ -5576,6 +5576,14 @@
               "TIME": 0.45
             },
             {
+              "K_NAME": "TELEPORT",
+              "POSITION": "0, 0, 20",
+              "ROTATION": "0, 0, 0",
+              "LAST HIT": -1,
+              "IGNORE WALLS": false,
+              "RELATIVE FROM BRANCH": false
+            },
+            {
               "K_NAME": "VISUAL",
               "EFFECT": "Melee Trail",
               "COLOR": "130, 235, 195",
@@ -8026,6 +8034,17 @@
               "SIZE": 0.95,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": 1
+            },
+            {
+              "K_NAME": "VELO",
+              "FORCE": "0, -30, 50",
+              "TIME": 0.2,
+              "FADE": false,
+              "TRACK": false,
+              "TRUE RAGDOLL": true,
+              "RAGDOLL": 1.7,
+              "RELATIVE FROM BRANCH": false,
+              "LAST HIT": 0.2
             },
             {
               "K_NAME": "PARTICLE",
@@ -15005,6 +15024,15 @@
             {
               "TIME": 1.1,
               "K_NAME": "WAIT"
+            },
+            {
+              "K_NAME": "STATE",
+              "STATE": "SpeedMultiplier",
+              "TIME": 1.5,
+              "VALUE": 1.3,
+              "LAST HIT": -1,
+              "CANCEL ON END": true,
+              "DISABLE BURST": false
             }
           ],
           "Req": []

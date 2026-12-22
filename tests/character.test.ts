@@ -625,3 +625,53 @@ test("Chloē's kit takes its movesets from shipped games, not the site", () => {
   assert.equal(build.ok, true, JSON.stringify(build.issues.filter((i) => i.severity === "error"), null, 2));
   assert.ok(build.code?.startsWith("KLUv/"));
 });
+
+test("Chloē ports community-kit movesets (ps Max Elephant, iz Physical prowess, ps Nue)", () => {
+  const c = JSON.parse(
+    fs.readFileSync(path.join(ROSTERS, "chloros-grove-warden.json"), "utf8")
+  ) as Character;
+  const all = (root: unknown): Record<string, unknown>[] => {
+    const out: Record<string, unknown>[] = [];
+    (function w(n: unknown): void {
+      if (Array.isArray(n)) n.forEach(w);
+      else if (n && typeof n === "object") {
+        out.push(n as Record<string, unknown>);
+        Object.values(n as Record<string, unknown>).forEach(w);
+      }
+    })(root);
+    return out;
+  };
+
+  // Pre-Shinjuku Sukuna · "Dismantle | Max Elephant" → the Fall slam's
+  // victim launch: LAST HIT window + ragdoll seconds + true ragdoll.
+  const fall = c.skills.find((s) => s.name === "Dendra Fall")!;
+  const launch = all(fall.branches?.["Hit"]).find(
+    (n) => n.K_NAME === "VELO" && n["TRUE RAGDOLL"] === true
+  );
+  assert.ok(launch, "slam hurls the victim into true ragdoll");
+  assert.equal(launch["LAST HIT"], 0.2, "velocity applies to the one just hit");
+  assert.equal(launch.RAGDOLL, 1.7, "ragdoll seconds carried from the source kit");
+
+  // IZSeal's Heian Sukuna · "Physical prowess" → Bramble Vault lands into
+  // an expiring SpeedMultiplier buff (the community kit's buff direction).
+  const bramble = c.skills.find((s) => s.name === "Bramble Vault")!;
+  const base = bramble.branches?.["Base"] as { Line?: Record<string, unknown>[] } | Record<string, unknown>[];
+  const baseLine = Array.isArray(base) ? base : (base?.Line ?? []);
+  const haste = baseLine[baseLine.length - 1];
+  assert.equal(haste.K_NAME, "STATE", "vault ends on the buff state");
+  assert.equal(haste.STATE, "SpeedMultiplier");
+  assert.equal(haste.VALUE, 1.3);
+  assert.equal(haste.TIME, 1.5);
+
+  // Pre-Shinjuku Sukuna · "Perception Cleave | Totality Nue" → the Volley
+  // Toxos line blinks forward before the lance.
+  const volley = c.skills.find((s) => s.name === "Ákantha Volley")!;
+  const tp = all(volley).find((n) => n.K_NAME === "TELEPORT");
+  assert.ok(tp, "Nue dive-in blink ships in the kit");
+  assert.equal(tp.POSITION, "0, 0, 20");
+  assert.equal(tp["IGNORE WALLS"], false, "source kit's wall behavior");
+
+  const build = buildCharacter(c);
+  assert.equal(build.ok, true, JSON.stringify(build.issues.filter((i) => i.severity === "error"), null, 2));
+  assert.ok(build.code?.startsWith("KLUv/"));
+});
