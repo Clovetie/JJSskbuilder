@@ -4011,6 +4011,14 @@
               "ROTATION": "0, 360"
             },
             {
+              "K_NAME": "TELEPORT",
+              "POSITION": "0, 95, 115",
+              "ROTATION": "0, 180, 0",
+              "LAST HIT": -1,
+              "IGNORE WALLS": true,
+              "RELATIVE FROM BRANCH": false
+            },
+            {
               "K_NAME": "WAIT",
               "TIME": 7
             },
@@ -4320,6 +4328,14 @@
               "SPEED": "0, 0",
               "TEXTURE": 7814053668,
               "ROTATION": "0, 360"
+            },
+            {
+              "K_NAME": "TELEPORT",
+              "POSITION": "0, 95, 115",
+              "ROTATION": "0, 180, 0",
+              "LAST HIT": -1,
+              "IGNORE WALLS": true,
+              "RELATIVE FROM BRANCH": false
             },
             {
               "K_NAME": "WAIT",
@@ -4705,6 +4721,14 @@
               "SPEED": "0, 0",
               "TEXTURE": 7814053668,
               "ROTATION": "0, 360"
+            },
+            {
+              "K_NAME": "TELEPORT",
+              "POSITION": "0, 95, 115",
+              "ROTATION": "0, 180, 0",
+              "LAST HIT": -1,
+              "IGNORE WALLS": true,
+              "RELATIVE FROM BRANCH": false
             },
             {
               "K_NAME": "WAIT",
@@ -6264,11 +6288,44 @@
               "LAST HIT": 1
             },
             {
+              "K_NAME": "GRAB",
+              "POSITION": "0, 0, 3",
+              "ROTATION": "0, 180, 0",
+              "BODY PART": "HumanoidRootPart",
+              "BODY PART2": "HumanoidRootPart",
+              "TIME": 0.63,
+              "LAST HIT": 1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 8595975458,
+              "SPEED": 1.1,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "VELO",
+              "FORCE": "0, 0.01, 15",
+              "TIME": 1.4,
+              "FADE": true,
+              "TRACK": false,
+              "TRUE RAGDOLL": false,
+              "RAGDOLL": 0,
+              "RELATIVE FROM BRANCH": false,
+              "LAST HIT": -1
+            },
+            {
               "K_NAME": "VISUAL",
-              "EFFECT": "Whirl Slash",
-              "COLOR": "130, 235, 195",
-              "ALT COLOR": "52, 168, 136",
-              "TIME": 0.4,
+              "EFFECT": "Cylinder",
+              "COLOR": "74, 128, 92",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.5,
               "OPACITY": 0,
               "ALT OPACITY": 100,
               "SIZE": 3,
@@ -6276,8 +6333,77 @@
               "LAST HIT": -1
             },
             {
+              "K_NAME": "PARTICLE",
+              "COLOR": "205, 255, 238",
+              "SPEED": "0, 0",
+              "TEXTURE": 7814053668,
+              "ROTATION": "0, 360"
+            },
+            {
+              "K_NAME": "STATE",
+              "STATE": "Stun",
+              "TIME": 1,
+              "VALUE": 1,
+              "LAST HIT": -1,
+              "CANCEL ON END": false,
+              "DISABLE BURST": false
+            },
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 1,
+              "VALUE": 1,
+              "LAST HIT": -1,
+              "CANCEL ON END": false,
+              "DISABLE BURST": false
+            },
+            {
               "K_NAME": "WAIT",
-              "TIME": 1.1
+              "TIME": 0.2
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Whirl Slash",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "52, 168, 136",
+              "TIME": 0.3,
+              "OPACITY": 0,
+              "ALT OPACITY": 100,
+              "SIZE": 3,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "130, 235, 195",
+              "SPEED": "0, 0",
+              "TEXTURE": 7814053668,
+              "ROTATION": "0, 360"
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.25
+            },
+            {
+              "K_NAME": "LOOP",
+              "LOOP BACK": 3,
+              "LOOP AMOUNT": 8,
+              "HOLD": false
+            },
+            {
+              "K_NAME": "VELO",
+              "FORCE": "0, 40, 120",
+              "TIME": 0.2,
+              "FADE": false,
+              "TRACK": false,
+              "TRUE RAGDOLL": true,
+              "RAGDOLL": 2,
+              "RELATIVE FROM BRANCH": false,
+              "LAST HIT": 1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.6
             }
           ],
           "Req": []

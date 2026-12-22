@@ -675,3 +675,57 @@ test("Chloē ports community-kit movesets (ps Max Elephant, iz Physical prowess,
   assert.equal(build.ok, true, JSON.stringify(build.issues.filter((i) => i.severity === "error"), null, 2));
   assert.ok(build.code?.startsWith("KLUv/"));
 });
+
+test("Chloē ports community-kit movesets round 2 (yuji grab-cage Fin, iz escape blink)", () => {
+  const c = JSON.parse(
+    fs.readFileSync(path.join(ROSTERS, "chloros-grove-warden.json"), "utf8")
+  ) as Character;
+  const all = (root: unknown): Record<string, unknown>[] => {
+    const out: Record<string, unknown>[] = [];
+    (function w(n: unknown): void {
+      if (Array.isArray(n)) n.forEach(w);
+      else if (n && typeof n === "object") {
+        out.push(n as Record<string, unknown>);
+        Object.values(n as Record<string, unknown>).forEach(w);
+      }
+    })(root);
+    return out;
+  };
+
+  // yuji black flashes → Rake's Bloom finisher: the grab-cage package.
+  const rake = c.skills.find((s) => s.name === "Kórmion Rake")!;
+  const fin = rake.branches?.["Fin"] as { Line?: Record<string, unknown>[] } | Record<string, unknown>[];
+  const finLine = Array.isArray(fin) ? fin : (fin?.Line ?? []);
+  const grab = finLine.find((n) => n.K_NAME === "GRAB");
+  assert.ok(grab, "finisher cages the victim");
+  assert.equal(grab.TIME, 0.63, "yuji's exact hold time");
+  assert.equal(grab["BODY PART"], "HumanoidRootPart");
+  assert.equal(grab.ROTATION, "0, 180, 0", "spun to face away");
+  assert.ok(finLine.some((n) => n.K_NAME === "STATE" && n.STATE === "Stun"), "hold stun");
+  assert.ok(finLine.some((n) => n.K_NAME === "STATE" && n.STATE === "DirectionLock"), "yuji's DirectionLock");
+  const launch = finLine.find((n) => n.K_NAME === "VELO" && n["TRUE RAGDOLL"] === true);
+  assert.ok(launch, "yuji Finisher's sky launch");
+  assert.equal(launch.RAGDOLL, 2);
+  const beat = finLine.find((n) => n.K_NAME === "LOOP");
+  assert.ok(beat, "black-flash beat loop");
+  assert.equal(beat["LOOP BACK"], 3, "BACK equals the 3-node body before it");
+  assert.equal(beat["LOOP AMOUNT"], 8);
+  const loopIdx = finLine.indexOf(beat);
+  assert.deepEqual(
+    finLine.slice(loopIdx - 3, loopIdx).map((n) => n.K_NAME),
+    ["VISUAL", "PARTICLE", "WAIT"],
+    "loop body nodes sit immediately before LOOP"
+  );
+
+  // IZSeal's Heian Sukuna → Charge's plant timeline: sow-and-vanish blink.
+  const charge = c.skills.find((s) => s.name === "Rhízōma Charge")!;
+  const tp = all(charge).find((n) => n.K_NAME === "TELEPORT");
+  assert.ok(tp, "escape blink ships in the plant path");
+  assert.equal(tp.POSITION, "0, 95, 115");
+  assert.equal(tp.ROTATION, "0, 180, 0", "faces back from the high ground");
+  assert.equal(tp["IGNORE WALLS"], true);
+
+  const build = buildCharacter(c);
+  assert.equal(build.ok, true, JSON.stringify(build.issues.filter((i) => i.severity === "error"), null, 2));
+  assert.ok(build.code?.startsWith("KLUv/"));
+});
