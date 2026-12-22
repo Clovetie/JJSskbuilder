@@ -516,9 +516,15 @@ test("Ánthema opens with a both-players cutscene before the mode gates", () => 
   for (const bar of [barTop, barBot]) {
     assert.equal(bar.K_NAME, "VISUAL");
     assert.equal(bar.EFFECT, "Billboard");
-    assert.equal(bar["RUN ON SERVER"], true, "letterbox replicates to both players");
+    assert.notEqual(bar["RUN ON SERVER"], true, "matches kit emission convention");
+    assert.notEqual(bar["CLIENT SIDED"], true, "not restricted to one client");
   }
-  assert.equal(screen["RUN ON SERVER"], true, "screen wash replicates to both players");
+  // CLIENT SIDED is the restricting flag ("emit only for the target
+  // client") — default emission is how every roster visual reaches both
+  // players, and RUN ON SERVER:true was the one field no working kit
+  // visual carried (suspected cause of the in-game invisibility).
+  assert.notEqual(screen["RUN ON SERVER"], true, "matches kit emission convention");
+  assert.notEqual(screen["CLIENT SIDED"], true, "not restricted to one client");
   // docs15 sign-slip: ALT POSITION y must be -2×y or the bar drifts
   for (const bar of [barTop, barBot]) {
     const y = parseFloat(String(bar.POSITION).split(",")[1]);
