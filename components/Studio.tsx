@@ -500,7 +500,7 @@ export default function Studio() {
                 setRawEdit(null);
               }}
             >
-              <span className="slot">{s.slot.slice(0, 4)}</span>
+              <span className="slot">{(s.slot ?? "—").slice(0, 4)}</span>
               <span className="nm">{s.name || "—"} </span>
               {s.slot === "SKILL" && <span className="cd">K{s.key ?? "?"}</span>}
               {typeof s.cooldown === "number" && s.slot === "SKILL" && <span className="cd">{s.cooldown}s</span>}
