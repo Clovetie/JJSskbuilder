@@ -1,0 +1,74 @@
+# 20 — Community movesets taken into Chloē (and the reuse catalog)
+
+_Status: 2026-12-15. Purpose: (1) record which **community character codes —
+open-sourced online** — Chloē's kit now carries moves from, with exact
+provenance; (2) leave a reusable catalog so future rounds can keep smushing
+community movesets in without re-deriving anything._
+
+**Sourcing rule (user):** take movesets from **community character code
+shared openly online** (jjsbuilder.com hub, YouTube/Discord shares) — never
+from this site's own `lib/presets.ts` or `characters/*.json` kits (previous
+agent's content = "inbreeding"). Node **fields** remain engine syntax
+evidence; the **moveset design** must come from outside the site.
+
+Raw corpus: `tmp/community_codes/` (30+ captures; decode recipe in
+`02-klvu-code-format.md`, capture forensics in `11`/`16`/`18`). Kit key
+budget is **4** (roster-wide census), so every port **merges into an
+existing Chloē skill** — no new entries.
+
+## Ports shipped (PR #8 → main)
+
+| # | Chloē skill | Move taken | Community kit | Author / source | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Dendra Fall (L) slam `Hit` branch | **TRUE RAGDOLL victim launch** — `VELO {FORCE "0, -30, 50", TIME 0.2, RAGDOLL 1.7, TRUE RAGDOLL true, LAST HIT 0.2}`: the `LAST HIT` window applies the velocity to the target just hit, hurling them into a ragdoll that ignores ragdoll cancel | **Pre-Shinjuku Sukuna** (Vessel) — entry `Dismantle \| Max Elephant` | @Space · [jjsbuilder.com/moveset-codes/pre-shinjuku-sukuna](https://jjsbuilder.com/moveset-codes/pre-shinjuku-sukuna) · Discord share · updated 2026-07-29 · 1,987 copies · raw `tmp/community_codes/ps_code.json` | docs18 §30; 12 `TRUE RAGDOLL:true` nodes in the kit (Max Elephant, Cleave, M4, Reincarnation) |
+| 2 | Bramble Vault (CHASE) `Base` tail | **SpeedMultiplier buff** — `STATE SpeedMultiplier VALUE 1.3 TIME 1.5` (`CANCEL ON END` self-expires): momentum after the vault lands. Chloē's Base already slows to 0.4 during the windup — the community kit supplies the buff direction | **IZSeal's Heian Sukuna** — entry `Physical prowess` | @IZSeal · [jjsbuilder.com/moveset-codes/izseals-heian-sukuna-jjs-moveset-code](https://jjsbuilder.com/moveset-codes/izseals-heian-sukuna-jjs-moveset-code) · YouTube demo [GlOZZeL81VY](https://www.youtube.com/watch?v=GlOZZeL81VY) · updated 2026-09-29 · 1,734 copies · raw `tmp/community_codes/iz_code.json` | docs18 §29; `SpeedMultiplier`/`JumpMultiplier` states profiled in `iz_profile.txt` |
+| 3 | Ákantha Volley (T / Toxos line) | **Forward dive-blink** — `TELEPORT POSITION "0, 0, 20" IGNORE WALLS false` between the windup and the lance: blink in, then strike | **Pre-Shinjuku Sukuna** — entry `Perception Cleave \| Totality Nue` | @Space · same page as #1 · raw `tmp/community_codes/ps_code.json` | docs18 §30; the kit's `Scrapped Moves` entry carries the same blink at 27/30/45 studs |
+
+Every port keeps Chloē's theming surface (SEA/PALE/DEEP/BARK, mode ladder,
+Bloom petal where a payoff fires) and is pinned by the test *"Chloē ports
+community-kit movesets (ps Max Elephant, iz Physical prowess, ps Nue)"*.
+
+## The catalog — community kits decoded, ready for future ports
+
+All captures live in `tmp/community_codes/`; docs 11/12/13/16/18 carry the
+full per-kit forensics (entry inventories, node histograms, lint results).
+
+| Kit | Author | Source URL | Raw | Standout moves for future ports |
+| --- | --- | --- | --- | --- |
+| Pre-Shinjuku Sukuna | @Space (Discord) | [pre-shinjuku-sukuna](https://jjsbuilder.com/moveset-codes/pre-shinjuku-sukuna) | `ps_code.json` ✅ | TRUE RAGDOLL launches ×12, forward TELEPORTs (20/27/45), `Scale` state, Mode Switch special, Ten-Shigami kit shell — **used in ports #1, #3** |
+| IZSeal's Heian Sukuna | @IZSeal (YouTube) | [izseals-heian-sukuna…](https://jjsbuilder.com/moveset-codes/izseals-heian-sukuna-jjs-moveset-code) | `iz_code.json` ✅ | `SpeedMultiplier`/`JumpMultiplier` buffs, escape blink `TELEPORT "0, 95, 115"` (up-and-reverse), Domain-style `ATTACK TYPE: Domain` hitboxes — **used in port #2** |
+| Dot's Ryu Ishigori | Dot (hub) | docs18 §5 (two-repair capture) | `ds_code.json` ✅ | `SpeedMultiplier`×1, TRUE RAGDOLL×1, ice-culling skill shape (Divine Dismantle / Blood Exorcism / Soul Rend / Breakstride) |
+| Dio Brando | Depozz Shenanigans | [dio-brando…depozz](https://jjsbuilder.com/moveset-codes/dio-brando-jjs-moveset-code-depozz) | `dio_parts/dio.raw.json` ✅ | 17 entries: SPAWN/DEATH entries, CHASE Dash, full awakening rotation (docs12) |
+| Overdrive | Depozz + @1Moises (Vessel) | [overdrive…depozz](https://jjsbuilder.com/moveset-codes/overdrive-jjs-moveset-code-depozz/) | `overdrive.txt` (13 chunks) | 16-entry Vessel kit, showcase video (docs13) |
+| Take Over | community | docs16 | `takeover.txt` ✅ single-chunk | smallest clean capture; import-shape ground truth |
+| Meguna Move Swap | AzureContent (Ten Shadows) | docs11 | `meguna-move-swap.txt` ✅ | SWITCH skill (`FLIP`+`K_NAME` req), hide-pair AWK/AWK2 idiom, passive `USE` entry |
+| yuji black flashes | Tango (Vessel) | docs11 | `yuji-black-flashes.txt` ✅ | GRAB finisher (`TIME 0.63`), `DirectionLock` + Stun setup, VELO TRUE RAGDOLL beat, 3-entry custom M1s |
+| Byb's Shinjuku Gojo | @BybyBoss6666 (Honored One) | docs18 §9 (hub `community-81a9150f-…`) | partial `sg_p0–6` ⚠ | 36 entries / 7,637 events: Lapse Blue (pull) / Reverse Red (push) / Imaginary Purple, TELEPORT×21, `HP`+`FLIP` gates — full capture lost (31 chunks, only 7 survive) |
+| Choso Kamo | community (WIP) | docs18 §3 | `choso_kamo.txt` ⚠ chunked | full playable WIP, blood-manipulation skill shape |
+| Kiryu Kazuma Dragon Style 2.0 | community | docs18 §10 | docs profile | awakening gated on full bar |
+| Spider-Man | community (YouTube) | [spider-man-jjs-moveset-code](https://jjsbuilder.com/moveset-codes/spider-man-jjs-moveset-code/) | docs18 §22 | four custom M1s, three-layer `Suit` passive — also the source of Chloē's `anchor()` stationary-anchor recipe (SPEED 0.0001 + Swarm) |
+| Ferv's Particle Library | fervente / Omori | [particle-vfx-library](https://jjsbuilder.com/moveset-codes/particle-vfx-library/) | docs18 §23 | 447 `PARTICLE` nodes, `ok=true` — VFX asset library |
+| CorvusYT VFX & Mesh Pack | CorvusYT | docs18 §8 | `corvusyt_vfx_mesh_pack.txt` ✅ | mesh entries, branch color-parameters, section markers |
+| Kenjaku VFX pack | joedajester | [kenjaku-vfx-mesh-pack…](https://jjsbuilder.com/moveset-codes/kenjaku-vfx-mesh-pack-visuals-only-joedajester/) | docs18 §2 | visuals-only asset library |
+| IDK Sukuna | community | docs18 §6 | ⛔ **author asks not to repost** | research ground truth only — **never port from this one** |
+| …29 further round-2 kits (Loki, M1 Killer, Honored vessel, Yuji v2.5, 16F/15F sukunas, Rose's 15F, UNLICENSED ROBOT, Space's Meguna, High Quality Yuta…) | various | docs18 §§7–28 | docs profiles | per-kit standouts in docs18 |
+
+Hub with267 more entries (each detail page carries the full `KLUv/` string
+in a code fence): **jjsbuilder.com/moveset-codes/** (12 pages, sorted
+hottest). `jjsskillbuilder.com/moveset-codes` = 28 zstd-verified kits
+(codes load client-side, not in HTML). Fetch/decode recipe: docs11
+"Where the codes live" + docs16 §capture.
+
+## Reuse checklist for the next port
+
+1. Pick a kit from the table (⛔ skip no-repost entries).
+2. Decode: `decodeCode("KLUv/…")` (`lib/klvu`) — JSON must parse (docs18 §9:
+   structure-green ≠ content-green; `JSON.parse` is the first honest gate).
+3. Inventory standouts (node kinds/fields vs `lib/blocks.ts`).
+4. Merge into an **existing** Chloē skill (keys cap at 4); retheme colors /
+   Greek names / mode ladder / Bloom economy; keep proven numeric idioms
+   (ragdoll seconds, blink distances) as-is — they are play-tested numbers.
+5. Add/extend a provenance test naming the source kit; run the gate battery
+   (`npm test`, `npm run build`, `tmp/sim_v2.ts`, `tmp/roundtrip_audit2.ts`,
+   `tmp/verify_code.ts`).
+6. Append the new port row to the table above.
