@@ -548,6 +548,7 @@ test("Ánthema opens with a both-players cutscene before the mode gates", () => 
       `${name} branch inherits the cutscene, does not repeat it`
     );
   }
+});
 
 test("sim carries the screen-fx fields the preview overlays read", () => {
   const c = JSON.parse(
@@ -578,6 +579,44 @@ test("sim carries the screen-fx fields the preview overlays read", () => {
   const after = screenFxAt(r.events, lastEnd + 0.01);
   assert.equal(after.length, 0, "screen fxs gone after TIME");
 });
+
+test("Chloē absorbs roster archetypes: Rake parry (frostbound) + Fall grab (ten-shadows)", () => {
+  const c = JSON.parse(
+    fs.readFileSync(path.join(ROSTERS, "chloros-grove-warden.json"), "utf8")
+  ) as Character;
+
+  // Counter Frost → Kórmion Rake: parry window on the startup…
+  const rake = c.skills.find((s) => s.name === "Kórmion Rake")!;
+  const counter = rake.line.find((b) => b.K_NAME === "COUNTER");
+  assert.ok(counter, "counter window at the Rake startup");
+  assert.equal(counter.BRANCH, "Rake Riposte", "parry ripsostes by name");
+
+  // …with the kit's mode ladder, Bloom petal, and the spike language.
+  const riposte = branchLine(rake.branches?.["Rake Riposte"]);
+  assert.ok(
+    riposte.some((b) => b.K_NAME === "TAG" && b.TAG === "Bloom" && b["ADD/REMOVE"] === "Add"),
+    "riposte banks a Bloom petal like every landed hit"
+  );
+  assert.ok(riposte.some((b) => b.BRANCH === "Riposte Toxos" && String(b.CHECK) === ">=2"), "mode ladder reaches Toxos");
+  assert.ok(riposte.some((b) => b.BRANCH === "Riposte Dendron" && String(b.CHECK) === ">=3"), "mode ladder reaches Dendron");
+  const tox = branchLine(rake.branches?.["Riposte Toxos"]);
+  assert.ok(tox.some((b) => b.EFFECT === "Wedge"), "Toxos riposte stabs with penetration wedges");
+  const den = branchLine(rake.branches?.["Riposte Dendron"]);
+  assert.ok(den.some((b) => b.DAMAGE === 11 && b.STUN === 1.3), "Dendron riposte is the heavy payoff");
+
+  // Toad → Dendra Fall: contact box at the apex → grab → hold → chain reset.
+  const fall = c.skills.find((s) => s.name === "Dendra Fall")!;
+  const box = fall.line.find((b) => b.K_NAME === "HITBOX" && b.BRANCH === "Vine Snare");
+  assert.ok(box, "apex contact box branches into the snare");
+  assert.equal(box.DAMAGE, 0, "Toad's 0-dmg setup box");
+  const snare = branchLine(fall.branches?.["Vine Snare"]);
+  assert.ok(snare.some((b) => b.K_NAME === "GRAB"), "grab connects");
+  assert.ok(snare.some((b) => b.K_NAME === "STATE" && b.STATE === "Stun"), "hold stun");
+  assert.ok(
+    snare.some((b) => b.K_NAME === "SETMELEE" && b.COMBO === 1 && b.OFFSET === 0),
+    "SETMELEE chain reset — the Toad recipe"
+  );
+  assert.ok(snare.some((b) => b.BRANCH === "Snare Toxos" && String(b.CHECK) === ">=2"), "snare payoff by mode");
 
   const build = buildCharacter(c);
   assert.equal(build.ok, true, JSON.stringify(build.issues.filter((i) => i.severity === "error"), null, 2));
