@@ -28,6 +28,19 @@ Every port keeps Chloē's theming surface (SEA/PALE/DEEP/BARK, mode ladder,
 Bloom petal where a payoff fires) and is pinned by the test *"Chloē ports
 community-kit movesets (ps Max Elephant, iz Physical prowess, ps Nue)"*.
 
+## Ports shipped (PR #9 → main)
+
+| # | Chloē skill | Move taken | Community kit | Author / source | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 4 | Kórmion Rake `Fin` (Bloom≥4 finisher) | **Grab-cage finisher** — `GRAB {HRP→HRP, POSITION 0,0,3, ROTATION 0,180,0, TIME 0.63, LAST HIT 1}` (victim spun to face away) → slow drag-in `VELO FADE` → `STATE Stun 1` + `STATE DirectionLock 1` (`CANCEL ON END false`, `VALUE 1`, the kit's exact hold shape) → `LOOP {BACK 3, AMOUNT 8}` black-flash beat → sky launch `VELO {0,40,120, TRUE RAGDOLL, RAGDOLL 2, LAST HIT 1}`. The finisher's existing hit (8 dmg / stun 1.4) stays ahead of the cage | **yuji black flashes** — entries `Unnamed` / `blackflash` / `Finisher`, branches `land` + empty-string beat loop | Tango · Vessel · docs11 · raw `tmp/community_codes/yuji-black-flashes.txt` (decodes clean, 3 entries) | docs11 "GRAB-based finisher (TIME 0.63, HumanoidRootPart→HumanoidRootPart), STATE Stun + DirectionLock, LOOP {BACK 5, AMOUNT 10}, … VELO TRUE RAGDOLL black-flash beat" |
+| 5 | Rhízōma Charge (D / plant timeline, after the seed) | **Sow-and-vanish escape blink** — `TELEPORT POSITION "0, 95, 115" ROTATION "0, 180, 0" IGNORE WALLS true` right after the seed visuals: plant, slip to the high ground facing back, growth continues on the anchored spot | **IZSeal's Heian Sukuna** — entry `Physical prowess` (same skill as port #2's haste — the community kit's full reposition package) | @IZSeal · [hub](https://jjsbuilder.com/moveset-codes/izseals-heian-sukuna-jjs-moveset-code) · [video](https://www.youtube.com/watch?v=GlOZZeL81VY) · raw `tmp/community_codes/iz_code.json` | docs18 §29; TELEPORT node profiled in `iz_profile.txt` |
+
+Notes: Fin timing was tuned against `W_ANIM_CUT` (validator counts GRAB/STATE/VELO
+as +0.01 s and double-counts ANIM duration — trailing `WAIT 0.6` clears it while
+the 1.4 s stun still covers the tail for `W_STUN_GAP`). The blink sits inside
+`plantTimeline`, so every grove slot carries it and the `Grove Full` deny path
+does not.
+
 ## The catalog — community kits decoded, ready for future ports
 
 All captures live in `tmp/community_codes/`; docs 11/12/13/16/18 carry the
@@ -39,7 +52,7 @@ full per-kit forensics (entry inventories, node histograms, lint results).
 | IZSeal's Heian Sukuna | @IZSeal (YouTube) | [izseals-heian-sukuna…](https://jjsbuilder.com/moveset-codes/izseals-heian-sukuna-jjs-moveset-code) | `iz_code.json` ✅ | `SpeedMultiplier`/`JumpMultiplier` buffs, escape blink `TELEPORT "0, 95, 115"` (up-and-reverse), Domain-style `ATTACK TYPE: Domain` hitboxes — **used in port #2** |
 | Dot's Ryu Ishigori | Dot (hub) | docs18 §5 (two-repair capture) | `ds_code.json` ✅ | `SpeedMultiplier`×1, TRUE RAGDOLL×1, ice-culling skill shape (Divine Dismantle / Blood Exorcism / Soul Rend / Breakstride) |
 | Dio Brando | Depozz Shenanigans | [dio-brando…depozz](https://jjsbuilder.com/moveset-codes/dio-brando-jjs-moveset-code-depozz) | `dio_parts/dio.raw.json` ✅ | 17 entries: SPAWN/DEATH entries, CHASE Dash, full awakening rotation (docs12) |
-| Overdrive | Depozz + @1Moises (Vessel) | [overdrive…depozz](https://jjsbuilder.com/moveset-codes/overdrive-jjs-moveset-code-depozz/) | `overdrive.txt` (13 chunks) | 16-entry Vessel kit, showcase video (docs13) |
+| Overdrive | Depozz + @1Moises (Vessel) | [overdrive…depozz](https://jjsbuilder.com/moveset-codes/overdrive-jjs-moveset-code-depozz/) | `overdrive.txt` ✅ decodes (16 entries: Gama Punch, Charged Uppercut, Discharge Barrage, Energy Stomp, Detroit Impact, Energized Rush, Atomic Release) | 16-entry Vessel kit, showcase video (docs13) |
 | Take Over | community | docs16 | `takeover.txt` ✅ single-chunk | smallest clean capture; import-shape ground truth |
 | Meguna Move Swap | AzureContent (Ten Shadows) | docs11 | `meguna-move-swap.txt` ✅ | SWITCH skill (`FLIP`+`K_NAME` req), hide-pair AWK/AWK2 idiom, passive `USE` entry |
 | yuji black flashes | Tango (Vessel) | docs11 | `yuji-black-flashes.txt` ✅ | GRAB finisher (`TIME 0.63`), `DirectionLock` + Stun setup, VELO TRUE RAGDOLL beat, 3-entry custom M1s |
