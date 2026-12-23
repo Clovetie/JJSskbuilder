@@ -18,6 +18,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </Link>
           <nav>
             <Link href="/studio">Studio</Link>
+            <Link href="/characters">Characters</Link>
             <Link href="/docs">Research</Link>
             <a href="/api/blocks" target="_blank" rel="noreferrer">
               API
