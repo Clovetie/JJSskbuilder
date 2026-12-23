@@ -1175,8 +1175,11 @@ test("Round-8: no billboards, branch tags SET/ADD false, ult rain random a/b, M1
       const checks = n.CHECK !== undefined && n.CHECK !== "" && n.CHECK !== false;
       if (!branches && !checks) continue;
       checked++;
-      assert.strictEqual(n.SET, false, `${s.name}: ${n.TAG} branch/check tag SET must be false`);
-      assert.strictEqual(n["ADD/REMOVE"], false, `${s.name}: ${n.TAG} branch/check tag ADD must be false`);
+      // Round-8b (playtest): explicit `SET: false` keys made the game flip its
+      // CHECK toggle off ("check is not toggled in the tags"). Canonical shape
+      // = check node with SET/ADD ABSENT — untoggled = false, check ON.
+      assert.ok(!("SET" in n), `${s.name}: ${n.TAG} check node has no SET key at all`);
+      assert.ok(!("ADD/REMOVE" in n), `${s.name}: ${n.TAG} check node has no ADD/REMOVE key at all`);
       assert.equal(n.TIME, undefined, `${s.name}: ${n.TAG} check never sets TIME`);
     }
   }
@@ -1231,4 +1234,35 @@ test("Round-8: no billboards, branch tags SET/ADD false, ult rain random a/b, M1
   assert.equal(waveBox.SIZE, "8, 14, 26", "wave scales the 10,40,50 original down to kit size");
   const push = vgo.find((n) => n.K_NAME === "VELO" && n.FORCE === "0, 90, 90");
   assert.ok(push && push.RAGDOLL === 1, "Dismantle launch kept verbatim");
+
+  // (6) Round-8b: grove trees are built through growing blocks — staged trunk
+  // blocks with ALT SIZE + local rider offsets (absolute coords double the
+  // anchor offset and rendered the trees out of sight).
+  const charge = c.skills.find((s) => s.name === "Rhízōma Charge")!;
+  for (const [bn, tag, ttl] of [["Dendron", "oakA", 47], ["Slot B", "oakB", 47], ["Slot C", "oakC", 47]] as const) {
+    const ln = branchLine(charge.branches![bn]);
+    const stages = ln.filter((n) => n.K_NAME === "VISUAL" && n.EFFECT === "Cylinder" && n["PROJECTILE TAG"] === tag && Number(n["ALT SIZE"]) > Number(n.SIZE) && Number(n.TIME) < 2);
+    assert.ok(stages.length >= 2, `${bn}: trunk blocks grow (ALT SIZE > SIZE, ${stages.length} stages)`);
+    const trunk = ln.find((n) => n.K_NAME === "VISUAL" && n.EFFECT === "Cylinder" && n["PROJECTILE TAG"] === tag && Number(n.TIME) >= ttl);
+    assert.ok(trunk, `${bn}: standing tree lives the zone TTL (${ttl}s)`);
+    assert.equal(trunk.POSITION, "0, 0, 0", `${bn}: trunk rides the anchor locally (was absolute)`);
+    assert.ok(ln.some((n) => n.K_NAME === "WAIT" && (n.TIME as number) <= 0.35), `${bn}: blocks stack on beats`);
+    assert.ok(ln.some((n) => n.K_NAME === "VISUAL" && n.EFFECT === "Sphere" && n["PROJECTILE TAG"] === tag && Number(n["ALT SIZE"]) >= 5), `${bn}: canopy blooms`);
+  }
+  const full = branchLine(charge.branches!["Grove Full"]);
+  assert.ok(full.length > 3, "Grove Full celebrates the finished grove");
+  const ult = branchLine(anth.branches!.Dendron);
+  for (const tag of ["oakA", "oakB", "oakC"]) {
+    const stand = ult.filter((n) => n.K_NAME === "VISUAL" && n.EFFECT === "Cylinder" && n["PROJECTILE TAG"] === tag && Number(n.TIME) >= 34);
+    assert.ok(stand.length >= 1, `ult ${tag}: standing grove (was a 0.5s flash)`);
+    assert.ok(stand.every((n) => String(n.POSITION).startsWith("0,")), `ult ${tag}: local offsets`);
+  }
+  // Seed banks grow into a tree at the burst
+  const burst = branchLine(gsSeedBurst(c));
+  assert.ok(burst.some((n) => n.EFFECT === "Sphere" && Number(n["ALT SIZE"]) >= 3), "Seed Burst grows a canopy");
 });
+
+function gsSeedBurst(c: Character): any[] {
+  const gs = c.skills.find((s) => s.name === "Grove Slam")!;
+  return branchLine(gs.branches!["Seed Burst"]);
+}

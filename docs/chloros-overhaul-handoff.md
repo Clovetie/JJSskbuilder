@@ -370,3 +370,30 @@ Four user calls in one pass:
 
 Gates: tests 77/77 · build ✓ · sim 15× err=0 · roundtrip stable 15 ·
 verify 25,424 `KLUv/` · `/studio` 200 · export parts OK.
+
+## 14. Round-8b (PR #22) — check toggle restored, grove trees built from growing blocks
+
+Playtest report on round-8: (a) **"check is not toggled in the tags"** —
+the explicit `SET: false` / `ADD/REMOVE: false` keys round-8 added to all
+85 branch/check tags make the game flip its CHECK toggle off. Fix: strip
+both keys entirely — canonical check node = `{TAG, VALUE, CHECK, BRANCH,
+LAST HIT}`, set/add **absent** (= toggled off), check ON. (The round-8 user
+rule "set and add must be false" holds: absent = false in-game; explicit
+false fields are what broke the toggle.)
+
+(b) **"can't see the trees built through blocks that grow"** — three
+defects in the grove visuals: rider `POSITION`s on Slot B/C and ult
+oakB/oakC were written **absolute** (`6,0,-4`) but riders use
+projectile-**local** offsets (rain-wedge grammar) → trees rendered at
+anchor+(12,-8), out of place; standing statics never grew (`SIZE 3.4`,
+no ALT SIZE); ult oaks were 0.5s flashes. Rebuilt every site (Charge
+Dendron/Slot B/Slot C + Ánthema Dendron ×3) as a **staged block oak**:
+ground ring → trunk block 1 rises (`SIZE 0.5→1.9`, `ALT POSITION` up,
+Exponential/Out) → WAIT 0.3 → block 2 → WAIT 0.3 → block 3 → canopy
+sphere blooms (`0.7→5.2`) + halo + breath + SFX → standing tree for the
+whole zone TTL (47s Charge / 34s ult), all local offsets. `Grove Full`
+(now3+ nodes) celebrates with Wind Expand + halo + particles; all six
+`Seed Burst` copies grow a canopy after the saplings.
+
+Gates: tests 77/77 · build ✓ · sim 15× err=0 · roundtrip stable 15 ·
+export 25,884 `KLUv/` parts [20000, 5884] · `/studio` 200.
