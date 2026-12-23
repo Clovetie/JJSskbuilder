@@ -1,4 +1,38 @@
 import Link from "next/link";
+import fs from "node:fs/promises";
+import path from "node:path";
+import { buildCharacter } from "@/lib/character";
+import type { Character } from "@/lib/types";
+
+export const runtime = "nodejs";
+
+const CHARACTERS_DIR = path.join(process.cwd(), "characters");
+
+async function getFeatured() {
+  try {
+    const files = (await fs.readdir(CHARACTERS_DIR)).filter((f) => f.endsWith(".json"));
+    const chars: { slug: string; name: string; base: string; skills: number; errors: number }[] = [];
+    for (const file of files) {
+      if (!/^[a-z0-9][a-z0-9-]*\.json$/.test(file)) continue;
+      try {
+        const raw = await fs.readFile(path.join(CHARACTERS_DIR, file), "utf8");
+        const parsed = JSON.parse(raw) as Character;
+        const build = buildCharacter(parsed);
+        chars.push({
+          slug: file.replace(/\.json$/, ""),
+          name: parsed.name,
+          base: parsed.base,
+          skills: parsed.skills?.length ?? 0,
+          errors: build.issues.filter((i) => i.severity === "error").length,
+        });
+      } catch { /* skip */ }
+    }
+    // Featured = Chloros first, then the rest
+    return chars.sort((a, b) => (a.slug === "chloros-grove-warden" ? -1 : b.slug === "chloros-grove-warden" ? 1 : a.name.localeCompare(b.name)));
+  } catch {
+    return [];
+  }
+}
 
 const FEATURES = [
   {
@@ -37,7 +71,9 @@ curl -s $STUDIO/api/skills/validate \\
 # when it passes: encode a paste-ready import code
 curl -s $STUDIO/api/skills/encode ... -d '{"skills":[...]}' → {"code":"KLUv/..."}`;
 
-export default function Home() {
+export default async function Home() {
+  const featured = await getFeatured();
+
   return (
     <>
       <section className="hero">
@@ -53,14 +89,37 @@ export default function Home() {
           <Link className="btn primary" href="/studio">
             ⚡ Open the Studio
           </Link>
+          <Link className="btn" href="/characters">
+            🎭 Character roster
+          </Link>
           <Link className="btn" href="/docs">
             📚 Research & format spec
           </Link>
-          <a className="btn ghost" href="/api/blocks" target="_blank" rel="noreferrer">
-            🤖 API discovery
-          </a>
         </div>
       </section>
+
+      {featured.length > 0 && (
+        <section className="section featured-section">
+          <div className="section-head">
+            <h2>Featured characters</h2>
+            <Link href="/characters" className="section-link">View all →</Link>
+          </div>
+          <div className="featured-grid">
+            {featured.slice(0, 4).map((c) => (
+              <Link key={c.slug} href={`/characters/${c.slug}`} className="featured-card">
+                <div className="featured-card-head">
+                  <h3>{c.name}</h3>
+                  <span className={`verdict-dot ${c.errors ? "bad" : "good"}`} title={c.errors ? `${c.errors} errors` : "validated"} />
+                </div>
+                <div className="featured-card-meta">
+                  <span className="chip">{c.base}</span>
+                  <span className="chip ghost">{c.skills} skills</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="cards">
         {FEATURES.map((f) => (
