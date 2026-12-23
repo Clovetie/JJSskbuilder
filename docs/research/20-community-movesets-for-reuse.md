@@ -111,6 +111,20 @@ Round-6 note: the two kit ports keep Overdrive's proven numeric idioms
 (stagger `-100, 50, 0` ragdoll 2, rush `0, ±30–50` arcs) exactly as reused;
 the two researched finishers only touch their one branch each. Tests → 75.
 
+## Ports shipped (PR #20 → main)
+
+| # | Chloē skill | Move taken | Community kit | Author / source | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 19 | Bramble Vault `OnHit` (CHASE connect) | **Detroit Impact carry** — the chase impact now grabs (`GRAB HRP→HRP 0.63, LAST HIT 1`), `DirectionLock 1.2` holds them, and the victim gets Detroit's play-tested drag `VELO "0, 0, -25" TIME 1 FADE` before `SETMELEE {COMBO 1}` still pays out into the M1 string | **Overdrive** — entry `Detroit Impact` (awakening key 1, cd 30; `dash`/`ga`/`pact` branches) | Depozz + @1Moises (Vessel) · [overdrive…depozz](https://jjsbuilder.com/moveset-codes/overdrive-jjs-moveset-code-depozz/) · raw `tmp/community_codes/overdrive.txt` | docs13; `ga` = GRAB 1.6 → … → `VELO 0,0,-25 FADE` (idx53) → settle; dash line = `HITBOX {10, STUN 1, Explosion, IGNORE WAKEUP}` |
+| 20 | Ákantha Volley `Toxos` | **Vector Demolisher blink-grab** — after the Nue lance: second `TELEPORT "0, 0, 8"` (their `0, 0, 5` blink-in) → `GRAB 0.8` → `Stun 1` + `DirectionLock 1` → unblockable `HITBOX 6/0.8` burst; the pinned `0, 0, 20` blink stays first | **Overdrive** — entry `Vector Demolisher ` (awakening key 2, cd 30; `ga`/`ga1`/`bar` branches) | Depozz + @1Moises (Vessel) · [overdrive…depozz](https://jjsbuilder.com/moveset-codes/overdrive-jjs-moveset-code-depozz/) · raw `tmp/community_codes/overdrive.txt` | docs13; `ga` = TELEPORT → GRAB 1.5 → LOOP {BACK 17, AMOUNT 8} → `HITBOX {10, STUN 1, IGNORE WAKEUP, BLOCKABLE false}` |
+| 21 | Rhízōma Charge `Fin` (Bloom ≥ 4) | **Energized Rush `ga3` grab ender** — the finisher now grabs (`GRAB TIME 1`, their exact), locks `Stun/IFrame/DirectionLock 1.2`, throws their kick `VELO "50, 25, 0"` verbatim, and pays out an unblockable 8-dmg burst | **Overdrive** — entry `Energized Rush` branch `ga3` (61 nodes) | Depozz + @1Moises (Vessel) · [overdrive…depozz](https://jjsbuilder.com/moveset-codes/overdrive-jjs-moveset-code-depozz/) · raw `tmp/community_codes/overdrive.txt` | docs13; `ga3` = GRAB 1 (HRP→Right Arm) → Stun 2 + IFrame 2.1 + DirectionLock 2 → LOOP {BACK 11, AMOUNT 10} → `VELO 50,25,0` kick |
+| 22 | Dendra Cataclysm `Hit` (after the Seed checks) | **Atomic Release debris loop** — the slam's fresh-seed hits drop a stay-place marker (`PROJECTILE SPEED 0, TIME 10`) + Wind Expand, then a ground field `HITBOX "30, 12, 30" 2/0.5 BLOCKABLE false` pulsing `LOOP {BACK 2, AMOUNT 12}` (their `90,20,90` ×30 pulses of 1 scaled to kit size); SETCD refund deliberately not ported (cooldown economy) | **Overdrive** — entry `Atomic Release` branch `debre` | Depozz + @1Moises (Vessel) · [overdrive…depozz](https://jjsbuilder.com/moveset-codes/overdrive-jjs-moveset-code-depozz/) · raw `tmp/community_codes/overdrive.txt` | docs13; `debre` = STUN 1.7 self-lock + ANIM + stay-place marker → SETCD → `HITBOX {1, STUN 1, 90,20,90}` → LOOP {BACK 2, AMOUNT 30} |
+
+Round-7 note: this drains the Overdrive shelf listed in handoff §11 — all16
+decoded entries now have either a shipped port or an explicit skip. The
+self-stun openers (`debre` STUN 1.7, `ga` Stun 3) were dropped: those are
+their-ult-scale locks, not base-form feel. Tests → 76.
+
 ## The catalog — community kits decoded, ready for future ports
 
 All captures live in `tmp/community_codes/`; docs 11/12/13/16/18 carry the

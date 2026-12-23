@@ -3924,6 +3924,135 @@
               "LAST HIT": -1
             },
             {
+              "K_NAME": "GRAB",
+              "POSITION": "0, 0, 3",
+              "ROTATION": "0, 180, 0",
+              "BODY PART": "HumanoidRootPart",
+              "BODY PART2": "HumanoidRootPart",
+              "TIME": 1,
+              "LAST HIT": 1
+            },
+            {
+              "K_NAME": "STATE",
+              "STATE": "Stun",
+              "TIME": 1.2,
+              "VALUE": 1,
+              "LAST HIT": -1,
+              "CANCEL ON END": false,
+              "DISABLE BURST": false,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "STATE",
+              "STATE": "IFrame",
+              "TIME": 1.2,
+              "VALUE": 1,
+              "LAST HIT": -1,
+              "CANCEL ON END": false,
+              "DISABLE BURST": false,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 1.2,
+              "VALUE": 1,
+              "LAST HIT": -1,
+              "CANCEL ON END": false,
+              "DISABLE BURST": false,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 8595975458,
+              "SPEED": 1,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                3,
+                2
+              ],
+              "PREVIEW": [
+                0,
+                0.8
+              ],
+              "SPEED": 1,
+              "FADE IN": 0.1,
+              "FADE OUT": 0,
+              "LAST HIT": -1,
+              "LOOPED": false
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.15
+            },
+            {
+              "K_NAME": "VELO",
+              "FORCE": "50, 25, 0",
+              "TIME": 0.1,
+              "RAGDOLL": 0,
+              "LAST HIT": -1,
+              "FADE": false,
+              "TRACK": false,
+              "RELATIVE FROM BRANCH": false
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Whirl Slash",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "52, 168, 136",
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "TIME": 0.35,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "52, 168, 136",
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "TIME": 1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 8,
+              "STUN": 1,
+              "SIZE": "12, 10, 12",
+              "POSITION": "0, 0, 3",
+              "ATTACK TYPE": "Melee",
+              "STUN ANIM": true,
+              "IGNORE WAKEUP": true,
+              "BLOCKABLE": false,
+              "PREVIEW": [
+                0,
+                15
+              ]
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Glow",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "52, 168, 136",
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 0.95,
+              "TIME": 0.25,
+              "LAST HIT": 1,
+              "BODY PART": "HumanoidRootPart"
+            },
+            {
               "K_NAME": "WAIT",
               "TIME": 0.75
             }
@@ -6201,6 +6330,95 @@
             {
               "K_NAME": "WAIT",
               "TIME": 0.5
+            },
+            {
+              "K_NAME": "TELEPORT",
+              "POSITION": "0, 0, 8",
+              "ROTATION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 4571259077,
+              "SPEED": 1.1,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "GRAB",
+              "POSITION": "0, 0, 3",
+              "ROTATION": "0, 180, 0",
+              "BODY PART": "HumanoidRootPart",
+              "BODY PART2": "HumanoidRootPart",
+              "TIME": 0.8,
+              "LAST HIT": 1
+            },
+            {
+              "K_NAME": "STATE",
+              "STATE": "Stun",
+              "TIME": 1,
+              "VALUE": 1,
+              "LAST HIT": -1,
+              "CANCEL ON END": false,
+              "DISABLE BURST": false,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 1,
+              "VALUE": 1,
+              "LAST HIT": -1,
+              "CANCEL ON END": false,
+              "DISABLE BURST": false,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 6,
+              "STUN": 0.8,
+              "SIZE": "6, 6, 6",
+              "POSITION": "0, 0, 3",
+              "ATTACK TYPE": "Melee",
+              "STUN ANIM": true,
+              "IGNORE WAKEUP": true,
+              "BLOCKABLE": false,
+              "PREVIEW": [
+                0,
+                15
+              ]
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Beams",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "52, 168, 136",
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Glow",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "52, 168, 136",
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 0.95,
+              "TIME": 0.25,
+              "LAST HIT": 1,
+              "BODY PART": "HumanoidRootPart"
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.4
             }
           ],
           "Req": []
@@ -12686,6 +12904,117 @@
             {
               "K_NAME": "WAIT",
               "TIME": 0.45
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123389986399408,
+              "SPEED": 0.9,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                3,
+                2
+              ],
+              "PREVIEW": [
+                0,
+                0.8
+              ],
+              "SPEED": 0.5,
+              "FADE IN": 0.1,
+              "FADE OUT": 0,
+              "LAST HIT": -1,
+              "LOOPED": false
+            },
+            {
+              "K_NAME": "PROJECTILE",
+              "PROJECTILE TAG": "debris",
+              "TIME": 10,
+              "DAMAGE": 0,
+              "STUN": 0,
+              "POSITION": "0, 0, 0",
+              "ROTATION": "0, 0, 0",
+              "SIZE": "1, 1, 1",
+              "ATTACK TYPE": "Melee",
+              "SPEED": 0,
+              "IGNORE WAKEUP": true,
+              "BLOCKABLE": false
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "255,255,255",
+              "SPEED": "0, 0",
+              "TEXTURE": 7814053668,
+              "ROTATION": "0, 360"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wind Expand",
+              "COLOR": "74, 128, 92",
+              "ALT COLOR": "52, 168, 136",
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "TIME": 3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PROJECTILE",
+              "PROJECTILE TAG": "debrisfield",
+              "TIME": 6,
+              "DAMAGE": 0,
+              "STUN": 0,
+              "POSITION": "0, 0, 0",
+              "ROTATION": "0, 0, 0",
+              "SIZE": "6, 6, 6",
+              "ATTACK TYPE": "Melee",
+              "SPEED": 0,
+              "IGNORE WAKEUP": true,
+              "BLOCKABLE": false
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 2,
+              "STUN": 0.5,
+              "SIZE": "30, 12, 30",
+              "POSITION": "0, 0, 0",
+              "ATTACK TYPE": "Swarm",
+              "IGNORE WAKEUP": true,
+              "BLOCKABLE": false,
+              "PREVIEW": [
+                0,
+                15
+              ]
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.1
+            },
+            {
+              "K_NAME": "LOOP",
+              "LOOP BACK": 2,
+              "LOOP AMOUNT": 12
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Cylinder",
+              "COLOR": "74, 128, 92",
+              "ALT COLOR": "52, 168, 136",
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "TIME": 2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.4
             }
           ],
           "Req": []
@@ -17400,6 +17729,80 @@
             {
               "K_NAME": "WAIT",
               "TIME": 0.3
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 8595975458,
+              "SPEED": 1,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "GRAB",
+              "POSITION": "0, 0, 3",
+              "ROTATION": "0, 180, 0",
+              "BODY PART": "HumanoidRootPart",
+              "BODY PART2": "HumanoidRootPart",
+              "TIME": 0.63,
+              "LAST HIT": 1
+            },
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 1.2,
+              "VALUE": 1,
+              "LAST HIT": -1,
+              "CANCEL ON END": false,
+              "DISABLE BURST": false,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "VELO",
+              "FORCE": "0, 0, -25",
+              "TIME": 1,
+              "RAGDOLL": 0,
+              "LAST HIT": -1,
+              "FADE": true,
+              "TRACK": false,
+              "RELATIVE FROM BRANCH": false
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "52, 168, 136",
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "TIME": 1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Whirl Slash",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "52, 168, 136",
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "TIME": 0.35,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Glow",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 0.95,
+              "TIME": 0.3,
+              "LAST HIT": 1,
+              "BODY PART": "HumanoidRootPart"
             },
             {
               "K_NAME": "SETMELEE",

@@ -1074,3 +1074,63 @@ test("round-6 community fills: Discharge grab-payoff, Rush confirm, Mikiri step,
   assert.equal(free!.BLOCKABLE, false, "Scorpion's hit lands while they're stunned");
   assert.equal(Number(free!.STUN), 0.5, "short stun keeps the route open");
 });
+
+test("round-7 shelf pulls: Detroit carry, Vector blink-grab, Rush Fin ender, Atomic debris", () => {
+  const c = JSON.parse(
+    fs.readFileSync(path.join(ROSTERS, "chloros-grove-warden.json"), "utf8")
+  ) as Character;
+  const get = (name: string) => c.skills.find((s) => s.name === name)!;
+  const L = (b: unknown): Record<string, unknown>[] =>
+    Array.isArray(b) ? (b as Record<string, unknown>[]) : ((b as { Line?: Record<string, unknown>[] }).Line ?? []);
+
+  // Overdrive Detroit Impact `ga` → Bramble Vault OnHit: chase connects →
+  // grab-hold → their exact carry-drag −25 → SETMELEE still pays out.
+  const on = L(get("Bramble Vault").branches?.OnHit);
+  const grabIdx = on.findIndex((n) => n.K_NAME === "GRAB");
+  assert.ok(grabIdx >= 0, "chase impact grabs for the carry");
+  const drag = on.find((n) => n.K_NAME === "VELO" && String(n.FORCE) === "0, 0, -25");
+  assert.ok(drag && drag.FADE === true, "Detroit's play-tested carry-drag ships");
+  const sm = on.find((n) => n.K_NAME === "SETMELEE");
+  assert.ok(sm && Number(sm.COMBO) === 1, "M1 confirm still pays out after the carry");
+  assert.ok(on.indexOf(sm!) > grabIdx, "carry resolves before the string confirm");
+
+  // Overdrive Vector Demolisher `ga` → Volley Toxos: lance → blink-in grab.
+  const tox = L(get("Ákantha Volley").branches?.Toxos);
+  const firstTp = tox.find((n) => n.K_NAME === "TELEPORT");
+  assert.equal(String(firstTp?.POSITION), "0, 0, 20", "Nue blink pin still first");
+  const blink = tox.filter((n) => n.K_NAME === "TELEPORT")[1];
+  assert.ok(blink && String(blink.POSITION) === "0, 0, 8", "Vector blink-in after the lance");
+  const vGrab = tox.find((n) => n.K_NAME === "GRAB" && n["LAST HIT"] === 1);
+  assert.ok(vGrab, "teleport-grab keyed to the hit");
+  const vHit = tox.find((n) => n.K_NAME === "HITBOX" && n.BLOCKABLE === false);
+  assert.ok(vHit && Number(vHit.DAMAGE) === 6, "unblockable burst out of the grab");
+
+  // Overdrive Energized Rush `ga3` → Charge Fin: grab ender + their kick.
+  const fin = L(get("Rhízōma Charge").branches?.Fin);
+  assert.equal(fin[0].TAG, "Bloom", "Fin still opens on the Bloom clear");
+  const fGrab = fin.find((n) => n.K_NAME === "GRAB");
+  assert.ok(fGrab && Number(fGrab.TIME) === 1, "ga3 grab ender (TIME 1) in the finisher");
+  assert.ok(
+    fin.some((n) => n.K_NAME === "VELO" && String(n.FORCE) === "50, 25, 0"),
+    "ga3 kick ships verbatim"
+  );
+  assert.ok(
+    fin.some((n) => n.K_NAME === "HITBOX" && Number(n.DAMAGE) === 8 && n.BLOCKABLE === false),
+    "finisher pays out unblockable"
+  );
+
+  // Overdrive Atomic Release `debre` → Dendra Cataclysm Hit: debris field.
+  const hit = L(get("Dendra Cataclysm").branches?.Hit);
+  assert.ok(
+    hit.some((n) => n.K_NAME === "TAG" && n.TAG === "Seed" && n["LAST HIT"] === 1),
+    "Seed engine untouched ahead of the debris"
+  );
+  assert.ok(
+    hit.some((n) => n.K_NAME === "PROJECTILE" && n["PROJECTILE TAG"] === "debris"),
+    "stay-place debris marker"
+  );
+  const field = hit.find((n) => n.K_NAME === "HITBOX" && String(n.SIZE) === "30, 12, 30");
+  assert.ok(field && field.BLOCKABLE === false, "scaled-down Atomic ground field");
+  const loop = hit.find((n) => n.K_NAME === "LOOP");
+  assert.ok(loop && Number(loop["LOOP BACK"]) === 2 && Number(loop["LOOP AMOUNT"]) === 12, "pulse loop (their 30×1 → 12×2)");
+});
