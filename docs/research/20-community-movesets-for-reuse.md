@@ -198,3 +198,27 @@ hottest). `jjsskillbuilder.com/moveset-codes` = 28 zstd-verified kits
    (`npm test`, `npm run build`, `tmp/sim_v2.ts`, `tmp/roundtrip_audit2.ts`,
    `tmp/verify_code.ts`).
 6. Append the new port row to the table above.
+
+## JJS canonical check-tag serialization (round-8d, learned from the user's in-game fix)
+
+A TAG node that **routes** (has `BRANCH` + fires a check) must serialize as the
+game's own editor writes it — a boolean toggle, never a string expression:
+
+```
+{ "ADD/REMOVE": false, "TAG": "<tag>", "SET": false, "K_NAME": "TAG",
+  "BRANCH": "<label>", "CHECK": true, "VALUE": <n>, "LAST HIT"?: kept only if != -1 }
+```
+
+- `CHECK: true` is the **toggle on**; `VALUE` holds the threshold. JJS tag
+  checks are always `tag >= VALUE` — the `>=` operator is stripped by the
+  editor into the boolean. Writing `CHECK: ">=n"` makes the game show the check
+  **untoggled** (the "check is not toggled in the tags" bug). Always emit
+  `CHECK: true` + `VALUE: n`.
+- `SET: false` and `ADD/REMOVE: false` are explicitly present on a routing
+  check (set/add must be false when a tag branches — "tags that branch to
+  another branch MUST have only check toggled").
+- `LAST HIT` is omitted when `-1` (self); keep it only for victim-keyed checks
+  (e.g. `Seed` with `LAST HIT: 1`).
+- Do **not** emit `CHECK: true` without a `BRANCH` — a branchless check is a
+  dead no-op (check outranks set). Clear/set-then-clear stances stay **SET**
+  nodes (`SET: true, TIME: 0` then `SET: true, TIME: 1e38`), not checks.

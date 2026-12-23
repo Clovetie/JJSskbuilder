@@ -2,28 +2,30 @@
   "name": "Chloros, Grove Warden",
   "base": "Ten Shadows (Megumi)",
   "author": "arena-agent",
-  "description": "A seafoam-green warden of roots and tides. Three stances \u2014 Lyssa (aerial rushdown), Toxos (zoner), Dendron (specialist) \u2014 each with its own M1 chain, its own cooldowns and its own awakening. The specialist seeds groves: trees that grow over 15 seconds, burst every 2 seconds, live 30 seconds, and answer every Dendron technique.",
-  "mechanic": "Mode tag (Lyssa/Toxos/Dendron) routes every move; per-mode cooldown tags keep each stance independent; Bloom petals (one per landed M1) unlock finishers at four; Dendron plants up to three 20-awk seeds that grow into pulsing trees enhancing its skills. Every Dendra Fall / Dendra Cataclysm hit plants a Seed on the opponent (root-spike pips grow out of their body and fade); at 3 Seeds the roots burst \u2014 true ragdoll launched straight up (VELO 0.2s, y=45, ragdoll 0.6) with a slow-fading spike eruption. Round-4 routes: Briar Hook yanks the victim into Rip range; \u00c1kantha Storm's thorn vortex pulls at range and seeds; Rh\u00edz\u014dma Wreath's dash and K\u00f3rmion Quake's stomp plant Seeds toward a Dendra burst; Grove Slam's M4 carries a Tiger Drop counter; the chase vault strings straight into M1s; the Dendron ult freezes the world before the grove blooms. Stance switching is permanent (clear-then-set, TIME 1e38) with a floating mode icon above Chlo\u0113; cycle Lyssa \u2192 Toxos \u2192 Dendron \u2192 Lyssa \u2014 every skill and M1 form follows the stance.",
+  "description": "A seafoam-green warden of roots and tides. Three stances — Lyssa (aerial rushdown), Toxos (zoner), Dendron (specialist) — each with its own M1 chain, its own cooldowns and its own awakening. The specialist seeds groves: trees that grow over 15 seconds, burst every 2 seconds, live 30 seconds, and answer every Dendron technique.",
+  "mechanic": "Mode tag (Lyssa/Toxos/Dendron) routes every move; per-mode cooldown tags keep each stance independent; Bloom petals (one per landed M1) unlock finishers at four; Dendron plants up to three 20-awk seeds that grow into pulsing trees enhancing its skills. Every Dendra Fall / Dendra Cataclysm hit plants a Seed on the opponent (root-spike pips grow out of their body and fade); at 3 Seeds the roots burst — true ragdoll launched straight up (VELO 0.2s, y=45, ragdoll 0.6) with a slow-fading spike eruption. Round-4 routes: Briar Hook yanks the victim into Rip range; Ákantha Storm's thorn vortex pulls at range and seeds; Rhízōma Wreath's dash and Kórmion Quake's stomp plant Seeds toward a Dendra burst; Grove Slam's M4 carries a Tiger Drop counter; the chase vault strings straight into M1s; the Dendron ult freezes the world before the grove blooms. Stance switching is permanent (clear-then-set, TIME 1e38) with a floating mode icon above Chloē; cycle Lyssa → Toxos → Dendron → Lyssa — every skill and M1 form follows the stance.",
   "skills": [
     {
       "name": "Verdant Jab",
       "slot": "MELEE",
       "line": [
         {
-          "K_NAME": "TAG",
+          "ADD/REMOVE": false,
           "TAG": "Mode",
-          "VALUE": 3,
-          "CHECK": ">=3",
+          "SET": false,
+          "K_NAME": "TAG",
           "BRANCH": "M1 Dendron",
-          "LAST HIT": -1
+          "CHECK": true,
+          "VALUE": 3
         },
         {
-          "K_NAME": "TAG",
+          "ADD/REMOVE": false,
           "TAG": "Mode",
-          "VALUE": 2,
-          "CHECK": ">=2",
+          "SET": false,
+          "K_NAME": "TAG",
           "BRANCH": "M1 Toxos",
-          "LAST HIT": -1
+          "CHECK": true,
+          "VALUE": 2
         },
         {
           "TAG": "Set M1",
@@ -648,20 +650,22 @@
       "slot": "MELEE",
       "line": [
         {
-          "K_NAME": "TAG",
+          "ADD/REMOVE": false,
           "TAG": "Mode",
-          "VALUE": 3,
-          "CHECK": ">=3",
+          "SET": false,
+          "K_NAME": "TAG",
           "BRANCH": "M1 Dendron",
-          "LAST HIT": -1
+          "CHECK": true,
+          "VALUE": 3
         },
         {
-          "K_NAME": "TAG",
+          "ADD/REMOVE": false,
           "TAG": "Mode",
-          "VALUE": 2,
-          "CHECK": ">=2",
+          "SET": false,
+          "K_NAME": "TAG",
           "BRANCH": "M1 Toxos",
-          "LAST HIT": -1
+          "CHECK": true,
+          "VALUE": 2
         },
         {
           "TAG": "Set M1",
@@ -1348,20 +1352,22 @@
       "slot": "MELEE",
       "line": [
         {
-          "K_NAME": "TAG",
+          "ADD/REMOVE": false,
           "TAG": "Mode",
-          "VALUE": 3,
-          "CHECK": ">=3",
+          "SET": false,
+          "K_NAME": "TAG",
           "BRANCH": "M1 Dendron",
-          "LAST HIT": -1
+          "CHECK": true,
+          "VALUE": 3
         },
         {
-          "K_NAME": "TAG",
+          "ADD/REMOVE": false,
           "TAG": "Mode",
-          "VALUE": 2,
-          "CHECK": ">=2",
+          "SET": false,
+          "K_NAME": "TAG",
           "BRANCH": "M1 Toxos",
-          "LAST HIT": -1
+          "CHECK": true,
+          "VALUE": 2
         },
         {
           "TAG": "Set M1",
@@ -2010,20 +2016,22 @@
       "slot": "MELEE",
       "line": [
         {
-          "K_NAME": "TAG",
+          "ADD/REMOVE": false,
           "TAG": "Mode",
-          "VALUE": 3,
-          "CHECK": ">=3",
+          "SET": false,
+          "K_NAME": "TAG",
           "BRANCH": "M1 Dendron",
-          "LAST HIT": -1
+          "CHECK": true,
+          "VALUE": 3
         },
         {
-          "K_NAME": "TAG",
+          "ADD/REMOVE": false,
           "TAG": "Mode",
-          "VALUE": 2,
-          "CHECK": ">=2",
+          "SET": false,
+          "K_NAME": "TAG",
           "BRANCH": "M1 Toxos",
-          "LAST HIT": -1
+          "CHECK": true,
+          "VALUE": 2
         },
         {
           "K_NAME": "BRANCH",
@@ -3474,20 +3482,24 @@
               "LAST HIT": 1
             },
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "Seed",
+              "SET": false,
+              "K_NAME": "TAG",
+              "BRANCH": "Seed Burst",
+              "CHECK": true,
               "VALUE": 3,
-              "LAST HIT": 1,
-              "CHECK": ">=3",
-              "BRANCH": "Seed Burst"
+              "LAST HIT": 1
             },
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "Seed",
+              "SET": false,
+              "K_NAME": "TAG",
+              "BRANCH": "Seed Two",
+              "CHECK": true,
               "VALUE": 2,
-              "LAST HIT": 1,
-              "CHECK": ">=2",
-              "BRANCH": "Seed Two"
+              "LAST HIT": 1
             },
             {
               "K_NAME": "WAIT",
@@ -3844,34 +3856,37 @@
       }
     },
     {
-      "name": "Rh\u00edz\u014dma Charge",
+      "name": "Rhízōma Charge",
       "slot": "SKILL",
       "key": 1,
       "cooldown": 1,
       "line": [
         {
-          "K_NAME": "TAG",
+          "ADD/REMOVE": false,
           "TAG": "Mode",
-          "VALUE": 3,
-          "CHECK": ">=3",
+          "SET": false,
+          "K_NAME": "TAG",
           "BRANCH": "Dendron",
-          "LAST HIT": -1
+          "CHECK": true,
+          "VALUE": 3
         },
         {
-          "K_NAME": "TAG",
+          "ADD/REMOVE": false,
           "TAG": "Mode",
-          "VALUE": 2,
-          "CHECK": ">=2",
+          "SET": false,
+          "K_NAME": "TAG",
           "BRANCH": "Toxos",
-          "LAST HIT": -1
+          "CHECK": true,
+          "VALUE": 2
         },
         {
-          "K_NAME": "TAG",
+          "ADD/REMOVE": false,
           "TAG": "CD1L",
-          "VALUE": 1,
-          "CHECK": ">=1",
+          "SET": false,
+          "K_NAME": "TAG",
           "BRANCH": "CD Fail",
-          "LAST HIT": -1
+          "CHECK": true,
+          "VALUE": 1
         },
         {
           "K_NAME": "TAG",
@@ -3894,12 +3909,13 @@
           "BRANCH": "Air Lyssa"
         },
         {
-          "K_NAME": "TAG",
+          "ADD/REMOVE": false,
           "TAG": "Bloom",
-          "VALUE": 4,
-          "CHECK": ">=4",
+          "SET": false,
+          "K_NAME": "TAG",
           "BRANCH": "Fin",
-          "LAST HIT": -1
+          "CHECK": true,
+          "VALUE": 4
         },
         {
           "K_NAME": "SFX",
@@ -4612,12 +4628,13 @@
         "Toxos": {
           "Line": [
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "CD1T",
-              "VALUE": 1,
-              "CHECK": ">=1",
+              "SET": false,
+              "K_NAME": "TAG",
               "BRANCH": "CD Fail",
-              "LAST HIT": -1
+              "CHECK": true,
+              "VALUE": 1
             },
             {
               "K_NAME": "TAG",
@@ -4640,12 +4657,13 @@
               "BRANCH": "Air Toxos"
             },
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "Bloom",
-              "VALUE": 4,
-              "CHECK": ">=4",
+              "SET": false,
+              "K_NAME": "TAG",
               "BRANCH": "Fin",
-              "LAST HIT": -1
+              "CHECK": true,
+              "VALUE": 4
             },
             {
               "K_NAME": "SFX",
@@ -5007,12 +5025,13 @@
               "PROJECTILE TAG": "oakB"
             },
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "GroveB",
-              "VALUE": 1,
-              "CHECK": ">=1",
+              "SET": false,
+              "K_NAME": "TAG",
               "BRANCH": "Slot C",
-              "LAST HIT": -1
+              "CHECK": true,
+              "VALUE": 1
             },
             {
               "K_NAME": "ULTGIB",
@@ -5368,12 +5387,13 @@
               "PROJECTILE TAG": "oakC"
             },
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "GroveC",
-              "VALUE": 1,
-              "CHECK": ">=1",
+              "SET": false,
+              "K_NAME": "TAG",
               "BRANCH": "Grove Full",
-              "LAST HIT": -1
+              "CHECK": true,
+              "VALUE": 1
             },
             {
               "K_NAME": "ULTGIB",
@@ -5821,12 +5841,13 @@
               "PROJECTILE TAG": "oakA"
             },
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "CD1D",
-              "VALUE": 1,
-              "CHECK": ">=1",
+              "SET": false,
+              "K_NAME": "TAG",
               "BRANCH": "CD Fail",
-              "LAST HIT": -1
+              "CHECK": true,
+              "VALUE": 1
             },
             {
               "K_NAME": "TAG",
@@ -5849,20 +5870,22 @@
               "BRANCH": "Air Dendron"
             },
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "Bloom",
-              "VALUE": 4,
-              "CHECK": ">=4",
+              "SET": false,
+              "K_NAME": "TAG",
               "BRANCH": "Fin",
-              "LAST HIT": -1
+              "CHECK": true,
+              "VALUE": 4
             },
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "GroveA",
-              "VALUE": 1,
-              "CHECK": ">=1",
+              "SET": false,
+              "K_NAME": "TAG",
               "BRANCH": "Slot B",
-              "LAST HIT": -1
+              "CHECK": true,
+              "VALUE": 1
             },
             {
               "K_NAME": "ULTGIB",
@@ -6250,34 +6273,37 @@
       }
     },
     {
-      "name": "\u00c1kantha Volley",
+      "name": "Ákantha Volley",
       "slot": "SKILL",
       "key": 2,
       "cooldown": 1,
       "line": [
         {
-          "K_NAME": "TAG",
+          "ADD/REMOVE": false,
           "TAG": "Mode",
-          "VALUE": 3,
-          "CHECK": ">=3",
+          "SET": false,
+          "K_NAME": "TAG",
           "BRANCH": "Dendron",
-          "LAST HIT": -1
+          "CHECK": true,
+          "VALUE": 3
         },
         {
-          "K_NAME": "TAG",
+          "ADD/REMOVE": false,
           "TAG": "Mode",
-          "VALUE": 2,
-          "CHECK": ">=2",
+          "SET": false,
+          "K_NAME": "TAG",
           "BRANCH": "Toxos",
-          "LAST HIT": -1
+          "CHECK": true,
+          "VALUE": 2
         },
         {
-          "K_NAME": "TAG",
+          "ADD/REMOVE": false,
           "TAG": "CD2L",
-          "VALUE": 1,
-          "CHECK": ">=1",
+          "SET": false,
+          "K_NAME": "TAG",
           "BRANCH": "CD Fail",
-          "LAST HIT": -1
+          "CHECK": true,
+          "VALUE": 1
         },
         {
           "K_NAME": "TAG",
@@ -6300,12 +6326,13 @@
           "BRANCH": "Air Lyssa"
         },
         {
-          "K_NAME": "TAG",
+          "ADD/REMOVE": false,
           "TAG": "Bloom",
-          "VALUE": 4,
-          "CHECK": ">=4",
+          "SET": false,
+          "K_NAME": "TAG",
           "BRANCH": "Fin",
-          "LAST HIT": -1
+          "CHECK": true,
+          "VALUE": 4
         },
         {
           "K_NAME": "SFX",
@@ -6841,12 +6868,13 @@
         "Toxos": {
           "Line": [
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "CD2T",
-              "VALUE": 1,
-              "CHECK": ">=1",
+              "SET": false,
+              "K_NAME": "TAG",
               "BRANCH": "CD Fail",
-              "LAST HIT": -1
+              "CHECK": true,
+              "VALUE": 1
             },
             {
               "K_NAME": "TAG",
@@ -6869,12 +6897,13 @@
               "BRANCH": "Air Toxos"
             },
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "Bloom",
-              "VALUE": 4,
-              "CHECK": ">=4",
+              "SET": false,
+              "K_NAME": "TAG",
               "BRANCH": "Fin",
-              "LAST HIT": -1
+              "CHECK": true,
+              "VALUE": 4
             },
             {
               "K_NAME": "SFX",
@@ -7319,12 +7348,13 @@
         "Dendron": {
           "Line": [
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "CD2D",
-              "VALUE": 1,
-              "CHECK": ">=1",
+              "SET": false,
+              "K_NAME": "TAG",
               "BRANCH": "CD Fail",
-              "LAST HIT": -1
+              "CHECK": true,
+              "VALUE": 1
             },
             {
               "K_NAME": "TAG",
@@ -7347,36 +7377,40 @@
               "BRANCH": "Air Dendron"
             },
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "Bloom",
-              "VALUE": 4,
-              "CHECK": ">=4",
+              "SET": false,
+              "K_NAME": "TAG",
               "BRANCH": "Fin",
-              "LAST HIT": -1
+              "CHECK": true,
+              "VALUE": 4
             },
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "GroveA",
-              "VALUE": 1,
-              "CHECK": ">=1",
+              "SET": false,
+              "K_NAME": "TAG",
               "BRANCH": "Go",
-              "LAST HIT": -1
+              "CHECK": true,
+              "VALUE": 1
             },
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "GroveB",
-              "VALUE": 1,
-              "CHECK": ">=1",
+              "SET": false,
+              "K_NAME": "TAG",
               "BRANCH": "Go",
-              "LAST HIT": -1
+              "CHECK": true,
+              "VALUE": 1
             },
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "GroveC",
-              "VALUE": 1,
-              "CHECK": ">=1",
+              "SET": false,
+              "K_NAME": "TAG",
               "BRANCH": "Go",
-              "LAST HIT": -1
+              "CHECK": true,
+              "VALUE": 1
             },
             {
               "K_NAME": "WAIT",
@@ -7569,34 +7603,37 @@
       }
     },
     {
-      "name": "K\u00f3rmion Rake",
+      "name": "Kórmion Rake",
       "slot": "SKILL",
       "key": 3,
       "cooldown": 1,
       "line": [
         {
-          "K_NAME": "TAG",
+          "ADD/REMOVE": false,
           "TAG": "Mode",
-          "VALUE": 3,
-          "CHECK": ">=3",
+          "SET": false,
+          "K_NAME": "TAG",
           "BRANCH": "Dendron",
-          "LAST HIT": -1
+          "CHECK": true,
+          "VALUE": 3
         },
         {
-          "K_NAME": "TAG",
+          "ADD/REMOVE": false,
           "TAG": "Mode",
-          "VALUE": 2,
-          "CHECK": ">=2",
+          "SET": false,
+          "K_NAME": "TAG",
           "BRANCH": "Toxos",
-          "LAST HIT": -1
+          "CHECK": true,
+          "VALUE": 2
         },
         {
-          "K_NAME": "TAG",
+          "ADD/REMOVE": false,
           "TAG": "CD3L",
-          "VALUE": 1,
-          "CHECK": ">=1",
+          "SET": false,
+          "K_NAME": "TAG",
           "BRANCH": "CD Fail",
-          "LAST HIT": -1
+          "CHECK": true,
+          "VALUE": 1
         },
         {
           "K_NAME": "TAG",
@@ -7619,12 +7656,13 @@
           "BRANCH": "Air Lyssa"
         },
         {
-          "K_NAME": "TAG",
+          "ADD/REMOVE": false,
           "TAG": "Bloom",
-          "VALUE": 4,
-          "CHECK": ">=4",
+          "SET": false,
+          "K_NAME": "TAG",
           "BRANCH": "Fin",
-          "LAST HIT": -1
+          "CHECK": true,
+          "VALUE": 4
         },
         {
           "K_NAME": "STATE",
@@ -7640,7 +7678,7 @@
           "TIME": 0.55,
           "STUN": 1.2,
           "CANCEL ENEMY": true,
-          "BRANCH": "Kat\u00e1pates"
+          "BRANCH": "Katápates"
         },
         {
           "K_NAME": "WAIT",
@@ -8232,7 +8270,7 @@
             }
           ]
         },
-        "Kat\u00e1pates": {
+        "Katápates": {
           "Line": [
             {
               "K_NAME": "WAIT",
@@ -8343,20 +8381,22 @@
               "LAST HIT": -1
             },
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "Mode",
-              "VALUE": 3,
-              "CHECK": ">=3",
-              "BRANCH": "Kat\u00e1pates Dendron",
-              "LAST HIT": -1
+              "SET": false,
+              "K_NAME": "TAG",
+              "BRANCH": "Katápates Dendron",
+              "CHECK": true,
+              "VALUE": 3
             },
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "Mode",
-              "VALUE": 2,
-              "CHECK": ">=2",
-              "BRANCH": "Kat\u00e1pates Toxos",
-              "LAST HIT": -1
+              "SET": false,
+              "K_NAME": "TAG",
+              "BRANCH": "Katápates Toxos",
+              "CHECK": true,
+              "VALUE": 2
             },
             {
               "K_NAME": "SFX",
@@ -8416,7 +8456,7 @@
           ],
           "Req": []
         },
-        "Kat\u00e1pates Toxos": {
+        "Katápates Toxos": {
           "Line": [
             {
               "K_NAME": "SFX",
@@ -8508,7 +8548,7 @@
           ],
           "Req": []
         },
-        "Kat\u00e1pates Dendron": {
+        "Katápates Dendron": {
           "Line": [
             {
               "K_NAME": "SFX",
@@ -8770,12 +8810,13 @@
         "Toxos": {
           "Line": [
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "CD3T",
-              "VALUE": 1,
-              "CHECK": ">=1",
+              "SET": false,
+              "K_NAME": "TAG",
               "BRANCH": "CD Fail",
-              "LAST HIT": -1
+              "CHECK": true,
+              "VALUE": 1
             },
             {
               "K_NAME": "TAG",
@@ -8798,12 +8839,13 @@
               "BRANCH": "Air Toxos"
             },
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "Bloom",
-              "VALUE": 4,
-              "CHECK": ">=4",
+              "SET": false,
+              "K_NAME": "TAG",
               "BRANCH": "Fin",
-              "LAST HIT": -1
+              "CHECK": true,
+              "VALUE": 4
             },
             {
               "K_NAME": "STATE",
@@ -8819,7 +8861,7 @@
               "TIME": 0.55,
               "STUN": 1.2,
               "CANCEL ENEMY": true,
-              "BRANCH": "Kat\u00e1pates"
+              "BRANCH": "Katápates"
             },
             {
               "K_NAME": "WAIT",
@@ -9044,12 +9086,13 @@
         "Dendron": {
           "Line": [
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "CD3D",
-              "VALUE": 1,
-              "CHECK": ">=1",
+              "SET": false,
+              "K_NAME": "TAG",
               "BRANCH": "CD Fail",
-              "LAST HIT": -1
+              "CHECK": true,
+              "VALUE": 1
             },
             {
               "K_NAME": "TAG",
@@ -9072,12 +9115,13 @@
               "BRANCH": "Air Dendron"
             },
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "Bloom",
-              "VALUE": 4,
-              "CHECK": ">=4",
+              "SET": false,
+              "K_NAME": "TAG",
               "BRANCH": "Fin",
-              "LAST HIT": -1
+              "CHECK": true,
+              "VALUE": 4
             },
             {
               "K_NAME": "STATE",
@@ -9093,35 +9137,38 @@
               "TIME": 0.55,
               "STUN": 1.2,
               "CANCEL ENEMY": true,
-              "BRANCH": "Kat\u00e1pates"
+              "BRANCH": "Katápates"
             },
             {
               "K_NAME": "WAIT",
               "TIME": 0.1
             },
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "GroveA",
-              "VALUE": 1,
-              "CHECK": ">=1",
+              "SET": false,
+              "K_NAME": "TAG",
               "BRANCH": "Go",
-              "LAST HIT": -1
+              "CHECK": true,
+              "VALUE": 1
             },
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "GroveB",
-              "VALUE": 1,
-              "CHECK": ">=1",
+              "SET": false,
+              "K_NAME": "TAG",
               "BRANCH": "Go",
-              "LAST HIT": -1
+              "CHECK": true,
+              "VALUE": 1
             },
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "GroveC",
-              "VALUE": 1,
-              "CHECK": ">=1",
+              "SET": false,
+              "K_NAME": "TAG",
               "BRANCH": "Go",
-              "LAST HIT": -1
+              "CHECK": true,
+              "VALUE": 1
             },
             {
               "K_NAME": "WAIT",
@@ -9167,28 +9214,31 @@
       "cooldown": 1,
       "line": [
         {
-          "K_NAME": "TAG",
+          "ADD/REMOVE": false,
           "TAG": "Mode",
-          "VALUE": 3,
-          "CHECK": ">=3",
+          "SET": false,
+          "K_NAME": "TAG",
           "BRANCH": "Dendron",
-          "LAST HIT": -1
+          "CHECK": true,
+          "VALUE": 3
         },
         {
-          "K_NAME": "TAG",
+          "ADD/REMOVE": false,
           "TAG": "Mode",
-          "VALUE": 2,
-          "CHECK": ">=2",
+          "SET": false,
+          "K_NAME": "TAG",
           "BRANCH": "Toxos",
-          "LAST HIT": -1
+          "CHECK": true,
+          "VALUE": 2
         },
         {
-          "K_NAME": "TAG",
+          "ADD/REMOVE": false,
           "TAG": "CD4L",
-          "VALUE": 1,
-          "CHECK": ">=1",
+          "SET": false,
+          "K_NAME": "TAG",
           "BRANCH": "CD Fail",
-          "LAST HIT": -1
+          "CHECK": true,
+          "VALUE": 1
         },
         {
           "K_NAME": "TAG",
@@ -9211,12 +9261,13 @@
           "BRANCH": "Air Lyssa"
         },
         {
-          "K_NAME": "TAG",
+          "ADD/REMOVE": false,
           "TAG": "Bloom",
-          "VALUE": 4,
-          "CHECK": ">=4",
+          "SET": false,
+          "K_NAME": "TAG",
           "BRANCH": "Fin",
-          "LAST HIT": -1
+          "CHECK": true,
+          "VALUE": 4
         },
         {
           "K_NAME": "SFX",
@@ -9463,20 +9514,24 @@
               "LAST HIT": 1
             },
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "Seed",
+              "SET": false,
+              "K_NAME": "TAG",
+              "BRANCH": "Seed Burst",
+              "CHECK": true,
               "VALUE": 3,
-              "LAST HIT": 1,
-              "CHECK": ">=3",
-              "BRANCH": "Seed Burst"
+              "LAST HIT": 1
             },
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "Seed",
+              "SET": false,
+              "K_NAME": "TAG",
+              "BRANCH": "Seed Two",
+              "CHECK": true,
               "VALUE": 2,
-              "LAST HIT": 1,
-              "CHECK": ">=2",
-              "BRANCH": "Seed Two"
+              "LAST HIT": 1
             },
             {
               "K_NAME": "VISUAL",
@@ -9755,20 +9810,24 @@
               "LAST HIT": 1
             },
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "Seed",
+              "SET": false,
+              "K_NAME": "TAG",
+              "BRANCH": "Seed Burst",
+              "CHECK": true,
               "VALUE": 3,
-              "LAST HIT": 1,
-              "CHECK": ">=3",
-              "BRANCH": "Seed Burst"
+              "LAST HIT": 1
             },
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "Seed",
+              "SET": false,
+              "K_NAME": "TAG",
+              "BRANCH": "Seed Two",
+              "CHECK": true,
               "VALUE": 2,
-              "LAST HIT": 1,
-              "CHECK": ">=2",
-              "BRANCH": "Seed Two"
+              "LAST HIT": 1
             },
             {
               "K_NAME": "VISUAL",
@@ -9919,12 +9978,13 @@
         "Toxos": {
           "Line": [
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "CD4T",
-              "VALUE": 1,
-              "CHECK": ">=1",
+              "SET": false,
+              "K_NAME": "TAG",
               "BRANCH": "CD Fail",
-              "LAST HIT": -1
+              "CHECK": true,
+              "VALUE": 1
             },
             {
               "K_NAME": "TAG",
@@ -9947,12 +10007,13 @@
               "BRANCH": "Air Toxos"
             },
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "Bloom",
-              "VALUE": 4,
-              "CHECK": ">=4",
+              "SET": false,
+              "K_NAME": "TAG",
               "BRANCH": "Fin",
-              "LAST HIT": -1
+              "CHECK": true,
+              "VALUE": 4
             },
             {
               "K_NAME": "SFX",
@@ -10243,20 +10304,24 @@
               "LAST HIT": 1
             },
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "Seed",
+              "SET": false,
+              "K_NAME": "TAG",
+              "BRANCH": "Seed Burst",
+              "CHECK": true,
               "VALUE": 3,
-              "LAST HIT": 1,
-              "CHECK": ">=3",
-              "BRANCH": "Seed Burst"
+              "LAST HIT": 1
             },
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "Seed",
+              "SET": false,
+              "K_NAME": "TAG",
+              "BRANCH": "Seed Two",
+              "CHECK": true,
               "VALUE": 2,
-              "LAST HIT": 1,
-              "CHECK": ">=2",
-              "BRANCH": "Seed Two"
+              "LAST HIT": 1
             },
             {
               "K_NAME": "VISUAL",
@@ -10310,12 +10375,13 @@
         "Dendron": {
           "Line": [
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "CD4D",
-              "VALUE": 1,
-              "CHECK": ">=1",
+              "SET": false,
+              "K_NAME": "TAG",
               "BRANCH": "CD Fail",
-              "LAST HIT": -1
+              "CHECK": true,
+              "VALUE": 1
             },
             {
               "K_NAME": "TAG",
@@ -10338,36 +10404,40 @@
               "BRANCH": "Air Dendron"
             },
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "Bloom",
-              "VALUE": 4,
-              "CHECK": ">=4",
+              "SET": false,
+              "K_NAME": "TAG",
               "BRANCH": "Fin",
-              "LAST HIT": -1
+              "CHECK": true,
+              "VALUE": 4
             },
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "GroveA",
-              "VALUE": 1,
-              "CHECK": ">=1",
+              "SET": false,
+              "K_NAME": "TAG",
               "BRANCH": "Go",
-              "LAST HIT": -1
+              "CHECK": true,
+              "VALUE": 1
             },
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "GroveB",
-              "VALUE": 1,
-              "CHECK": ">=1",
+              "SET": false,
+              "K_NAME": "TAG",
               "BRANCH": "Go",
-              "LAST HIT": -1
+              "CHECK": true,
+              "VALUE": 1
             },
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "GroveC",
-              "VALUE": 1,
-              "CHECK": ">=1",
+              "SET": false,
+              "K_NAME": "TAG",
               "BRANCH": "Go",
-              "LAST HIT": -1
+              "CHECK": true,
+              "VALUE": 1
             },
             {
               "K_NAME": "SFX",
@@ -10464,20 +10534,24 @@
               "LAST HIT": 1
             },
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "Seed",
+              "SET": false,
+              "K_NAME": "TAG",
+              "BRANCH": "Seed Burst",
+              "CHECK": true,
               "VALUE": 3,
-              "LAST HIT": 1,
-              "CHECK": ">=3",
-              "BRANCH": "Seed Burst"
+              "LAST HIT": 1
             },
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "Seed",
+              "SET": false,
+              "K_NAME": "TAG",
+              "BRANCH": "Seed Two",
+              "CHECK": true,
               "VALUE": 2,
-              "LAST HIT": 1,
-              "CHECK": ">=2",
-              "BRANCH": "Seed Two"
+              "LAST HIT": 1
             },
             {
               "K_NAME": "VISUAL",
@@ -10911,26 +10985,28 @@
       }
     },
     {
-      "name": "Rh\u00edz\u014dma Wreath",
+      "name": "Rhízōma Wreath",
       "slot": "SKILL",
       "key": 1,
       "cooldown": 6,
       "line": [
         {
-          "K_NAME": "TAG",
+          "ADD/REMOVE": false,
           "TAG": "Mode",
-          "VALUE": 3,
-          "CHECK": ">=3",
+          "SET": false,
+          "K_NAME": "TAG",
           "BRANCH": "Dendron",
-          "LAST HIT": -1
+          "CHECK": true,
+          "VALUE": 3
         },
         {
-          "K_NAME": "TAG",
+          "ADD/REMOVE": false,
           "TAG": "Mode",
-          "VALUE": 2,
-          "CHECK": ">=2",
+          "SET": false,
+          "K_NAME": "TAG",
           "BRANCH": "Toxos",
-          "LAST HIT": -1
+          "CHECK": true,
+          "VALUE": 2
         },
         {
           "K_NAME": "SFX",
@@ -11064,20 +11140,24 @@
               "LAST HIT": 1
             },
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "Seed",
+              "SET": false,
+              "K_NAME": "TAG",
+              "BRANCH": "Seed Burst",
+              "CHECK": true,
               "VALUE": 3,
-              "LAST HIT": 1,
-              "CHECK": ">=3",
-              "BRANCH": "Seed Burst"
+              "LAST HIT": 1
             },
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "Seed",
+              "SET": false,
+              "K_NAME": "TAG",
+              "BRANCH": "Seed Two",
+              "CHECK": true,
               "VALUE": 2,
-              "LAST HIT": 1,
-              "CHECK": ">=2",
-              "BRANCH": "Seed Two"
+              "LAST HIT": 1
             },
             {
               "K_NAME": "VISUAL",
@@ -11926,26 +12006,28 @@
       }
     },
     {
-      "name": "\u00c1kantha Storm",
+      "name": "Ákantha Storm",
       "slot": "SKILL",
       "key": 2,
       "cooldown": 6,
       "line": [
         {
-          "K_NAME": "TAG",
+          "ADD/REMOVE": false,
           "TAG": "Mode",
-          "VALUE": 3,
-          "CHECK": ">=3",
+          "SET": false,
+          "K_NAME": "TAG",
           "BRANCH": "Dendron",
-          "LAST HIT": -1
+          "CHECK": true,
+          "VALUE": 3
         },
         {
-          "K_NAME": "TAG",
+          "ADD/REMOVE": false,
           "TAG": "Mode",
-          "VALUE": 2,
-          "CHECK": ">=2",
+          "SET": false,
+          "K_NAME": "TAG",
           "BRANCH": "Toxos",
-          "LAST HIT": -1
+          "CHECK": true,
+          "VALUE": 2
         },
         {
           "K_NAME": "SFX",
@@ -12433,20 +12515,24 @@
               "LAST HIT": 1
             },
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "Seed",
+              "SET": false,
+              "K_NAME": "TAG",
+              "BRANCH": "Seed Burst",
+              "CHECK": true,
               "VALUE": 3,
-              "LAST HIT": 1,
-              "CHECK": ">=3",
-              "BRANCH": "Seed Burst"
+              "LAST HIT": 1
             },
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "Seed",
+              "SET": false,
+              "K_NAME": "TAG",
+              "BRANCH": "Seed Two",
+              "CHECK": true,
               "VALUE": 2,
-              "LAST HIT": 1,
-              "CHECK": ">=2",
-              "BRANCH": "Seed Two"
+              "LAST HIT": 1
             },
             {
               "K_NAME": "VISUAL",
@@ -13095,26 +13181,28 @@
       }
     },
     {
-      "name": "K\u00f3rmion Quake",
+      "name": "Kórmion Quake",
       "slot": "SKILL",
       "key": 3,
       "cooldown": 6,
       "line": [
         {
-          "K_NAME": "TAG",
+          "ADD/REMOVE": false,
           "TAG": "Mode",
-          "VALUE": 3,
-          "CHECK": ">=3",
+          "SET": false,
+          "K_NAME": "TAG",
           "BRANCH": "Dendron",
-          "LAST HIT": -1
+          "CHECK": true,
+          "VALUE": 3
         },
         {
-          "K_NAME": "TAG",
+          "ADD/REMOVE": false,
           "TAG": "Mode",
-          "VALUE": 2,
-          "CHECK": ">=2",
+          "SET": false,
+          "K_NAME": "TAG",
           "BRANCH": "Toxos",
-          "LAST HIT": -1
+          "CHECK": true,
+          "VALUE": 2
         },
         {
           "K_NAME": "SFX",
@@ -13466,20 +13554,24 @@
               "LAST HIT": 1
             },
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "Seed",
+              "SET": false,
+              "K_NAME": "TAG",
+              "BRANCH": "Seed Burst",
+              "CHECK": true,
               "VALUE": 3,
-              "LAST HIT": 1,
-              "CHECK": ">=3",
-              "BRANCH": "Seed Burst"
+              "LAST HIT": 1
             },
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "Seed",
+              "SET": false,
+              "K_NAME": "TAG",
+              "BRANCH": "Seed Two",
+              "CHECK": true,
               "VALUE": 2,
-              "LAST HIT": 1,
-              "CHECK": ">=2",
-              "BRANCH": "Seed Two"
+              "LAST HIT": 1
             },
             {
               "K_NAME": "VISUAL",
@@ -13971,20 +14063,22 @@
       "cooldown": 6,
       "line": [
         {
-          "K_NAME": "TAG",
+          "ADD/REMOVE": false,
           "TAG": "Mode",
-          "VALUE": 3,
-          "CHECK": ">=3",
+          "SET": false,
+          "K_NAME": "TAG",
           "BRANCH": "Dendron",
-          "LAST HIT": -1
+          "CHECK": true,
+          "VALUE": 3
         },
         {
-          "K_NAME": "TAG",
+          "ADD/REMOVE": false,
           "TAG": "Mode",
-          "VALUE": 2,
-          "CHECK": ">=2",
+          "SET": false,
+          "K_NAME": "TAG",
           "BRANCH": "Toxos",
-          "LAST HIT": -1
+          "CHECK": true,
+          "VALUE": 2
         },
         {
           "K_NAME": "SFX",
@@ -14083,20 +14177,24 @@
               "LAST HIT": 1
             },
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "Seed",
+              "SET": false,
+              "K_NAME": "TAG",
+              "BRANCH": "Seed Burst",
+              "CHECK": true,
               "VALUE": 3,
-              "LAST HIT": 1,
-              "CHECK": ">=3",
-              "BRANCH": "Seed Burst"
+              "LAST HIT": 1
             },
             {
-              "K_NAME": "TAG",
+              "ADD/REMOVE": false,
               "TAG": "Seed",
+              "SET": false,
+              "K_NAME": "TAG",
+              "BRANCH": "Seed Two",
+              "CHECK": true,
               "VALUE": 2,
-              "LAST HIT": 1,
-              "CHECK": ">=2",
-              "BRANCH": "Seed Two"
+              "LAST HIT": 1
             },
             {
               "K_NAME": "VISUAL",
@@ -14896,7 +14994,7 @@
       }
     },
     {
-      "name": "Chlo\u0113",
+      "name": "Chloē",
       "key": null,
       "cd": 3,
       "extra": {
@@ -14922,28 +15020,31 @@
           "COOLDOWN": 0
         },
         {
-          "K_NAME": "TAG",
+          "ADD/REMOVE": false,
           "TAG": "Mode",
-          "VALUE": 3,
-          "CHECK": ">=3",
+          "SET": false,
+          "K_NAME": "TAG",
           "BRANCH": "Reset",
-          "LAST HIT": -1
+          "CHECK": true,
+          "VALUE": 3
         },
         {
-          "K_NAME": "TAG",
+          "ADD/REMOVE": false,
           "TAG": "Mode",
-          "VALUE": 2,
-          "CHECK": ">=2",
+          "SET": false,
+          "K_NAME": "TAG",
           "BRANCH": "Shift Dendron",
-          "LAST HIT": -1
+          "CHECK": true,
+          "VALUE": 2
         },
         {
-          "K_NAME": "TAG",
+          "ADD/REMOVE": false,
           "TAG": "Mode",
-          "VALUE": 1,
-          "CHECK": ">=1",
+          "SET": false,
+          "K_NAME": "TAG",
           "BRANCH": "Shift Toxos",
-          "LAST HIT": -1
+          "CHECK": true,
+          "VALUE": 1
         },
         {
           "K_NAME": "TAG",
@@ -15273,7 +15374,7 @@
       "cooldown": 3
     },
     {
-      "name": "\u00c1nthema",
+      "name": "Ánthema",
       "slot": "AWAKENING",
       "duration": 60,
       "delay": 0,
@@ -15365,20 +15466,22 @@
           "LAST HIT": -1
         },
         {
-          "K_NAME": "TAG",
+          "ADD/REMOVE": false,
           "TAG": "Mode",
-          "VALUE": 3,
-          "CHECK": ">=3",
+          "SET": false,
+          "K_NAME": "TAG",
           "BRANCH": "Dendron",
-          "LAST HIT": -1
+          "CHECK": true,
+          "VALUE": 3
         },
         {
-          "K_NAME": "TAG",
+          "ADD/REMOVE": false,
           "TAG": "Mode",
-          "VALUE": 2,
-          "CHECK": ">=2",
+          "SET": false,
+          "K_NAME": "TAG",
           "BRANCH": "Toxos",
-          "LAST HIT": -1
+          "CHECK": true,
+          "VALUE": 2
         },
         {
           "K_NAME": "STATE",

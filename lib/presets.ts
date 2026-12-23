@@ -144,7 +144,7 @@ const useTwice: ParsedSkill[] = [
         TAG: "EchoReady",
         VALUE: 1,
         TIME: 0,
-        CHECK: "true",
+        CHECK: true,
         "ADD/REMOVE": "Add",
         BRANCH: "Echo Double",
         "LAST HIT": -1,
