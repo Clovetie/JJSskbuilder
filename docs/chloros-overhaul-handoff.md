@@ -274,3 +274,38 @@ tagged Billboard stance icon swapped per switch. Lesson: the simulator does
 not model tag expiry or ADD failure — a sim-green cycle can still be dead in
 game. Any future stance/resource tag that must persist needs TIME 1e38 and
 clear-then-set; ADD is for transient counters (Bloom) only.
+
+---
+
+## 10. Playtest findings (shipped PR #18 — already fixed, do not regress)
+
+The user playtested and corrected three engine semantics. A `normalize()`
+pass in `tmp/build_chloros.ts` (runs over EVERY node each rebuild, including
+the kairo M1 framework copies) enforces them:
+
+1. **`ALT OPACITY` = the fade's TARGET transparency, not a duration.**
+   `OPACITY 0 → ALT OPACITY 1` over `TIME` = slowly becomes invisible.
+   `100` makes the engine race to "100 transparency" → effect vanishes
+   almost instantly. Anything > 1 is clamped to 1. (Community exports use
+   0/1 — docs06 was always right; the old "ALT OPACITY 100" belief came
+   from misreading a raw export quote in docs07.)
+2. **Tag node shapes:** check nodes carry ONLY `{TAG, VALUE, CHECK, BRANCH,
+   LAST HIT}` — no TIME / ADD-REMOVE / SET toggles ("Check also just needs
+   check"). Add nodes carry only add (never SET). Set nodes carry only set.
+   Boolean `ADD/REMOVE: true` + string `VALUE` = malformed → normalized.
+3. **Billboard letterbox bars removed** from the Ánthema cutscene (user:
+   "remove the billboard") — Screen Color wash + whoosh + camera stay.
+4. **The Q move must not hold the player.** The plant branches used
+   `wait(7) + wait(8) + wait(2) + loop(3,14)` ≈ 45 s of caster lock
+   ("seeding grows into a tree, players won't be able to use other
+   skills"). Now: ~1.5 s cast; the anchor projectile pulses itself
+   (`DAMAGE 5, STUN 0.6, FILTER INTERVAL 2, SIZE 16,14,16` for 47 s);
+   mature-tree visuals fade over ~30 s (`TIME 30`, ALT OPACITY 1); grove /
+   Trees tags decay via TTL (the explicit `tagRemove` at line end is gone).
+5. **First route port:** Overdrive's Charged Uppercut → Grove Slam
+   `Up Victim` (launch `0,90,40` ragdoll 2 + 0.4 s confirm-lock) — row #6
+   in doc20. More Overdrive entries (Energized Rush confirm branches,
+   Energy Stomp) remain unported for the overhaul.
+
+Tests are at **74** — including `"Chloē playtest fixes: fade targets,
+check-only tags, free plant, no billboard"` which pins all of the above.

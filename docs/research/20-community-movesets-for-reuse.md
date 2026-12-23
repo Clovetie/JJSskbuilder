@@ -83,6 +83,21 @@ ADD failure. Stance values are unchanged (Lyssa 1, Toxos 2, Dendron 3), so
 every skill/M1 gate needed no edits; only the SPECIAL's writes changed.
 Pinned by the rewritten *"Chloē's special cycles stances…"* test.
 
+## Ports shipped (PR #18 → main)
+
+| # | Chloē skill | Move taken | Community kit | Author / source | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 6 | Grove Slam `Up Victim` (M1 launcher payoff) | **Charged Uppercut route keystone** — victim launch swapped to play-tested `VELO FORCE "0, 90, 40" TIME 0.2 TRUE RAGDOLL RAGDOLL 2 RELATIVE FROM BRANCH`, then the **confirm-lock**: `STATE NoJump / NoBlock / NoSprint / SpeedMultiplier 0` for 0.4 s so the launcher strings into the air specials | **Overdrive** — entry `Charged Uppercut` (SKILL key 2, cd 18; line 29 + branches `target`/`fin`/`ga`) | Depozz + @1Moises (Vessel) · [overdrive…depozz](https://jjsbuilder.com/moveset-codes/overdrive-jjs-moveset-code-depozz/) · raw `tmp/community_codes/overdrive.txt` (16 entries decode) | Overdrive `target` branch carries `VELO "0, 90, 40" RAGDOLL 2`; `ga` carries the 0.4 s NoJump/NoBlock/NoSprint + SpeedMultiplier 0 victim lock |
+
+Playtest fixes shipped in the same PR (user's in-game findings): **ALT OPACITY
+= fade target** (0 → 1 over `TIME`; values >1 made effects vanish instantly —
+normalize pass now clamps every VISUAL), **check nodes carry only the check**
+(no TIME/ADD-REMOVE/SET), **add nodes never toggle SET**, **Billboard
+letterbox bars removed** from the Ánthema cutscene, and the **Q-move plant no
+longer holds the caster**: `wait(7)+wait(8)+loop(3,14)` (~45 s) replaced by a
+~1.5 s cast whose anchor projectile pulses itself (`DAMAGE 5 / STUN 0.6 /
+FILTER INTERVAL 2` for 47 s). Tests → 70 (new provenance + semantics test).
+
 ## The catalog — community kits decoded, ready for future ports
 
 All captures live in `tmp/community_codes/`; docs 11/12/13/16/18 carry the
