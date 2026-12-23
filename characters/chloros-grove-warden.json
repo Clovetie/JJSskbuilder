@@ -15,7 +15,9 @@
           "VALUE": 3,
           "CHECK": ">=3",
           "BRANCH": "M1 Dendron",
-          "LAST HIT": -1
+          "LAST HIT": -1,
+          "SET": false,
+          "ADD/REMOVE": false
         },
         {
           "K_NAME": "TAG",
@@ -23,7 +25,9 @@
           "VALUE": 2,
           "CHECK": ">=2",
           "BRANCH": "M1 Toxos",
-          "LAST HIT": -1
+          "LAST HIT": -1,
+          "SET": false,
+          "ADD/REMOVE": false
         },
         {
           "TAG": "Set M1",
@@ -653,7 +657,9 @@
           "VALUE": 3,
           "CHECK": ">=3",
           "BRANCH": "M1 Dendron",
-          "LAST HIT": -1
+          "LAST HIT": -1,
+          "SET": false,
+          "ADD/REMOVE": false
         },
         {
           "K_NAME": "TAG",
@@ -661,7 +667,9 @@
           "VALUE": 2,
           "CHECK": ">=2",
           "BRANCH": "M1 Toxos",
-          "LAST HIT": -1
+          "LAST HIT": -1,
+          "SET": false,
+          "ADD/REMOVE": false
         },
         {
           "TAG": "Set M1",
@@ -1227,7 +1235,9 @@
           "VALUE": 3,
           "CHECK": ">=3",
           "BRANCH": "M1 Dendron",
-          "LAST HIT": -1
+          "LAST HIT": -1,
+          "SET": false,
+          "ADD/REMOVE": false
         },
         {
           "K_NAME": "TAG",
@@ -1235,7 +1245,9 @@
           "VALUE": 2,
           "CHECK": ">=2",
           "BRANCH": "M1 Toxos",
-          "LAST HIT": -1
+          "LAST HIT": -1,
+          "SET": false,
+          "ADD/REMOVE": false
         },
         {
           "TAG": "Set M1",
@@ -1419,6 +1431,85 @@
               1,
               15
             ]
+          },
+          {
+            "SIZE": 0.7,
+            "ALT COLOR": "130, 235, 195",
+            "COLOR": "205, 255, 238",
+            "ALT SIZE": 0.7,
+            "TIME": 0.3,
+            "K_NAME": "VISUAL",
+            "BODY PART": "Left Arm",
+            "EFFECT": "Black Flash",
+            "ALT OPACITY": 1,
+            "OPACITY": 0,
+            "LAST HIT": 1
+          },
+          {
+            "COLOR": "99, 0, 0",
+            "AMOUNT": 0.033,
+            "POSITION": "0, -3, 5",
+            "ALT POSITION": "0, 1, 0",
+            "K_NAME": "VISUAL",
+            "EFFECT": "Mass Hit",
+            "TIME": 0.5,
+            "OPACITY": 0,
+            "ALT OPACITY": 1,
+            "SIZE": 2,
+            "LAST HIT": 1
+          },
+          {
+            "SIZE": 0.5,
+            "ALT COLOR": "0, 0, 0",
+            "COLOR": "255, 0, 0",
+            "POSITION": "0, 0, 5",
+            "ALT SIZE": 1.5,
+            "TIME": 0.15,
+            "K_NAME": "VISUAL",
+            "EFFECT": "Clash",
+            "OPACITY": 0,
+            "ALT OPACITY": 1,
+            "LAST HIT": 1
+          },
+          {
+            "VOLUME": 1,
+            "ID": 117553496202379,
+            "K_NAME": "SFX"
+          },
+          {
+            "TIME": 0.3,
+            "RAGDOLL": 2,
+            "K_NAME": "VELO",
+            "LAST HIT": 1,
+            "FORCE": "0, 20, 120"
+          },
+          {
+            "SIZE": 2,
+            "OPACITY": 0,
+            "ALT OPACITY": 1,
+            "ALT ROTATION": "90, 0, 90",
+            "POSITION": "0, 0, -5",
+            "ALT POSITION": "0, 0, -5.1",
+            "ALT SIZE": 10,
+            "K_NAME": "VISUAL",
+            "EFFECT": "Whirl Slash",
+            "ROTATION": "90, 0, 90",
+            "COLOR": "130, 235, 195",
+            "ALT COLOR": "205, 255, 238",
+            "LAST HIT": 1
+          },
+          {
+            "SIZE": 4,
+            "OPACITY": 0,
+            "ALT OPACITY": 1,
+            "COLOR": "205, 255, 238",
+            "POSITION": "0, 0, 4",
+            "ALT SIZE": -1,
+            "TIME": 0.3,
+            "K_NAME": "VISUAL",
+            "EFFECT": "Star",
+            "ALT COLOR": "130, 235, 195",
+            "LAST HIT": 1
           },
           {
             "K_NAME": "WAIT",
@@ -1763,7 +1854,9 @@
           "VALUE": 3,
           "CHECK": ">=3",
           "BRANCH": "M1 Dendron",
-          "LAST HIT": -1
+          "LAST HIT": -1,
+          "SET": false,
+          "ADD/REMOVE": false
         },
         {
           "K_NAME": "TAG",
@@ -1771,7 +1864,9 @@
           "VALUE": 2,
           "CHECK": ">=2",
           "BRANCH": "M1 Toxos",
-          "LAST HIT": -1
+          "LAST HIT": -1,
+          "SET": false,
+          "ADD/REMOVE": false
         },
         {
           "K_NAME": "BRANCH",
@@ -3280,7 +3375,9 @@
               "VALUE": 3,
               "LAST HIT": 1,
               "CHECK": ">=3",
-              "BRANCH": "Seed Burst"
+              "BRANCH": "Seed Burst",
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "TAG",
@@ -3288,7 +3385,9 @@
               "VALUE": 2,
               "LAST HIT": 1,
               "CHECK": ">=2",
-              "BRANCH": "Seed Two"
+              "BRANCH": "Seed Two",
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "WAIT",
@@ -3626,7 +3725,9 @@
           "VALUE": 3,
           "CHECK": ">=3",
           "BRANCH": "Dendron",
-          "LAST HIT": -1
+          "LAST HIT": -1,
+          "SET": false,
+          "ADD/REMOVE": false
         },
         {
           "K_NAME": "TAG",
@@ -3634,7 +3735,9 @@
           "VALUE": 2,
           "CHECK": ">=2",
           "BRANCH": "Toxos",
-          "LAST HIT": -1
+          "LAST HIT": -1,
+          "SET": false,
+          "ADD/REMOVE": false
         },
         {
           "K_NAME": "TAG",
@@ -3642,7 +3745,9 @@
           "VALUE": 1,
           "CHECK": ">=1",
           "BRANCH": "CD Fail",
-          "LAST HIT": -1
+          "LAST HIT": -1,
+          "SET": false,
+          "ADD/REMOVE": false
         },
         {
           "K_NAME": "TAG",
@@ -3670,7 +3775,9 @@
           "VALUE": 4,
           "CHECK": ">=4",
           "BRANCH": "Fin",
-          "LAST HIT": -1
+          "LAST HIT": -1,
+          "SET": false,
+          "ADD/REMOVE": false
         },
         {
           "K_NAME": "SFX",
@@ -4418,7 +4525,9 @@
               "VALUE": 1,
               "CHECK": ">=1",
               "BRANCH": "CD Fail",
-              "LAST HIT": -1
+              "LAST HIT": -1,
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "TAG",
@@ -4446,7 +4555,9 @@
               "VALUE": 4,
               "CHECK": ">=4",
               "BRANCH": "Fin",
-              "LAST HIT": -1
+              "LAST HIT": -1,
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "SFX",
@@ -4579,7 +4690,9 @@
               "VALUE": 1,
               "CHECK": ">=1",
               "BRANCH": "Slot C",
-              "LAST HIT": -1
+              "LAST HIT": -1,
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "ULTGIB",
@@ -4805,7 +4918,9 @@
               "VALUE": 1,
               "CHECK": ">=1",
               "BRANCH": "Grove Full",
-              "LAST HIT": -1
+              "LAST HIT": -1,
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "ULTGIB",
@@ -5065,7 +5180,9 @@
               "VALUE": 1,
               "CHECK": ">=1",
               "BRANCH": "CD Fail",
-              "LAST HIT": -1
+              "LAST HIT": -1,
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "TAG",
@@ -5093,7 +5210,9 @@
               "VALUE": 4,
               "CHECK": ">=4",
               "BRANCH": "Fin",
-              "LAST HIT": -1
+              "LAST HIT": -1,
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "TAG",
@@ -5101,7 +5220,9 @@
               "VALUE": 1,
               "CHECK": ">=1",
               "BRANCH": "Slot B",
-              "LAST HIT": -1
+              "LAST HIT": -1,
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "ULTGIB",
@@ -5599,7 +5720,9 @@
           "VALUE": 3,
           "CHECK": ">=3",
           "BRANCH": "Dendron",
-          "LAST HIT": -1
+          "LAST HIT": -1,
+          "SET": false,
+          "ADD/REMOVE": false
         },
         {
           "K_NAME": "TAG",
@@ -5607,7 +5730,9 @@
           "VALUE": 2,
           "CHECK": ">=2",
           "BRANCH": "Toxos",
-          "LAST HIT": -1
+          "LAST HIT": -1,
+          "SET": false,
+          "ADD/REMOVE": false
         },
         {
           "K_NAME": "TAG",
@@ -5615,7 +5740,9 @@
           "VALUE": 1,
           "CHECK": ">=1",
           "BRANCH": "CD Fail",
-          "LAST HIT": -1
+          "LAST HIT": -1,
+          "SET": false,
+          "ADD/REMOVE": false
         },
         {
           "K_NAME": "TAG",
@@ -5643,7 +5770,9 @@
           "VALUE": 4,
           "CHECK": ">=4",
           "BRANCH": "Fin",
-          "LAST HIT": -1
+          "LAST HIT": -1,
+          "SET": false,
+          "ADD/REMOVE": false
         },
         {
           "K_NAME": "SFX",
@@ -6184,7 +6313,9 @@
               "VALUE": 1,
               "CHECK": ">=1",
               "BRANCH": "CD Fail",
-              "LAST HIT": -1
+              "LAST HIT": -1,
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "TAG",
@@ -6212,7 +6343,9 @@
               "VALUE": 4,
               "CHECK": ">=4",
               "BRANCH": "Fin",
-              "LAST HIT": -1
+              "LAST HIT": -1,
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "SFX",
@@ -6591,6 +6724,85 @@
             {
               "K_NAME": "WAIT",
               "TIME": 0.2
+            },
+            {
+              "PREVIEW": [
+                8.33061224489796,
+                15
+              ],
+              "FADE OUT": 0.3,
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                1,
+                12
+              ]
+            },
+            {
+              "VOLUME": 5,
+              "ID": 110594287267319,
+              "K_NAME": "SFX"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Slash",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "74, 128, 92",
+              "TIME": 0.25,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 5,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": 1,
+              "POSITION": "0, 0, 8",
+              "ALT POSITION": "0, 0, 14",
+              "ALT SIZE": 7
+            },
+            {
+              "SIZE": 0.5,
+              "ALT COLOR": "0, 0, 0",
+              "COLOR": "0, 0, 0",
+              "AMOUNT": 10,
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wind Expand"
+            },
+            {
+              "SIZE": 2,
+              "ALT COLOR": "0, 0, 0",
+              "COLOR": "0, 0, 0",
+              "AMOUNT": 9,
+              "TIME": 0.2,
+              "K_NAME": "VISUAL",
+              "EFFECT": "Energy Sparks",
+              "POSITION": "0, 0, 5",
+              "LAST HIT": 1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "HITBOX TAG": "gv2",
+              "DAMAGE": 12,
+              "STUN": 0.6,
+              "SIZE": "8, 14, 26",
+              "POSITION": "0, 0, 14",
+              "LAST HIT": 1
+            },
+            {
+              "SIZE": 2,
+              "AMOUNT": 0.033,
+              "ALT POSITION": "0, 0, 5",
+              "K_NAME": "VISUAL",
+              "EFFECT": "Mass Hit",
+              "LAST HIT": 1
+            },
+            {
+              "TIME": 0.2,
+              "RAGDOLL": 1,
+              "K_NAME": "VELO",
+              "LAST HIT": 1,
+              "FORCE": "0, 90, 90"
+            },
+            {
+              "TIME": 0.8,
+              "K_NAME": "WAIT"
             }
           ],
           "Req": []
@@ -6603,7 +6815,9 @@
               "VALUE": 1,
               "CHECK": ">=1",
               "BRANCH": "CD Fail",
-              "LAST HIT": -1
+              "LAST HIT": -1,
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "TAG",
@@ -6631,7 +6845,9 @@
               "VALUE": 4,
               "CHECK": ">=4",
               "BRANCH": "Fin",
-              "LAST HIT": -1
+              "LAST HIT": -1,
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "TAG",
@@ -6639,7 +6855,9 @@
               "VALUE": 1,
               "CHECK": ">=1",
               "BRANCH": "Go",
-              "LAST HIT": -1
+              "LAST HIT": -1,
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "TAG",
@@ -6647,7 +6865,9 @@
               "VALUE": 1,
               "CHECK": ">=1",
               "BRANCH": "Go",
-              "LAST HIT": -1
+              "LAST HIT": -1,
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "TAG",
@@ -6655,7 +6875,9 @@
               "VALUE": 1,
               "CHECK": ">=1",
               "BRANCH": "Go",
-              "LAST HIT": -1
+              "LAST HIT": -1,
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "WAIT",
@@ -6859,7 +7081,9 @@
           "VALUE": 3,
           "CHECK": ">=3",
           "BRANCH": "Dendron",
-          "LAST HIT": -1
+          "LAST HIT": -1,
+          "SET": false,
+          "ADD/REMOVE": false
         },
         {
           "K_NAME": "TAG",
@@ -6867,7 +7091,9 @@
           "VALUE": 2,
           "CHECK": ">=2",
           "BRANCH": "Toxos",
-          "LAST HIT": -1
+          "LAST HIT": -1,
+          "SET": false,
+          "ADD/REMOVE": false
         },
         {
           "K_NAME": "TAG",
@@ -6875,7 +7101,9 @@
           "VALUE": 1,
           "CHECK": ">=1",
           "BRANCH": "CD Fail",
-          "LAST HIT": -1
+          "LAST HIT": -1,
+          "SET": false,
+          "ADD/REMOVE": false
         },
         {
           "K_NAME": "TAG",
@@ -6903,7 +7131,9 @@
           "VALUE": 4,
           "CHECK": ">=4",
           "BRANCH": "Fin",
-          "LAST HIT": -1
+          "LAST HIT": -1,
+          "SET": false,
+          "ADD/REMOVE": false
         },
         {
           "K_NAME": "STATE",
@@ -7645,7 +7875,9 @@
               "VALUE": 3,
               "CHECK": ">=3",
               "BRANCH": "Katápates Dendron",
-              "LAST HIT": -1
+              "LAST HIT": -1,
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "TAG",
@@ -7653,7 +7885,9 @@
               "VALUE": 2,
               "CHECK": ">=2",
               "BRANCH": "Katápates Toxos",
-              "LAST HIT": -1
+              "LAST HIT": -1,
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "SFX",
@@ -8072,7 +8306,9 @@
               "VALUE": 1,
               "CHECK": ">=1",
               "BRANCH": "CD Fail",
-              "LAST HIT": -1
+              "LAST HIT": -1,
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "TAG",
@@ -8100,7 +8336,9 @@
               "VALUE": 4,
               "CHECK": ">=4",
               "BRANCH": "Fin",
-              "LAST HIT": -1
+              "LAST HIT": -1,
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "STATE",
@@ -8346,7 +8584,9 @@
               "VALUE": 1,
               "CHECK": ">=1",
               "BRANCH": "CD Fail",
-              "LAST HIT": -1
+              "LAST HIT": -1,
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "TAG",
@@ -8374,7 +8614,9 @@
               "VALUE": 4,
               "CHECK": ">=4",
               "BRANCH": "Fin",
-              "LAST HIT": -1
+              "LAST HIT": -1,
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "STATE",
@@ -8402,7 +8644,9 @@
               "VALUE": 1,
               "CHECK": ">=1",
               "BRANCH": "Go",
-              "LAST HIT": -1
+              "LAST HIT": -1,
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "TAG",
@@ -8410,7 +8654,9 @@
               "VALUE": 1,
               "CHECK": ">=1",
               "BRANCH": "Go",
-              "LAST HIT": -1
+              "LAST HIT": -1,
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "TAG",
@@ -8418,7 +8664,9 @@
               "VALUE": 1,
               "CHECK": ">=1",
               "BRANCH": "Go",
-              "LAST HIT": -1
+              "LAST HIT": -1,
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "WAIT",
@@ -8469,7 +8717,9 @@
           "VALUE": 3,
           "CHECK": ">=3",
           "BRANCH": "Dendron",
-          "LAST HIT": -1
+          "LAST HIT": -1,
+          "SET": false,
+          "ADD/REMOVE": false
         },
         {
           "K_NAME": "TAG",
@@ -8477,7 +8727,9 @@
           "VALUE": 2,
           "CHECK": ">=2",
           "BRANCH": "Toxos",
-          "LAST HIT": -1
+          "LAST HIT": -1,
+          "SET": false,
+          "ADD/REMOVE": false
         },
         {
           "K_NAME": "TAG",
@@ -8485,7 +8737,9 @@
           "VALUE": 1,
           "CHECK": ">=1",
           "BRANCH": "CD Fail",
-          "LAST HIT": -1
+          "LAST HIT": -1,
+          "SET": false,
+          "ADD/REMOVE": false
         },
         {
           "K_NAME": "TAG",
@@ -8513,7 +8767,9 @@
           "VALUE": 4,
           "CHECK": ">=4",
           "BRANCH": "Fin",
-          "LAST HIT": -1
+          "LAST HIT": -1,
+          "SET": false,
+          "ADD/REMOVE": false
         },
         {
           "K_NAME": "SFX",
@@ -8765,7 +9021,9 @@
               "VALUE": 3,
               "LAST HIT": 1,
               "CHECK": ">=3",
-              "BRANCH": "Seed Burst"
+              "BRANCH": "Seed Burst",
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "TAG",
@@ -8773,7 +9031,9 @@
               "VALUE": 2,
               "LAST HIT": 1,
               "CHECK": ">=2",
-              "BRANCH": "Seed Two"
+              "BRANCH": "Seed Two",
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "VISUAL",
@@ -9057,7 +9317,9 @@
               "VALUE": 3,
               "LAST HIT": 1,
               "CHECK": ">=3",
-              "BRANCH": "Seed Burst"
+              "BRANCH": "Seed Burst",
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "TAG",
@@ -9065,7 +9327,9 @@
               "VALUE": 2,
               "LAST HIT": 1,
               "CHECK": ">=2",
-              "BRANCH": "Seed Two"
+              "BRANCH": "Seed Two",
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "VISUAL",
@@ -9221,7 +9485,9 @@
               "VALUE": 1,
               "CHECK": ">=1",
               "BRANCH": "CD Fail",
-              "LAST HIT": -1
+              "LAST HIT": -1,
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "TAG",
@@ -9249,7 +9515,9 @@
               "VALUE": 4,
               "CHECK": ">=4",
               "BRANCH": "Fin",
-              "LAST HIT": -1
+              "LAST HIT": -1,
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "SFX",
@@ -9545,7 +9813,9 @@
               "VALUE": 3,
               "LAST HIT": 1,
               "CHECK": ">=3",
-              "BRANCH": "Seed Burst"
+              "BRANCH": "Seed Burst",
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "TAG",
@@ -9553,7 +9823,9 @@
               "VALUE": 2,
               "LAST HIT": 1,
               "CHECK": ">=2",
-              "BRANCH": "Seed Two"
+              "BRANCH": "Seed Two",
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "VISUAL",
@@ -9612,7 +9884,9 @@
               "VALUE": 1,
               "CHECK": ">=1",
               "BRANCH": "CD Fail",
-              "LAST HIT": -1
+              "LAST HIT": -1,
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "TAG",
@@ -9640,7 +9914,9 @@
               "VALUE": 4,
               "CHECK": ">=4",
               "BRANCH": "Fin",
-              "LAST HIT": -1
+              "LAST HIT": -1,
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "TAG",
@@ -9648,7 +9924,9 @@
               "VALUE": 1,
               "CHECK": ">=1",
               "BRANCH": "Go",
-              "LAST HIT": -1
+              "LAST HIT": -1,
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "TAG",
@@ -9656,7 +9934,9 @@
               "VALUE": 1,
               "CHECK": ">=1",
               "BRANCH": "Go",
-              "LAST HIT": -1
+              "LAST HIT": -1,
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "TAG",
@@ -9664,7 +9944,9 @@
               "VALUE": 1,
               "CHECK": ">=1",
               "BRANCH": "Go",
-              "LAST HIT": -1
+              "LAST HIT": -1,
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "SFX",
@@ -9766,7 +10048,9 @@
               "VALUE": 3,
               "LAST HIT": 1,
               "CHECK": ">=3",
-              "BRANCH": "Seed Burst"
+              "BRANCH": "Seed Burst",
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "TAG",
@@ -9774,7 +10058,9 @@
               "VALUE": 2,
               "LAST HIT": 1,
               "CHECK": ">=2",
-              "BRANCH": "Seed Two"
+              "BRANCH": "Seed Two",
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "VISUAL",
@@ -10189,7 +10475,9 @@
           "VALUE": 3,
           "CHECK": ">=3",
           "BRANCH": "Dendron",
-          "LAST HIT": -1
+          "LAST HIT": -1,
+          "SET": false,
+          "ADD/REMOVE": false
         },
         {
           "K_NAME": "TAG",
@@ -10197,7 +10485,9 @@
           "VALUE": 2,
           "CHECK": ">=2",
           "BRANCH": "Toxos",
-          "LAST HIT": -1
+          "LAST HIT": -1,
+          "SET": false,
+          "ADD/REMOVE": false
         },
         {
           "K_NAME": "SFX",
@@ -10336,7 +10626,9 @@
               "VALUE": 3,
               "LAST HIT": 1,
               "CHECK": ">=3",
-              "BRANCH": "Seed Burst"
+              "BRANCH": "Seed Burst",
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "TAG",
@@ -10344,7 +10636,9 @@
               "VALUE": 2,
               "LAST HIT": 1,
               "CHECK": ">=2",
-              "BRANCH": "Seed Two"
+              "BRANCH": "Seed Two",
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "VISUAL",
@@ -10989,7 +11283,9 @@
           "VALUE": 3,
           "CHECK": ">=3",
           "BRANCH": "Dendron",
-          "LAST HIT": -1
+          "LAST HIT": -1,
+          "SET": false,
+          "ADD/REMOVE": false
         },
         {
           "K_NAME": "TAG",
@@ -10997,7 +11293,9 @@
           "VALUE": 2,
           "CHECK": ">=2",
           "BRANCH": "Toxos",
-          "LAST HIT": -1
+          "LAST HIT": -1,
+          "SET": false,
+          "ADD/REMOVE": false
         },
         {
           "K_NAME": "SFX",
@@ -11442,7 +11740,9 @@
               "VALUE": 3,
               "LAST HIT": 1,
               "CHECK": ">=3",
-              "BRANCH": "Seed Burst"
+              "BRANCH": "Seed Burst",
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "TAG",
@@ -11450,7 +11750,9 @@
               "VALUE": 2,
               "LAST HIT": 1,
               "CHECK": ">=2",
-              "BRANCH": "Seed Two"
+              "BRANCH": "Seed Two",
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "VISUAL",
@@ -11865,7 +12167,9 @@
           "VALUE": 3,
           "CHECK": ">=3",
           "BRANCH": "Dendron",
-          "LAST HIT": -1
+          "LAST HIT": -1,
+          "SET": false,
+          "ADD/REMOVE": false
         },
         {
           "K_NAME": "TAG",
@@ -11873,7 +12177,9 @@
           "VALUE": 2,
           "CHECK": ">=2",
           "BRANCH": "Toxos",
-          "LAST HIT": -1
+          "LAST HIT": -1,
+          "SET": false,
+          "ADD/REMOVE": false
         },
         {
           "K_NAME": "SFX",
@@ -12230,7 +12536,9 @@
               "VALUE": 3,
               "LAST HIT": 1,
               "CHECK": ">=3",
-              "BRANCH": "Seed Burst"
+              "BRANCH": "Seed Burst",
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "TAG",
@@ -12238,7 +12546,9 @@
               "VALUE": 2,
               "LAST HIT": 1,
               "CHECK": ">=2",
-              "BRANCH": "Seed Two"
+              "BRANCH": "Seed Two",
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "VISUAL",
@@ -12705,7 +13015,9 @@
           "VALUE": 3,
           "CHECK": ">=3",
           "BRANCH": "Dendron",
-          "LAST HIT": -1
+          "LAST HIT": -1,
+          "SET": false,
+          "ADD/REMOVE": false
         },
         {
           "K_NAME": "TAG",
@@ -12713,7 +13025,9 @@
           "VALUE": 2,
           "CHECK": ">=2",
           "BRANCH": "Toxos",
-          "LAST HIT": -1
+          "LAST HIT": -1,
+          "SET": false,
+          "ADD/REMOVE": false
         },
         {
           "K_NAME": "SFX",
@@ -12817,7 +13131,9 @@
               "VALUE": 3,
               "LAST HIT": 1,
               "CHECK": ">=3",
-              "BRANCH": "Seed Burst"
+              "BRANCH": "Seed Burst",
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "TAG",
@@ -12825,7 +13141,9 @@
               "VALUE": 2,
               "LAST HIT": 1,
               "CHECK": ">=2",
-              "BRANCH": "Seed Two"
+              "BRANCH": "Seed Two",
+              "SET": false,
+              "ADD/REMOVE": false
             },
             {
               "K_NAME": "VISUAL",
@@ -13626,7 +13944,9 @@
           "VALUE": 3,
           "CHECK": ">=3",
           "BRANCH": "Reset",
-          "LAST HIT": -1
+          "LAST HIT": -1,
+          "SET": false,
+          "ADD/REMOVE": false
         },
         {
           "K_NAME": "TAG",
@@ -13634,7 +13954,9 @@
           "VALUE": 2,
           "CHECK": ">=2",
           "BRANCH": "Shift Dendron",
-          "LAST HIT": -1
+          "LAST HIT": -1,
+          "SET": false,
+          "ADD/REMOVE": false
         },
         {
           "K_NAME": "TAG",
@@ -13642,7 +13964,9 @@
           "VALUE": 1,
           "CHECK": ">=1",
           "BRANCH": "Shift Toxos",
-          "LAST HIT": -1
+          "LAST HIT": -1,
+          "SET": false,
+          "ADD/REMOVE": false
         },
         {
           "K_NAME": "TAG",
@@ -13659,32 +13983,6 @@
           "TIME": 1e+38,
           "SET": true,
           "LAST HIT": -1
-        },
-        {
-          "K_NAME": "VISUAL",
-          "EFFECT": "Cancel",
-          "TIME": 0.1,
-          "SIZE": 1,
-          "BODY PART": "HumanoidRootPart",
-          "LAST HIT": -1,
-          "VISUAL TAG": "modeicon",
-          "OPACITY": 0
-        },
-        {
-          "K_NAME": "VISUAL",
-          "EFFECT": "Billboard",
-          "COLOR": "130, 235, 195",
-          "ALT COLOR": "130, 235, 195",
-          "TIME": 1e+38,
-          "OPACITY": 0,
-          "ALT OPACITY": 0,
-          "SIZE": 2,
-          "BODY PART": "HumanoidRootPart",
-          "LAST HIT": -1,
-          "POSITION": "0, 4, 0",
-          "ALT POSITION": "0, 4, 0",
-          "TEXTURE": 82115534448774,
-          "VISUAL TAG": "modeicon"
         },
         {
           "K_NAME": "SFX",
@@ -13769,32 +14067,6 @@
               "LAST HIT": -1
             },
             {
-              "K_NAME": "VISUAL",
-              "EFFECT": "Cancel",
-              "TIME": 0.1,
-              "SIZE": 1,
-              "BODY PART": "HumanoidRootPart",
-              "LAST HIT": -1,
-              "VISUAL TAG": "modeicon",
-              "OPACITY": 0
-            },
-            {
-              "K_NAME": "VISUAL",
-              "EFFECT": "Billboard",
-              "COLOR": "130, 235, 195",
-              "ALT COLOR": "130, 235, 195",
-              "TIME": 1e+38,
-              "OPACITY": 0,
-              "ALT OPACITY": 0,
-              "SIZE": 2,
-              "BODY PART": "HumanoidRootPart",
-              "LAST HIT": -1,
-              "POSITION": "0, 4, 0",
-              "ALT POSITION": "0, 4, 0",
-              "TEXTURE": 82115534448774,
-              "VISUAL TAG": "modeicon"
-            },
-            {
               "K_NAME": "SFX",
               "ID": 138900923687635,
               "SPEED": 1.1,
@@ -13876,32 +14148,6 @@
               "LAST HIT": -1
             },
             {
-              "K_NAME": "VISUAL",
-              "EFFECT": "Cancel",
-              "TIME": 0.1,
-              "SIZE": 1,
-              "BODY PART": "HumanoidRootPart",
-              "LAST HIT": -1,
-              "VISUAL TAG": "modeicon",
-              "OPACITY": 0
-            },
-            {
-              "K_NAME": "VISUAL",
-              "EFFECT": "Billboard",
-              "COLOR": "74, 128, 92",
-              "ALT COLOR": "74, 128, 92",
-              "TIME": 1e+38,
-              "OPACITY": 0,
-              "ALT OPACITY": 0,
-              "SIZE": 2,
-              "BODY PART": "HumanoidRootPart",
-              "LAST HIT": -1,
-              "POSITION": "0, 4, 0",
-              "ALT POSITION": "0, 4, 0",
-              "TEXTURE": 82115534448774,
-              "VISUAL TAG": "modeicon"
-            },
-            {
               "K_NAME": "SFX",
               "ID": 138900923687635,
               "SPEED": 1.1,
@@ -13981,32 +14227,6 @@
               "TIME": 1e+38,
               "SET": true,
               "LAST HIT": -1
-            },
-            {
-              "K_NAME": "VISUAL",
-              "EFFECT": "Cancel",
-              "TIME": 0.1,
-              "SIZE": 1,
-              "BODY PART": "HumanoidRootPart",
-              "LAST HIT": -1,
-              "VISUAL TAG": "modeicon",
-              "OPACITY": 0
-            },
-            {
-              "K_NAME": "VISUAL",
-              "EFFECT": "Billboard",
-              "COLOR": "52, 168, 136",
-              "ALT COLOR": "52, 168, 136",
-              "TIME": 1e+38,
-              "OPACITY": 0,
-              "ALT OPACITY": 0,
-              "SIZE": 2,
-              "BODY PART": "HumanoidRootPart",
-              "LAST HIT": -1,
-              "POSITION": "0, 4, 0",
-              "ALT POSITION": "0, 4, 0",
-              "TEXTURE": 82115534448774,
-              "VISUAL TAG": "modeicon"
             },
             {
               "K_NAME": "SFX",
@@ -14173,7 +14393,9 @@
           "VALUE": 3,
           "CHECK": ">=3",
           "BRANCH": "Dendron",
-          "LAST HIT": -1
+          "LAST HIT": -1,
+          "SET": false,
+          "ADD/REMOVE": false
         },
         {
           "K_NAME": "TAG",
@@ -14181,7 +14403,9 @@
           "VALUE": 2,
           "CHECK": ">=2",
           "BRANCH": "Toxos",
-          "LAST HIT": -1
+          "LAST HIT": -1,
+          "SET": false,
+          "ADD/REMOVE": false
         },
         {
           "K_NAME": "STATE",
@@ -14378,865 +14602,8 @@
           "TIME": 0.4
         },
         {
-          "K_NAME": "PROJECTILE",
-          "PROJECTILE TAG": "as1",
-          "SPEED": 26,
-          "TIME": 1.353846153846154,
-          "DAMAGE": 3,
-          "SIZE": "2.4, 6.5, 2.4",
-          "ATTACK TYPE": "Swarm",
-          "STUN": 0.22,
-          "POSITION": "-4.5, 17, 2",
-          "ROTATION": "-90, -4, 0",
-          "CANCEL ENEMY": true,
-          "FILTER INTERVAL": 0.6,
-          "STUN ANIM": true,
-          "IGNORE WAKEUP": false,
-          "CAN KILL": true,
-          "DEBREE": 2
-        },
-        {
-          "K_NAME": "VISUAL",
-          "EFFECT": "Wedge",
-          "COLOR": "205, 255, 238",
-          "ALT COLOR": "130, 235, 195",
-          "TIME": 0.8538461538461539,
-          "OPACITY": 0,
-          "ALT OPACITY": 1,
-          "SIZE": 0.5,
-          "BODY PART": "HumanoidRootPart",
-          "LAST HIT": -1,
-          "ALT SIZE": 1.5,
-          "POSITION": "0, 1.6, 0",
-          "ALT POSITION": "0, 0.4, 0",
-          "ROTATION": "90, 0, 0",
-          "ALT ROTATION": "90, 150, 0",
-          "PROJECTILE TAG": "as1"
-        },
-        {
-          "K_NAME": "VISUAL",
-          "EFFECT": "Wedge",
-          "COLOR": "130, 235, 195",
-          "ALT COLOR": "205, 255, 238",
-          "TIME": 0.5,
-          "OPACITY": 0,
-          "ALT OPACITY": 1,
-          "SIZE": 1.7,
-          "BODY PART": "HumanoidRootPart",
-          "LAST HIT": -1,
-          "ALT SIZE": 0.6,
-          "POSITION": "0, 0.7, 0",
-          "ROTATION": "-90, 0, 0",
-          "PROJECTILE TAG": "as1"
-        },
-        {
-          "K_NAME": "SFX",
-          "ID": 8595975458,
-          "SPEED": 1.1,
-          "VOLUME": 2,
-          "END": 5,
-          "START": 0,
-          "FADE IN": 0,
-          "FADE OUT": 0,
-          "CANCEL": false,
-          "GLOBAL": false,
-          "CLIENT SIDED": false
-        },
-        {
-          "K_NAME": "WAIT",
-          "TIME": 0.13
-        },
-        {
-          "K_NAME": "PROJECTILE",
-          "PROJECTILE TAG": "as2",
-          "SPEED": 31,
-          "TIME": 1.2483870967741935,
-          "DAMAGE": 3,
-          "SIZE": "2.4, 6.5, 2.4",
-          "ATTACK TYPE": "Swarm",
-          "STUN": 0.22,
-          "POSITION": "0, 17, 3.6",
-          "ROTATION": "-90, 4, 0",
-          "CANCEL ENEMY": true,
-          "FILTER INTERVAL": 0.6,
-          "STUN ANIM": true,
-          "IGNORE WAKEUP": false,
-          "CAN KILL": true,
-          "DEBREE": 2
-        },
-        {
-          "K_NAME": "VISUAL",
-          "EFFECT": "Wedge",
-          "COLOR": "205, 255, 238",
-          "ALT COLOR": "130, 235, 195",
-          "TIME": 0.7483870967741935,
-          "OPACITY": 0,
-          "ALT OPACITY": 1,
-          "SIZE": 0.5,
-          "BODY PART": "HumanoidRootPart",
-          "LAST HIT": -1,
-          "ALT SIZE": 1.5,
-          "POSITION": "0, 1.6, 0",
-          "ALT POSITION": "0, 0.4, 0",
-          "ROTATION": "90, 0, 0",
-          "ALT ROTATION": "90, 150, 0",
-          "PROJECTILE TAG": "as2"
-        },
-        {
-          "K_NAME": "VISUAL",
-          "EFFECT": "Wedge",
-          "COLOR": "130, 235, 195",
-          "ALT COLOR": "205, 255, 238",
-          "TIME": 0.5,
-          "OPACITY": 0,
-          "ALT OPACITY": 1,
-          "SIZE": 1.7,
-          "BODY PART": "HumanoidRootPart",
-          "LAST HIT": -1,
-          "ALT SIZE": 0.6,
-          "POSITION": "0, 0.7, 0",
-          "ROTATION": "-90, 0, 0",
-          "PROJECTILE TAG": "as2"
-        },
-        {
-          "K_NAME": "SFX",
-          "ID": 139795256698131,
-          "SPEED": 1.15,
-          "VOLUME": 2,
-          "END": 5,
-          "START": 0,
-          "FADE IN": 0,
-          "FADE OUT": 0,
-          "CANCEL": false,
-          "GLOBAL": false,
-          "CLIENT SIDED": false
-        },
-        {
-          "K_NAME": "WAIT",
-          "TIME": 0.13
-        },
-        {
-          "K_NAME": "PROJECTILE",
-          "PROJECTILE TAG": "as3",
-          "SPEED": 44,
-          "TIME": 1.2,
-          "DAMAGE": 3,
-          "SIZE": "2.4, 6.5, 2.4",
-          "ATTACK TYPE": "Swarm",
-          "STUN": 0.22,
-          "POSITION": "4.5, 17, 5.2",
-          "ROTATION": "-90, -4, 0",
-          "CANCEL ENEMY": true,
-          "FILTER INTERVAL": 0.6,
-          "STUN ANIM": true,
-          "IGNORE WAKEUP": false,
-          "CAN KILL": true,
-          "DEBREE": 2
-        },
-        {
-          "K_NAME": "VISUAL",
-          "EFFECT": "Wedge",
-          "COLOR": "205, 255, 238",
-          "ALT COLOR": "130, 235, 195",
-          "TIME": 0.5863636363636364,
-          "OPACITY": 0,
-          "ALT OPACITY": 1,
-          "SIZE": 0.5,
-          "BODY PART": "HumanoidRootPart",
-          "LAST HIT": -1,
-          "ALT SIZE": 1.5,
-          "POSITION": "0, 1.6, 0",
-          "ALT POSITION": "0, 0.4, 0",
-          "ROTATION": "90, 0, 0",
-          "ALT ROTATION": "90, 150, 0",
-          "PROJECTILE TAG": "as3"
-        },
-        {
-          "K_NAME": "VISUAL",
-          "EFFECT": "Wedge",
-          "COLOR": "130, 235, 195",
-          "ALT COLOR": "205, 255, 238",
-          "TIME": 0.5,
-          "OPACITY": 0,
-          "ALT OPACITY": 1,
-          "SIZE": 1.7,
-          "BODY PART": "HumanoidRootPart",
-          "LAST HIT": -1,
-          "ALT SIZE": 0.6,
-          "POSITION": "0, 0.7, 0",
-          "ROTATION": "-90, 0, 0",
-          "PROJECTILE TAG": "as3"
-        },
-        {
-          "K_NAME": "SFX",
-          "ID": 8595975458,
-          "SPEED": 1.1,
-          "VOLUME": 2,
-          "END": 5,
-          "START": 0,
-          "FADE IN": 0,
-          "FADE OUT": 0,
-          "CANCEL": false,
-          "GLOBAL": false,
-          "CLIENT SIDED": false
-        },
-        {
-          "K_NAME": "WAIT",
-          "TIME": 0.13
-        },
-        {
-          "K_NAME": "PROJECTILE",
-          "PROJECTILE TAG": "as4",
-          "SPEED": 37,
-          "TIME": 1.2,
-          "DAMAGE": 3,
-          "SIZE": "2.4, 6.5, 2.4",
-          "ATTACK TYPE": "Swarm",
-          "STUN": 0.22,
-          "POSITION": "-4.5, 17, 6.800000000000001",
-          "ROTATION": "-90, 4, 0",
-          "CANCEL ENEMY": true,
-          "FILTER INTERVAL": 0.6,
-          "STUN ANIM": true,
-          "IGNORE WAKEUP": false,
-          "CAN KILL": true,
-          "DEBREE": 2
-        },
-        {
-          "K_NAME": "VISUAL",
-          "EFFECT": "Wedge",
-          "COLOR": "205, 255, 238",
-          "ALT COLOR": "130, 235, 195",
-          "TIME": 0.6594594594594595,
-          "OPACITY": 0,
-          "ALT OPACITY": 1,
-          "SIZE": 0.5,
-          "BODY PART": "HumanoidRootPart",
-          "LAST HIT": -1,
-          "ALT SIZE": 1.5,
-          "POSITION": "0, 1.6, 0",
-          "ALT POSITION": "0, 0.4, 0",
-          "ROTATION": "90, 0, 0",
-          "ALT ROTATION": "90, 150, 0",
-          "PROJECTILE TAG": "as4"
-        },
-        {
-          "K_NAME": "VISUAL",
-          "EFFECT": "Wedge",
-          "COLOR": "130, 235, 195",
-          "ALT COLOR": "205, 255, 238",
-          "TIME": 0.5,
-          "OPACITY": 0,
-          "ALT OPACITY": 1,
-          "SIZE": 1.7,
-          "BODY PART": "HumanoidRootPart",
-          "LAST HIT": -1,
-          "ALT SIZE": 0.6,
-          "POSITION": "0, 0.7, 0",
-          "ROTATION": "-90, 0, 0",
-          "PROJECTILE TAG": "as4"
-        },
-        {
-          "K_NAME": "SFX",
-          "ID": 139795256698131,
-          "SPEED": 1.15,
-          "VOLUME": 2,
-          "END": 5,
-          "START": 0,
-          "FADE IN": 0,
-          "FADE OUT": 0,
-          "CANCEL": false,
-          "GLOBAL": false,
-          "CLIENT SIDED": false
-        },
-        {
-          "K_NAME": "WAIT",
-          "TIME": 0.13
-        },
-        {
-          "K_NAME": "PROJECTILE",
-          "PROJECTILE TAG": "as5",
-          "SPEED": 52,
-          "TIME": 1.2,
-          "DAMAGE": 3,
-          "SIZE": "2.4, 6.5, 2.4",
-          "ATTACK TYPE": "Swarm",
-          "STUN": 0.22,
-          "POSITION": "0, 17, 2",
-          "ROTATION": "-90, -4, 0",
-          "CANCEL ENEMY": true,
-          "FILTER INTERVAL": 0.6,
-          "STUN ANIM": true,
-          "IGNORE WAKEUP": false,
-          "CAN KILL": true,
-          "DEBREE": 2
-        },
-        {
-          "K_NAME": "VISUAL",
-          "EFFECT": "Wedge",
-          "COLOR": "205, 255, 238",
-          "ALT COLOR": "130, 235, 195",
-          "TIME": 0.5269230769230769,
-          "OPACITY": 0,
-          "ALT OPACITY": 1,
-          "SIZE": 0.5,
-          "BODY PART": "HumanoidRootPart",
-          "LAST HIT": -1,
-          "ALT SIZE": 1.5,
-          "POSITION": "0, 1.6, 0",
-          "ALT POSITION": "0, 0.4, 0",
-          "ROTATION": "90, 0, 0",
-          "ALT ROTATION": "90, 150, 0",
-          "PROJECTILE TAG": "as5"
-        },
-        {
-          "K_NAME": "VISUAL",
-          "EFFECT": "Wedge",
-          "COLOR": "130, 235, 195",
-          "ALT COLOR": "205, 255, 238",
-          "TIME": 0.5,
-          "OPACITY": 0,
-          "ALT OPACITY": 1,
-          "SIZE": 1.7,
-          "BODY PART": "HumanoidRootPart",
-          "LAST HIT": -1,
-          "ALT SIZE": 0.6,
-          "POSITION": "0, 0.7, 0",
-          "ROTATION": "-90, 0, 0",
-          "PROJECTILE TAG": "as5"
-        },
-        {
-          "K_NAME": "SFX",
-          "ID": 8595975458,
-          "SPEED": 1.1,
-          "VOLUME": 2,
-          "END": 5,
-          "START": 0,
-          "FADE IN": 0,
-          "FADE OUT": 0,
-          "CANCEL": false,
-          "GLOBAL": false,
-          "CLIENT SIDED": false
-        },
-        {
-          "K_NAME": "WAIT",
-          "TIME": 0.13
-        },
-        {
-          "K_NAME": "PROJECTILE",
-          "PROJECTILE TAG": "as6",
-          "SPEED": 41,
-          "TIME": 1.2,
-          "DAMAGE": 3,
-          "SIZE": "2.4, 6.5, 2.4",
-          "ATTACK TYPE": "Swarm",
-          "STUN": 0.22,
-          "POSITION": "4.5, 17, 3.6",
-          "ROTATION": "-90, 4, 0",
-          "CANCEL ENEMY": true,
-          "FILTER INTERVAL": 0.6,
-          "STUN ANIM": true,
-          "IGNORE WAKEUP": false,
-          "CAN KILL": true,
-          "DEBREE": 2
-        },
-        {
-          "K_NAME": "VISUAL",
-          "EFFECT": "Wedge",
-          "COLOR": "205, 255, 238",
-          "ALT COLOR": "130, 235, 195",
-          "TIME": 0.6146341463414634,
-          "OPACITY": 0,
-          "ALT OPACITY": 1,
-          "SIZE": 0.5,
-          "BODY PART": "HumanoidRootPart",
-          "LAST HIT": -1,
-          "ALT SIZE": 1.5,
-          "POSITION": "0, 1.6, 0",
-          "ALT POSITION": "0, 0.4, 0",
-          "ROTATION": "90, 0, 0",
-          "ALT ROTATION": "90, 150, 0",
-          "PROJECTILE TAG": "as6"
-        },
-        {
-          "K_NAME": "VISUAL",
-          "EFFECT": "Wedge",
-          "COLOR": "130, 235, 195",
-          "ALT COLOR": "205, 255, 238",
-          "TIME": 0.5,
-          "OPACITY": 0,
-          "ALT OPACITY": 1,
-          "SIZE": 1.7,
-          "BODY PART": "HumanoidRootPart",
-          "LAST HIT": -1,
-          "ALT SIZE": 0.6,
-          "POSITION": "0, 0.7, 0",
-          "ROTATION": "-90, 0, 0",
-          "PROJECTILE TAG": "as6"
-        },
-        {
-          "K_NAME": "SFX",
-          "ID": 139795256698131,
-          "SPEED": 1.15,
-          "VOLUME": 2,
-          "END": 5,
-          "START": 0,
-          "FADE IN": 0,
-          "FADE OUT": 0,
-          "CANCEL": false,
-          "GLOBAL": false,
-          "CLIENT SIDED": false
-        },
-        {
-          "K_NAME": "WAIT",
-          "TIME": 0.13
-        },
-        {
-          "K_NAME": "PROJECTILE",
-          "PROJECTILE TAG": "as7",
-          "SPEED": 63,
-          "TIME": 1.2,
-          "DAMAGE": 3,
-          "SIZE": "2.4, 6.5, 2.4",
-          "ATTACK TYPE": "Swarm",
-          "STUN": 0.22,
-          "POSITION": "-4.5, 17, 5.2",
-          "ROTATION": "-90, -4, 0",
-          "CANCEL ENEMY": true,
-          "FILTER INTERVAL": 0.6,
-          "STUN ANIM": true,
-          "IGNORE WAKEUP": false,
-          "CAN KILL": true,
-          "DEBREE": 2
-        },
-        {
-          "K_NAME": "VISUAL",
-          "EFFECT": "Wedge",
-          "COLOR": "205, 255, 238",
-          "ALT COLOR": "130, 235, 195",
-          "TIME": 0.46984126984126984,
-          "OPACITY": 0,
-          "ALT OPACITY": 1,
-          "SIZE": 0.5,
-          "BODY PART": "HumanoidRootPart",
-          "LAST HIT": -1,
-          "ALT SIZE": 1.5,
-          "POSITION": "0, 1.6, 0",
-          "ALT POSITION": "0, 0.4, 0",
-          "ROTATION": "90, 0, 0",
-          "ALT ROTATION": "90, 150, 0",
-          "PROJECTILE TAG": "as7"
-        },
-        {
-          "K_NAME": "VISUAL",
-          "EFFECT": "Wedge",
-          "COLOR": "130, 235, 195",
-          "ALT COLOR": "205, 255, 238",
-          "TIME": 0.46984126984126984,
-          "OPACITY": 0,
-          "ALT OPACITY": 1,
-          "SIZE": 1.7,
-          "BODY PART": "HumanoidRootPart",
-          "LAST HIT": -1,
-          "ALT SIZE": 0.6,
-          "POSITION": "0, 0.7, 0",
-          "ROTATION": "-90, 0, 0",
-          "PROJECTILE TAG": "as7"
-        },
-        {
-          "K_NAME": "SFX",
-          "ID": 8595975458,
-          "SPEED": 1.1,
-          "VOLUME": 2,
-          "END": 5,
-          "START": 0,
-          "FADE IN": 0,
-          "FADE OUT": 0,
-          "CANCEL": false,
-          "GLOBAL": false,
-          "CLIENT SIDED": false
-        },
-        {
-          "K_NAME": "WAIT",
-          "TIME": 0.13
-        },
-        {
-          "K_NAME": "PROJECTILE",
-          "PROJECTILE TAG": "as8",
-          "SPEED": 55,
-          "TIME": 1.2,
-          "DAMAGE": 3,
-          "SIZE": "2.4, 6.5, 2.4",
-          "ATTACK TYPE": "Swarm",
-          "STUN": 0.22,
-          "POSITION": "0, 17, 6.800000000000001",
-          "ROTATION": "-90, 4, 0",
-          "CANCEL ENEMY": true,
-          "FILTER INTERVAL": 0.6,
-          "STUN ANIM": true,
-          "IGNORE WAKEUP": false,
-          "CAN KILL": true,
-          "DEBREE": 2
-        },
-        {
-          "K_NAME": "VISUAL",
-          "EFFECT": "Wedge",
-          "COLOR": "205, 255, 238",
-          "ALT COLOR": "130, 235, 195",
-          "TIME": 0.509090909090909,
-          "OPACITY": 0,
-          "ALT OPACITY": 1,
-          "SIZE": 0.5,
-          "BODY PART": "HumanoidRootPart",
-          "LAST HIT": -1,
-          "ALT SIZE": 1.5,
-          "POSITION": "0, 1.6, 0",
-          "ALT POSITION": "0, 0.4, 0",
-          "ROTATION": "90, 0, 0",
-          "ALT ROTATION": "90, 150, 0",
-          "PROJECTILE TAG": "as8"
-        },
-        {
-          "K_NAME": "VISUAL",
-          "EFFECT": "Wedge",
-          "COLOR": "130, 235, 195",
-          "ALT COLOR": "205, 255, 238",
-          "TIME": 0.5,
-          "OPACITY": 0,
-          "ALT OPACITY": 1,
-          "SIZE": 1.7,
-          "BODY PART": "HumanoidRootPart",
-          "LAST HIT": -1,
-          "ALT SIZE": 0.6,
-          "POSITION": "0, 0.7, 0",
-          "ROTATION": "-90, 0, 0",
-          "PROJECTILE TAG": "as8"
-        },
-        {
-          "K_NAME": "SFX",
-          "ID": 139795256698131,
-          "SPEED": 1.15,
-          "VOLUME": 2,
-          "END": 5,
-          "START": 0,
-          "FADE IN": 0,
-          "FADE OUT": 0,
-          "CANCEL": false,
-          "GLOBAL": false,
-          "CLIENT SIDED": false
-        },
-        {
-          "K_NAME": "WAIT",
-          "TIME": 0.13
-        },
-        {
-          "K_NAME": "PROJECTILE",
-          "PROJECTILE TAG": "as9",
-          "SPEED": 74,
-          "TIME": 1.2,
-          "DAMAGE": 3,
-          "SIZE": "2.4, 6.5, 2.4",
-          "ATTACK TYPE": "Swarm",
-          "STUN": 0.22,
-          "POSITION": "4.5, 17, 2",
-          "ROTATION": "-90, -4, 0",
-          "CANCEL ENEMY": true,
-          "FILTER INTERVAL": 0.6,
-          "STUN ANIM": true,
-          "IGNORE WAKEUP": false,
-          "CAN KILL": true,
-          "DEBREE": 2
-        },
-        {
-          "K_NAME": "VISUAL",
-          "EFFECT": "Wedge",
-          "COLOR": "205, 255, 238",
-          "ALT COLOR": "130, 235, 195",
-          "TIME": 0.4297297297297298,
-          "OPACITY": 0,
-          "ALT OPACITY": 1,
-          "SIZE": 0.5,
-          "BODY PART": "HumanoidRootPart",
-          "LAST HIT": -1,
-          "ALT SIZE": 1.5,
-          "POSITION": "0, 1.6, 0",
-          "ALT POSITION": "0, 0.4, 0",
-          "ROTATION": "90, 0, 0",
-          "ALT ROTATION": "90, 150, 0",
-          "PROJECTILE TAG": "as9"
-        },
-        {
-          "K_NAME": "VISUAL",
-          "EFFECT": "Wedge",
-          "COLOR": "130, 235, 195",
-          "ALT COLOR": "205, 255, 238",
-          "TIME": 0.4297297297297298,
-          "OPACITY": 0,
-          "ALT OPACITY": 1,
-          "SIZE": 1.7,
-          "BODY PART": "HumanoidRootPart",
-          "LAST HIT": -1,
-          "ALT SIZE": 0.6,
-          "POSITION": "0, 0.7, 0",
-          "ROTATION": "-90, 0, 0",
-          "PROJECTILE TAG": "as9"
-        },
-        {
-          "K_NAME": "SFX",
-          "ID": 8595975458,
-          "SPEED": 1.1,
-          "VOLUME": 2,
-          "END": 5,
-          "START": 0,
-          "FADE IN": 0,
-          "FADE OUT": 0,
-          "CANCEL": false,
-          "GLOBAL": false,
-          "CLIENT SIDED": false
-        },
-        {
-          "K_NAME": "WAIT",
-          "TIME": 0.13
-        },
-        {
-          "K_NAME": "PROJECTILE",
-          "PROJECTILE TAG": "as10",
-          "SPEED": 86,
-          "TIME": 1.2,
-          "DAMAGE": 3,
-          "SIZE": "2.4, 6.5, 2.4",
-          "ATTACK TYPE": "Swarm",
-          "STUN": 0.22,
-          "POSITION": "-4.5, 17, 3.6",
-          "ROTATION": "-90, 4, 0",
-          "CANCEL ENEMY": true,
-          "FILTER INTERVAL": 0.6,
-          "STUN ANIM": true,
-          "IGNORE WAKEUP": false,
-          "CAN KILL": true,
-          "DEBREE": 2
-        },
-        {
-          "K_NAME": "VISUAL",
-          "EFFECT": "Wedge",
-          "COLOR": "205, 255, 238",
-          "ALT COLOR": "130, 235, 195",
-          "TIME": 0.39767441860465114,
-          "OPACITY": 0,
-          "ALT OPACITY": 1,
-          "SIZE": 0.5,
-          "BODY PART": "HumanoidRootPart",
-          "LAST HIT": -1,
-          "ALT SIZE": 1.5,
-          "POSITION": "0, 1.6, 0",
-          "ALT POSITION": "0, 0.4, 0",
-          "ROTATION": "90, 0, 0",
-          "ALT ROTATION": "90, 150, 0",
-          "PROJECTILE TAG": "as10"
-        },
-        {
-          "K_NAME": "VISUAL",
-          "EFFECT": "Wedge",
-          "COLOR": "130, 235, 195",
-          "ALT COLOR": "205, 255, 238",
-          "TIME": 0.39767441860465114,
-          "OPACITY": 0,
-          "ALT OPACITY": 1,
-          "SIZE": 1.7,
-          "BODY PART": "HumanoidRootPart",
-          "LAST HIT": -1,
-          "ALT SIZE": 0.6,
-          "POSITION": "0, 0.7, 0",
-          "ROTATION": "-90, 0, 0",
-          "PROJECTILE TAG": "as10"
-        },
-        {
-          "K_NAME": "SFX",
-          "ID": 139795256698131,
-          "SPEED": 1.15,
-          "VOLUME": 2,
-          "END": 5,
-          "START": 0,
-          "FADE IN": 0,
-          "FADE OUT": 0,
-          "CANCEL": false,
-          "GLOBAL": false,
-          "CLIENT SIDED": false
-        },
-        {
-          "K_NAME": "WAIT",
-          "TIME": 0.13
-        },
-        {
-          "K_NAME": "WAIT",
-          "TIME": 0.15
-        },
-        {
-          "K_NAME": "SFX",
-          "ID": 133755966655233,
-          "SPEED": 1,
-          "VOLUME": 2,
-          "END": 5,
-          "START": 0,
-          "FADE IN": 0,
-          "FADE OUT": 0,
-          "CANCEL": false,
-          "GLOBAL": false,
-          "CLIENT SIDED": false
-        },
-        {
-          "K_NAME": "ANIM",
-          "ANIM_USE": [
-            1,
-            18
-          ],
-          "PREVIEW": [
-            0,
-            0.5
-          ],
-          "SPEED": 1,
-          "FADE IN": 0.1,
-          "FADE OUT": 0,
-          "LOOPED": false,
-          "LAST HIT": -1
-        },
-        {
-          "K_NAME": "LOOK",
-          "TIME": 1,
-          "SMOOTHNESS": 40,
-          "HORIZONTAL ONLY": false,
-          "LAST HIT": -1,
-          "CAMERA DIRECTION": true,
-          "GROUNDED": false,
-          "RELATIVE FROM BRANCH": false
-        },
-        {
-          "K_NAME": "PROJECTILE",
-          "PROJECTILE TAG": "asfin",
-          "SPEED": 96,
-          "TIME": 1.2,
-          "DAMAGE": 7,
-          "SIZE": "4.5, 11, 4.5",
-          "ATTACK TYPE": "Bullet",
-          "STUN": 1.35,
-          "POSITION": "0, 17, 4",
-          "ROTATION": "-90, 0, 0",
-          "CANCEL ENEMY": true,
-          "FILTER INTERVAL": 0.6,
-          "STUN ANIM": true,
-          "IGNORE WAKEUP": false,
-          "CAN KILL": true,
-          "DEBREE": 2
-        },
-        {
-          "K_NAME": "VISUAL",
-          "EFFECT": "Wedge",
-          "COLOR": "205, 255, 238",
-          "ALT COLOR": "130, 235, 195",
-          "TIME": 0.3770833333333333,
-          "OPACITY": 0,
-          "ALT OPACITY": 1,
-          "SIZE": 0.5,
-          "BODY PART": "HumanoidRootPart",
-          "LAST HIT": -1,
-          "ALT SIZE": 1.5,
-          "POSITION": "0, 1.6, 0",
-          "ALT POSITION": "0, 0.4, 0",
-          "ROTATION": "90, 0, 0",
-          "ALT ROTATION": "90, 150, 0",
-          "PROJECTILE TAG": "asfin"
-        },
-        {
-          "K_NAME": "VISUAL",
-          "EFFECT": "Wedge",
-          "COLOR": "130, 235, 195",
-          "ALT COLOR": "205, 255, 238",
-          "TIME": 0.3770833333333333,
-          "OPACITY": 0,
-          "ALT OPACITY": 1,
-          "SIZE": 1.7,
-          "BODY PART": "HumanoidRootPart",
-          "LAST HIT": -1,
-          "ALT SIZE": 0.6,
-          "POSITION": "0, 0.7, 0",
-          "ROTATION": "-90, 0, 0",
-          "PROJECTILE TAG": "asfin"
-        },
-        {
-          "K_NAME": "VELO",
-          "FORCE": "0, -55, 45",
-          "TIME": 0.55,
-          "FADE": false,
-          "TRACK": false,
-          "TRUE RAGDOLL": false,
-          "RAGDOLL": 0,
-          "RELATIVE FROM BRANCH": false,
-          "LAST HIT": 0.5
-        },
-        {
-          "K_NAME": "VISUAL",
-          "EFFECT": "Wind Expand",
-          "COLOR": "130, 235, 195",
-          "ALT COLOR": "205, 255, 238",
-          "TIME": 0.5,
-          "OPACITY": 0,
-          "ALT OPACITY": 1,
-          "SIZE": 6,
-          "BODY PART": "HumanoidRootPart",
-          "LAST HIT": -1,
-          "POSITION": "0, 2, 4"
-        },
-        {
-          "K_NAME": "VISUAL",
-          "EFFECT": "Shake Medium",
-          "COLOR": "130, 235, 195",
-          "ALT COLOR": "52, 168, 136",
-          "TIME": 0.35,
-          "OPACITY": 0,
-          "ALT OPACITY": 1,
-          "SIZE": 1,
-          "BODY PART": "HumanoidRootPart",
-          "LAST HIT": -1
-        },
-        {
-          "K_NAME": "SFX",
-          "ID": 3059775624,
-          "SPEED": 1,
-          "VOLUME": 2,
-          "END": 5,
-          "START": 0,
-          "FADE IN": 0,
-          "FADE OUT": 0,
-          "CANCEL": false,
-          "GLOBAL": false,
-          "CLIENT SIDED": false
-        },
-        {
-          "K_NAME": "WAIT",
-          "TIME": 0.62
-        },
-        {
-          "K_NAME": "PARTICLE",
-          "COLOR": "130, 235, 195",
-          "SPEED": "0, 0",
-          "TEXTURE": 7814053668,
-          "ROTATION": "0, 360"
-        },
-        {
-          "K_NAME": "VISUAL",
-          "EFFECT": "Glow",
-          "COLOR": "130, 235, 195",
-          "ALT COLOR": "205, 255, 238",
-          "TIME": 0.25,
-          "OPACITY": 0,
-          "ALT OPACITY": 1,
-          "SIZE": 0.95,
-          "BODY PART": "HumanoidRootPart",
-          "LAST HIT": 1
-        },
-        {
-          "K_NAME": "WAIT",
-          "TIME": 0.25
+          "K_NAME": "BRANCH",
+          "RANDOM": "a,b"
         }
       ],
       "req": [],
@@ -15349,7 +14716,7 @@
               "SIZE": "2.4, 6.5, 2.4",
               "ATTACK TYPE": "Swarm",
               "STUN": 0.95,
-              "POSITION": "0, 17, 11",
+              "POSITION": "0, 17, 13.97",
               "ROTATION": "-90, 0, 0",
               "CANCEL ENEMY": true,
               "FILTER INTERVAL": 0.6,
@@ -15401,7 +14768,7 @@
               "SIZE": "2.4, 6.5, 2.4",
               "ATTACK TYPE": "Swarm",
               "STUN": 0.95,
-              "POSITION": "9.5, 17, 5.5",
+              "POSITION": "13, 17, 6.985",
               "ROTATION": "-90, 0, 0",
               "CANCEL ENEMY": true,
               "FILTER INTERVAL": 0.6,
@@ -15453,7 +14820,7 @@
               "SIZE": "2.4, 6.5, 2.4",
               "ATTACK TYPE": "Swarm",
               "STUN": 0.95,
-              "POSITION": "9.5, 17, -5.5",
+              "POSITION": "13, 17, -6.985",
               "ROTATION": "-90, 0, 0",
               "CANCEL ENEMY": true,
               "FILTER INTERVAL": 0.6,
@@ -15505,7 +14872,7 @@
               "SIZE": "2.4, 6.5, 2.4",
               "ATTACK TYPE": "Swarm",
               "STUN": 0.95,
-              "POSITION": "0, 17, -11",
+              "POSITION": "0, 17, -13.97",
               "ROTATION": "-90, 0, 0",
               "CANCEL ENEMY": true,
               "FILTER INTERVAL": 0.6,
@@ -15557,7 +14924,7 @@
               "SIZE": "2.4, 6.5, 2.4",
               "ATTACK TYPE": "Swarm",
               "STUN": 0.95,
-              "POSITION": "-9.5, 17, -5.5",
+              "POSITION": "-13, 17, -6.985",
               "ROTATION": "-90, 0, 0",
               "CANCEL ENEMY": true,
               "FILTER INTERVAL": 0.6,
@@ -15609,7 +14976,7 @@
               "SIZE": "2.4, 6.5, 2.4",
               "ATTACK TYPE": "Swarm",
               "STUN": 0.95,
-              "POSITION": "-9.5, 17, 5.5",
+              "POSITION": "-13, 17, 6.985",
               "ROTATION": "-90, 0, 0",
               "CANCEL ENEMY": true,
               "FILTER INTERVAL": 0.6,
@@ -15654,7 +15021,7 @@
             },
             {
               "K_NAME": "WAIT",
-              "TIME": 0.4
+              "TIME": 0.15
             },
             {
               "K_NAME": "SFX",
@@ -15678,7 +15045,7 @@
               "SIZE": "2.4, 6.5, 2.4",
               "ATTACK TYPE": "Swarm",
               "STUN": 0.95,
-              "POSITION": "0, 17, 11",
+              "POSITION": "0, 17, 13.97",
               "ROTATION": "-90, 0, 0",
               "CANCEL ENEMY": true,
               "FILTER INTERVAL": 0.6,
@@ -15730,7 +15097,7 @@
               "SIZE": "2.4, 6.5, 2.4",
               "ATTACK TYPE": "Swarm",
               "STUN": 0.95,
-              "POSITION": "9.5, 17, 5.5",
+              "POSITION": "13, 17, 6.985",
               "ROTATION": "-90, 0, 0",
               "CANCEL ENEMY": true,
               "FILTER INTERVAL": 0.6,
@@ -15782,7 +15149,7 @@
               "SIZE": "2.4, 6.5, 2.4",
               "ATTACK TYPE": "Swarm",
               "STUN": 0.95,
-              "POSITION": "9.5, 17, -5.5",
+              "POSITION": "13, 17, -6.985",
               "ROTATION": "-90, 0, 0",
               "CANCEL ENEMY": true,
               "FILTER INTERVAL": 0.6,
@@ -15834,7 +15201,7 @@
               "SIZE": "2.4, 6.5, 2.4",
               "ATTACK TYPE": "Swarm",
               "STUN": 0.95,
-              "POSITION": "0, 17, -11",
+              "POSITION": "0, 17, -13.97",
               "ROTATION": "-90, 0, 0",
               "CANCEL ENEMY": true,
               "FILTER INTERVAL": 0.6,
@@ -15886,7 +15253,7 @@
               "SIZE": "2.4, 6.5, 2.4",
               "ATTACK TYPE": "Swarm",
               "STUN": 0.95,
-              "POSITION": "-9.5, 17, -5.5",
+              "POSITION": "-13, 17, -6.985",
               "ROTATION": "-90, 0, 0",
               "CANCEL ENEMY": true,
               "FILTER INTERVAL": 0.6,
@@ -15938,7 +15305,7 @@
               "SIZE": "2.4, 6.5, 2.4",
               "ATTACK TYPE": "Swarm",
               "STUN": 0.95,
-              "POSITION": "-9.5, 17, 5.5",
+              "POSITION": "-13, 17, 6.985",
               "ROTATION": "-90, 0, 0",
               "CANCEL ENEMY": true,
               "FILTER INTERVAL": 0.6,
@@ -15983,7 +15350,323 @@
             },
             {
               "K_NAME": "WAIT",
-              "TIME": 0.4
+              "TIME": 0.15
+            },
+            {
+              "K_NAME": "PROJECTILE",
+              "PROJECTILE TAG": "tspx00",
+              "SPEED": 28,
+              "TIME": 1.3071428571428572,
+              "DAMAGE": 5,
+              "SIZE": "2.4, 6.5, 2.4",
+              "ATTACK TYPE": "Swarm",
+              "STUN": 0.95,
+              "POSITION": "0, 17, 13.97",
+              "ROTATION": "-90, 0, 0",
+              "CANCEL ENEMY": true,
+              "FILTER INTERVAL": 0.6,
+              "STUN ANIM": true,
+              "IGNORE WAKEUP": false,
+              "CAN KILL": true,
+              "DEBREE": 2
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.55,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 0.5,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 1.5,
+              "POSITION": "0, 1.6, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "tspx00"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 0.55,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.7,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 0.6,
+              "POSITION": "0, 0.7, 0",
+              "ROTATION": "-90, 0, 0",
+              "PROJECTILE TAG": "tspx00"
+            },
+            {
+              "K_NAME": "PROJECTILE",
+              "PROJECTILE TAG": "tspx01",
+              "SPEED": 34,
+              "TIME": 1.2,
+              "DAMAGE": 5,
+              "SIZE": "2.4, 6.5, 2.4",
+              "ATTACK TYPE": "Swarm",
+              "STUN": 0.95,
+              "POSITION": "13, 17, 6.985",
+              "ROTATION": "-90, 0, 0",
+              "CANCEL ENEMY": true,
+              "FILTER INTERVAL": 0.6,
+              "STUN ANIM": true,
+              "IGNORE WAKEUP": false,
+              "CAN KILL": true,
+              "DEBREE": 2
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.55,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 0.5,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 1.5,
+              "POSITION": "0, 1.6, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "tspx01"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 0.55,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.7,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 0.6,
+              "POSITION": "0, 0.7, 0",
+              "ROTATION": "-90, 0, 0",
+              "PROJECTILE TAG": "tspx01"
+            },
+            {
+              "K_NAME": "PROJECTILE",
+              "PROJECTILE TAG": "tspx02",
+              "SPEED": 40,
+              "TIME": 1.2,
+              "DAMAGE": 5,
+              "SIZE": "2.4, 6.5, 2.4",
+              "ATTACK TYPE": "Swarm",
+              "STUN": 0.95,
+              "POSITION": "13, 17, -6.985",
+              "ROTATION": "-90, 0, 0",
+              "CANCEL ENEMY": true,
+              "FILTER INTERVAL": 0.6,
+              "STUN ANIM": true,
+              "IGNORE WAKEUP": false,
+              "CAN KILL": true,
+              "DEBREE": 2
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.55,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 0.5,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 1.5,
+              "POSITION": "0, 1.6, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "tspx02"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 0.55,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.7,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 0.6,
+              "POSITION": "0, 0.7, 0",
+              "ROTATION": "-90, 0, 0",
+              "PROJECTILE TAG": "tspx02"
+            },
+            {
+              "K_NAME": "PROJECTILE",
+              "PROJECTILE TAG": "tspx03",
+              "SPEED": 46,
+              "TIME": 1.2,
+              "DAMAGE": 5,
+              "SIZE": "2.4, 6.5, 2.4",
+              "ATTACK TYPE": "Swarm",
+              "STUN": 0.95,
+              "POSITION": "0, 17, -13.97",
+              "ROTATION": "-90, 0, 0",
+              "CANCEL ENEMY": true,
+              "FILTER INTERVAL": 0.6,
+              "STUN ANIM": true,
+              "IGNORE WAKEUP": false,
+              "CAN KILL": true,
+              "DEBREE": 2
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.55,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 0.5,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 1.5,
+              "POSITION": "0, 1.6, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "tspx03"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 0.55,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.7,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 0.6,
+              "POSITION": "0, 0.7, 0",
+              "ROTATION": "-90, 0, 0",
+              "PROJECTILE TAG": "tspx03"
+            },
+            {
+              "K_NAME": "PROJECTILE",
+              "PROJECTILE TAG": "tspx04",
+              "SPEED": 52,
+              "TIME": 1.2,
+              "DAMAGE": 5,
+              "SIZE": "2.4, 6.5, 2.4",
+              "ATTACK TYPE": "Swarm",
+              "STUN": 0.95,
+              "POSITION": "-13, 17, -6.985",
+              "ROTATION": "-90, 0, 0",
+              "CANCEL ENEMY": true,
+              "FILTER INTERVAL": 0.6,
+              "STUN ANIM": true,
+              "IGNORE WAKEUP": false,
+              "CAN KILL": true,
+              "DEBREE": 2
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.55,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 0.5,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 1.5,
+              "POSITION": "0, 1.6, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "tspx04"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 0.55,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.7,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 0.6,
+              "POSITION": "0, 0.7, 0",
+              "ROTATION": "-90, 0, 0",
+              "PROJECTILE TAG": "tspx04"
+            },
+            {
+              "K_NAME": "PROJECTILE",
+              "PROJECTILE TAG": "tspx05",
+              "SPEED": 58,
+              "TIME": 1.2,
+              "DAMAGE": 5,
+              "SIZE": "2.4, 6.5, 2.4",
+              "ATTACK TYPE": "Swarm",
+              "STUN": 0.95,
+              "POSITION": "-13, 17, 6.985",
+              "ROTATION": "-90, 0, 0",
+              "CANCEL ENEMY": true,
+              "FILTER INTERVAL": 0.6,
+              "STUN ANIM": true,
+              "IGNORE WAKEUP": false,
+              "CAN KILL": true,
+              "DEBREE": 2
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.55,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 0.5,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 1.5,
+              "POSITION": "0, 1.6, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "tspx05"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 0.55,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.7,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 0.6,
+              "POSITION": "0, 0.7, 0",
+              "ROTATION": "-90, 0, 0",
+              "PROJECTILE TAG": "tspx05"
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.15
             },
             {
               "K_NAME": "VISUAL",
@@ -16323,7 +16006,7 @@
               "SIZE": "1, 1, 1",
               "ATTACK TYPE": "Swarm",
               "STUN": 0,
-              "POSITION": "7, 0, -5",
+              "POSITION": "12, 0, -9",
               "CANCEL ENEMY": false,
               "CAN KILL": false,
               "FILTER INTERVAL": 99,
@@ -16343,7 +16026,7 @@
               "SIZE": 3,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1,
-              "POSITION": "7, 0, -5",
+              "POSITION": "12, 0, -9",
               "PROJECTILE TAG": "oakB"
             },
             {
@@ -16357,7 +16040,7 @@
               "SIZE": 4.5,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1,
-              "POSITION": "7, 8, -5",
+              "POSITION": "12, 8, -9",
               "PROJECTILE TAG": "oakB"
             },
             {
@@ -16385,7 +16068,7 @@
               "SIZE": "1, 1, 1",
               "ATTACK TYPE": "Swarm",
               "STUN": 0,
-              "POSITION": "-6, 0, 6",
+              "POSITION": "-11, 0, 11",
               "CANCEL ENEMY": false,
               "CAN KILL": false,
               "FILTER INTERVAL": 99,
@@ -16405,7 +16088,7 @@
               "SIZE": 3,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1,
-              "POSITION": "-6, 0, 6",
+              "POSITION": "-11, 0, 11",
               "PROJECTILE TAG": "oakC"
             },
             {
@@ -16419,7 +16102,7 @@
               "SIZE": 4.5,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1,
-              "POSITION": "-6, 7, 6",
+              "POSITION": "-11, 7, 11",
               "PROJECTILE TAG": "oakC"
             },
             {
@@ -16507,7 +16190,7 @@
             },
             {
               "K_NAME": "WAIT",
-              "TIME": 0.67
+              "TIME": 0.45
             },
             {
               "K_NAME": "PROJECTILE",
@@ -16518,7 +16201,7 @@
               "SIZE": "2.4, 6.5, 2.4",
               "ATTACK TYPE": "Swarm",
               "STUN": 1.35,
-              "POSITION": "7, 17, -5",
+              "POSITION": "12, 17, -9",
               "ROTATION": "-90, 0, 0",
               "CANCEL ENEMY": true,
               "FILTER INTERVAL": 0.6,
@@ -16572,12 +16255,12 @@
               "SIZE": 5,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1,
-              "POSITION": "7, 8, -5",
+              "POSITION": "12, 8, -9",
               "PROJECTILE TAG": "oakB"
             },
             {
               "K_NAME": "WAIT",
-              "TIME": 0.67
+              "TIME": 0.45
             },
             {
               "K_NAME": "PROJECTILE",
@@ -16588,7 +16271,7 @@
               "SIZE": "2.4, 6.5, 2.4",
               "ATTACK TYPE": "Swarm",
               "STUN": 1.35,
-              "POSITION": "-6, 17, 6",
+              "POSITION": "-11, 17, 11",
               "ROTATION": "-90, 0, 0",
               "CANCEL ENEMY": true,
               "FILTER INTERVAL": 0.6,
@@ -16642,17 +16325,17 @@
               "SIZE": 5,
               "BODY PART": "HumanoidRootPart",
               "LAST HIT": -1,
-              "POSITION": "-6, 7, 6",
+              "POSITION": "-11, 7, 11",
               "PROJECTILE TAG": "oakC"
             },
             {
               "K_NAME": "WAIT",
-              "TIME": 0.66
+              "TIME": 0.45
             },
             {
               "K_NAME": "LOOP",
               "LOOP BACK": 15,
-              "LOOP AMOUNT": 14,
+              "LOOP AMOUNT": 20,
               "HOLD": false
             },
             {
@@ -16702,6 +16385,1945 @@
             }
           ],
           "Req": []
+        },
+        "a": {
+          "Line": [
+            {
+              "K_NAME": "PROJECTILE",
+              "PROJECTILE TAG": "a0",
+              "SPEED": 92,
+              "TIME": 1.2,
+              "DAMAGE": 1,
+              "SIZE": "2.4, 6.5, 2.4",
+              "ATTACK TYPE": "Bullet",
+              "STUN": 1,
+              "POSITION": "0, 17, 1",
+              "ROTATION": "-90, 0, 0",
+              "CANCEL ENEMY": true,
+              "FILTER INTERVAL": 0.6,
+              "STUN ANIM": true,
+              "IGNORE WAKEUP": false,
+              "CAN KILL": true,
+              "DEBREE": 2
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.3847826086956522,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 0.5,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 1.5,
+              "POSITION": "0, 1.6, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "a0"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 0.3847826086956522,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.7,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 0.6,
+              "POSITION": "0, 0.7, 0",
+              "ROTATION": "-90, 0, 0",
+              "PROJECTILE TAG": "a0"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.42,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.1,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 2.2,
+              "POSITION": "0, 1.1, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "a0"
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 4571259077,
+              "SPEED": 1.1,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.08
+            },
+            {
+              "K_NAME": "PROJECTILE",
+              "PROJECTILE TAG": "a1",
+              "SPEED": 92,
+              "TIME": 1.2,
+              "DAMAGE": 1,
+              "SIZE": "2.4, 6.5, 2.4",
+              "ATTACK TYPE": "Bullet",
+              "STUN": 1,
+              "POSITION": "-4.5, 17, 2.4",
+              "ROTATION": "-90, 0, 0",
+              "CANCEL ENEMY": true,
+              "FILTER INTERVAL": 0.6,
+              "STUN ANIM": true,
+              "IGNORE WAKEUP": false,
+              "CAN KILL": true,
+              "DEBREE": 2
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.3847826086956522,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 0.5,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 1.5,
+              "POSITION": "0, 1.6, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "a1"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 0.3847826086956522,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.7,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 0.6,
+              "POSITION": "0, 0.7, 0",
+              "ROTATION": "-90, 0, 0",
+              "PROJECTILE TAG": "a1"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.42,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.1,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 2.2,
+              "POSITION": "0, 1.1, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "a1"
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 4571259077,
+              "SPEED": 1.1,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.08
+            },
+            {
+              "K_NAME": "PROJECTILE",
+              "PROJECTILE TAG": "a2",
+              "SPEED": 92,
+              "TIME": 1.2,
+              "DAMAGE": 1,
+              "SIZE": "2.4, 6.5, 2.4",
+              "ATTACK TYPE": "Bullet",
+              "STUN": 1,
+              "POSITION": "4.5, 17, 3.8",
+              "ROTATION": "-90, 0, 0",
+              "CANCEL ENEMY": true,
+              "FILTER INTERVAL": 0.6,
+              "STUN ANIM": true,
+              "IGNORE WAKEUP": false,
+              "CAN KILL": true,
+              "DEBREE": 2
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.3847826086956522,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 0.5,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 1.5,
+              "POSITION": "0, 1.6, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "a2"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 0.3847826086956522,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.7,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 0.6,
+              "POSITION": "0, 0.7, 0",
+              "ROTATION": "-90, 0, 0",
+              "PROJECTILE TAG": "a2"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.42,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.1,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 2.2,
+              "POSITION": "0, 1.1, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "a2"
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 4571259077,
+              "SPEED": 1.1,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.08
+            },
+            {
+              "K_NAME": "PROJECTILE",
+              "PROJECTILE TAG": "a3",
+              "SPEED": 92,
+              "TIME": 1.2,
+              "DAMAGE": 1,
+              "SIZE": "2.4, 6.5, 2.4",
+              "ATTACK TYPE": "Bullet",
+              "STUN": 1,
+              "POSITION": "-9, 17, 5.2",
+              "ROTATION": "-90, 0, 0",
+              "CANCEL ENEMY": true,
+              "FILTER INTERVAL": 0.6,
+              "STUN ANIM": true,
+              "IGNORE WAKEUP": false,
+              "CAN KILL": true,
+              "DEBREE": 2
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.3847826086956522,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 0.5,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 1.5,
+              "POSITION": "0, 1.6, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "a3"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 0.3847826086956522,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.7,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 0.6,
+              "POSITION": "0, 0.7, 0",
+              "ROTATION": "-90, 0, 0",
+              "PROJECTILE TAG": "a3"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.42,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.1,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 2.2,
+              "POSITION": "0, 1.1, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "a3"
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 4571259077,
+              "SPEED": 1.1,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.08
+            },
+            {
+              "K_NAME": "PROJECTILE",
+              "PROJECTILE TAG": "a4",
+              "SPEED": 92,
+              "TIME": 1.2,
+              "DAMAGE": 1,
+              "SIZE": "2.4, 6.5, 2.4",
+              "ATTACK TYPE": "Bullet",
+              "STUN": 1,
+              "POSITION": "9, 17, 6.6",
+              "ROTATION": "-90, 0, 0",
+              "CANCEL ENEMY": true,
+              "FILTER INTERVAL": 0.6,
+              "STUN ANIM": true,
+              "IGNORE WAKEUP": false,
+              "CAN KILL": true,
+              "DEBREE": 2
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.3847826086956522,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 0.5,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 1.5,
+              "POSITION": "0, 1.6, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "a4"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 0.3847826086956522,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.7,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 0.6,
+              "POSITION": "0, 0.7, 0",
+              "ROTATION": "-90, 0, 0",
+              "PROJECTILE TAG": "a4"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.42,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.1,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 2.2,
+              "POSITION": "0, 1.1, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "a4"
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 4571259077,
+              "SPEED": 1.1,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.08
+            },
+            {
+              "K_NAME": "PROJECTILE",
+              "PROJECTILE TAG": "a5",
+              "SPEED": 92,
+              "TIME": 1.2,
+              "DAMAGE": 1,
+              "SIZE": "2.4, 6.5, 2.4",
+              "ATTACK TYPE": "Bullet",
+              "STUN": 1,
+              "POSITION": "-13, 17, 8",
+              "ROTATION": "-90, 0, 0",
+              "CANCEL ENEMY": true,
+              "FILTER INTERVAL": 0.6,
+              "STUN ANIM": true,
+              "IGNORE WAKEUP": false,
+              "CAN KILL": true,
+              "DEBREE": 2
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.3847826086956522,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 0.5,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 1.5,
+              "POSITION": "0, 1.6, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "a5"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 0.3847826086956522,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.7,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 0.6,
+              "POSITION": "0, 0.7, 0",
+              "ROTATION": "-90, 0, 0",
+              "PROJECTILE TAG": "a5"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.42,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.1,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 2.2,
+              "POSITION": "0, 1.1, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "a5"
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 4571259077,
+              "SPEED": 1.1,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.08
+            },
+            {
+              "K_NAME": "PROJECTILE",
+              "PROJECTILE TAG": "a6",
+              "SPEED": 92,
+              "TIME": 1.2,
+              "DAMAGE": 1,
+              "SIZE": "2.4, 6.5, 2.4",
+              "ATTACK TYPE": "Bullet",
+              "STUN": 1,
+              "POSITION": "13, 17, 9.4",
+              "ROTATION": "-90, 0, 0",
+              "CANCEL ENEMY": true,
+              "FILTER INTERVAL": 0.6,
+              "STUN ANIM": true,
+              "IGNORE WAKEUP": false,
+              "CAN KILL": true,
+              "DEBREE": 2
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.3847826086956522,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 0.5,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 1.5,
+              "POSITION": "0, 1.6, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "a6"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 0.3847826086956522,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.7,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 0.6,
+              "POSITION": "0, 0.7, 0",
+              "ROTATION": "-90, 0, 0",
+              "PROJECTILE TAG": "a6"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.42,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.1,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 2.2,
+              "POSITION": "0, 1.1, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "a6"
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 4571259077,
+              "SPEED": 1.1,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.08
+            },
+            {
+              "K_NAME": "PROJECTILE",
+              "PROJECTILE TAG": "a7",
+              "SPEED": 92,
+              "TIME": 1.2,
+              "DAMAGE": 1,
+              "SIZE": "2.4, 6.5, 2.4",
+              "ATTACK TYPE": "Bullet",
+              "STUN": 1,
+              "POSITION": "-6, 17, 10.6",
+              "ROTATION": "-90, 0, 0",
+              "CANCEL ENEMY": true,
+              "FILTER INTERVAL": 0.6,
+              "STUN ANIM": true,
+              "IGNORE WAKEUP": false,
+              "CAN KILL": true,
+              "DEBREE": 2
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.3847826086956522,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 0.5,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 1.5,
+              "POSITION": "0, 1.6, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "a7"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 0.3847826086956522,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.7,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 0.6,
+              "POSITION": "0, 0.7, 0",
+              "ROTATION": "-90, 0, 0",
+              "PROJECTILE TAG": "a7"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.42,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.1,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 2.2,
+              "POSITION": "0, 1.1, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "a7"
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 4571259077,
+              "SPEED": 1.1,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.08
+            },
+            {
+              "K_NAME": "PROJECTILE",
+              "PROJECTILE TAG": "a8",
+              "SPEED": 92,
+              "TIME": 1.2,
+              "DAMAGE": 1,
+              "SIZE": "2.4, 6.5, 2.4",
+              "ATTACK TYPE": "Bullet",
+              "STUN": 1,
+              "POSITION": "6, 17, 11.6",
+              "ROTATION": "-90, 0, 0",
+              "CANCEL ENEMY": true,
+              "FILTER INTERVAL": 0.6,
+              "STUN ANIM": true,
+              "IGNORE WAKEUP": false,
+              "CAN KILL": true,
+              "DEBREE": 2
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.3847826086956522,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 0.5,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 1.5,
+              "POSITION": "0, 1.6, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "a8"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 0.3847826086956522,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.7,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 0.6,
+              "POSITION": "0, 0.7, 0",
+              "ROTATION": "-90, 0, 0",
+              "PROJECTILE TAG": "a8"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.42,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.1,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 2.2,
+              "POSITION": "0, 1.1, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "a8"
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 4571259077,
+              "SPEED": 1.1,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.08
+            },
+            {
+              "K_NAME": "PROJECTILE",
+              "PROJECTILE TAG": "a9",
+              "SPEED": 92,
+              "TIME": 1.2,
+              "DAMAGE": 1,
+              "SIZE": "2.4, 6.5, 2.4",
+              "ATTACK TYPE": "Bullet",
+              "STUN": 1,
+              "POSITION": "0, 17, 12.8",
+              "ROTATION": "-90, 0, 0",
+              "CANCEL ENEMY": true,
+              "FILTER INTERVAL": 0.6,
+              "STUN ANIM": true,
+              "IGNORE WAKEUP": false,
+              "CAN KILL": true,
+              "DEBREE": 2
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.3847826086956522,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 0.5,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 1.5,
+              "POSITION": "0, 1.6, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "a9"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 0.3847826086956522,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.7,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 0.6,
+              "POSITION": "0, 0.7, 0",
+              "ROTATION": "-90, 0, 0",
+              "PROJECTILE TAG": "a9"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.42,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.1,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 2.2,
+              "POSITION": "0, 1.1, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "a9"
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 4571259077,
+              "SPEED": 1.1,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.08
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.15
+            },
+            {
+              "K_NAME": "BRANCH",
+              "BRANCH": "dive"
+            }
+          ]
+        },
+        "b": {
+          "Line": [
+            {
+              "K_NAME": "PROJECTILE",
+              "PROJECTILE TAG": "b0",
+              "SPEED": 92,
+              "TIME": 1.2,
+              "DAMAGE": 1,
+              "SIZE": "2.4, 6.5, 2.4",
+              "ATTACK TYPE": "Bullet",
+              "STUN": 1,
+              "POSITION": "13, 17, 0.6",
+              "ROTATION": "-90, 0, 0",
+              "CANCEL ENEMY": true,
+              "FILTER INTERVAL": 0.6,
+              "STUN ANIM": true,
+              "IGNORE WAKEUP": false,
+              "CAN KILL": true,
+              "DEBREE": 2
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.3847826086956522,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 0.5,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 1.5,
+              "POSITION": "0, 1.6, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "b0"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 0.3847826086956522,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.7,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 0.6,
+              "POSITION": "0, 0.7, 0",
+              "ROTATION": "-90, 0, 0",
+              "PROJECTILE TAG": "b0"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.42,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.1,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 2.2,
+              "POSITION": "0, 1.1, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "b0"
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 4571259077,
+              "SPEED": 1.1,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.08
+            },
+            {
+              "K_NAME": "PROJECTILE",
+              "PROJECTILE TAG": "b1",
+              "SPEED": 92,
+              "TIME": 1.2,
+              "DAMAGE": 1,
+              "SIZE": "2.4, 6.5, 2.4",
+              "ATTACK TYPE": "Bullet",
+              "STUN": 1,
+              "POSITION": "-13, 17, 2.1",
+              "ROTATION": "-90, 0, 0",
+              "CANCEL ENEMY": true,
+              "FILTER INTERVAL": 0.6,
+              "STUN ANIM": true,
+              "IGNORE WAKEUP": false,
+              "CAN KILL": true,
+              "DEBREE": 2
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.3847826086956522,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 0.5,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 1.5,
+              "POSITION": "0, 1.6, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "b1"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 0.3847826086956522,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.7,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 0.6,
+              "POSITION": "0, 0.7, 0",
+              "ROTATION": "-90, 0, 0",
+              "PROJECTILE TAG": "b1"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.42,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.1,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 2.2,
+              "POSITION": "0, 1.1, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "b1"
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 4571259077,
+              "SPEED": 1.1,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.08
+            },
+            {
+              "K_NAME": "PROJECTILE",
+              "PROJECTILE TAG": "b2",
+              "SPEED": 92,
+              "TIME": 1.2,
+              "DAMAGE": 1,
+              "SIZE": "2.4, 6.5, 2.4",
+              "ATTACK TYPE": "Bullet",
+              "STUN": 1,
+              "POSITION": "9.5, 17, 3.6",
+              "ROTATION": "-90, 0, 0",
+              "CANCEL ENEMY": true,
+              "FILTER INTERVAL": 0.6,
+              "STUN ANIM": true,
+              "IGNORE WAKEUP": false,
+              "CAN KILL": true,
+              "DEBREE": 2
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.3847826086956522,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 0.5,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 1.5,
+              "POSITION": "0, 1.6, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "b2"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 0.3847826086956522,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.7,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 0.6,
+              "POSITION": "0, 0.7, 0",
+              "ROTATION": "-90, 0, 0",
+              "PROJECTILE TAG": "b2"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.42,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.1,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 2.2,
+              "POSITION": "0, 1.1, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "b2"
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 4571259077,
+              "SPEED": 1.1,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.08
+            },
+            {
+              "K_NAME": "PROJECTILE",
+              "PROJECTILE TAG": "b3",
+              "SPEED": 92,
+              "TIME": 1.2,
+              "DAMAGE": 1,
+              "SIZE": "2.4, 6.5, 2.4",
+              "ATTACK TYPE": "Bullet",
+              "STUN": 1,
+              "POSITION": "-9.5, 17, 5.1",
+              "ROTATION": "-90, 0, 0",
+              "CANCEL ENEMY": true,
+              "FILTER INTERVAL": 0.6,
+              "STUN ANIM": true,
+              "IGNORE WAKEUP": false,
+              "CAN KILL": true,
+              "DEBREE": 2
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.3847826086956522,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 0.5,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 1.5,
+              "POSITION": "0, 1.6, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "b3"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 0.3847826086956522,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.7,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 0.6,
+              "POSITION": "0, 0.7, 0",
+              "ROTATION": "-90, 0, 0",
+              "PROJECTILE TAG": "b3"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.42,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.1,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 2.2,
+              "POSITION": "0, 1.1, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "b3"
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 4571259077,
+              "SPEED": 1.1,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.08
+            },
+            {
+              "K_NAME": "PROJECTILE",
+              "PROJECTILE TAG": "b4",
+              "SPEED": 92,
+              "TIME": 1.2,
+              "DAMAGE": 1,
+              "SIZE": "2.4, 6.5, 2.4",
+              "ATTACK TYPE": "Bullet",
+              "STUN": 1,
+              "POSITION": "6.5, 17, 6.6",
+              "ROTATION": "-90, 0, 0",
+              "CANCEL ENEMY": true,
+              "FILTER INTERVAL": 0.6,
+              "STUN ANIM": true,
+              "IGNORE WAKEUP": false,
+              "CAN KILL": true,
+              "DEBREE": 2
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.3847826086956522,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 0.5,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 1.5,
+              "POSITION": "0, 1.6, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "b4"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 0.3847826086956522,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.7,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 0.6,
+              "POSITION": "0, 0.7, 0",
+              "ROTATION": "-90, 0, 0",
+              "PROJECTILE TAG": "b4"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.42,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.1,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 2.2,
+              "POSITION": "0, 1.1, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "b4"
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 4571259077,
+              "SPEED": 1.1,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.08
+            },
+            {
+              "K_NAME": "PROJECTILE",
+              "PROJECTILE TAG": "b5",
+              "SPEED": 92,
+              "TIME": 1.2,
+              "DAMAGE": 1,
+              "SIZE": "2.4, 6.5, 2.4",
+              "ATTACK TYPE": "Bullet",
+              "STUN": 1,
+              "POSITION": "-6.5, 17, 8.1",
+              "ROTATION": "-90, 0, 0",
+              "CANCEL ENEMY": true,
+              "FILTER INTERVAL": 0.6,
+              "STUN ANIM": true,
+              "IGNORE WAKEUP": false,
+              "CAN KILL": true,
+              "DEBREE": 2
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.3847826086956522,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 0.5,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 1.5,
+              "POSITION": "0, 1.6, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "b5"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 0.3847826086956522,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.7,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 0.6,
+              "POSITION": "0, 0.7, 0",
+              "ROTATION": "-90, 0, 0",
+              "PROJECTILE TAG": "b5"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.42,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.1,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 2.2,
+              "POSITION": "0, 1.1, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "b5"
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 4571259077,
+              "SPEED": 1.1,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.08
+            },
+            {
+              "K_NAME": "PROJECTILE",
+              "PROJECTILE TAG": "b6",
+              "SPEED": 92,
+              "TIME": 1.2,
+              "DAMAGE": 1,
+              "SIZE": "2.4, 6.5, 2.4",
+              "ATTACK TYPE": "Bullet",
+              "STUN": 1,
+              "POSITION": "4.5, 17, 9.6",
+              "ROTATION": "-90, 0, 0",
+              "CANCEL ENEMY": true,
+              "FILTER INTERVAL": 0.6,
+              "STUN ANIM": true,
+              "IGNORE WAKEUP": false,
+              "CAN KILL": true,
+              "DEBREE": 2
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.3847826086956522,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 0.5,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 1.5,
+              "POSITION": "0, 1.6, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "b6"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 0.3847826086956522,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.7,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 0.6,
+              "POSITION": "0, 0.7, 0",
+              "ROTATION": "-90, 0, 0",
+              "PROJECTILE TAG": "b6"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.42,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.1,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 2.2,
+              "POSITION": "0, 1.1, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "b6"
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 4571259077,
+              "SPEED": 1.1,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.08
+            },
+            {
+              "K_NAME": "PROJECTILE",
+              "PROJECTILE TAG": "b7",
+              "SPEED": 92,
+              "TIME": 1.2,
+              "DAMAGE": 1,
+              "SIZE": "2.4, 6.5, 2.4",
+              "ATTACK TYPE": "Bullet",
+              "STUN": 1,
+              "POSITION": "-4.5, 17, 11",
+              "ROTATION": "-90, 0, 0",
+              "CANCEL ENEMY": true,
+              "FILTER INTERVAL": 0.6,
+              "STUN ANIM": true,
+              "IGNORE WAKEUP": false,
+              "CAN KILL": true,
+              "DEBREE": 2
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.3847826086956522,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 0.5,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 1.5,
+              "POSITION": "0, 1.6, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "b7"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 0.3847826086956522,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.7,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 0.6,
+              "POSITION": "0, 0.7, 0",
+              "ROTATION": "-90, 0, 0",
+              "PROJECTILE TAG": "b7"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.42,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.1,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 2.2,
+              "POSITION": "0, 1.1, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "b7"
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 4571259077,
+              "SPEED": 1.1,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.08
+            },
+            {
+              "K_NAME": "PROJECTILE",
+              "PROJECTILE TAG": "b8",
+              "SPEED": 92,
+              "TIME": 1.2,
+              "DAMAGE": 1,
+              "SIZE": "2.4, 6.5, 2.4",
+              "ATTACK TYPE": "Bullet",
+              "STUN": 1,
+              "POSITION": "0, 17, 12.2",
+              "ROTATION": "-90, 0, 0",
+              "CANCEL ENEMY": true,
+              "FILTER INTERVAL": 0.6,
+              "STUN ANIM": true,
+              "IGNORE WAKEUP": false,
+              "CAN KILL": true,
+              "DEBREE": 2
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.3847826086956522,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 0.5,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 1.5,
+              "POSITION": "0, 1.6, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "b8"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 0.3847826086956522,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.7,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 0.6,
+              "POSITION": "0, 0.7, 0",
+              "ROTATION": "-90, 0, 0",
+              "PROJECTILE TAG": "b8"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.42,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.1,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 2.2,
+              "POSITION": "0, 1.1, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "b8"
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 4571259077,
+              "SPEED": 1.1,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.08
+            },
+            {
+              "K_NAME": "PROJECTILE",
+              "PROJECTILE TAG": "b9",
+              "SPEED": 92,
+              "TIME": 1.2,
+              "DAMAGE": 1,
+              "SIZE": "2.4, 6.5, 2.4",
+              "ATTACK TYPE": "Bullet",
+              "STUN": 1,
+              "POSITION": "0, 17, 13.4",
+              "ROTATION": "-90, 0, 0",
+              "CANCEL ENEMY": true,
+              "FILTER INTERVAL": 0.6,
+              "STUN ANIM": true,
+              "IGNORE WAKEUP": false,
+              "CAN KILL": true,
+              "DEBREE": 2
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.3847826086956522,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 0.5,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 1.5,
+              "POSITION": "0, 1.6, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "b9"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 0.3847826086956522,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.7,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 0.6,
+              "POSITION": "0, 0.7, 0",
+              "ROTATION": "-90, 0, 0",
+              "PROJECTILE TAG": "b9"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.42,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.1,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 2.2,
+              "POSITION": "0, 1.1, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "b9"
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 4571259077,
+              "SPEED": 1.1,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.08
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.15
+            },
+            {
+              "K_NAME": "BRANCH",
+              "BRANCH": "dive"
+            }
+          ]
+        },
+        "dive": {
+          "Line": [
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.15
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 133755966655233,
+              "SPEED": 1,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                1,
+                18
+              ],
+              "PREVIEW": [
+                0,
+                0.5
+              ],
+              "SPEED": 1,
+              "FADE IN": 0.1,
+              "FADE OUT": 0,
+              "LOOPED": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "LOOK",
+              "TIME": 1,
+              "SMOOTHNESS": 40,
+              "HORIZONTAL ONLY": false,
+              "LAST HIT": -1,
+              "CAMERA DIRECTION": true,
+              "GROUNDED": false,
+              "RELATIVE FROM BRANCH": false
+            },
+            {
+              "K_NAME": "PROJECTILE",
+              "PROJECTILE TAG": "asfin",
+              "SPEED": 96,
+              "TIME": 1.2,
+              "DAMAGE": 7,
+              "SIZE": "4.5, 11, 4.5",
+              "ATTACK TYPE": "Bullet",
+              "STUN": 1.35,
+              "POSITION": "0, 17, 4",
+              "ROTATION": "-90, 0, 0",
+              "CANCEL ENEMY": true,
+              "FILTER INTERVAL": 0.6,
+              "STUN ANIM": true,
+              "IGNORE WAKEUP": false,
+              "CAN KILL": true,
+              "DEBREE": 2
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 0.3770833333333333,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 0.5,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 1.5,
+              "POSITION": "0, 1.6, 0",
+              "ALT POSITION": "0, 0.4, 0",
+              "ROTATION": "90, 0, 0",
+              "ALT ROTATION": "90, 150, 0",
+              "PROJECTILE TAG": "asfin"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wedge",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 0.3770833333333333,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1.7,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "ALT SIZE": 0.6,
+              "POSITION": "0, 0.7, 0",
+              "ROTATION": "-90, 0, 0",
+              "PROJECTILE TAG": "asfin"
+            },
+            {
+              "K_NAME": "VELO",
+              "FORCE": "0, -55, 45",
+              "TIME": 0.55,
+              "FADE": false,
+              "TRACK": false,
+              "TRUE RAGDOLL": false,
+              "RAGDOLL": 0,
+              "RELATIVE FROM BRANCH": false,
+              "LAST HIT": 0.5
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Wind Expand",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 0.5,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 6,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "POSITION": "0, 2, 4"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Medium",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "52, 168, 136",
+              "TIME": 0.35,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 1,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 3059775624,
+              "SPEED": 1,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.62
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "130, 235, 195",
+              "SPEED": "0, 0",
+              "TEXTURE": 7814053668,
+              "ROTATION": "0, 360"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Glow",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "205, 255, 238",
+              "TIME": 0.25,
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 0.95,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": 1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.25
+            }
+          ]
         }
       },
       "extra": {
