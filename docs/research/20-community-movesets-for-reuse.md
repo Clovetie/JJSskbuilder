@@ -125,6 +125,20 @@ decoded entries now have either a shipped port or an explicit skip. The
 self-stun openers (`debre` STUN 1.7, `ga` Stun 3) were dropped: those are
 their-ult-scale locks, not base-form feel. Tests → 76.
 
+## Ports shipped (PR #21 → main)
+
+| # | Chloē skill | Move taken | Community kit | Author / source | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 23 | Thorn Rip `Hit` (3rd M1 confirm) | **Blackflash** — the confirm greets the victim with the `Black Flash` burst + Mass Hit + Clash, the hit SFX lands, and their play-tested launch `VELO "0, 20, 120" TIME 0.3 RAGDOLL 2` (victim key) throws them up-forward into the air specials; Bloom banking and the petal wedges stay | **M1 Killer** — entry `Blackflash` (skill key 1, cd 0; line + `AHA` branch) | @Thuso200 (Vessel) · [M1 Killer](https://jjsbuilder.com/moveset-codes/) · raw `tmp/community_codes/m1k_full.txt` | docs18 §12: 36 nodes, `HITBOX 15 BRANCH Hit2 BRANCH TARGET AHA`, `ANIM [24,11]`, SFX `117553496202379`; the `AHA` slam-back (`-300`) skipped as extreme — launch kept verbatim |
+| 24 | Ákantha Volley `Go` (grove finisher) | **Dismantle wave** — after the three 6-dmg grove pulses, `ANIM [1,12]` + their hit SFX `110594287267319` open a wide forward `HITBOX 12 / SIZE "8, 14, 26"` (scaled from `10, 40, 50` @ `0, 0, 25`), sparks + Wind Expand + Mass Hit sell it, and their launcher `VELO "0, 90, 90" TIME 0.2 RAGDOLL 1` (victim) sends them into the air routes | **M1 Killer** — entry `Dismantle` (skill key 2, cd 0; 45 nodes — the kit's longest timeline) | @Thuso200 (Vessel) · [M1 Killer](https://jjsbuilder.com/moveset-codes/) · raw `tmp/community_codes/m1k_full.txt` | docs18 §12: their loop is `VELO 0,0,100` → HITBOX 18 → LOOP {BACK 9} → `HITBOX 14 SIZE 10,40,50` → `VELO 0,90,90 RAGDOLL 1`; the dangling summon tags (`AGITO`/`MAHORAGA`) and the `Billboard` node deliberately not ported |
+
+Round-8 note: same pass also removed **every Billboard** kit-wide (the four
+stance `modeicon` icons included, user call), pinned all 85 branch/check tags
+to `SET false` + `ADD/REMOVE false` explicitly (all M1s and every tag check),
+and reworked Ánthema's petal rain — `BRANCH RANDOM "a,b"` two-path variation
+(10 drops each, `|x|` up to 13, 0.08s gaps), Toxos three wide circles, Dendron
+60 rapid falls (loop 14 → 20). Tests → 77.
+
 ## The catalog — community kits decoded, ready for future ports
 
 All captures live in `tmp/community_codes/`; docs 11/12/13/16/18 carry the

@@ -483,8 +483,10 @@ test("Chloē's special cycles stances (rmode clear-then-set, forever tags)", () 
     assert.equal(Number(stanceSet(nodes)?.VALUE), want, `${name} SETs stance ${want}`);
     assert.ok(clearFirst(nodes), `${name} clear-then-set`);
   }
-  // rmode's Billboard stance indicator: previous icon cancelled by VISUAL
-  // TAG before the new stance's billboard spawns (docs15 cancel pattern).
+  // Round-8 (user: "Remove all billboards; yes all") — the stance indicator
+  // ships as SFX + themed burst only. No Billboard spawns and no Cancel of
+  // the (now absent) modeicon anywhere in the special; the stance cycle
+  // itself must be unaffected.
   const iconPaths: [string, any[]][] = [
     ["line (Lyssa)", sp.line],
     ["Reset", resetLine],
@@ -492,11 +494,18 @@ test("Chloē's special cycles stances (rmode clear-then-set, forever tags)", () 
     ["Shift Dendron", branchLine(sp.branches["Shift Dendron"])],
   ];
   for (const [label, nodes] of iconPaths) {
-    const icon = nodes.find((n) => n.K_NAME === "VISUAL" && n.EFFECT === "Billboard" && n["VISUAL TAG"] === "modeicon");
-    assert.ok(icon, `${label}: stance icon billboard present`);
-    assert.ok(Number(icon!.TEXTURE) > 0, `${label}: icon pins a texture`);
-    const ci = nodes.findIndex((n) => n.K_NAME === "VISUAL" && n.EFFECT === "Cancel" && n["VISUAL TAG"] === "modeicon");
-    assert.ok(ci >= 0 && ci < nodes.indexOf(icon!), `${label}: previous icon cancelled before spawn`);
+    assert.ok(
+      !nodes.some((n) => n.K_NAME === "VISUAL" && n.EFFECT === "Billboard"),
+      `${label}: no billboards (round-8 removed them all)`
+    );
+    assert.ok(
+      !nodes.some((n) => n.K_NAME === "VISUAL" && n.EFFECT === "Cancel" && n["VISUAL TAG"] === "modeicon"),
+      `${label}: icon cancel is gone with the icon`
+    );
+    assert.ok(
+      nodes.some((n) => n.K_NAME === "SFX"),
+      `${label}: stance still announces itself with SFX`
+    );
   }
 
   // The cycle itself: unset → 1 (Lyssa) → 2 (Toxos) → 3 (Dendron) → 1.
@@ -953,24 +962,25 @@ test("Chloē playtest fixes: fade targets, check-only tags, free plant, no billb
   );
   assert.equal(badAlt.length, 0, "no ALT OPACITY above 1 anywhere");
 
-  // playtest: "remove the billboard" — the Ánthema cutscene carries none.
-  // The only Billboards left are the stance `modeicon` (Round-5 feature).
+  // playtest: "remove the billboard" — then round-8: "Remove all billboards;
+  // yes all" — the stance modeicons included. Zero Billboard nodes kit-wide.
   const anthSkill = c.skills.find((s) => s.name === "Ánthema")!;
   assert.ok(
     !anthSkill.line.some((n) => n.EFFECT === "Billboard"),
     "Ánthema cutscene carries no Billboard"
   );
   const billboards = nodes.filter((n) => n.K_NAME === "VISUAL" && n.EFFECT === "Billboard");
-  assert.ok(
-    billboards.every((n) => n["VISUAL TAG"] === "modeicon"),
-    "remaining Billboards are the stance modeicon only"
-  );
+  assert.equal(billboards.length, 0, "zero Billboards kit-wide (round-8 removed the stance icons too)");
 
-  // "Check also just needs check, no need to toggle anything else."
+  // "Check also just needs check, no need to toggle anything else" — and
+  // round-8: branch/check tags must have SET and ADD explicitly false.
   for (const n of nodes.filter((x) => x.K_NAME === "TAG" && x.CHECK && x.CHECK !== false)) {
     assert.equal(n.TIME, undefined, `check node ${n.TAG} carries no TIME`);
-    assert.equal(n["ADD/REMOVE"], undefined, `check node ${n.TAG} carries no ADD/REMOVE`);
-    assert.equal(n.SET, undefined, `check node ${n.TAG} carries no SET`);
+    assert.ok(
+      n["ADD/REMOVE"] === undefined || n["ADD/REMOVE"] === false,
+      `check node ${n.TAG} ADD/REMOVE must be false`
+    );
+    assert.ok(n.SET === undefined || n.SET === false, `check node ${n.TAG} SET must be false`);
   }
   // add nodes never carry SET
   for (const n of nodes.filter((x) => x.K_NAME === "TAG" && x["ADD/REMOVE"] === "Add")) {
@@ -1133,4 +1143,92 @@ test("round-7 shelf pulls: Detroit carry, Vector blink-grab, Rush Fin ender, Ato
   assert.ok(field && field.BLOCKABLE === false, "scaled-down Atomic ground field");
   const loop = hit.find((n) => n.K_NAME === "LOOP");
   assert.ok(loop && Number(loop["LOOP BACK"]) === 2 && Number(loop["LOOP AMOUNT"]) === 12, "pulse loop (their 30×1 → 12×2)");
+});
+
+// ── Round-8 (user): zero billboards, pure check/branch tags, rapid petals
+// rain with random a/b variation, and two more community ports ──
+
+test("Round-8: no billboards, branch tags SET/ADD false, ult rain random a/b, M1 Killer ports", () => {
+  const c = JSON.parse(
+    fs.readFileSync(path.join(ROSTERS, "chloros-grove-warden.json"), "utf8")
+  ) as Character;
+
+  // (1) Zero billboards kit-wide (user: "Remove all billboards; yes all").
+  const nodes: any[] = [];
+  for (const s of c.skills) {
+    for (const n of s.line ?? []) nodes.push(n);
+    for (const b of Object.values(s.branches ?? {})) nodes.push(...branchLine(b));
+  }
+  assert.equal(
+    nodes.filter((n) => n.K_NAME === "VISUAL" && n.EFFECT === "Billboard").length, 0,
+    "zero Billboard nodes anywhere"
+  );
+
+  // (2) Every TAG that branches or checks carries SET:false + ADD/REMOVE:false —
+  // all M1s and every tag check (user rule).
+  let checked = 0;
+  for (const s of c.skills) {
+    const lines = [s.line ?? []].concat(Object.values(s.branches ?? {}).map(branchLine));
+    for (const line of lines) for (const n of line) {
+      if (n.K_NAME !== "TAG") continue;
+      const branches = typeof n.BRANCH === "string" && n.BRANCH.length > 0;
+      const checks = n.CHECK !== undefined && n.CHECK !== "" && n.CHECK !== false;
+      if (!branches && !checks) continue;
+      checked++;
+      assert.strictEqual(n.SET, false, `${s.name}: ${n.TAG} branch/check tag SET must be false`);
+      assert.strictEqual(n["ADD/REMOVE"], false, `${s.name}: ${n.TAG} branch/check tag ADD must be false`);
+      assert.equal(n.TIME, undefined, `${s.name}: ${n.TAG} check never sets TIME`);
+    }
+  }
+  assert.ok(checked >= 80, `purity swept every branch/check tag (${checked})`);
+
+  // (3) Ánthema rain: random a/b variation, rapid petals, wide space.
+  const anth = c.skills.find((s) => s.name === "Ánthema")!;
+  const gateIdx = anth.line.findIndex((n) => n.K_NAME === "BRANCH" && n.RANDOM === "a,b");
+  assert.ok(gateIdx > 20, "main rain gates into BRANCH RANDOM a,b after the intro drop");
+  for (const key of ["a", "b"]) {
+    const br = anth.branches?.[key];
+    assert.ok(br, `rain branch ${key} exists`);
+    const ln = branchLine(br);
+    const drops = ln.filter((n) => n.K_NAME === "PROJECTILE");
+    assert.equal(drops.length, 10, `branch ${key} = 10 petal drops`);
+    const xs = drops.map((n) => Math.abs(Number(String(n.POSITION).split(",")[0])));
+    assert.ok(Math.max(...xs) >= 13, `branch ${key} spreads to |x| ${Math.max(...xs)} (was 4.5)`);
+    const waits = ln.filter((n) => n.K_NAME === "WAIT" && (n.TIME as number) <= 0.085);
+    assert.ok(waits.length >= 10, `branch ${key} waits are rapid (0.08s)`);
+    assert.ok(ln.some((n) => n.K_NAME === "BRANCH" && n.BRANCH === "dive"), `${key} returns to the dive`);
+    assert.ok(ln.some((n) => n.K_NAME === "VISUAL" && n.EFFECT === "Wedge"), `${key} carries petal wedges`);
+  }
+  assert.ok(anth.branches?.dive, "shared dive finisher branch exists");
+  const tox = branchLine(anth.branches!.Toxos);
+  assert.ok(tox.filter((n) => n.K_NAME === "PROJECTILE").length >= 18, "Toxos rains 3 wide waves");
+  const den = branchLine(anth.branches!.Dendron);
+  const denLoop = den.find((n) => n.K_NAME === "LOOP");
+  assert.equal(denLoop?.["LOOP AMOUNT"], 20, "Dendron falls more often (60 drops)");
+
+  // (4) M1 Killer Blackflash → Thorn Rip Hit (launch 0,20,120 RAGDOLL2 verbatim).
+  const thorn = c.skills.find((s) => s.name === "Thorn Rip")!;
+  const thit = branchLine(thorn.branches!.Hit);
+  assert.equal(thit[0].TAG, "Bloom", "Bloom banking stays first");
+  assert.ok(
+    thit.some((n) => n.K_NAME === "VISUAL" && n.EFFECT === "Black Flash"),
+    "Black Flash burst greets the confirm"
+  );
+  const launch = thit.find((n) => n.K_NAME === "VELO" && n.FORCE === "0, 20, 120");
+  assert.ok(launch, "M1 Killer launch kept verbatim");
+  assert.equal(launch.RAGDOLL, 2, "launch ragdolls 2s");
+  assert.equal(launch["LAST HIT"], 1, "launch applies to the victim");
+
+  // (5) M1 Killer Dismantle wave → Volley Go finisher (0,90,90 RAGDOLL1 verbatim).
+  const volley = c.skills.find((s) => s.name === "Ákantha Volley")!;
+  const vgo = branchLine(volley.branches!.Go);
+  assert.equal(
+    vgo.filter((n) => n.K_NAME === "HITBOX" && Number(n.DAMAGE) === 6).length, 3,
+    "the grove volley's three 6-dmg pulses survive"
+  );
+  const waveBox = vgo.find((n) => n.K_NAME === "HITBOX" && Number(n.DAMAGE) === 12);
+  assert.ok(waveBox, "Dismantle wave HITBOX12 appended");
+  assert.equal(waveBox.SIZE, "8, 14, 26", "wave scales the 10,40,50 original down to kit size");
+  const push = vgo.find((n) => n.K_NAME === "VELO" && n.FORCE === "0, 90, 90");
+  assert.ok(push && push.RAGDOLL === 1, "Dismantle launch kept verbatim");
 });

@@ -345,3 +345,28 @@ All four = Overdrive (Depozz + @1Moises, docs13, raw `overdrive.txt`), doc20
 rows 19–22. Deliberate skips: Atomic `SETCD` refund (cooldown economy),
 their self-stun openers (ult-scale). Remaining shelf: none from Overdrive;
 research-only holds (Gojo partial, Dot's Ryu, IDK Sukuna).
+
+## 13. Round-8 (PR #21) — billboards gone, tags pure, rain random, M1 Killer ports
+
+Four user calls in one pass:
+
+1. **All billboards removed** — the four Chloē stance `modeicon` billboards
+   (and their paired Cancel nodes) are gone kit-wide; the stance cycle still
+   announces itself with SFX + themed burst (test reworked: asserts ZERO
+   Billboards, not "modeicon only").
+2. **Tag purity** — all 85 TAGs with a BRANCH or CHECK now carry explicit
+   `SET: false` + `ADD/REMOVE: false` (community style, M1 Killer's own
+   shape), no TIME. Covers every M1 and every tag check; round-8 test sweeps
+   the whole kit.
+3. **Ánthema petals** — main line gates `BRANCH RANDOM "a,b"` → two
+   10-drop paths (was 9 linear), waits 0.13 → 0.08, `|x|` 4.5 → 13, z → 13,
+   3 wedges per drop (was 2), both paths `BRANCH dive` into the shared
+   finisher. Toxos: 3 wide circles (x ±13, z ±14), wave gaps 0.4 → 0.15.
+   Dendron: zones widened to x 12/-11, falls 0.67 → 0.45s, LOOP AMOUNT
+   14 → 20 (60 drops, total window preserved for the sim pin).
+4. **Community ports (M1 Killer, @Thuso200)** — Blackflash → Thorn Rip
+   `Hit` (row 23, launch `0,20,120 RAGDOLL 2` verbatim); Dismantle wave →
+   Volley `Go` (row 24, `HITBOX 12` + launch `0,90,90 RAGDOLL 1` verbatim).
+
+Gates: tests 77/77 · build ✓ · sim 15× err=0 · roundtrip stable 15 ·
+verify 25,424 `KLUv/` · `/studio` 200 · export parts OK.
