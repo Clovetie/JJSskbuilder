@@ -1,0 +1,262 @@
+# Chloē Overhaul — Agent Handoff
+
+> **For the next agent:** this document is the complete briefing for reworking
+> Chloē, the Grove Warden (`characters/chloros-grove-warden.json`). Read it
+> before touching the kit. The user's mandate is at the top; everything else is
+> context, constraints, and hard-won lessons.
+
+---
+
+## 1. Mission (user, verbatim)
+
+> "The special disappears when I try to use it, give a handoff to a new agent
+> that will improve, overhaul/rework the character with more moves from
+> community movesets and combos and connections, not just attacks that don't
+> string together with no routes."
+
+In short:
+
+1. **Fix the broken special** (§2 — root cause already diagnosed).
+2. **Overhaul the moveset** with more mechanics sourced from **community
+   movesets** (§5 — not the site roster, ever).
+3. **Build combos and connections — routes.** The current kit is a set of
+   individually-gated attacks that do not string into each other (§4). The user
+   wants real combo routes: hit-confirms, cancels, launchers, air-carry,
+   enders — moves that connect.
+
+---
+
+## 2. Known bug: "the special disappears when I try to use it" — DIAGNOSED
+
+The kit's mode-shift move **Chloē** (the intended `SPECIAL` entry) is exported
+without a slot type, so the game never registers it as a special move.
+
+Evidence (run `npx tsx tmp/dbg_special.ts` if it still exists, else reproduce
+with the snippets below):
+
+- The kit has 15 skills; exactly one has **no `slot` field**: `"Chloē"`.
+  In the builder source (`tmp/build_chloros.ts`, `specialEntry()`, under the
+  comment `── SPECIAL: Chloē (mode shift) ──`) the object is returned with
+  `name`, `key: null`, `cd: 3` — **no `slot: "SPECIAL"`** (and it uses `cd`
+  where `ParsedSkill` expects `cooldown`).
+- Encoding writes `K_NAME: skill.slot` (`lib/klvu.ts` `buildEntry`) →
+  `undefined` → JSON drops the key. The shipped code's 13th entry decodes to
+  **`K_NAME: MISSING`**:
+  ```
+  doc entries: 15 | K_NAMEs: MELEE×4, SKILL×8, MISSING, AWAKENING, CHASE
+  ```
+- `decodeToSkills(encodeFromSkills(kit.skills))` **throws**
+  `Unknown slot type "undefined"` — the direct roundtrip is already broken.
+
+**Likely in-game effect:** the import contains an entry the game cannot
+classify, so the special slot ends up empty/stubbed; pressing it consumes or
+clears it → "the special disappears when I try to use it."
+
+**Fix direction (verify in-game):**
+
+- `specialEntry()` must return `slot: "SPECIAL"` and `cooldown: 3` (not `cd`).
+  `lib/klvu.ts` then writes `COOLDOWN` for `SPECIAL`/`CHASE` entries properly.
+- Rebuild, re-run all gates (§8). Watch for test pins that reference the
+  special entry's shape — update pins only when the new behavior is intended,
+  and say so in the PR.
+- Secondary symptom already patched in the Studio: skills without `slot`
+  crashed the skills list (`s.slot.slice`) — guarded in
+  `components/Studio.tsx` (`(s.slot ?? "—").slice(0, 4)`); don't regress it.
+
+---
+
+## 3. Current character — shipped state
+
+- **Repo:** `Clovetie/JJSskbuilder`, kit at
+  `characters/chloros-grove-warden.json` (main at time of writing:
+  `2c064ae`; PRs #7–#13 all merged & deployed).
+- **Base:** Ten Shadows (Megumi). **Author:** arena-agent.
+- **Stats:** 0 errors / 27 warnings (all `W_ANIM_USE_UNK` — known-acceptable),
+  1,251 nodes, exported code 21,104 chars (`KLUv/…`), dmg 128, cast 18.46s.
+- **Test suite:** `npm test` → **69/69** (includes pinned assertions for the
+  community ports — see §7).
+
+### Slot map (15 skills)
+
+| # | slot | name | key | cd | notes |
+|---|------|------|-----|----|-------|
+| 0–2 | MELEE | Verdant Jab / Briar Hook / Thorn Rip | — | — | M1 string; branches Hit, Blocked, Victim, M1 Toxos, M1 Dendron |
+| 3 | MELEE | Grove Slam | — | — | launcher family: DownSlam / Uppercut / M4 branches |
+| 4–7 | SKILL | Rhízōma Charge / Ákantha Volley / Kórmion Rake / Dendra Fall | 1–4 | 1 | base-mode forms; each has CD Fail, Fin, Air Lyssa/Toxos/Dendron, Hit/Blocked tails; Rake has **Rake Rekka** chain |
+| 8–11 | SKILL | Rhízōma Wreath / Ákantha Storm / Kórmion Quake / Dendra Cataclysm | 1–4 | 6 | mode forms (same keys → double-bound with #4–7) |
+| 12 | **(missing)** | Chloē | null | (cd:3) | mode-shift special — **broken, §2** |
+| 13 | AWAKENING | Ánthema | — | — | 91-node spike-rain finale |
+| 14 | CHASE | Bramble Vault | — | 6 | chase/extender skeleton (branches Air, OnHitTarget, HitCheck…) |
+
+### Tag economy (do not expand without reason)
+
+- **Mode** — cycle 0→1 Lyssa→2 Toxos→3 Dendron→reset 0, driven by the special
+  (`gte(MODE, n, …)` ladder runs **before** the +1 add; add-then-check would
+  skip 3). Mode gates which form of keys 1–4 fires.
+- **Bloom** — combo/resource counter; `Fin` gate is `Bloom ≥ 4`
+  (`finGate()`). Grove tags (`GROVES[0..2]`) gate the planting ladder.
+- Keys **1–4 are double-bound** (base form + mode form) — this is a hard
+  constraint from the roster rules (§6), so new mechanics must **merge into
+  existing skills/branches**, not add keys.
+
+---
+
+## 4. Design critique → what "routes" should mean here
+
+**Current shape:** each special is a self-contained cast: tag gates → mode
+branch → animation/visuals → a Hit/Blocked tail that mostly just flips to
+Toxos/Dendron variants. M1s string among themselves, but specials do not flow
+into anything: no cancel windows, no launcher→air→slam sequences, no
+hit-confirm into follow-ups, no reason to press a second button mid-combo.
+Result (user's words): *"attacks that don't string together with no routes."*
+
+**Overhaul direction to explore (not prescriptive — you own the design):**
+
+1. **Route tables first, moves second.** Write down 3–6 named routes per mode
+   before building nodes, e.g.:
+   `M1×3 → Grove Slam (Uppercut) → air special (Air Toxos) → chase Bramble Vault → finisher`.
+   Every route must be executable with the existing four keys + M1s.
+2. **Hit-confirm cancels.** On `Hit` branches, allow the next step of a route
+   to fire (community **Rekka** pattern — repeated inputs, later parts
+   confirm-only; see `docs/research/18-community-round2.md` and
+   glossary.infil.net Rekka). Kórmion Rake already prototypes this with
+   `Rake Rekka` / `Rake Rekka 2` — extend the idea, don't leave it one-off.
+3. **Launcher / air-carry / ender grammar.** Grove Slam's Uppercut/DownSlam
+   branches and the existing `Air Lyssa/Toxos/Dendron` branches are the raw
+   material: make the air forms *the middle* of a route rather than alternate
+   casts.
+4. **Make tags route memory, not just gates.** Bloom already accumulates —
+   design it so a string *earns* the finisher (Fin ≥ 4) as the route's payoff.
+   Mode already swaps move forms mid-fight — treat mode changes as combo
+   rewards, not skin swaps.
+5. **Bramble Vault (CHASE) as the connective tissue** — chases that extend
+   routes after knockback instead of being an isolated button.
+6. **Special (once fixed) as the route driver** — mode shift should be a
+   combo-accessible state change (it costs a press + CD 3 today).
+
+Deliver the route design **in the PR description** as a small table
+(route → keys → branches used) so the user can test it in-game checklist-style.
+
+---
+
+## 5. Community sources — where new moves must come from
+
+**Rule: the site's own roster/kits are FORBIDDEN as design sources** (user:
+*"don't take it from the site! … this is just more slop onto slop!"* /
+*"DO NOT USE ANY FROM THE SITE … would result to 'inbreeding'"*). Roster JSON
+is valid only as engine-syntax reference (`docs/research/15-…`).
+
+**Catalog:** `docs/research/20-community-movesets-for-reuse.md` — append a row
+to its "Ports shipped" table for every new port (kit, author, source URL).
+
+Inventory at handoff (decode status in doc20):
+
+- **Shipped so far:** yuji black flashes → grab-cage Fin; IZSeal → escape
+  blink (plant TELEPORT); Pre-Shinjuku @Space → ragdoll tail; IZSeal → Speed
+  state; ps Nue → inline TELEPORT.
+- **Available to port:** Overdrive (Depozz) — 16 entries decoded in
+  `tmp/community_codes/overdrive.txt` (Energy Stomp ≈ Katápates, etc.);
+  ps spawn/Scrapped TELEPORT shapes; Mikiri-counter (Sekiro) posture-stomp
+  idea; Scorpion spear pull (MK) — impale→pull→free hit; Rekka grammar
+  (Fei Long) — already cited for combos.
+- **Do not port:** Gojo (only 7/31 chunks decodable — citation only,
+  `docs/research/18-…` §9); Dot's Ryu Breakstride (embeds base-game `SKILL`
+  nodes — not portable); **IDK Sukuna = author said no repost — research
+  only, never port** (`docs/research/18-…` §6).
+- **Cite everything** in the kit's PR: source kit, author, URL.
+
+---
+
+## 6. Standing constraints (never reversed — from the user)
+
+1. No roster/site kits as design sources (§5). Internet-sourced community
+   mechanics only, each cited.
+2. **Roster `key` max 4; all four Chloē keys double-bound** → new mechanics
+   MERGE into existing skills/branches; **no new keys**.
+3. **Charge dash must not be braced** (mobility feel) — Rhízōma Charge keeps
+   its free dash.
+4. **Retheme lock:** colors SEA `130,235,195` / PALE `205,255,238` /
+   DEEP `52,168,136` / BARK `74,128,92`; **Greek naming**; mode/Trees/Bloom
+   tag economy stays lean.
+5. IDK Sukuna: research only (§5).
+6. Ship flow: gates green → PR → merge → deploy → **report with an in-game
+   test checklist**. The user tests on the deployed site/game.
+7. Exported code may exceed the 20K import limit — the Studio Code tab shows
+   **chunked copy fields** (≤20,000 chars each) automatically;
+   `npx tsx tmp/export_code.ts` also writes `…part<N>.txt` files.
+
+---
+
+## 7. Build / export / test workflow
+
+- **Kit builder (source of truth):** `tmp/build_chloros.ts` — manual edits
+  only, then `npx tsx tmp/build_chloros.ts --write` rewrites the JSON.
+  ⚠️ `tmp/` is **gitignored**: if the file is missing (fresh clone), the JSON
+  is authoritative — edit it directly or recreate a builder, and always run
+  the gates below.
+- **Export:** `npx tsx tmp/export_code.ts` →
+  `tmp/chloros-grove-warden-KLUv.txt` (+ `.part1.txt` / `.part2.txt` at 20K).
+- **Gates (all must pass):**
+  ```
+  npm test                 # 69 tests — includes pins for community ports
+  npm run build            # Next build
+  npx tsx tmp/sim_v2.ts    # simulation sweep (15/15, err=0)
+  npx tsx tmp/roundtrip_audit2.ts   # encode/decode stable
+  npx tsx tmp/verify_code.ts        # KLUv/ prefix + byte size
+  curl -s -o /dev/null -w "%{http_code}" localhost:3000/studio   # 200
+  ```
+  (If a `tmp/` audit script is missing, recreate from the API:
+  `GET /api/characters/chloros-grove-warden` runs validate+simulate.)
+- **Ship:** `gh pr create` → `gh pr checks <n>` → `gh pr merge <n> --merge`
+  (merge command last in the chain) → Vercel `create_deployment` with the
+  merge SHA (snake_case outer args, `git_source.repoId` camelCase, full SHA)
+  → `get_deployment` until `READY` + `readySubstate PROMOTED` (never curl
+  vercel.app — sandbox egress blocks it; the connector is the source of truth).
+- **Tests:** `tests/character.test.ts` — the round-2 port pins (GRAB fields,
+  Stun/DirectionLock, RAGDOLL launch, LOOP BACK 3 == `[VISUAL,PARTICLE,WAIT]`,
+  TELEPORT fields) belong to PR #9's ports; if the overhaul reworks those
+  nodes, update the pins deliberately and explain why in the PR.
+
+---
+
+## 8. Technical lessons (learned the hard way — do not relearn)
+
+- **Validator timing model** (`lib/validate.ts`): `ANIM` double-counts its
+  duration into `animEnd`; `GRAB`/`STATE`/`VELO` add only `+0.01`. To satisfy
+  `W_ANIM_CUT`, pad the trailing `WAIT` to `animEnd − t` (round up 0.05) while
+  keeping final STUN ≥ tail gap (`W_STUN_GAP`). Do not trust hand-rolled
+  timing walks — read the validator.
+- **`LOOP BACK` = number of body nodes** immediately before the LOOP (not
+  instructions). `loop(3, 8)` → body of exactly 3 nodes.
+- **Tag checks:** `">=N"` is the only form with in-game proof (kairo Focus,
+  authorjjs King-of-Curses). `"==N"` and `CHECK "true"` got stuck in
+  playtest. Ladder order matters: **highest check first** (a passing check
+  replaces the rest of the line).
+- **Special (§2):** checks run **before** the +1 add — add-then-check reads
+  its own result and skips stage 3.
+- **Simulator:** unsimulated node kinds push generic events (safe); `Fin`
+  isn't reached at Bloom=0 — pass tags (`?tags=Bloom=5`) when testing gates.
+- **Data quirks:** `DATA` fields are stringified `{Req,Line,Prop,Branch}` —
+  `JSON.parse` before walking; Python walks need `n.get(f)` guards and
+  `Number(b.STUN)` coercion.
+- **Warnings:** `W_ANIM_USE_UNK×27` is the standing accepted set (0 errors is
+  the gate). A new warning class = investigate before shipping.
+- **Platform:** branch-status notes lag reality — trust `gh pr list` /
+  `gh pr view`; check `gh pr list --state open` before opening a PR.
+- **Never** strip the `KLUv/` prefix; user pastes may be chat-corrupted —
+  never re-decode a corrupted paste.
+
+---
+
+## 9. Acceptance criteria for the overhaul
+
+1. Special works in-game (mode shift fires, no disappearing move) — §2 fixed.
+2. A documented **route table** (§4) — the user can execute named combos in
+   a test checklist; moves string via hit-confirm/cancel/launcher grammar.
+3. At least **2–3 new community-sourced mechanics**, each cited in the PR and
+   rowed into `docs/research/20-…`.
+4. Constraints (§6) all hold: no new keys, retheme lock, Greek names, Charge
+   dash unbraced, 0 errors.
+5. All gates green (§7), tests updated only with justification, chunked
+   export re-generated, PR merged + deployed, report includes the in-game
+   checklist.
