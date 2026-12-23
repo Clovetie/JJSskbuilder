@@ -3,7 +3,7 @@
   "base": "Ten Shadows (Megumi)",
   "author": "arena-agent",
   "description": "A seafoam-green warden of roots and tides. Three stances — Lyssa (aerial rushdown), Toxos (zoner), Dendron (specialist) — each with its own M1 chain, its own cooldowns and its own awakening. The specialist seeds groves: trees that grow over 15 seconds, burst every 2 seconds, live 30 seconds, and answer every Dendron technique.",
-  "mechanic": "Mode tag (Lyssa/Toxos/Dendron) routes every move; per-mode cooldown tags keep each stance independent; Bloom petals (one per landed M1) unlock finishers at four; Dendron plants up to three 20-awk seeds that grow into pulsing trees enhancing its skills. Every Dendra Fall / Dendra Cataclysm hit plants a Seed on the opponent (root-spike pips grow out of their body and fade); at 3 Seeds the roots burst — true ragdoll launched straight up (VELO 0.2s, y=45, ragdoll 0.6) with a slow-fading spike eruption. Round-4 routes: Briar Hook yanks the victim into Rip range; Ákantha Storm's thorn vortex pulls at range and seeds; Rhízōma Wreath's dash and Kórmion Quake's stomp plant Seeds toward a Dendra burst; Grove Slam's M4 carries a Tiger Drop counter; the chase vault strings straight into M1s; the Dendron ult freezes the world before the grove blooms.",
+  "mechanic": "Mode tag (Lyssa/Toxos/Dendron) routes every move; per-mode cooldown tags keep each stance independent; Bloom petals (one per landed M1) unlock finishers at four; Dendron plants up to three 20-awk seeds that grow into pulsing trees enhancing its skills. Every Dendra Fall / Dendra Cataclysm hit plants a Seed on the opponent (root-spike pips grow out of their body and fade); at 3 Seeds the roots burst — true ragdoll launched straight up (VELO 0.2s, y=45, ragdoll 0.6) with a slow-fading spike eruption. Round-4 routes: Briar Hook yanks the victim into Rip range; Ákantha Storm's thorn vortex pulls at range and seeds; Rhízōma Wreath's dash and Kórmion Quake's stomp plant Seeds toward a Dendra burst; Grove Slam's M4 carries a Tiger Drop counter; the chase vault strings straight into M1s; the Dendron ult freezes the world before the grove blooms. Stance switching is permanent (clear-then-set, TIME 1e38) with a floating mode icon above Chloē; cycle Lyssa → Toxos → Dendron → Lyssa — every skill and M1 form follows the stance.",
   "skills": [
     {
       "name": "Verdant Jab",
@@ -13199,10 +13199,43 @@
         {
           "K_NAME": "TAG",
           "TAG": "Mode",
-          "VALUE": 1,
-          "TIME": 60,
-          "ADD/REMOVE": "Add",
+          "VALUE": 0,
+          "TIME": 0,
+          "SET": true,
           "LAST HIT": -1
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Mode",
+          "VALUE": 1,
+          "TIME": 1e+38,
+          "SET": true,
+          "LAST HIT": -1
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Cancel",
+          "TIME": 0.1,
+          "SIZE": 1,
+          "BODY PART": "HumanoidRootPart",
+          "LAST HIT": -1,
+          "VISUAL TAG": "modeicon"
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Billboard",
+          "COLOR": "130, 235, 195",
+          "ALT COLOR": "130, 235, 195",
+          "TIME": 1e+38,
+          "OPACITY": 0,
+          "ALT OPACITY": 0,
+          "SIZE": 2,
+          "BODY PART": "HumanoidRootPart",
+          "LAST HIT": -1,
+          "POSITION": "0, 4, 0",
+          "ALT POSITION": "0, 4, 0",
+          "TEXTURE": 82115534448774,
+          "VISUAL TAG": "modeicon"
         },
         {
           "K_NAME": "SFX",
@@ -13281,10 +13314,35 @@
             {
               "K_NAME": "TAG",
               "TAG": "Mode",
-              "VALUE": 0,
-              "TIME": 60,
+              "VALUE": 1,
+              "TIME": 1e+38,
               "SET": true,
               "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Cancel",
+              "TIME": 0.1,
+              "SIZE": 1,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "VISUAL TAG": "modeicon"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Billboard",
+              "COLOR": "130, 235, 195",
+              "ALT COLOR": "130, 235, 195",
+              "TIME": 1e+38,
+              "OPACITY": 0,
+              "ALT OPACITY": 0,
+              "SIZE": 2,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "POSITION": "0, 4, 0",
+              "ALT POSITION": "0, 4, 0",
+              "TEXTURE": 82115534448774,
+              "VISUAL TAG": "modeicon"
             },
             {
               "K_NAME": "SFX",
@@ -13354,10 +13412,43 @@
             {
               "K_NAME": "TAG",
               "TAG": "Mode",
-              "VALUE": 1,
-              "TIME": 60,
-              "ADD/REMOVE": "Add",
+              "VALUE": 0,
+              "TIME": 0,
+              "SET": true,
               "LAST HIT": -1
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Mode",
+              "VALUE": 3,
+              "TIME": 1e+38,
+              "SET": true,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Cancel",
+              "TIME": 0.1,
+              "SIZE": 1,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "VISUAL TAG": "modeicon"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Billboard",
+              "COLOR": "74, 128, 92",
+              "ALT COLOR": "74, 128, 92",
+              "TIME": 1e+38,
+              "OPACITY": 0,
+              "ALT OPACITY": 0,
+              "SIZE": 2,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "POSITION": "0, 4, 0",
+              "ALT POSITION": "0, 4, 0",
+              "TEXTURE": 82115534448774,
+              "VISUAL TAG": "modeicon"
             },
             {
               "K_NAME": "SFX",
@@ -13427,10 +13518,43 @@
             {
               "K_NAME": "TAG",
               "TAG": "Mode",
-              "VALUE": 1,
-              "TIME": 60,
-              "ADD/REMOVE": "Add",
+              "VALUE": 0,
+              "TIME": 0,
+              "SET": true,
               "LAST HIT": -1
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Mode",
+              "VALUE": 2,
+              "TIME": 1e+38,
+              "SET": true,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Cancel",
+              "TIME": 0.1,
+              "SIZE": 1,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "VISUAL TAG": "modeicon"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Billboard",
+              "COLOR": "52, 168, 136",
+              "ALT COLOR": "52, 168, 136",
+              "TIME": 1e+38,
+              "OPACITY": 0,
+              "ALT OPACITY": 0,
+              "SIZE": 2,
+              "BODY PART": "HumanoidRootPart",
+              "LAST HIT": -1,
+              "POSITION": "0, 4, 0",
+              "ALT POSITION": "0, 4, 0",
+              "TEXTURE": 82115534448774,
+              "VISUAL TAG": "modeicon"
             },
             {
               "K_NAME": "SFX",

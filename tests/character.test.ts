@@ -437,9 +437,9 @@ test("simulate HITCNCL: ENDLAG on the miss path, confirm branch under assumeHit"
   );
 });
 
-// ── Chloē's special: the user spec — +1 per cast, reset to 0 at 3 ──────
+// ── Chloē's special: stance cycle Lyssa → Toxos → Dendron → Lyssa ──
 
-test("Chloē's special adds +1 per cast and resets the tag to 0 at 3", () => {
+test("Chloē's special cycles stances (rmode clear-then-set, forever tags)", () => {
   const c = JSON.parse(
     fs.readFileSync(path.join(ROSTERS, "chloros-grove-warden.json"), "utf8")
   ) as Character;
@@ -452,46 +452,69 @@ test("Chloē's special adds +1 per cast and resets the tag to 0 at 3", () => {
   assert.equal(sp.slot, "SPECIAL", "Chloē is a SPECIAL entry (was slotless)");
   assert.equal(sp.cooldown, 3, "special cooldown 3s");
 
-  // The climb uses the shipped ADD primitive; the main line never SETs Mode
-  // (the old clear-then-SET ladder was the in-game suspect).
+  // Round-5 fix (user playtest: stances still never switched in-game): the
+  // ADD climb never took. Rebuilt on the documented templates — docs07 rmode
+  // (TAG probes → branches SET the stance + Billboard VFX) and docs15 (plain
+  // SET sometimes doesn't take: clear-then-set is "the sure way"; TIME 1e38 =
+  // forever, an expired tag matches no check — the old TIME 60 stance decayed
+  // and ADD mutations never landed). Absolute SETs now: Lyssa 1, Toxos 2,
+  // Dendron 3 — the values every skill/M1 gate already reads.
+  const stanceSet = (nodes: any[]) =>
+    nodes.find((b) => b.K_NAME === "TAG" && b.TAG === "Mode" && b.SET === true && Number(b.TIME) > 1e37);
+  const clearFirst = (nodes: any[]) => {
+    const i = nodes.findIndex((b) => b.K_NAME === "TAG" && b.TAG === "Mode" && b.SET === true && Number(b.TIME) > 1e37);
+    return i > 0 && nodes[i - 1].K_NAME === "TAG" && nodes[i - 1].SET === true && Number(nodes[i - 1].VALUE) === 0 && Number(nodes[i - 1].TIME) === 0;
+  };
   const modeNodes = sp.line.filter((b) => b.K_NAME === "TAG" && b.TAG === "Mode");
-  const climbAdd = modeNodes.find((b) => b.CHECK === undefined && b["ADD/REMOVE"] === "Add");
-  assert.ok(climbAdd, "main line mutates Mode with ADD +1");
   assert.ok(
-    !modeNodes.some((b) => b.SET === true),
-    "no SET on the main line — SET only lives in the Reset branch"
+    !modeNodes.some((b) => b.CHECK === undefined && b["ADD/REMOVE"] === "Add"),
+    "no ADD climb remains — stances are absolute SETs (rmode template)"
   );
+  assert.ok(stanceSet(sp.line), "fallthrough SETs the stance forever (TIME 1e38)");
+  assert.equal(Number(stanceSet(sp.line)!.VALUE), 1, "unset → Lyssa (1)");
+  assert.ok(clearFirst(sp.line), "fallthrough clears (SET 0 TIME 0) before setting");
   assert.ok(sp.branches && "Reset" in sp.branches, "Reset branch exists");
-  assert.ok(
-    branchLine(sp.branches.Reset).some((b) => b.K_NAME === "TAG" && b.TAG === "Mode" && b.SET === true),
-    "Reset branch clears/sets Mode back to 0"
-  );
-  for (const name of ["Shift Dendron", "Shift Toxos"]) {
+  const resetLine = branchLine(sp.branches.Reset);
+  assert.equal(Number(stanceSet(resetLine)?.VALUE), 1, "Reset lands directly on Lyssa (1)");
+  assert.ok(clearFirst(resetLine), "Reset clear-then-set");
+  for (const [name, want] of [["Shift Toxos", 2], ["Shift Dendron", 3]] as const) {
     assert.ok(sp.branches && name in sp.branches, `${name} branch exists`);
-    assert.ok(
-      branchLine(sp.branches[name]).some(
-        (b) => b.K_NAME === "TAG" && b.TAG === "Mode" && b.CHECK === undefined && b["ADD/REMOVE"] === "Add"
-      ),
-      `${name} climbs with ADD +1`
-    );
+    const nodes = branchLine(sp.branches[name]);
+    assert.equal(Number(stanceSet(nodes)?.VALUE), want, `${name} SETs stance ${want}`);
+    assert.ok(clearFirst(nodes), `${name} clear-then-set`);
+  }
+  // rmode's Billboard stance indicator: previous icon cancelled by VISUAL
+  // TAG before the new stance's billboard spawns (docs15 cancel pattern).
+  const iconPaths: [string, any[]][] = [
+    ["line (Lyssa)", sp.line],
+    ["Reset", resetLine],
+    ["Shift Toxos", branchLine(sp.branches["Shift Toxos"])],
+    ["Shift Dendron", branchLine(sp.branches["Shift Dendron"])],
+  ];
+  for (const [label, nodes] of iconPaths) {
+    const icon = nodes.find((n) => n.K_NAME === "VISUAL" && n.EFFECT === "Billboard" && n["VISUAL TAG"] === "modeicon");
+    assert.ok(icon, `${label}: stance icon billboard present`);
+    assert.ok(Number(icon!.TEXTURE) > 0, `${label}: icon pins a texture`);
+    const ci = nodes.findIndex((n) => n.K_NAME === "VISUAL" && n.EFFECT === "Cancel" && n["VISUAL TAG"] === "modeicon");
+    assert.ok(ci >= 0 && ci < nodes.indexOf(icon!), `${label}: previous icon cancelled before spawn`);
   }
 
-  // The cycle itself: unset → 1 → 2 → 3 → 0 → 1 (sim-verified this session).
+  // The cycle itself: unset → 1 (Lyssa) → 2 (Toxos) → 3 (Dendron) → 1.
   const step = (tags: Record<string, number>) => simulateSkill(sp, { tags });
   const s1 = step({});
-  assert.equal(s1.tags.Mode, 1, "unset → 1");
+  assert.equal(s1.tags.Mode, 1, "unset → Lyssa (1)");
   const s2 = step({ Mode: s1.tags.Mode });
-  assert.equal(s2.tags.Mode, 2, "1 → 2");
+  assert.equal(s2.tags.Mode, 2, "Lyssa → Toxos (2)");
   const s3 = step({ Mode: s2.tags.Mode });
-  assert.equal(s3.tags.Mode, 3, "2 → 3");
+  assert.equal(s3.tags.Mode, 3, "Toxos → Dendron (3)");
   const s4 = step({ Mode: s3.tags.Mode });
   assert.ok(
     s4.events.some((e) => e.kind === "TAG" && e.branch === "Reset" && e.label.includes("PASS")),
     "gte3 routes into Reset"
   );
-  assert.equal(s4.tags.Mode, 0, "3 → 0 (reset, user spec)");
+  assert.equal(s4.tags.Mode, 1, "Dendron → Lyssa (1) — reset lands on stance, no dead press");
   const s5 = step({ Mode: s4.tags.Mode });
-  assert.equal(s5.tags.Mode, 1, "0 → 1 — the cycle starts over");
+  assert.equal(s5.tags.Mode, 2, "Lyssa → Toxos again — the cycle loops");
 
   // Dendron (>= 3) must stay reachable — that is why checks run before the add.
   const anth = c.skills.find((s) => s.name === "Ánthema")!;
