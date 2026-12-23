@@ -98,6 +98,19 @@ longer holds the caster**: `wait(7)+wait(8)+loop(3,14)` (~45 s) replaced by a
 ~1.5 s cast whose anchor projectile pulses itself (`DAMAGE 5 / STUN 0.6 /
 FILTER INTERVAL 2` for 47 s). Tests → 70 (new provenance + semantics test).
 
+## Ports shipped (PR #19 → main)
+
+| # | Chloē skill | Move taken | Community kit | Author / source | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 15 | Ákantha Volley (base line) | **Discharge Barrage grab-payoff** — the flat triple-whack now finishes on `HITBOX BRANCH ga / BRANCH TARGET target` (their line's exact wiring): grab-hold (`GRAB HRP→HRP, TIME 0.63, LAST HIT 1`) → `Stun 1.2` + `DirectionLock 0.8` → ragdoll launch `VELO "0, 45, 95" TRUE RAGDOLL 2` into the air specials; victim side staggers with Overdrive's play-tested `VELO "-100, 50, 0" RAGDOLL 2` | **Overdrive** — entry `Discharge Barrage` (SKILL key 3, cd 25; line + `ga`/`target`/`VFX` branches) | Depozz + @1Moises (Vessel) · [overdrive…depozz](https://jjsbuilder.com/moveset-codes/overdrive-jjs-moveset-code-depozz/) · raw `tmp/community_codes/overdrive.txt` | docs13 inventory (line HITBOX carries `BRANCH ga`); `ga` = GRAB TIME 2.5 → Stun 3 + DirectionLock 1 → VELO 0,0,100; `target` = Stun/IFrame/DirectionLock + VELO -100,50,0 RAGDOLL 2 |
+| 16 | Rhízōma Charge `Hit` (was a glow flourish) | **Energized Rush confirm grammar** — dash connect now runs `ga1→con1`: leap `VELO "0, 30, 50"` → drive-down `"0, -40, 50"` → `BRANCH Confirm` barrage (micro-loop `LOOP {BACK 6, AMOUNT 5}` of 2-dmg chip hits over `Stun 0.1`) → payout `VElO "0, 0, 100" FADE`; victim side = `Rush Victim` staggers with their `"-100, 50, 0"` ragdoll launch → route continues into the air specials | **Overdrive** — entry `Energized Rush` (SKILL key 3, cd 30; branches `ga1`/`ga2`/`con1`/`con2`/`target1`) | Depozz + @1Moises (Vessel) · [overdrive…depozz](https://jjsbuilder.com/moveset-codes/overdrive-jjs-moveset-code-depozz/) · raw `tmp/community_codes/overdrive.txt` | docs13; `con1` = ANIM + VELO 0,0,110 → HITBOX 15/STUN1 `BRANCH ga2` → `LOOP {BACK 9, AMOUNT 10}` → VELO 0,0,100 FADE |
+| 17 | Kórmion Rake `Katápates` (+ both mode payoffs) | **Mikiri Counter riposte** — the counter step now steps **into** the thrust (`VELO "0, 6, 14"`, was a -12 back-step) with the root stomp SFX landing on it, and every mode's payoff ends `BRANCH Rake Rekka` — the staggered enemy is "left vulnerable for a followup" (free rekka stage 1 → 2) | **Sekiro: Mikiri Counter** (research, not a KLUv kit) | fextralife Mikiri wiki + sekiro-shadows-die-twice.fandom + reddit threads (session-fetched) | docs handoff §5 "Mikiri-counter posture-stomp idea"; test *"Chloē's kit takes its movesets from shipped games…"* |
+| 18 | Briar Hook `Hit` | **Scorpion's free hit** — after the Lapse-Blue pull (`GRAB TIME 0.35`) the victim eats an unblockable `HITBOX 4 dmg / STUN 0.5` while they're still staggered ("impale → pull → free hit + short stun"), opening point-blank into Thorn Rip | **Scorpion's Spear** (MK, research, not a KLUv kit) | mortalkombat.fandom Hanzo Hasashi + vgcdatabase Scorpion + Glitched/Ed Boon origin piece (session-fetched) | docs handoff §5 "Scorpion spear pull"; round-6 test pins `BLOCKABLE false` |
+
+Round-6 note: the two kit ports keep Overdrive's proven numeric idioms
+(stagger `-100, 50, 0` ragdoll 2, rush `0, ±30–50` arcs) exactly as reused;
+the two researched finishers only touch their one branch each. Tests → 75.
+
 ## The catalog — community kits decoded, ready for future ports
 
 All captures live in `tmp/community_codes/`; docs 11/12/13/16/18 carry the

@@ -893,6 +893,50 @@
               "ALT SIZE": 0.5,
               "POSITION": "0, 1.2, 1.1",
               "ROTATION": "90, 0, 0"
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 8595975878,
+              "SPEED": 1.1,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 4,
+              "STUN": 0.5,
+              "SIZE": "8, 8, 8",
+              "POSITION": "0, 0, 4",
+              "ATTACK TYPE": "Melee",
+              "STUN ANIM": true,
+              "BLOCKABLE": false,
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "LAST HIT": 1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Glow",
+              "COLOR": "205, 255, 238",
+              "ALT COLOR": "130, 235, 195",
+              "OPACITY": 0,
+              "ALT OPACITY": 1,
+              "SIZE": 0.95,
+              "TIME": 0.2,
+              "LAST HIT": 1,
+              "BODY PART": "HumanoidRootPart"
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.25
             }
           ],
           "Req": []
@@ -3324,7 +3368,7 @@
               "FADE": false,
               "TRACK": false,
               "TRUE RAGDOLL": true,
-              "RAGDOLL": 1.0,
+              "RAGDOLL": 1,
               "RELATIVE FROM BRANCH": false,
               "LAST HIT": 1
             },
@@ -4100,47 +4144,78 @@
             }
           ]
         },
-        "Hit": {
-          "Line": [
-            {
-              "K_NAME": "VISUAL",
-              "EFFECT": "Glow",
-              "COLOR": "130, 235, 195",
-              "ALT COLOR": "205, 255, 238",
-              "TIME": 0.25,
-              "OPACITY": 0,
-              "ALT OPACITY": 1,
-              "SIZE": 0.95,
-              "BODY PART": "HumanoidRootPart",
-              "LAST HIT": 1
-            },
-            {
-              "K_NAME": "PARTICLE",
-              "COLOR": "130, 235, 195",
-              "SPEED": "0, 0",
-              "TEXTURE": 7814053668,
-              "ROTATION": "0, 360"
-            },
-            {
-              "K_NAME": "SFX",
-              "ID": 8595975878,
-              "SPEED": 1,
-              "VOLUME": 2,
-              "END": 5,
-              "START": 0,
-              "FADE IN": 0,
-              "FADE OUT": 0,
-              "CANCEL": false,
-              "GLOBAL": false,
-              "CLIENT SIDED": false
-            },
-            {
-              "K_NAME": "WAIT",
-              "TIME": 0.4
-            }
-          ],
-          "Req": []
-        },
+        "Hit": [
+          {
+            "K_NAME": "STATE",
+            "STATE": "Stun",
+            "TIME": 0.8,
+            "VALUE": 1,
+            "LAST HIT": -1,
+            "CANCEL ON END": false,
+            "DISABLE BURST": false,
+            "CHECK": false
+          },
+          {
+            "K_NAME": "VELO",
+            "FORCE": "0, 30, 50",
+            "TIME": 0.3,
+            "RAGDOLL": 0,
+            "LAST HIT": -1,
+            "FADE": false,
+            "TRACK": true,
+            "RELATIVE FROM BRANCH": false
+          },
+          {
+            "K_NAME": "ANIM",
+            "ANIM_USE": [
+              1,
+              19
+            ],
+            "PREVIEW": [
+              0,
+              0.42
+            ],
+            "SPEED": 1.15,
+            "FADE IN": 0.1,
+            "FADE OUT": 0,
+            "LAST HIT": -1,
+            "LOOPED": false
+          },
+          {
+            "K_NAME": "VISUAL",
+            "EFFECT": "Glow",
+            "COLOR": "205, 255, 238",
+            "ALT COLOR": "52, 168, 136",
+            "OPACITY": 0,
+            "ALT OPACITY": 1,
+            "SIZE": 0.95,
+            "TIME": 0.3,
+            "LAST HIT": 1,
+            "BODY PART": "HumanoidRootPart"
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.3
+          },
+          {
+            "K_NAME": "VELO",
+            "FORCE": "0, -40, 50",
+            "TIME": 0.4,
+            "RAGDOLL": 0,
+            "LAST HIT": -1,
+            "FADE": false,
+            "TRACK": true,
+            "RELATIVE FROM BRANCH": false
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.4
+          },
+          {
+            "K_NAME": "BRANCH",
+            "BRANCH": "Confirm"
+          }
+        ],
         "Blocked": {
           "Line": [
             {
@@ -5114,7 +5189,270 @@
             }
           ],
           "Req": []
-        }
+        },
+        "Confirm": [
+          {
+            "K_NAME": "ANIM",
+            "ANIM_USE": [
+              3,
+              2
+            ],
+            "PREVIEW": [
+              0,
+              0.8
+            ],
+            "SPEED": 1,
+            "FADE IN": 0.1,
+            "FADE OUT": 0,
+            "LAST HIT": -1,
+            "LOOPED": false
+          },
+          {
+            "K_NAME": "VELO",
+            "FORCE": "0, 0, 70",
+            "TIME": 0.6,
+            "RAGDOLL": 0,
+            "LAST HIT": -1,
+            "FADE": false,
+            "TRACK": true,
+            "RELATIVE FROM BRANCH": false
+          },
+          {
+            "K_NAME": "SFX",
+            "ID": 4571259077,
+            "SPEED": 1.1,
+            "VOLUME": 2,
+            "END": 5,
+            "START": 0,
+            "FADE IN": 0,
+            "FADE OUT": 0,
+            "CANCEL": false,
+            "GLOBAL": false,
+            "CLIENT SIDED": false
+          },
+          {
+            "K_NAME": "SFX",
+            "ID": 8595975878,
+            "SPEED": 1,
+            "VOLUME": 2,
+            "END": 5,
+            "START": 0,
+            "FADE IN": 0,
+            "FADE OUT": 0,
+            "CANCEL": false,
+            "GLOBAL": false,
+            "CLIENT SIDED": false
+          },
+          {
+            "K_NAME": "VISUAL",
+            "EFFECT": "Melee Trail",
+            "COLOR": "205, 255, 238",
+            "ALT COLOR": "52, 168, 136",
+            "OPACITY": 0,
+            "ALT OPACITY": 1,
+            "TIME": 0.4,
+            "BODY PART": "Right Arm",
+            "LAST HIT": -1
+          },
+          {
+            "K_NAME": "VISUAL",
+            "EFFECT": "Melee Trail",
+            "COLOR": "130, 235, 195",
+            "ALT COLOR": "205, 255, 238",
+            "OPACITY": 0,
+            "ALT OPACITY": 1,
+            "TIME": 0.4,
+            "BODY PART": "Right Arm",
+            "LAST HIT": -1
+          },
+          {
+            "K_NAME": "STATE",
+            "STATE": "Stun",
+            "TIME": 0.1,
+            "VALUE": 1,
+            "LAST HIT": -1,
+            "CANCEL ON END": false,
+            "DISABLE BURST": false,
+            "CHECK": false
+          },
+          {
+            "K_NAME": "PARTICLE",
+            "COLOR": "255,255,255",
+            "SPEED": "0, 0",
+            "TEXTURE": 7814053668,
+            "ROTATION": "0, 360"
+          },
+          {
+            "K_NAME": "PARTICLE",
+            "COLOR": "255,255,255",
+            "SPEED": "0, 0",
+            "TEXTURE": 7814053668,
+            "ROTATION": "0, 360"
+          },
+          {
+            "K_NAME": "VISUAL",
+            "EFFECT": "Shake Light",
+            "COLOR": "130, 235, 195",
+            "ALT COLOR": "52, 168, 136",
+            "OPACITY": 0,
+            "ALT OPACITY": 1,
+            "TIME": 0.3,
+            "AMOUNT": 5,
+            "LAST HIT": -1
+          },
+          {
+            "K_NAME": "HITBOX",
+            "DAMAGE": 2,
+            "STUN": 1,
+            "SIZE": "9, 8, 9",
+            "POSITION": "0, 0, 5",
+            "ATTACK TYPE": "Melee",
+            "STUN ANIM": true,
+            "BRANCH": "Confirm End",
+            "BRANCH TARGET": "Rush Victim",
+            "PREVIEW": [
+              0,
+              15
+            ]
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.1
+          },
+          {
+            "K_NAME": "LOOP",
+            "LOOP BACK": 6,
+            "LOOP AMOUNT": 5
+          },
+          {
+            "K_NAME": "STATE",
+            "STATE": "Stun",
+            "TIME": 0.5,
+            "VALUE": 1,
+            "LAST HIT": -1,
+            "CANCEL ON END": false,
+            "DISABLE BURST": false,
+            "CHECK": false
+          },
+          {
+            "K_NAME": "VISUAL",
+            "EFFECT": "Shake Medium",
+            "COLOR": "130, 235, 195",
+            "ALT COLOR": "52, 168, 136",
+            "OPACITY": 0,
+            "ALT OPACITY": 1,
+            "TIME": 0.3,
+            "LAST HIT": -1
+          },
+          {
+            "K_NAME": "SFX",
+            "ID": 133755966655233,
+            "SPEED": 1,
+            "VOLUME": 2,
+            "END": 5,
+            "START": 0,
+            "FADE IN": 0,
+            "FADE OUT": 0,
+            "CANCEL": false,
+            "GLOBAL": false,
+            "CLIENT SIDED": false
+          },
+          {
+            "K_NAME": "VELO",
+            "FORCE": "0, 0, 100",
+            "TIME": 0.5,
+            "RAGDOLL": 0,
+            "LAST HIT": -1,
+            "FADE": true,
+            "TRACK": true,
+            "RELATIVE FROM BRANCH": false
+          },
+          {
+            "K_NAME": "ANIM",
+            "ANIM_USE": [
+              3,
+              2
+            ],
+            "PREVIEW": [
+              0,
+              0.8
+            ],
+            "SPEED": 1,
+            "FADE IN": 0.1,
+            "FADE OUT": 0,
+            "LAST HIT": -1,
+            "LOOPED": false
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.25
+          }
+        ],
+        "Confirm End": [
+          {
+            "K_NAME": "VISUAL",
+            "EFFECT": "Glow",
+            "COLOR": "130, 235, 195",
+            "ALT COLOR": "52, 168, 136",
+            "OPACITY": 0,
+            "ALT OPACITY": 1,
+            "SIZE": 0.95,
+            "TIME": 0.25,
+            "LAST HIT": 1,
+            "BODY PART": "HumanoidRootPart"
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.4
+          }
+        ],
+        "Rush Victim": [
+          {
+            "K_NAME": "STATE",
+            "STATE": "Stun",
+            "TIME": 1.1,
+            "VALUE": 1,
+            "LAST HIT": -1,
+            "CANCEL ON END": false,
+            "DISABLE BURST": false,
+            "CHECK": false
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.05
+          },
+          {
+            "K_NAME": "STATE",
+            "STATE": "DirectionLock",
+            "TIME": 1,
+            "VALUE": 1,
+            "LAST HIT": -1,
+            "CANCEL ON END": false,
+            "DISABLE BURST": false,
+            "CHECK": false
+          },
+          {
+            "K_NAME": "VELO",
+            "FORCE": "-100, 50, 0",
+            "TIME": 0.1,
+            "RAGDOLL": 2,
+            "LAST HIT": 1,
+            "FADE": false,
+            "TRACK": false,
+            "RELATIVE FROM BRANCH": true
+          },
+          {
+            "K_NAME": "PARTICLE",
+            "COLOR": "255,255,255",
+            "SPEED": "0, 0",
+            "TEXTURE": 7814053668,
+            "ROTATION": "0, 360"
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.3
+          }
+        ]
       },
       "extra": {
         "TOOL TIP": ""
@@ -5235,6 +5573,17 @@
           "LAST HIT": 1
         },
         {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Shake Light",
+          "COLOR": "130, 235, 195",
+          "ALT COLOR": "52, 168, 136",
+          "OPACITY": 0,
+          "ALT OPACITY": 1,
+          "TIME": 0.3,
+          "AMOUNT": 5,
+          "LAST HIT": -1
+        },
+        {
           "K_NAME": "WAIT",
           "TIME": 0.18
         },
@@ -5277,7 +5626,9 @@
           "PREVIEW": [
             0,
             15
-          ]
+          ],
+          "BRANCH": "ga",
+          "BRANCH TARGET": "target"
         },
         {
           "K_NAME": "VISUAL",
@@ -6119,7 +6470,160 @@
             }
           ],
           "Req": []
-        }
+        },
+        "ga": [
+          {
+            "K_NAME": "GRAB",
+            "POSITION": "0, 0, 3",
+            "ROTATION": "0, 180, 0",
+            "BODY PART": "HumanoidRootPart",
+            "BODY PART2": "HumanoidRootPart",
+            "TIME": 0.63,
+            "LAST HIT": 1
+          },
+          {
+            "K_NAME": "STATE",
+            "STATE": "Stun",
+            "TIME": 1.2,
+            "VALUE": 1,
+            "LAST HIT": -1,
+            "CANCEL ON END": false,
+            "DISABLE BURST": false,
+            "CHECK": false
+          },
+          {
+            "K_NAME": "STATE",
+            "STATE": "DirectionLock",
+            "TIME": 0.8,
+            "VALUE": 1,
+            "LAST HIT": -1,
+            "CANCEL ON END": false,
+            "DISABLE BURST": false,
+            "CHECK": false
+          },
+          {
+            "K_NAME": "SFX",
+            "ID": 8595975458,
+            "SPEED": 1,
+            "VOLUME": 2,
+            "END": 5,
+            "START": 0,
+            "FADE IN": 0,
+            "FADE OUT": 0,
+            "CANCEL": false,
+            "GLOBAL": false,
+            "CLIENT SIDED": false
+          },
+          {
+            "K_NAME": "VISUAL",
+            "EFFECT": "Whirl Slash",
+            "COLOR": "130, 235, 195",
+            "ALT COLOR": "52, 168, 136",
+            "OPACITY": 0,
+            "ALT OPACITY": 1,
+            "TIME": 0.35,
+            "LAST HIT": -1
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.2
+          },
+          {
+            "K_NAME": "VISUAL",
+            "EFFECT": "360 Wind",
+            "COLOR": "130, 235, 195",
+            "ALT COLOR": "52, 168, 136",
+            "OPACITY": 0,
+            "ALT OPACITY": 1,
+            "TIME": 0.4,
+            "LAST HIT": -1
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.15
+          },
+          {
+            "K_NAME": "VELO",
+            "FORCE": "0, 45, 95",
+            "TIME": 0.2,
+            "RAGDOLL": 2,
+            "LAST HIT": 1,
+            "FADE": false,
+            "TRACK": false,
+            "RELATIVE FROM BRANCH": false,
+            "TRUE RAGDOLL": true
+          },
+          {
+            "K_NAME": "VISUAL",
+            "EFFECT": "Glow",
+            "COLOR": "130, 235, 195",
+            "ALT COLOR": "52, 168, 136",
+            "OPACITY": 0,
+            "ALT OPACITY": 1,
+            "SIZE": 0.95,
+            "TIME": 0.25,
+            "LAST HIT": 1,
+            "BODY PART": "HumanoidRootPart"
+          },
+          {
+            "K_NAME": "PARTICLE",
+            "COLOR": "255,255,255",
+            "SPEED": "0, 0",
+            "TEXTURE": 7814053668,
+            "ROTATION": "0, 360"
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.4
+          }
+        ],
+        "target": [
+          {
+            "K_NAME": "STATE",
+            "STATE": "Stun",
+            "TIME": 1.2,
+            "VALUE": 1,
+            "LAST HIT": -1,
+            "CANCEL ON END": false,
+            "DISABLE BURST": false,
+            "CHECK": false
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.05
+          },
+          {
+            "K_NAME": "STATE",
+            "STATE": "DirectionLock",
+            "TIME": 1,
+            "VALUE": 1,
+            "LAST HIT": -1,
+            "CANCEL ON END": false,
+            "DISABLE BURST": false,
+            "CHECK": false
+          },
+          {
+            "K_NAME": "VELO",
+            "FORCE": "-100, 50, 0",
+            "TIME": 0.1,
+            "RAGDOLL": 2,
+            "LAST HIT": 1,
+            "FADE": false,
+            "TRACK": false,
+            "RELATIVE FROM BRANCH": true
+          },
+          {
+            "K_NAME": "PARTICLE",
+            "COLOR": "255,255,255",
+            "SPEED": "0, 0",
+            "TEXTURE": 7814053668,
+            "ROTATION": "0, 360"
+          },
+          {
+            "K_NAME": "WAIT",
+            "TIME": 0.3
+          }
+        ]
       },
       "extra": {
         "TOOL TIP": ""
@@ -6815,7 +7319,7 @@
             },
             {
               "K_NAME": "VELO",
-              "FORCE": "0, 0, -12",
+              "FORCE": "0, 6, 14",
               "TIME": 0.25,
               "FADE": false,
               "TRACK": false,
@@ -6823,6 +7327,19 @@
               "RAGDOLL": 0,
               "RELATIVE FROM BRANCH": false,
               "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123389986399408,
+              "SPEED": 1.15,
+              "VOLUME": 2,
+              "END": 5,
+              "START": 0,
+              "FADE IN": 0,
+              "FADE OUT": 0,
+              "CANCEL": false,
+              "GLOBAL": false,
+              "CLIENT SIDED": false
             },
             {
               "K_NAME": "SFX",
@@ -6970,6 +7487,10 @@
             {
               "K_NAME": "WAIT",
               "TIME": 0.45
+            },
+            {
+              "K_NAME": "BRANCH",
+              "BRANCH": "Rake Rekka"
             }
           ],
           "Req": []
@@ -7058,6 +7579,10 @@
             {
               "K_NAME": "WAIT",
               "TIME": 0.4
+            },
+            {
+              "K_NAME": "BRANCH",
+              "BRANCH": "Rake Rekka"
             }
           ],
           "Req": []
@@ -7138,6 +7663,10 @@
             {
               "K_NAME": "WAIT",
               "TIME": 0.6
+            },
+            {
+              "K_NAME": "BRANCH",
+              "BRANCH": "Rake Rekka"
             }
           ],
           "Req": []
@@ -9181,7 +9710,7 @@
               "FADE": false,
               "TRACK": false,
               "TRUE RAGDOLL": true,
-              "RAGDOLL": 1.0,
+              "RAGDOLL": 1,
               "RELATIVE FROM BRANCH": false,
               "LAST HIT": 1
             },
@@ -9981,7 +10510,7 @@
               "FADE": false,
               "TRACK": false,
               "TRUE RAGDOLL": true,
-              "RAGDOLL": 1.0,
+              "RAGDOLL": 1,
               "RELATIVE FROM BRANCH": false,
               "LAST HIT": 1
             },
@@ -10741,7 +11270,7 @@
               "FADE": false,
               "TRACK": false,
               "TRUE RAGDOLL": true,
-              "RAGDOLL": 1.0,
+              "RAGDOLL": 1,
               "RELATIVE FROM BRANCH": false,
               "LAST HIT": 1
             },
@@ -10857,7 +11386,7 @@
               "FADE": false,
               "TRACK": false,
               "TRUE RAGDOLL": true,
-              "RAGDOLL": 1.0,
+              "RAGDOLL": 1,
               "RELATIVE FROM BRANCH": false,
               "LAST HIT": 1
             },
@@ -11697,7 +12226,7 @@
               "FADE": false,
               "TRACK": false,
               "TRUE RAGDOLL": true,
-              "RAGDOLL": 1.0,
+              "RAGDOLL": 1,
               "RELATIVE FROM BRANCH": false,
               "LAST HIT": 1
             },
@@ -12487,7 +13016,7 @@
               "FADE": false,
               "TRACK": false,
               "TRUE RAGDOLL": true,
-              "RAGDOLL": 1.0,
+              "RAGDOLL": 1,
               "RELATIVE FROM BRANCH": false,
               "LAST HIT": 1
             },

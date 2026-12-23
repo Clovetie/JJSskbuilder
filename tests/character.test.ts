@@ -1003,3 +1003,74 @@ test("Chloē playtest fixes: fade targets, check-only tags, free plant, no billb
     );
   }
 });
+
+test("round-6 community fills: Discharge grab-payoff, Rush confirm, Mikiri step, Scorpion free hit", () => {
+  const c = JSON.parse(
+    fs.readFileSync(path.join(ROSTERS, "chloros-grove-warden.json"), "utf8")
+  ) as Character;
+  const get = (name: string) => c.skills.find((s) => s.name === name)!;
+  const L = (b: unknown): Record<string, unknown>[] =>
+    Array.isArray(b) ? (b as Record<string, unknown>[]) : ((b as { Line?: Record<string, unknown>[] }).Line ?? []);
+
+  // Overdrive Discharge Barrage → Volley: the last barrage hit routes to the
+  // grab payoff (their line: HITBOX BRANCH ga / BRANCH TARGET target).
+  const volley = get("Ákantha Volley");
+  const vBig = volley.line.find((n) => n.K_NAME === "HITBOX" && Number(n.DAMAGE) === 4);
+  assert.equal(vBig?.BRANCH, "ga", "barrage finisher confirms into the grab");
+  assert.equal(vBig?.["BRANCH TARGET"], "target", "victim side of the grab");
+  const ga = L(volley.branches?.ga);
+  const vGrab = ga.find((n) => n.K_NAME === "GRAB");
+  assert.ok(vGrab && Number(vGrab["LAST HIT"]) === 1, "grab keyed to the hit");
+  const vLaunch = ga.find((n) => n.K_NAME === "VELO" && n["TRUE RAGDOLL"] === true);
+  assert.ok(vLaunch, "payoff ragdoll-launches into the air specials");
+  const vTarget = L(volley.branches?.target);
+  assert.ok(
+    vTarget.some((n) => n.K_NAME === "VELO" && String(n.FORCE) === "-100, 50, 0" && Number(n.RAGDOLL) === 2),
+    "victim carries Overdrive's play-tested stagger launch"
+  );
+
+  // Overdrive Energized Rush → Charge hit confirm: dash hit → leap-slam →
+  // micro-loop barrage → launcher; victim side staggers out of the string.
+  const charge = get("Rhízōma Charge");
+  const hit = L(charge.branches?.Hit);
+  assert.ok(hit.some((n) => n.K_NAME === "BRANCH" && n.BRANCH === "Confirm"), "hit routes into the confirm");
+  const confirm = L(charge.branches?.Confirm);
+  const loop = confirm.find((n) => n.K_NAME === "LOOP");
+  assert.ok(loop && Number(loop["LOOP AMOUNT"]) >= 3, "barrage micro-loop from con1");
+  const cHit = confirm.find((n) => n.K_NAME === "HITBOX");
+  assert.equal(cHit?.BRANCH, "Confirm End", "confirm pays out on the ender branch");
+  assert.equal(cHit?.["BRANCH TARGET"], "Rush Victim", "victim side of the confirm");
+  const victim = L(charge.branches?.["Rush Victim"]);
+  assert.ok(
+    victim.some((n) => n.K_NAME === "VELO" && String(n.FORCE) === "-100, 50, 0" && Number(n.RAGDOLL) === 2),
+    "rush victim staggers skyward (Overdrive target1 numbers)"
+  );
+  const ender = L(charge.branches?.["Confirm End"]);
+  assert.equal(ender[ender.length - 1].K_NAME, "WAIT", "hit path ends on a wait");
+  assert.equal(Number(ender[ender.length - 1].TIME), 0.4, "flourish wait keeps its pin");
+
+  // Sekiro Mikiri → Katápates: step INTO the thrust, stomp root, free followup.
+  const rake = get("Kórmion Rake");
+  const kat = L(rake.branches?.["Katápates"]);
+  const step = kat.find((n) => n.K_NAME === "VELO");
+  assert.equal(String(step?.FORCE), "0, 6, 14", "forward step into the thrust (no back-step)");
+  assert.ok(
+    kat.some((n, i) => n.K_NAME === "SFX" && Number(n.ID) === 123389986399408 && i > kat.indexOf(step!)),
+    "root stomp lands right after the step"
+  );
+  for (const bn of ["Katápates", "Katápates Toxos", "Katápates Dendron"]) {
+    assert.ok(
+      L(rake.branches?.[bn]).some((n) => n.K_NAME === "BRANCH" && n.BRANCH === "Rake Rekka"),
+      `${bn}: Mikiri leaves them vulnerable → free rekka`
+    );
+  }
+
+  // MK Scorpion → Briar Hook: impale-pull then the free unblockable hit.
+  const hookHit = L(get("Briar Hook").branches?.Hit);
+  const grabIdx = hookHit.findIndex((n) => n.K_NAME === "GRAB");
+  assert.ok(grabIdx >= 0, "pull still there");
+  const free = hookHit.find((n, i) => i > grabIdx && n.K_NAME === "HITBOX");
+  assert.ok(free, "free hit after the pull");
+  assert.equal(free!.BLOCKABLE, false, "Scorpion's hit lands while they're stunned");
+  assert.equal(Number(free!.STUN), 0.5, "short stun keeps the route open");
+});

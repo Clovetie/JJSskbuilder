@@ -309,3 +309,23 @@ the kairo M1 framework copies) enforces them:
 
 Tests are at **74** — including `"Chloē playtest fixes: fade targets,
 check-only tags, free plant, no billboard"` which pins all of the above.
+
+---
+
+## 11. Round-6 fills (PR #19) — where the routes are now
+
+Four community moves replaced AI-flourish slop; every one strings:
+
+| Route | Keys | Branches used |
+| --- | --- | --- |
+| Barrage → grab → sky | 2 (Volley) | line 3-hit barrage → `ga` grab-hold → ragdoll launch → re-press 2 in air → `Air Lyssa/Toxos/Dendron` |
+| Dash → confirm string → launch | 1 (Charge) | line dash → `Hit` leap-slam → `Confirm` micro-loop → `Confirm End` + `Rush Victim` launch → air specials |
+| Mikiri → free rekka | 3 (Rake) | `COUNTER` → `Katápates` forward-step stomp → `Rake Rekka` → `Rake Rekka 2` (banks Bloom) |
+| Hook pull → free hit | M1×2 (Briar Hook) | `Hit` GRAB pull → unblockable 4/0.5 follow-up → point-blank `Thorn Rip` |
+
+Sources: Overdrive (Depozz + @1Moises, docs13, raw `overdrive.txt`),
+Sekiro Mikiri wiki, MK Scorpion pages — all cited in doc20 rows 15–18.
+Still unported from Overdrive: `Energized Rush ga3` GRAB ender, `Detroit
+Impact dash/ga` carry, `Vector Demolisher` teleport-grab, `Atomic Release`
+debris loop; research-only: Gojo (partial), Dot's Ryu (base-game nodes),
+IDK Sukuna (no repost).
