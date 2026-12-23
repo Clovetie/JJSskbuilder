@@ -13,7 +13,7 @@ import { parseTagString } from "../lib/tagstring";
 import { decodeToSkills } from "../lib/klvu";
 import { branchLine } from "../lib/types";
 import { screenFxAt } from "../lib/screenfx";
-import { VISUAL_EFFECTS, LETTERBOX_TEXTURE } from "../lib/gamedata";
+import { VISUAL_EFFECTS } from "../lib/gamedata";
 import type { Block, Character, ParsedSkill } from "../lib/types";
 
 const DEMO_PATH = path.join(process.cwd(), "characters", "ashborn-flame-sorcerer.json");
@@ -547,48 +547,30 @@ test("Ánthema opens with a both-players cutscene before the mode gates", () => 
   ) as Character;
   const anth = c.skills.find((s) => s.name === "Ánthema")!;
 
-  // Round-3 head layout: wash → bars → FOV in → whoosh → LOOK → ring/wind
-  // → beat → FOV out → mode gates. The bars MUST pin LETTERBOX_TEXTURE:
-  // Billboard renders a decal texture, and the texture-less bars are why the
-  // ult "worked" in-game only as a black fade (Screen Color is texture-free).
+// Round-3 head layout minus the letterbox bars (removed on playtest:
+  // "remove the billboard"): wash → FOV in → whoosh → LOOK → ring/wind
+  // → beat → FOV out → mode gates.
   const screen = anth.line[0];
-  const barTop = anth.line[1];
-  const barBot = anth.line[2];
-  const fovIn = anth.line[3];
-  const whoosh = anth.line[4];
-  const look = anth.line[5];
+  const fovIn = anth.line.find((n, i) => i > 0 && n.EFFECT === "Field of View")!;
+  const whoosh = anth.line.find((n) => n.K_NAME === "SFX")!;
+  const look = anth.line.find((n) => n.K_NAME === "LOOK")!;
   const beat = anth.line.find((n) => n.K_NAME === "WAIT")!;
-  const firstGate = anth.line.find((n, i) => i > 5 && n.K_NAME === "TAG" && n.CHECK)!;
-  // wash + two letterbox bars, all replicated so the OPPONENT's client sees them
+  const firstGate = anth.line.find((n) => n.K_NAME === "TAG" && n.CHECK)!;
   assert.equal(screen.K_NAME, "VISUAL");
   assert.equal(screen.EFFECT, "Screen Color");
-  for (const bar of [barTop, barBot]) {
-    assert.equal(bar.K_NAME, "VISUAL");
-    assert.equal(bar.EFFECT, "Billboard");
-    assert.notEqual(bar["RUN ON SERVER"], true, "matches kit emission convention");
-    assert.notEqual(bar["CLIENT SIDED"], true, "not restricted to one client");
-  // Round-3 root cause: Billboard renders a decal TEXTURE — the texture-less
-  // bars spawned nothing in-game while the texture-free wash showed.
-  for (const bar of [barTop, barBot]) {
-    assert.equal(Number(bar.TEXTURE), LETTERBOX_TEXTURE, "bars pin the letterbox texture ID");
-  }
   assert.equal(Number(screen.OPACITY), 0.85, "deepened wash (was 0.6)");
   assert.equal(fovIn.EFFECT, "Field of View");
   assert.equal(Number(fovIn.AMOUNT), 12, "FOV punch-in during the camera swing");
-  }
+  assert.ok(
+    !anth.line.some((n) => n.EFFECT === "Billboard"),
+    "letterbox bars removed on playtest"
+  );
   // CLIENT SIDED is the restricting flag ("emit only for the target
   // client") — default emission is how every roster visual reaches both
   // players, and RUN ON SERVER:true was the one field no working kit
   // visual carried (suspected cause of the in-game invisibility).
   assert.notEqual(screen["RUN ON SERVER"], true, "matches kit emission convention");
   assert.notEqual(screen["CLIENT SIDED"], true, "not restricted to one client");
-  // docs15 sign-slip: ALT POSITION y must be -2×y or the bar drifts
-  for (const bar of [barTop, barBot]) {
-    const y = parseFloat(String(bar.POSITION).split(",")[1]);
-    const altY = parseFloat(String(bar["ALT POSITION"]).split(",")[1]);
-    assert.ok(Math.abs(altY - -2 * y) < 1e-9, `ALT y ${altY} = -2×${y} (sign-slip cancel)`);
-    assert.ok(parseFloat(String(bar.POSITION).split(",")[2]) < 0, "z < 0 = front draw layer");
-  }
   assert.equal(whoosh.K_NAME, "SFX");
   assert.equal(whoosh.GLOBAL, true, "shared sound for both players");
   assert.equal(look.K_NAME, "LOOK", "opening camera swing");
@@ -625,16 +607,13 @@ test("sim carries the screen-fx fields the preview overlays read", () => {
   assert.ok(wash.end !== undefined && wash.end > wash.t, "spans TIME");
 
   const bars = r.events.filter((e) => e.kind === "VISUAL" && e.effect === "Billboard");
-  assert.equal(bars.length, 2, "two letterbox bars");
-  assert.ok((bars[0].pos?.[1] ?? 0) * (bars[1].pos?.[1] ?? 0) < 0, "opposite edges of the screen");
-  assert.ok((bars[0].pos?.[2] ?? 0) < 0 && (bars[1].pos?.[2] ?? 0) < 0, "front draw layer (z < 0)");
-  assert.equal(bars[0].sizeMul, 6, "SIZE multiplier passes through (round-3 thickened from 4)");
+assert.equal(bars.length, 0, "letterbox Billboards removed on playtest");
 
   // the overlay helper: active during the beat, gone once TIME elapses
   const mid = wash.t + Math.min(0.3, ((wash.end ?? 0) - wash.t) / 2);
   const during = screenFxAt(r.events, mid);
   assert.ok(during.some((f) => f.type === "tint"), "tint active during the beat");
-  assert.equal(during.filter((f) => f.type === "bar").length, 2, "both bars active");
+  assert.equal(during.filter((f) => f.type === "bar").length, 0, "no bars anymore");
   const lastEnd = Math.max(...[wash, ...bars].map((e) => e.end ?? 0));
   const after = screenFxAt(r.events, lastEnd + 0.01);
   assert.equal(after.length, 0, "screen fxs gone after TIME");
@@ -953,4 +932,74 @@ test("Chloē ports community-kit movesets round 2 (yuji grab-cage Fin, iz escape
   const build = buildCharacter(c);
   assert.equal(build.ok, true, JSON.stringify(build.issues.filter((i) => i.severity === "error"), null, 2));
   assert.ok(build.code?.startsWith("KLUv/"));
+});
+
+test("Chloē playtest fixes: fade targets, check-only tags, free plant, no billboard", () => {
+  const c = JSON.parse(
+    fs.readFileSync(path.join(ROSTERS, "chloros-grove-warden.json"), "utf8")
+  ) as Character;
+  const nodes: Record<string, unknown>[] = [];
+  (function w(n: unknown): void {
+    if (Array.isArray(n)) n.forEach(w);
+    else if (n && typeof n === "object") {
+      nodes.push(n as Record<string, unknown>);
+      Object.values(n as Record<string, unknown>).forEach(w);
+    }
+  })(c.skills);
+
+  // ALT OPACITY = fade target (0→1 over TIME); >1 vanishes instantly.
+  const badAlt = nodes.filter(
+    (n) => n.K_NAME === "VISUAL" && typeof n["ALT OPACITY"] === "number" && (n["ALT OPACITY"] as number) > 1
+  );
+  assert.equal(badAlt.length, 0, "no ALT OPACITY above 1 anywhere");
+
+  // playtest: "remove the billboard" — the Ánthema cutscene carries none.
+  // The only Billboards left are the stance `modeicon` (Round-5 feature).
+  const anthSkill = c.skills.find((s) => s.name === "Ánthema")!;
+  assert.ok(
+    !anthSkill.line.some((n) => n.EFFECT === "Billboard"),
+    "Ánthema cutscene carries no Billboard"
+  );
+  const billboards = nodes.filter((n) => n.K_NAME === "VISUAL" && n.EFFECT === "Billboard");
+  assert.ok(
+    billboards.every((n) => n["VISUAL TAG"] === "modeicon"),
+    "remaining Billboards are the stance modeicon only"
+  );
+
+  // "Check also just needs check, no need to toggle anything else."
+  for (const n of nodes.filter((x) => x.K_NAME === "TAG" && x.CHECK && x.CHECK !== false)) {
+    assert.equal(n.TIME, undefined, `check node ${n.TAG} carries no TIME`);
+    assert.equal(n["ADD/REMOVE"], undefined, `check node ${n.TAG} carries no ADD/REMOVE`);
+    assert.equal(n.SET, undefined, `check node ${n.TAG} carries no SET`);
+  }
+  // add nodes never carry SET
+  for (const n of nodes.filter((x) => x.K_NAME === "TAG" && x["ADD/REMOVE"] === "Add")) {
+    assert.ok(!n.SET, `add node ${n.TAG} must not toggle SET`);
+  }
+
+  // Q-move plant frees the caster: no wait ≥2s, zone pulses on the anchor.
+  const charge = c.skills.find((s) => s.name === "Rhízōma Charge")!;
+  const plant = charge.branches?.["Slot B"] as { Line?: Record<string, unknown>[] } | Record<string, unknown>[];
+  const plantLine = Array.isArray(plant) ? plant : (plant?.Line ?? []);
+  const longWaits = plantLine.filter((n) => n.K_NAME === "WAIT" && (n.TIME as number) >= 2);
+  assert.equal(longWaits.length, 0, "plant branch must not hold the player for seconds");
+  const zone = plantLine.find((n) => n.K_NAME === "PROJECTILE");
+  assert.ok(zone, "anchor projectile still sown");
+  assert.equal(zone.DAMAGE, 5, "zone pulses on the projectile's own clock");
+  assert.equal(zone["FILTER INTERVAL"], 2);
+
+  // Overdrive (Depozz + @1Moises) Charged Uppercut → Grove Slam route keystone.
+  const slam = c.skills.find((s) => s.name === "Grove Slam")!;
+  const upV = slam.branches?.["Up Victim"] as { Line?: Record<string, unknown>[] } | Record<string, unknown>[];
+  const upLine = Array.isArray(upV) ? upV : (upV?.Line ?? []);
+  const launch = upLine.find((n) => n.K_NAME === "VELO" && n["TRUE RAGDOLL"] === true);
+  assert.ok(launch, "Overdrive launch on the victim");
+  assert.equal(launch.FORCE, "0, 90, 40", "play-tested launch force");
+  assert.equal(launch.RAGDOLL, 2);
+  for (const st of ["NoJump", "NoBlock", "NoSprint", "SpeedMultiplier"]) {
+    assert.ok(
+      upLine.some((n) => n.K_NAME === "STATE" && n.STATE === st),
+      `confirm-lock ${st} opens the air-route window`
+    );
+  }
 });
