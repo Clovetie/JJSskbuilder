@@ -329,3 +329,19 @@ Still unported from Overdrive: `Energized Rush ga3` GRAB ender, `Detroit
 Impact dash/ga` carry, `Vector Demolisher` teleport-grab, `Atomic Release`
 debris loop; research-only: Gojo (partial), Dot's Ryu (base-game nodes),
 IDK Sukuna (no repost).
+
+---
+
+## 12. Round-7 shelf pulls (PR #20) — Overdrive drained
+
+| Route | Keys | Branches used |
+| --- | --- | --- |
+| Chase → carry → string | CHASE (Bramble) | `HitCheck` → `OnHit` grab → Detroit drag `0,0,-25` → `SETMELEE` → M1 string |
+| Lance → blink → grab | 2 Toxos | `Toxos` lance → teleport `0,0,8` → grab → unblockable burst |
+| Bloom earned → grab ender | 1 Fin ≥4 | `Fin` clear → grab TIME 1 → kick `50,25,0` → 8-dmg payout |
+| Slam → debris field | 4 (Cataclysm) | `Hit` seed checks → stay-place marker → `30×12×30` pulse field ×12 |
+
+All four = Overdrive (Depozz + @1Moises, docs13, raw `overdrive.txt`), doc20
+rows 19–22. Deliberate skips: Atomic `SETCD` refund (cooldown economy),
+their self-stun openers (ult-scale). Remaining shelf: none from Overdrive;
+research-only holds (Gojo partial, Dot's Ryu, IDK Sukuna).
