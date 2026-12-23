@@ -59,6 +59,17 @@ test("W_VISUAL_NO_LIFETIME / W_VISUAL_ZERO_SIZE catch invisible effects", () => 
   assert.ok(issues.some((i) => i.code === "W_VISUAL_ZERO_SIZE"));
 });
 
+test("W_VISUAL_NO_TEXTURE: Billboard/Overlay without TEXTURE spawn nothing in-game", () => {
+  // The ult-cutscene bug: texture-less letterbox bars rendered NOTHING in the
+  // game while the texture-free Screen Color wash on the same frame showed.
+  const noTex = issuesOf([{ K_NAME: "VISUAL", EFFECT: "Billboard", TIME: 1 }]);
+  assert.ok(noTex.some((i) => i.code === "W_VISUAL_NO_TEXTURE" && i.severity === "warning"));
+  const zero = issuesOf([{ K_NAME: "VISUAL", EFFECT: "Overlay", TIME: 1, TEXTURE: 0 }]);
+  assert.ok(zero.some((i) => i.code === "W_VISUAL_NO_TEXTURE"), "TEXTURE 0 = no texture");
+  const pinned = issuesOf([{ K_NAME: "VISUAL", EFFECT: "Billboard", TIME: 1, TEXTURE: 82115534448774 }]);
+  assert.ok(!pinned.some((i) => i.code === "W_VISUAL_NO_TEXTURE"), "a pinned texture ID is fine");
+});
+
 // ── ANIM lint ───────────────────────────────────────────────────────────
 
 test("W_ANIM_NO_PREVIEW / W_ANIM_BAD_PREVIEW: trim window required and sane", () => {

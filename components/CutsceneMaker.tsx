@@ -11,6 +11,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Grid } from "@react-three/drei";
 import type { Block } from "@/lib/types";
+import { LETTERBOX_TEXTURE } from "@/lib/gamedata";
 
 interface Props {
   skillName: string;
@@ -314,16 +315,85 @@ export default function CutsceneMaker({ skillName, branchName, onInsert }: Props
     { K_NAME: "WAIT", TIME: s.time },
   ];
 
+  // The full in-game cutscene package: black wash + texture-pinned letterbox
+  // bars + FOV punch/restore around the LOOK shots. The bars MUST carry a
+  // TEXTURE — Billboard/Overlay render a decal texture and spawn nothing
+  // without one (the preview's DOM bars alone never reached the game).
+  const cutsceneNodes = (): Block[] => {
+    if (!shots.length) return [];
+    const total = Math.max(totalDuration(shots), 0.8);
+    const barSize = Math.max(2, barPct / 2);
+    const bar = (pos: string, altPos: string): Block => ({
+      K_NAME: "VISUAL",
+      EFFECT: "Billboard",
+      COLOR: "0, 0, 0",
+      "ALT COLOR": "0, 0, 0",
+      TIME: total,
+      OPACITY: 0,
+      "ALT OPACITY": 100,
+      SIZE: barSize,
+      "BODY PART": "HumanoidRootPart",
+      "LAST HIT": -1,
+      POSITION: pos,
+      "ALT POSITION": altPos,
+      TEXTURE: LETTERBOX_TEXTURE,
+      "VISUAL TAG": "letterbox",
+    });
+    const fov = (amount: number, time: number): Block => ({
+      K_NAME: "VISUAL",
+      EFFECT: "Field of View",
+      AMOUNT: amount,
+      TIME: time,
+      OPACITY: 0,
+      "ALT OPACITY": 0,
+      SIZE: 1,
+      "BODY PART": "HumanoidRootPart",
+      "LAST HIT": -1,
+    });
+    return [
+      {
+        K_NAME: "VISUAL",
+        EFFECT: "Screen Color",
+        COLOR: "0, 0, 0",
+        "ALT COLOR": "0, 0, 0",
+        TIME: total,
+        OPACITY: 0.85,
+        "ALT OPACITY": 0,
+        SIZE: 1,
+        "BODY PART": "HumanoidRootPart",
+        "LAST HIT": -1,
+      },
+      bar("0, 3, -1", "0, -6, -1"),
+      bar("0, -3, -1", "0, 6, -1"),
+      fov(12, 0.35),
+      {
+        K_NAME: "SFX",
+        ID: 3778609188,
+        SPEED: 1,
+        VOLUME: 2,
+        END: 5,
+        START: 0,
+        "FADE IN": 0,
+        "FADE OUT": 0,
+        CANCEL: false,
+        GLOBAL: true,
+        "CLIENT SIDED": false,
+      },
+      ...shots.flatMap(shotNodes),
+      fov(0, 0.3),
+    ];
+  };
+
   const emit = () => {
     if (!shots.length) return;
-    const nodes = shots.flatMap(shotNodes);
+    const nodes = cutsceneNodes();
     onInsert(nodes);
-    notify(`Inserted ${nodes.length} nodes (${shots.length} shot${shots.length > 1 ? "s" : ""}) → ${skillName}${branchName ? ` › ${branchName}` : " › line"}`);
+    notify(`Inserted ${nodes.length} nodes (${shots.length} shot${shots.length > 1 ? "s" : ""} + letterbox wash/bars/FOV) → ${skillName}${branchName ? ` › ${branchName}` : " › line"}`);
   };
 
   const copyNodes = async () => {
     if (!shots.length) return;
-    const payload = JSON.stringify(shots.flatMap(shotNodes), null, 2);
+    const payload = JSON.stringify(cutsceneNodes(), null, 2);
     try {
       await navigator.clipboard.writeText(payload);
       notify("LOOK + WAIT nodes copied as JSON");
@@ -514,9 +584,12 @@ export default function CutsceneMaker({ skillName, branchName, onInsert }: Props
       </div>
       {flash && <div className="code-status good">{flash}</div>}
       <div className="hint" style={{ marginTop: 6 }}>
-        Each shot emits <code>LOOK</code> + <code>WAIT</code> (the tween spans, the wait sequences it). Camera paths
-        are a preview approximation — emitted fields are the real LOOK keys. Pair a high-smoothness shot with{" "}
-        <code>VELO 0,1,75</code> + Track for the wiki flight recipe.
+        Each shot emits <code>LOOK</code> + <code>WAIT</code> (the tween spans, the wait sequences it), wrapped in the
+        real cutscene package: a black <code>Screen Color</code> wash, texture-pinned <code>Billboard</code> letterbox
+        bars at the <b>🎞 bars %</b> height, a <code>Field of View</code> punch + restore, and a global whoosh — so the
+        bars you preview are the bars the game spawns. Camera paths are a preview approximation — emitted fields are
+        the real LOOK keys. Pair a high-smoothness shot with <code>VELO 0,1,75</code> + Track for the wiki flight
+        recipe.
       </div>
       {!shots.length && (
         <div className="hint" style={{ marginTop: 4 }}>

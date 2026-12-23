@@ -124,6 +124,16 @@ export const STATES = [
 
 
 
+/** Texture ID pinned on letterbox Billboard/Overlay bars. Billboard and
+ *  Overlay render a decal TEXTURE — with no TEXTURE they spawn nothing
+ *  (community tutorial + BuilderFX), which is exactly why the first ult
+ *  cutscene's bars were invisible in-game while its Screen Color wash
+ *  (texture-free) worked. This is the community "Yuji Domain /
+ *  Domain / Overlay" texture from jjsbuilder.com/jjs-image-ids; tinted
+ *  COLOR 0,0,0 it renders as a solid black bar regardless of the art.
+ *  Swap for any solid decal TEXTURE ID if it ever goes blank. */
+export const LETTERBOX_TEXTURE = 82115534448774;
+
 /** Base characters used as the root of a moveset. */
 export const BASES = [
   "Honored One (Gojo)",

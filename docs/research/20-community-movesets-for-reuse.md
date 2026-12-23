@@ -41,6 +41,21 @@ the 1.4 s stun still covers the tail for `W_STUN_GAP`). The blink sits inside
 `plantTimeline`, so every grove slot carries it and the `Grove Full` deny path
 does not.
 
+## Ports shipped (round 3 overhaul → main)
+
+| # | Chloē skill | Move taken | Community kit | Author / source | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 6 | Dendra Cataclysm (mode-form key 4) slam | **Domain-type slam** — the main HITBOX is retyped `ATTACK TYPE: Domain` (the unguardable, size-routed hitbox shape) and its `Hit` branch now runs the Seed engine instead of a plain knockdown | **IZSeal's Heian Sukuna** (Domain entry pattern) | @IZSeal · [jjsbuilder.com/moveset-codes/izseals-heian-sukuna-jjs-moveset-code](https://jjsbuilder.com/moveset-codes/izseals-heian-sukuna-jjs-moveset-code) | docs12 IZSeal decode; docs18 §29 |
+| 7 | Dendra Fall + Dendra Cataclysm (Seed bar) | **3-Seed opponent bar** — hits plant `Seed` on the victim (`TAG LAST HIT 1`, add-then-check ladder per docs15: `>=2` → `Seed Two` bigger pips, `>=3` → `Seed Burst`). Root spikes (`Cylinder` VISUALs on the victim's body, `LAST HIT 1`, SIZE→ALT SIZE grow, ALT OPACITY 100 slow fade) protrude at 1/2/3 seeds; the burst opens with the Take-Over mini-lockdown (`STATE Stun 0.8` + `DirectionLock 0.7`) then launches `VELO {FORCE "0, 45, 0", TIME 0.2, RAGDOLL 0.6, TRUE RAGDOLL true}` straight up and clears the bar | handbook tag-variant pattern (docs15) + **Take Over** lockdown shape (docs16) + user spec for the burst numbers | docs15 semantics; docs16 Take Over decode (9-state lockdown miniaturized to 2 states for a 0.8 s beat) |
+| 8 | Ánthema (AWAKENING) cutscene head | **Texture-pinned letterbox bars** — `Billboard` only renders its decal TEXTURE: with no `TEXTURE` the bars spawned nothing in-game while the texture-free `Screen Color` wash showed (the reported "black fade works, no cinematic bar"). Bars now pin `TEXTURE 82115534448774` tinted `COLOR 0, 0, 0` (solid black), `VISUAL TAG letterbox`; validator gained `W_VISUAL_NO_TEXTURE` so texture-less Billboard/Overlay can never ship again | community skill-builder tutorial ("If the decal does not have a Texture ID, it cannot be used") + texture catalog | [Scribd tutorial](https://www.scribd.com/document/1060818687/JJS-Skill-Builder-Tutorial) · [jjsbuilder.com/jjs-image-ids](https://jjsbuilder.com/jjs-image-ids/) ("Domain / Overlay" row) | web-verified 2026-12-23; `lib/gamedata.ts` `LETTERBOX_TEXTURE` |
+
+Round-3 rework note: Dendra Fall's MK-spear apex hook (same-frame skillshot,
+unreachable in practice) was removed; the grounded form is now an advancing
+lunge slam (`VELO 0, 0, 38` + `[1, 18]` melee down) through the Seed engine.
+The Dendron no-tree deny path became a grounded root slam. Pinned by the
+tests *"3-Seed opponent bar…"*, *"kit uses zero invalid 'custom' visual
+names (round-3 audit)"*, and the Ánthema cutscene pin.
+
 ## The catalog — community kits decoded, ready for future ports
 
 All captures live in `tmp/community_codes/`; docs 11/12/13/16/18 carry the

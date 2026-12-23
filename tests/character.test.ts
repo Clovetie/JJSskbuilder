@@ -13,6 +13,7 @@ import { parseTagString } from "../lib/tagstring";
 import { decodeToSkills } from "../lib/klvu";
 import { branchLine } from "../lib/types";
 import { screenFxAt } from "../lib/screenfx";
+import { VISUAL_EFFECTS, LETTERBOX_TEXTURE } from "../lib/gamedata";
 import type { Block, Character, ParsedSkill } from "../lib/types";
 
 const DEMO_PATH = path.join(process.cwd(), "characters", "ashborn-flame-sorcerer.json");
@@ -444,6 +445,13 @@ test("Chloē's special adds +1 per cast and resets the tag to 0 at 3", () => {
   ) as Character;
   const sp = c.skills.find((s) => s.name === "Chloē")!;
 
+  // Round-3 fix (handoff §2): the special shipped WITHOUT a slot, so the
+  // export dropped K_NAME and the game could not register the move — the
+  // reported "special disappears when I try to use it". It must now encode
+  // as a real SPECIAL entry with COOLDOWN and round-trip losslessly.
+  assert.equal(sp.slot, "SPECIAL", "Chloē is a SPECIAL entry (was slotless)");
+  assert.equal(sp.cooldown, 3, "special cooldown 3s");
+
   // The climb uses the shipped ADD primitive; the main line never SETs Mode
   // (the old clear-then-SET ladder was the in-game suspect).
   const modeNodes = sp.line.filter((b) => b.K_NAME === "TAG" && b.TAG === "Mode");
@@ -501,6 +509,13 @@ test("Chloē's special adds +1 per cast and resets the tag to 0 at 3", () => {
   const build = buildCharacter(c);
   assert.equal(build.ok, true, JSON.stringify(build.issues.filter((i) => i.severity === "error"), null, 2));
   assert.ok(build.code?.startsWith("KLUv/"));
+  // The slotless entry used to make this decode throw
+  // `Unknown slot type "undefined"` — the round-trip must be clean now.
+  const decoded = decodeToSkills(build.code!);
+  assert.equal(decoded.length, c.skills.length, "round-trip preserves every entry");
+  const decSp = decoded.find((s) => s.name === "Chloē");
+  assert.equal(decSp?.slot, "SPECIAL", "decoded special keeps its slot");
+  assert.equal(decSp?.cooldown, 3, "decoded special keeps its cooldown");
 });
 
 test("Ánthema opens with a both-players cutscene before the mode gates", () => {
@@ -509,7 +524,18 @@ test("Ánthema opens with a both-players cutscene before the mode gates", () => 
   ) as Character;
   const anth = c.skills.find((s) => s.name === "Ánthema")!;
 
-  const [screen, barTop, barBot, whoosh, look, beat, firstGate] = anth.line;
+  // Round-3 head layout: wash → bars → FOV in → whoosh → LOOK → ring/wind
+  // → beat → FOV out → mode gates. The bars MUST pin LETTERBOX_TEXTURE:
+  // Billboard renders a decal texture, and the texture-less bars are why the
+  // ult "worked" in-game only as a black fade (Screen Color is texture-free).
+  const screen = anth.line[0];
+  const barTop = anth.line[1];
+  const barBot = anth.line[2];
+  const fovIn = anth.line[3];
+  const whoosh = anth.line[4];
+  const look = anth.line[5];
+  const beat = anth.line.find((n) => n.K_NAME === "WAIT")!;
+  const firstGate = anth.line.find((n, i) => i > 5 && n.K_NAME === "TAG" && n.CHECK)!;
   // wash + two letterbox bars, all replicated so the OPPONENT's client sees them
   assert.equal(screen.K_NAME, "VISUAL");
   assert.equal(screen.EFFECT, "Screen Color");
@@ -518,6 +544,14 @@ test("Ánthema opens with a both-players cutscene before the mode gates", () => 
     assert.equal(bar.EFFECT, "Billboard");
     assert.notEqual(bar["RUN ON SERVER"], true, "matches kit emission convention");
     assert.notEqual(bar["CLIENT SIDED"], true, "not restricted to one client");
+  // Round-3 root cause: Billboard renders a decal TEXTURE — the texture-less
+  // bars spawned nothing in-game while the texture-free wash showed.
+  for (const bar of [barTop, barBot]) {
+    assert.equal(Number(bar.TEXTURE), LETTERBOX_TEXTURE, "bars pin the letterbox texture ID");
+  }
+  assert.equal(Number(screen.OPACITY), 0.85, "deepened wash (was 0.6)");
+  assert.equal(fovIn.EFFECT, "Field of View");
+  assert.equal(Number(fovIn.AMOUNT), 12, "FOV punch-in during the camera swing");
   }
   // CLIENT SIDED is the restricting flag ("emit only for the target
   // client") — default emission is how every roster visual reaches both
@@ -536,6 +570,9 @@ test("Ánthema opens with a both-players cutscene before the mode gates", () => 
   assert.equal(whoosh.GLOBAL, true, "shared sound for both players");
   assert.equal(look.K_NAME, "LOOK", "opening camera swing");
   assert.equal(beat.K_NAME, "WAIT", "the cinematic beat");
+  const fovOutIdx = anth.line.findIndex((n) => n.EFFECT === "Field of View" && Number(n.AMOUNT) === 0);
+  const gateIdx = anth.line.indexOf(firstGate!);
+  assert.ok(fovOutIdx > anth.line.indexOf(beat!) && fovOutIdx < gateIdx, "FOV restores before the mode gates");
 
   // Placed BEFORE the mode gates so all three ult variants inherit it…
   assert.equal(firstGate.K_NAME, "TAG");
@@ -560,7 +597,7 @@ test("sim carries the screen-fx fields the preview overlays read", () => {
   const wash = r.events.find((e) => e.kind === "VISUAL" && e.effect === "Screen Color");
   assert.ok(wash, "Screen Color wash emitted");
   assert.equal(wash.color, "0, 0, 0", "authored black");
-  assert.equal(wash.opacity, 0.6, "tint strength start");
+  assert.equal(wash.opacity, 0.85, "tint strength start (round-3 deepened from 0.6)");
   assert.equal(wash.altOpacity, 0, "fades to clear");
   assert.ok(wash.end !== undefined && wash.end > wash.t, "spans TIME");
 
@@ -568,7 +605,7 @@ test("sim carries the screen-fx fields the preview overlays read", () => {
   assert.equal(bars.length, 2, "two letterbox bars");
   assert.ok((bars[0].pos?.[1] ?? 0) * (bars[1].pos?.[1] ?? 0) < 0, "opposite edges of the screen");
   assert.ok((bars[0].pos?.[2] ?? 0) < 0 && (bars[1].pos?.[2] ?? 0) < 0, "front draw layer (z < 0)");
-  assert.equal(bars[0].sizeMul, 4, "SIZE multiplier passes through");
+  assert.equal(bars[0].sizeMul, 6, "SIZE multiplier passes through (round-3 thickened from 4)");
 
   // the overlay helper: active during the beat, gone once TIME elapses
   const mid = wash.t + Math.min(0.3, ((wash.end ?? 0) - wash.t) / 2);
@@ -610,16 +647,18 @@ test("Chloē's kit takes its movesets from shipped games, not the site", () => {
   assert.ok(stage3.some((b) => b.K_NAME === "HITBOX" && b.DAMAGE === 7 && Number(b.STUN) >= 1.3), "stage 3 is the knockdown-weight finisher");
   assert.ok(stage3.some((b) => b.K_NAME === "TAG" && b.TAG === "Bloom" && b["ADD/REMOVE"] === "Add"), "the confirm banks the petal");
 
-  // MK Scorpion's spear → Fall apex: hook skillshot, impale, yank, free hit.
+  // Round-3 Dendra Fall rework: the MK Scorpion apex spear-hook fired the
+  // same frame as the slam (the apex was already past when it spawned) and
+  // never connected in practice — removed entirely. The grounded slam
+  // now goes straight through the Seed engine (see the Seed test below).
   const fall = c.skills.find((s) => s.name === "Dendra Fall")!;
-  const hook = fall.line.find((b) => b.K_NAME === "PROJECTILE" && b.BRANCH === "Agkístra");
-  assert.ok(hook, "hook skillshot fired at the apex");
-  assert.equal(hook.BLOCKABLE, false, "dodge-only, like ducking the spear");
-  const pull = branchLine(fall.branches?.["Agkístra"]);
-  assert.ok(pull.some((b) => b.K_NAME === "GRAB"), "the kunai impales (grab)");
-  assert.ok(pull.some((b) => b.K_NAME === "STATE" && b.STATE === "Stun"), "stun for the free hit");
-  assert.ok(pull.some((b) => b.K_NAME === "SETMELEE" && b.COMBO === 1 && b.OFFSET === 0), "SETMELEE = the free hit Scorpion's pull sets up");
-  assert.ok(pull.some((b) => b.BRANCH === "Agkístra Toxos" && String(b.CHECK) === ">=2"), "mode ladder on the hook payoff");
+  assert.ok(
+    !Object.keys(fall.branches ?? {}).includes("Agkístra"),
+    "MK apex hook removed (same-frame skillshot, unreachable in practice)"
+  );
+  const slam = fall.line.find((b) => b.K_NAME === "HITBOX" && b.BRANCH === "Hit");
+  assert.ok(slam, "grounded slam hit carries BRANCH Hit");
+  assert.equal(slam["ATTACK TYPE"], "Melee", "grounded slam stays a normal melee hitbox");
 
   const build = buildCharacter(c);
   assert.equal(build.ok, true, JSON.stringify(build.issues.filter((i) => i.severity === "error"), null, 2));
@@ -649,8 +688,10 @@ test("Chloē ports community-kit movesets (ps Max Elephant, iz Physical prowess,
     (n) => n.K_NAME === "VELO" && n["TRUE RAGDOLL"] === true
   );
   assert.ok(launch, "slam hurls the victim into true ragdoll");
-  assert.equal(launch["LAST HIT"], 0.2, "velocity applies to the one just hit");
-  assert.equal(launch.RAGDOLL, 1.7, "ragdoll seconds carried from the source kit");
+  // Round-3: the Fall slam's hurl runs through the Seed tail now — LAST HIT
+  // keyed (instead of the old 0.2s window) at ragdoll 1.1s.
+  assert.equal(launch["LAST HIT"], 1, "velocity applies to the one just hit");
+  assert.equal(launch.RAGDOLL, 1.1, "ragdoll seconds carried from the source kit");
 
   // IZSeal's Heian Sukuna · "Physical prowess" → Bramble Vault lands into
   // an expiring SpeedMultiplier buff (the community kit's buff direction).
@@ -674,6 +715,92 @@ test("Chloē ports community-kit movesets (ps Max Elephant, iz Physical prowess,
   const build = buildCharacter(c);
   assert.equal(build.ok, true, JSON.stringify(build.issues.filter((i) => i.severity === "error"), null, 2));
   assert.ok(build.code?.startsWith("KLUv/"));
+});
+
+test("kit uses zero invalid 'custom' visual names (round-3 audit)", () => {
+  const c = JSON.parse(
+    fs.readFileSync(path.join(ROSTERS, "chloros-grove-warden.json"), "utf8")
+  ) as Character;
+  const all = (root: unknown): Record<string, unknown>[] => {
+    const out: Record<string, unknown>[] = [];
+    (function w(n: unknown): void {
+      if (Array.isArray(n)) n.forEach(w);
+      else if (n && typeof n === "object") {
+        out.push(n as Record<string, unknown>);
+        Object.values(n as Record<string, unknown>).forEach(w);
+      }
+    })(root);
+    return out;
+  };
+  const nodes = all(c.skills);
+  // User mandate: there is no 'custom' visual block in the game — the old
+  // roster subset poisoned exports with names that spawn nothing.
+  assert.ok(!nodes.some((n) => n.EFFECT === "custom"), "no EFFECT == 'custom' anywhere in the kit");
+  assert.ok(!nodes.some((n) => n.K_NAME === "custom"), "no K_NAME == 'custom' anywhere in the kit");
+  const unknownFx = nodes
+    .filter((n) => n.K_NAME === "VISUAL" && typeof n.EFFECT === "string" && n.EFFECT !== "")
+    .filter((n) => !VISUAL_EFFECTS.includes(String(n.EFFECT)));
+  assert.deepEqual(unknownFx.map((n) => n.EFFECT), [], "every VISUAL effect is a verified native name");
+  const noTex = nodes.filter(
+    (n) => n.K_NAME === "VISUAL" && (n.EFFECT === "Billboard" || n.EFFECT === "Overlay") && !(Number(n.TEXTURE) > 0)
+  );
+  assert.deepEqual(noTex, [], "every Billboard/Overlay carries a TEXTURE (texture-less = invisible in-game)");
+});
+
+test("3-Seed opponent bar: root spikes grow from the victim, burst launches true ragdoll skyward", () => {
+  const c = JSON.parse(
+    fs.readFileSync(path.join(ROSTERS, "chloros-grove-warden.json"), "utf8")
+  ) as Character;
+  const all = (root: unknown): Record<string, unknown>[] => {
+    const out: Record<string, unknown>[] = [];
+    (function w(n: unknown): void {
+      if (Array.isArray(n)) n.forEach(w);
+      else if (n && typeof n === "object") {
+        out.push(n as Record<string, unknown>);
+        Object.values(n as Record<string, unknown>).forEach(w);
+      }
+    })(root);
+    return out;
+  };
+  for (const name of ["Dendra Fall", "Dendra Cataclysm"]) {
+    const sk = c.skills.find((s) => s.name === name)!;
+    const nodes = all(sk);
+    assert.ok(
+      nodes.some((n) => n.K_NAME === "TAG" && n.TAG === "Seed" && n["LAST HIT"] === 1),
+      `${name}: hits plant a Seed on the opponent (LAST HIT-keyed tag)`
+    );
+    assert.ok(
+      nodes.some((n) => n.K_NAME === "TAG" && n.TAG === "Seed" && String(n.CHECK) === ">=3" && n.BRANCH === "Seed Burst"),
+      `${name}: the 3rd Seed routes to the burst`
+    );
+    assert.ok(
+      nodes.some((n) => n.K_NAME === "TAG" && n.TAG === "Seed" && String(n.CHECK) === ">=2" && n.BRANCH === "Seed Two"),
+      `${name}: the 2nd Seed routes to the bigger pips`
+    );
+    const spikes = nodes.filter((n) => n.K_NAME === "VISUAL" && n.EFFECT === "Cylinder" && n["LAST HIT"] === 1);
+    assert.ok(spikes.length >= 4, `${name}: root spikes protrude from the opponent (${spikes.length} pips)`);
+    // The user's burst spec: VELO TIME 0.2, FORCE y = 45 straight up, RAGDOLL 0.6.
+    const burst = branchLine(sk.branches?.["Seed Burst"]);
+    const launch = burst.find((n) => n.K_NAME === "VELO");
+    assert.ok(launch, `${name}: burst launches the victim`);
+    assert.equal(String(launch.FORCE), "0, 45, 0", `${name}: burst force is straight up`);
+    assert.equal(Number(launch.TIME), 0.2, `${name}: burst window 0.2s`);
+    assert.equal(Number(launch.RAGDOLL), 0.6, `${name}: ragdoll 0.6s`);
+    assert.equal(launch["TRUE RAGDOLL"], true, `${name}: true ragdoll`);
+    assert.ok(
+      burst.some((n) => n.K_NAME === "TAG" && n.TAG === "Seed" && n.SET === true),
+      `${name}: burst clears the Seed bar`
+    );
+    assert.ok(
+      burst.some((n) => n.K_NAME === "STATE" && n.STATE === "Stun"),
+      `${name}: burst locks the victim while the roots erupt (Takeover mini-lockdown)`
+    );
+  }
+  // Cataclysm's slam is the IZSeal Domain-type port: Seed-fed, Domain-sized.
+  const cat = c.skills.find((s) => s.name === "Dendra Cataclysm")!;
+  const slam = cat.line.find((n) => n.K_NAME === "HITBOX" && n.BRANCH === "Hit");
+  assert.ok(slam, "Cataclysm slam carries BRANCH Hit");
+  assert.equal(slam["ATTACK TYPE"], "Domain", "IZSeal Domain-type slam port");
 });
 
 test("Chloē ports community-kit movesets round 2 (yuji grab-cage Fin, iz escape blink)", () => {

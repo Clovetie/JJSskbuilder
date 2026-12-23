@@ -312,6 +312,18 @@ export function validateSkills(skills: ParsedSkill[]): ValidationReport {
               node: idx,
             });
           }
+          // Billboard/Overlay render a decal texture: with no TEXTURE they
+          // spawn nothing in-game (the community tutorial states it outright,
+          // and it is why texture-less letterbox bars are invisible while a
+          // Screen Color wash on the same frame still shows). Tinting COLOR
+          // 0,0,0 makes any opaque texture render solid black.
+          if ((effect === "Billboard" || effect === "Overlay") && !(num(node.TEXTURE, 0) > 0)) {
+            warn(
+              "W_VISUAL_NO_TEXTURE",
+              `${where}VISUAL ${effect} has no TEXTURE — nothing renders in-game (pin a decal texture ID, tinted by COLOR; see LETTERBOX_TEXTURE)`,
+              { skill: sName, node: idx, hint: "Billboard/Overlay need TEXTURE > 0" }
+            );
+          }
           t += 0.01;
           break;
         }
