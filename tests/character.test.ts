@@ -590,7 +590,8 @@ test("Ánthema opens with a both-players cutscene before the mode gates", () => 
 
   // Placed BEFORE the mode gates so all three ult variants inherit it…
   assert.equal(firstGate.K_NAME, "TAG");
-  assert.equal(firstGate.CHECK, ">=3");
+  assert.equal(firstGate.CHECK, true, "JJS canonical: CHECK is the boolean toggle");
+  assert.equal(firstGate.VALUE, 3);
   // …and not duplicated inside the variant branches.
   for (const name of ["Toxos", "Dendron"]) {
     const line = branchLine(anth.branches?.[name]);
@@ -644,8 +645,8 @@ test("Chloē's kit takes its movesets from shipped games, not the site", () => {
   const stompHit = stomp.find((b) => b.K_NAME === "HITBOX" && Number(b.STUN) >= 1.5);
   assert.ok(stompHit, "stomp = the big posture-break stun");
   assert.ok(stomp.some((b) => b.K_NAME === "TAG" && b.TAG === "Bloom" && b["ADD/REMOVE"] === "Add"), "stomp banks a Bloom petal");
-  assert.ok(stomp.some((b) => b.BRANCH === "Katápates Toxos" && String(b.CHECK) === ">=2"), "mode ladder on the Mikiri payoff");
-  assert.ok(stomp.some((b) => b.BRANCH === "Katápates Dendron" && String(b.CHECK) === ">=3"), "mode ladder on the Mikiri payoff");
+  assert.ok(stomp.some((b) => b.BRANCH === "Katápates Toxos" && b.CHECK === true && Number(b.VALUE) === 2), "mode ladder on the Mikiri payoff");
+  assert.ok(stomp.some((b) => b.BRANCH === "Katápates Dendron" && b.CHECK === true && Number(b.VALUE) === 3), "mode ladder on the Mikiri payoff");
 
   // Fei Long's Rekkaken → exactly three hit-confirm stages on the Lyssa hit.
   const mainHit = rake.line.find((b) => b.K_NAME === "HITBOX" && b.DAMAGE === 6);
@@ -856,11 +857,11 @@ test("3-Seed opponent bar: root spikes grow from the victim, burst launches true
       `${name}: hits plant a Seed on the opponent (LAST HIT-keyed tag)`
     );
     assert.ok(
-      nodes.some((n) => n.K_NAME === "TAG" && n.TAG === "Seed" && String(n.CHECK) === ">=3" && n.BRANCH === "Seed Burst"),
+      nodes.some((n) => n.K_NAME === "TAG" && n.TAG === "Seed" && n.CHECK === true && Number(n.VALUE) === 3 && n.BRANCH === "Seed Burst"),
       `${name}: the 3rd Seed routes to the burst`
     );
     assert.ok(
-      nodes.some((n) => n.K_NAME === "TAG" && n.TAG === "Seed" && String(n.CHECK) === ">=2" && n.BRANCH === "Seed Two"),
+      nodes.some((n) => n.K_NAME === "TAG" && n.TAG === "Seed" && n.CHECK === true && Number(n.VALUE) === 2 && n.BRANCH === "Seed Two"),
       `${name}: the 2nd Seed routes to the bigger pips`
     );
     const spikes = nodes.filter((n) => n.K_NAME === "VISUAL" && n.EFFECT === "Cylinder" && n["LAST HIT"] === 1);
@@ -1179,11 +1180,16 @@ test("Round-8: no billboards, branch tags SET/ADD false, ult rain random a/b, M1
       const checks = n.CHECK !== undefined && n.CHECK !== "" && n.CHECK !== false;
       if (!branches && !checks) continue;
       checked++;
-      // Round-8b (playtest): explicit `SET: false` keys made the game flip its
-      // CHECK toggle off ("check is not toggled in the tags"). Canonical shape
-      // = check node with SET/ADD ABSENT — untoggled = false, check ON.
-      assert.ok(!("SET" in n), `${s.name}: ${n.TAG} check node has no SET key at all`);
-      assert.ok(!("ADD/REMOVE" in n), `${s.name}: ${n.TAG} check node has no ADD/REMOVE key at all`);
+      // Round-8d — JJS canonical check node, learned from the user's in-game
+      // fix on the Chloē block: CHECK is the boolean toggle (true), VALUE holds
+      // the threshold, SET/ADD/REMOVE explicitly false, no TIME. The string
+      // form (">=n") reads as an untoggled check in the game's editor — the
+      // "check is not toggled in the tags" bug.
+      if (checks) {
+        assert.equal(n.CHECK, true, `${s.name}: ${n.TAG} CHECK is the boolean toggle`);
+        assert.equal(n.SET, false, `${s.name}: ${n.TAG} check node carries SET:false`);
+        assert.equal(n["ADD/REMOVE"], false, `${s.name}: ${n.TAG} check node carries ADD/REMOVE:false`);
+      }
       assert.equal(n.TIME, undefined, `${s.name}: ${n.TAG} check never sets TIME`);
     }
   }

@@ -425,3 +425,51 @@ everything works as intended and nothing is gated."
 
 Gates: tests 78/78 · build ✓ · sim 15× err=0 · roundtrip stable 15 ·
 export 26,768 `KLUv/` parts [20000, 6768] · `/studio` 200.
+
+## 16. Round-8d — JJS canonical check-tag serialization (learned from the user's SPECIAL-block fix)
+
+User: "Check the special block's export; i fixed the tags to check there, learn
+how JJS does it and then provide it back to me with all the tag checks enabled
+and fixed."
+
+Recon: the user pasted their in-game re-export of the Chloē (SPECIAL) block.
+Diffing it against the round-8b baseline showed their only functional edits
+were **3 TAG checks** re-enabled on Chloē's line — and the game's own editor
+writes check nodes in a shape our export never produced:
+
+    8b (ours): { "TAG":"Mode", "VALUE":3, "CHECK":">=3", "BRANCH":"Reset", "LAST HIT":-1 }
+    user fix : { "ADD/REMOVE":false, "TAG":"Mode", "SET":false, "K_NAME":"TAG", "BRANCH":"Reset", "CHECK":true, "VALUE":3 }
+
+That is the canonical JJS shape for a routing check: **CHECK: true** (a boolean
+toggle, not a string expression), **VALUE: n** holds the threshold, **SET:
+false + ADD/REMOVE: false** explicitly present, and **LAST HIT** is dropped
+entirely (the game default is -1 = self). A check that branches to another
+branch carries ONLY the check toggled — set/add must be false ("tags that
+branch to another branch MUST have only check toggled").
+
+Why our ">=n" string form was wrong: the game's editor reads a string CHECK as
+an **untoggled** check (the "check is not toggled in the tags" bug from
+round-8b/8). The operator is never preserved in the editor — it strips >= to a
+boolean toggle and keeps VALUE as the threshold. JJS tag checks are always
+threshold comparisons (tag >= VALUE), which is why the user's re-toggled Mode
+ladder (>=2, >=3) works again with CHECK:true + the same VALUE.
+
+Two broken nodes in the user's own file (Chloē Mode 0 / Mode 1 clear-set) had
+been converted to CHECK:true, SET:false with **no BRANCH** — that is a dead
+no-op (a check with no target replaces the rest of the line with nothing, and
+check outranks set, so the stance never cleared). Our kit still carries those
+as proper **SET** nodes (SET:true, TIME:0 / TIME:1e38), so we left them alone —
+only the 85 routing checks were converted.
+
+Conversion (tmp/fix_round8d.ts, one-shot, idempotent on string CHECKs): all 85
+TAG checks (>=1/2/3/4 on Mode/CD/Grove/Seed/Bloom) →
+CHECK:true, SET:false, ADD/REMOVE:false, VALUE:n; LAST HIT kept only when
+non-default (the 6 victim-keyed Seed checks keep LAST HIT:1). Test purity sweep
+updated from "SET/ADD keys absent" to the positive pins
+(CHECK===true, SET===false, ADD/REMOVE===false) plus all ">=n" CHECK-string
+assertions changed to CHECK===true && VALUE===n. lib/presets.ts Echo preset
+CHECK:"true" → CHECK:true (consistent canonical form).
+
+Gates: tests 78/78 · build OK · sim 15× err=0 · roundtrip stable 15 ·
+export 26,772 KLUv/ parts [20000, 6772] (concat == original) · verify fields
+present · /studio 200 (prod curl egress-limited → 000 in sandbox).
