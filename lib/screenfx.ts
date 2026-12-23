@@ -1,5 +1,6 @@
 // Screen-space effects for the preview overlays: the ult cutscene's
-// Screen Color wash and the two Billboard letterbox bars. Both preview
+// Screen Color wash and the two letterbox bars (Billboard — the BuilderFX
+// screen-layer shape — or Overlay, the on-screen decal). Both preview
 // renderers (2D canvas + 3D viewport) read the same descriptors so the
 // two views cannot drift apart.
 //
@@ -33,9 +34,15 @@ export function screenFxOf(ev: SimEvent, t: number): ScreenFx | null {
     const alpha = lerp(clamp01(ev.opacity ?? 0.6), clamp01(ev.altOpacity ?? 0), p);
     return { type: "tint", color, alpha };
   }
-  if (ev.effect === "Billboard") {
-    const a1 = 1 - clamp01((ev.opacity ?? 0) / 100);
-    const a2 = 1 - clamp01((ev.altOpacity ?? 100) / 100);
+  if (ev.effect === "Billboard" || ev.effect === "Overlay") {
+    // Opacity here is the roster 0–100 fade (0 = visible → 100 = gone);
+    // tolerate the tutorial's 0–1 scale when a value is clearly fractional.
+    const fade = (v: number | undefined, dflt: number) => {
+      const x = v ?? dflt;
+      return 1 - clamp01(x > 1 ? x / 100 : x);
+    };
+    const a1 = fade(ev.opacity, 0);
+    const a2 = fade(ev.altOpacity, 100);
     // y picks the edge (sign-slip bars sit at ±y); SIZE scales the thickness.
     const top = (ev.pos?.[1] ?? 0) >= 0;
     const thicknessPct = Math.max(2, (ev.sizeMul ?? 1) * 2);
