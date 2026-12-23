@@ -56,6 +56,21 @@ The Dendron no-tree deny path became a grounded root slam. Pinned by the
 tests *"3-Seed opponent bar…"*, *"kit uses zero invalid 'custom' visual
 names (round-3 audit)"*, and the Ánthema cutscene pin.
 
+## Ports shipped (round 4 overhaul → main)
+
+| # | Chloē skill | Move taken | Community kit | Author / source | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 9 | Briar Hook `Hit` + Ákantha Storm (Toxos) `Vortex` | **Pull displacement** — Hook's hit branch GRAB-snaps the victim to point blank (M2 → Rip route); Storm's first Toxos orb becomes a slow vortex projectile (`BRANCH Vortex`) that on hit GRAB-pulls the victim in, strikes twice, then pays out a Seed (round-3 engine) | **Byb's Shinjuku Gojo** — `Lapse Blue` pull shape (`Cleave/Cleave Hit/CleaveTarget` branches) | @BybyBoss6666 · docs18 §9 (partial capture — pattern-level port, no code lifted) · pull SFX `411286671` from docs18 recommended sounds | docs18 §9 profile; GRAB shape mirrors the in-kit Fin cage
+| 10 | Kórmion Quake (base) | **Energy Stomp finisher** — leap (`VELO 0,52,8`) → drive-down (`VELO 0,-75,4`) → radial stomp hitbox (existing 20×12×20) routing to `Hit` (Seed engine) with a proper `Blocked` recovery branch | **Overdrive** — `Energy Stomp` (FINISHER, `land/air` branches) | Depozz + @1Moises (Vessel) · docs13 | docs13 inventory (31 nodes, finisher slot) — concept port rethemed
+| 11 | Grove Slam `M4` | **Tiger Drop counter** — `COUNTER {TIME 0.4, STUN 1.2, CANCEL ENEMY}` over the M4 windup routes to `Tiger Drop`: 14-dmg / 1.8-stun punish + true-ragdoll launch, and it plants a Seed | **Kiryu Kazuma Dragon Style 2.0** — `Komaki Parry` / `Tiger Drop` | community · docs18 §10 | docs18 §10 profile; COUNTER shape mirrors the in-kit Katápates window
+| 12 | Ánthema `Dendron` variant | **Time-stop freeze beat** — `STATE Stun 1.15` + `DirectionLock 1.15` on the victim while `Overlay` pulses (letterbox texture tinted DEEP) + `Shake Heavy` flicker ×3 before the grove bloom; the Dio 7-pulse loop compressed to an ult beat | **Dio Brando** — `The World: Time Stop` hit branch | Depozz Shenanigans · docs12 | docs12 recipe (Stun+DirectionLock+Overlay pulses, SFX `70471993666846`)
+| 13 | Bramble Vault (CHASE) `OnHit` | **Chase-to-string confirm** — `SETMELEE {COMBO 1}` appended so a landed chase rolls straight into the M1 string instead of ending neutral | **Dio Brando** — CHASE `Dash` (`land/hit/miss/hit2` branches) | Depozz Shenanigans · docs12 | docs12 slot inventory; SETMELEE shape from the shipped Seed tails
+
+Round-4 note: the Seed engine (round 3) extended to Ákantha Storm, Kórmion
+Quake, Rhízōma Wreath and Grove Slam by copying the shipped Cataclysm
+`Seed Two` / `Seed Burst` branches verbatim — routes now read Wreath/Quake
+seed → Dendra burst. Pinned by the test *"round-4 grafts…"*.
+
 ## The catalog — community kits decoded, ready for future ports
 
 All captures live in `tmp/community_codes/`; docs 11/12/13/16/18 carry the

@@ -747,6 +747,81 @@ test("kit uses zero invalid 'custom' visual names (round-3 audit)", () => {
   assert.deepEqual(noTex, [], "every Billboard/Overlay carries a TEXTURE (texture-less = invisible in-game)");
 });
 
+test("round-4 grafts: hook yank, vortex pull, quake stomp, Tiger Drop counter, ult freeze, chase string", () => {
+  const c = JSON.parse(
+    fs.readFileSync(path.join(ROSTERS, "chloros-grove-warden.json"), "utf8")
+  ) as Character;
+  const get = (name: string) => c.skills.find((s) => s.name === name)!;
+
+  // Byb's Shinjuku Gojo "Lapse Blue" pull pattern (docs18 §9) → Briar Hook
+  // yanks the victim into Thorn Rip range at point blank.
+  const hookHit = branchLine(get("Briar Hook").branches?.["Hit"]);
+  const hg = hookHit.find((n) => n.K_NAME === "GRAB");
+  assert.ok(hg, "Hook Hit grabs the victim in");
+  assert.equal(hg!["LAST HIT"], 1, "grab keyed to the hit");
+
+  // Ákantha Storm Toxos: the vortex orb routes to a grab + strikes + seed.
+  const storm = get("Ákantha Storm");
+  const tox = branchLine(storm.branches?.["Toxos"]);
+  assert.ok(
+    tox.some((n) => n.K_NAME === "PROJECTILE" && n.BRANCH === "Vortex"),
+    "vortex orb carries BRANCH Vortex"
+  );
+  const vortex = branchLine(storm.branches?.["Vortex"]);
+  assert.ok(vortex.some((n) => n.K_NAME === "GRAB"), "vortex pulls the victim to the caster");
+  assert.ok(
+    vortex.some((n) => n.K_NAME === "TAG" && n.TAG === "Seed" && n["LAST HIT"] === 1),
+    "vortex payoff plants a Seed"
+  );
+
+  // Overdrive "Energy Stomp" (docs13) → Kórmion Quake leap-stomp + seed hit.
+  const quake = get("Kórmion Quake");
+  assert.ok(
+    quake.line.some((n) => n.K_NAME === "VELO" && String(n.FORCE).includes("-75")),
+    "quake drives down with the stomp velocity"
+  );
+  assert.ok(
+    quake.line.some((n) => n.K_NAME === "HITBOX" && n.BRANCH === "Hit"),
+    "quake stomp routes to Hit"
+  );
+  assert.ok(
+    branchLine(quake.branches?.["Hit"]).some((n) => n.K_NAME === "TAG" && n.TAG === "Seed"),
+    "quake stomp seeds toward the burst"
+  );
+
+  // Rhízōma Wreath's dash hit is a seeder now (route: Wreath → Dendra burst).
+  assert.ok(
+    branchLine(get("Rhízōma Wreath").branches?.["Hit"]).some((n) => n.K_NAME === "TAG" && n.TAG === "Seed" && n["LAST HIT"] === 1),
+    "wreath hit plants a Seed"
+  );
+
+  // Kiryu "Tiger Drop" (docs18 §10) → Grove Slam M4 counter window.
+  const m4 = branchLine(get("Grove Slam").branches?.["M4"]);
+  const counter = m4.find((n) => n.K_NAME === "COUNTER");
+  assert.ok(counter, "Grove Slam M4 carries the counter window");
+  assert.equal(counter!.BRANCH, "Tiger Drop");
+  const td = branchLine(get("Grove Slam").branches?.["Tiger Drop"]);
+  assert.ok(td.some((n) => n.K_NAME === "HITBOX" && Number(n.DAMAGE) >= 14), "Tiger Drop is the big punish");
+  assert.ok(td.some((n) => n.K_NAME === "VELO" && n["TRUE RAGDOLL"] === true), "Tiger Drop launches in true ragdoll");
+
+  // Dio "The World: Time Stop" (docs12) → Ánthema Dendron freeze beat.
+  const den = branchLine(get("Ánthema").branches?.["Dendron"]);
+  assert.ok(
+    den.some((n) => n.K_NAME === "STATE" && n.STATE === "DirectionLock" && n["LAST HIT"] === 1),
+    "freeze beat locks the victim (Dio recipe)"
+  );
+  const pulses = den.filter((n) => n.K_NAME === "VISUAL" && n.EFFECT === "Overlay");
+  assert.ok(pulses.length >= 3, "overlay pulse ×3 while the world is frozen");
+  assert.ok(pulses.every((n) => Number(n.TEXTURE) > 0), "pulses carry the letterbox texture");
+
+  // Dio CHASE Dash hit2 (docs12) → Bramble Vault strings into M1s.
+  const onhit = branchLine(get("Bramble Vault").branches?.["OnHit"]);
+  assert.ok(onhit.some((n) => n.K_NAME === "SETMELEE" && n.COMBO === 1), "chase confirms into the M1 string");
+
+  const build = buildCharacter(c);
+  assert.equal(build.ok, true, JSON.stringify(build.issues.filter((i) => i.severity === "error"), null, 2));
+});
+
 test("3-Seed opponent bar: root spikes grow from the victim, burst launches true ragdoll skyward", () => {
   const c = JSON.parse(
     fs.readFileSync(path.join(ROSTERS, "chloros-grove-warden.json"), "utf8")
