@@ -397,3 +397,31 @@ whole zone TTL (47s Charge / 34s ult), all local offsets. `Grove Full`
 
 Gates: tests 77/77 · build ✓ · sim 15× err=0 · roundtrip stable 15 ·
 export 25,884 `KLUv/` parts [20000, 5884] · `/studio` 200.
+
+## 15. Round-8c (PR #23) — Blackflash removed, Dendron M1s revived, gate audit, Spider-Man ports
+
+User: "Keep adding more skills; remove the m1 blackflash and make sure
+everything works as intended and nothing is gated."
+
+1. **Blackflash out** — Thorn Rip `Hit` restored to the round-7 6-node
+   confirm (Bloom Add → push → ANIM → petals); row-23 pins replaced with
+   removal pins.
+2. **Broken-as-intended fixes (audit)** — Briar/Thorn/Grove Slam
+   `M1 Dendron` were 2-node `[WAIT, SFX]` stubs: in Dendron stance those
+   M1s did nothing. Filled with the base attack (slice(2), timer + states
+   + hitboxes) / the finisher dispatch. Dangling `SKILL "Pebble Throw"`
+   (SPEED -1000, move doesn't exist) removed from Grove Slam `Down Hit`.
+3. **Nothing gated (audit)** — 10 caster self-Stun/DirectionLock payoffs
+   removed (`LAST HIT -1`, ≥0.7s): Charge `Fin`/`Hit`, Volley `Toxos`,
+   Rake `Fin`, Grove Slam `DownSlam`/`Uppercut`/`M4`. Kept: victim-keyed
+   states (`LAST HIT 1` — opponent lockdowns incl. Seed Burst), grab-
+   animation locks (`ga`, carry), on-block recovery, M1 recovery frames,
+   CD/Bloom/Grove/Seed economy. Both Toxos hit-loops: WAIT 1.5 → 0.4.
+   Test sweep enforces the rule kit-wide (victim edges via `BRANCH
+   TARGET`, GRAB-branch and Blocked exceptions only).
+4. **Ports (Spider-Man, row 25–26)** — Web Shooters → Wreath `Toxos`
+   (8/0.65 shot + webbed target); Web Trap → Storm `Dendron` (11/2 trap +
+   entangled target). Their `SKILL` chain nodes stripped.
+
+Gates: tests 78/78 · build ✓ · sim 15× err=0 · roundtrip stable 15 ·
+export 26,768 `KLUv/` parts [20000, 6768] · `/studio` 200.
