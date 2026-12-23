@@ -71,6 +71,18 @@ Quake, Rhízōma Wreath and Grove Slam by copying the shipped Cataclysm
 `Seed Two` / `Seed Burst` branches verbatim — routes now read Wreath/Quake
 seed → Dendra burst. Pinned by the test *"round-4 grafts…"*.
 
+## Ports shipped (round 5 → main)
+
+| # | Chloē skill | Move taken | Community kit | Author / source | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 14 | Chloē (SPECIAL) | **Mode-switch template rebuild** — probes (`TAG Mode >=3 / >=2 / >=1`, checks-first ladder) route to branches that **clear-then-SET the absolute stance** (`SET 0 TIME 0` → `SET <1|2|3> TIME 1e38`) and swap a `Billboard` stance icon (`VISUAL Cancel` by `VISUAL TAG modeicon`, then spawn; texture pinned, tinted per stance). Replaces the ADD climb + `TIME 60` stance, which never switched skills/M1s in-game (playtest): ADD mutations don't land and a 60 s tag decays to "matches no check" (docs15) | **`rmode.txt`** framework (docs07 §2) + docs15 TAG semantics | community framework pack (docs07) · Kiryu stance `TIME 999999999` precedent (docs18 §10) | docs07 §2 ("probes → branches SET the opposite value + Billboard VFX"); docs15 TAG row (clear-then-set, `1e38` = forever) |
+
+Round-5 note: the sim-verified ADD cycle was green in tests for two rounds
+while never working in-game — the simulator does not model tag expiry or the
+ADD failure. Stance values are unchanged (Lyssa 1, Toxos 2, Dendron 3), so
+every skill/M1 gate needed no edits; only the SPECIAL's writes changed.
+Pinned by the rewritten *"Chloē's special cycles stances…"* test.
+
 ## The catalog — community kits decoded, ready for future ports
 
 All captures live in `tmp/community_codes/`; docs 11/12/13/16/18 carry the

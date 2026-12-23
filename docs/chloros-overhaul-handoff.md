@@ -260,3 +260,17 @@ Inventory at handoff (decode status in doc20):
 5. All gates green (§7), tests updated only with justification, chunked
    export re-generated, PR merged + deployed, report includes the in-game
    checklist.
+
+## Round-5 addendum (2026-12-23) — stance switching actually works now
+
+User playtest after PR #15/#16: "the special still doesn't change modes on
+skills and m1s." Root cause: the SPECIAL climbed Mode with **ADD +1 TIME 60**.
+Two documented traps (docs15): plain mutations are unreliable — **clear-then-
+set** (`SET TIME 0`, then `SET`) is "the sure way"; `TIME 1e38` = forever and
+**an expired tag matches no check**. The rmode template (docs07 §2) SETs the
+absolute stance per branch + a Billboard VFX. Fixed for good in PR #17:
+absolute clear-then-SET (Lyssa 1 / Toxos 2 / Dendron 3, TIME 1e38), Cancel-
+tagged Billboard stance icon swapped per switch. Lesson: the simulator does
+not model tag expiry or ADD failure — a sim-green cycle can still be dead in
+game. Any future stance/resource tag that must persist needs TIME 1e38 and
+clear-then-set; ADD is for transient counters (Bloom) only.
