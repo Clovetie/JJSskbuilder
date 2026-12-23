@@ -139,6 +139,21 @@ and reworked Ánthema's petal rain — `BRANCH RANDOM "a,b"` two-path variation
 (10 drops each, `|x|` up to 13, 0.08s gaps), Toxos three wide circles, Dendron
 60 rapid falls (loop 14 → 20). Tests → 77.
 
+## Ports shipped (PR #23 → main)
+
+| # | Chloē skill | Move taken | Community kit | Author / source | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 25 | Rhízōma Wreath `Toxos` (after the 3-bullet spread) | **Web Shooters** — a fast forward shot (`PROJECTILE 8 dmg / STUN 0.65, SPEED 175, BLOCKABLE false`) routes the victim into a webbed `target` branch (STATE lock + Mesh + pull VELO), then the spread continues | **Spider-Man** — entry `Web Shooters` (skill key 1; line + `target`/`crawl` branches) | community (YouTube) · [spider-man-jjs-moveset-code](https://jjsbuilder.com/moveset-codes/spider-man-jjs-moveset-code/) · raw `tmp/community_codes/sm_full.txt` | docs18 §22; their `target` = STATE×2 + Mesh×2 + VELO + SFX; `crawl` branch not ported (their crawl idiom) |
+| 26 | Ákantha Storm `Dendron` (after the AOE slams) | **Web Trap** — a placed trap shot (`PROJECTILE 11 dmg / STUN 2, SIZE 3×3×15, SPEED 175`) routes into an entangled `target` (STATE lockdown + Mesh weave) — vine-trap recolor of their web | **Spider-Man** — entry `Web Trap` (skill key 2; line + 13-node `target`) | community (YouTube) · [spider-man-jjs-moveset-code](https://jjsbuilder.com/moveset-codes/spider-man-jjs-moveset-code/) · raw `tmp/community_codes/sm_full.txt` | docs18 §22; `SKILL` chain nodes stripped (not portable); rethemed PALE/SEA |
+
+Round-8c note (same pass, user: "remove the m1 blackflash … nothing is
+gated"): Thorn Rip `Hit` restored to the plain 6-node confirm; the three
+dead **Dendron-mode M1 stubs** (`[WAIT, SFX]` — the move did nothing in
+Dendron stance) refilled with the real attacks/dispatch; 10 caster
+self-Stun/DirectionLock payoffs stripped (victim-keyed lockdowns, grab
+holds, on-block recovery and M1 frames kept); the two 1.5s loop holds
+sped to 0.4s; dangling `Pebble Throw` SKILL jump removed. Tests → 78.
+
 ## The catalog — community kits decoded, ready for future ports
 
 All captures live in `tmp/community_codes/`; docs 11/12/13/16/18 carry the

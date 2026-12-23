@@ -914,8 +914,12 @@ test("Chloē ports community-kit movesets round 2 (yuji grab-cage Fin, iz escape
   assert.equal(grab.TIME, 0.63, "yuji's exact hold time");
   assert.equal(grab["BODY PART"], "HumanoidRootPart");
   assert.equal(grab.ROTATION, "0, 180, 0", "spun to face away");
-  assert.ok(finLine.some((n) => n.K_NAME === "STATE" && n.STATE === "Stun"), "hold stun");
-  assert.ok(finLine.some((n) => n.K_NAME === "STATE" && n.STATE === "DirectionLock"), "yuji's DirectionLock");
+  // Round-8c: the caster-side Stun/DirectionLock pair was a self-gate — the
+  // GRAB above is the hold (victim side); the caster stays free.
+  assert.ok(
+    !finLine.some((n) => n.K_NAME === "STATE" && n.STATE === "Stun" && n["LAST HIT"] === -1),
+    "no caster self-stun in the cage"
+  );
   const launch = finLine.find((n) => n.K_NAME === "VELO" && n["TRUE RAGDOLL"] === true);
   assert.ok(launch, "yuji Finisher's sky launch");
   assert.equal(launch.RAGDOLL, 2);
@@ -1209,18 +1213,20 @@ test("Round-8: no billboards, branch tags SET/ADD false, ult rain random a/b, M1
   const denLoop = den.find((n) => n.K_NAME === "LOOP");
   assert.equal(denLoop?.["LOOP AMOUNT"], 20, "Dendron falls more often (60 drops)");
 
-  // (4) M1 Killer Blackflash → Thorn Rip Hit (launch 0,20,120 RAGDOLL2 verbatim).
+  // (4) Round-8c (user): the M1 Blackflash is removed — Thorn Rip Hit is
+  // back to the plain confirm (Bloom banking + push + petals).
   const thorn = c.skills.find((s) => s.name === "Thorn Rip")!;
   const thit = branchLine(thorn.branches!.Hit);
   assert.equal(thit[0].TAG, "Bloom", "Bloom banking stays first");
   assert.ok(
-    thit.some((n) => n.K_NAME === "VISUAL" && n.EFFECT === "Black Flash"),
-    "Black Flash burst greets the confirm"
+    !thit.some((n) => n.EFFECT === "Black Flash"),
+    "no Black Flash on the M1 (removed by request)"
   );
-  const launch = thit.find((n) => n.K_NAME === "VELO" && n.FORCE === "0, 20, 120");
-  assert.ok(launch, "M1 Killer launch kept verbatim");
-  assert.equal(launch.RAGDOLL, 2, "launch ragdolls 2s");
-  assert.equal(launch["LAST HIT"], 1, "launch applies to the victim");
+  assert.ok(
+    !thit.some((n) => n.K_NAME === "VELO" && n.FORCE === "0, 20, 120"),
+    "the M1 Killer launch is gone with it"
+  );
+  assert.equal(thit.length, 6, "Thorn Rip Hit is the plain 6-node confirm again");
 
   // (5) M1 Killer Dismantle wave → Volley Go finisher (0,90,90 RAGDOLL1 verbatim).
   const volley = c.skills.find((s) => s.name === "Ákantha Volley")!;
@@ -1266,3 +1272,96 @@ function gsSeedBurst(c: Character): any[] {
   const gs = c.skills.find((s) => s.name === "Grove Slam")!;
   return branchLine(gs.branches!["Seed Burst"]);
 }
+
+
+// ── Round-8c (user): more community skills, M1 Blackflash removed, and a
+// full gate audit — everything reachable, nothing that locks the player ──
+
+test("Round-8c: Dendron M1s live, no caster self-gates, rapid loops, Spider-Man ports", () => {
+  const c = JSON.parse(
+    fs.readFileSync(path.join(ROSTERS, "chloros-grove-warden.json"), "utf8")
+  ) as Character;
+  const get = (n: string) => c.skills.find((s) => s.name === n)!;
+  const lines = (s: any): [string, any[]][] =>
+    [["line", s.line ?? []] as [string, any[]]].concat(
+      Object.entries(s.branches ?? {}).map(([k, b]: any) => [k, branchLine(b)] as [string, any[]])
+    );
+
+  // (1) Every branch target exists — nothing dead-ends (works as intended).
+  for (const s of c.skills) for (const [bn, line] of lines(s)) for (const n of line) {
+    const t = n.BRANCH ?? n["BRANCH TARGET"];
+    if (typeof t === "string" && t && t !== "line") {
+      assert.ok(t in (s.branches ?? {}), `${s.name} › ${bn}: branch "${t}" exists`);
+    }
+  }
+
+  // (2) Dendron-mode M1s were 2-node stubs (WAIT+SFX = the move did nothing).
+  for (const name of ["Briar Hook", "Thorn Rip"]) {
+    const ln = branchLine(get(name).branches!["M1 Dendron"]);
+    assert.ok(ln.length >= 15, `${name}: M1 Dendron is a real attack (${ln.length} nodes)`);
+    assert.ok(ln.some((n) => n.K_NAME === "HITBOX"), `${name}: M1 Dendron hits`);
+    assert.ok(ln.some((n) => n.K_NAME === "TAG" && n.TAG === "Set M1"), `${name}: M1 timer rides along`);
+  }
+  const gsDen = branchLine(get("Grove Slam").branches!["M1 Dendron"]);
+  assert.ok(
+    gsDen.length >= 3 && gsDen.every((n) => n.K_NAME === "BRANCH"),
+    "Grove Slam M1 Dendron dispatches the full finisher string"
+  );
+
+  // (3) Nothing gates the player: no CASTER self-Stun/DirectionLock ≥0.7s
+  // outside three intended shapes — victim-side branches (named by a
+  // BRANCH TARGET edge or …Victim/target), grab-animation locks (the branch
+  // carries a GRAB: you are holding someone), and on-block recovery.
+  // Victim-keyed states (LAST HIT 1) are opponent lockdowns and stay.
+  let statesChecked = 0;
+  for (const s of c.skills) {
+    const victimSides = new Set<string>();
+    for (const [bn, line] of lines(s)) {
+      for (const n of line) if (typeof n["BRANCH TARGET"] === "string") victimSides.add(n["BRANCH TARGET"]);
+      if (/Victim|^target$/.test(bn)) victimSides.add(bn);
+    }
+    for (const [bn, line] of lines(s)) {
+      if (victimSides.has(bn)) continue;
+      const grabLock = line.some((n) => n.K_NAME === "GRAB");
+      const onBlock = bn === "Blocked";
+      for (const n of line) {
+        if (n.K_NAME !== "STATE") continue;
+        statesChecked++;
+        if (n["LAST HIT"] !== -1) continue;           // victim-keyed = fine
+        const t = Number(n.TIME);
+        if ((n.STATE === "Stun" || n.STATE === "DirectionLock") && t >= 0.7) {
+          assert.ok(
+            grabLock || onBlock,
+            `${s.name} › ${bn}: caster ${n.STATE} ${t}s is a self-gate (only grab holds and on-block recovery allowed)`
+          );
+        }
+      }
+    }
+  }
+  assert.ok(statesChecked > 100, `state sweep covered the kit (${statesChecked})`);
+
+  // (4) The Toxos multi-hit loops used to hold the player 1.5s per pass.
+  for (const name of ["Kórmion Rake", "Kórmion Quake"]) {
+    const ln = branchLine(get(name).branches!.Toxos);
+    const loop = ln.find((n) => n.K_NAME === "LOOP");
+    assert.ok(loop, `${name}: Toxos loop intact`);
+    const slow = ln.filter((n) => n.K_NAME === "WAIT" && Number(n.TIME) >= 1);
+    assert.equal(slow.length, 0, `${name}: no ≥1s holds left in the loop (${slow.length})`);
+  }
+
+  // (5) Spider-Man ports: Web Shooters → Wreath Toxos, Web Trap → Storm Dendron.
+  const wreathTox = branchLine(get("Rhízōma Wreath").branches!.Toxos);
+  const shot = wreathTox.find((n) => n.K_NAME === "PROJECTILE" && n["BRANCH TARGET"] === "target");
+  assert.ok(shot && Number(shot.DAMAGE) === 8 && Number(shot.STUN) === 0.65, "Web Shooters shot (8/0.65) appended");
+  const wTarget = branchLine(get("Rhízōma Wreath").branches!.target);
+  assert.ok(wTarget.length >= 5, "webbed victim branch ships");
+  const stormDen = branchLine(get("Ákantha Storm").branches!.Dendron);
+  const trap = stormDen.find((n) => n.K_NAME === "PROJECTILE" && n["BRANCH TARGET"] === "target");
+  assert.ok(trap && Number(trap.DAMAGE) === 11 && Number(trap.STUN) === 2, "Web Trap (11/2) appended");
+  const sTarget = branchLine(get("Ákantha Storm").branches!.target);
+  assert.ok(sTarget.some((n) => n.K_NAME === "STATE"), "entangled victim branch ships");
+  // Their SKILL-chain idiom is not portable — no dangling jumps.
+  for (const s of c.skills) for (const [bn, line] of lines(s)) {
+    assert.ok(!line.some((n) => n.K_NAME === "SKILL"), `${s.name} › ${bn}: no SKILL jumps`);
+  }
+});
