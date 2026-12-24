@@ -37,6 +37,33 @@
           "BRANCH": "Hold"
         },
         {
+          "K_NAME": "TAG",
+          "TAG": "Air",
+          "CHECK": true,
+          "VALUE": 1,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Air"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Twice",
+          "CHECK": true,
+          "VALUE": 1,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Double"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Hold",
+          "CHECK": true,
+          "VALUE": 1,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Hold"
+        },
+        {
           "ADD/REMOVE": false,
           "TAG": "Mode",
           "SET": false,
@@ -141,7 +168,7 @@
           "DAMAGE": 3,
           "K_NAME": "HITBOX",
           "BRANCH": "Hit",
-          "BRANCH TARGET": "Victim"
+          "BRANCH TARGET": "Verdant Jab Fin"
         },
         {
           "DAMAGE": 1,
@@ -731,7 +758,8 @@
               "POSITION": "0, -2, 3",
               "ATTACK_TYPE": "Melee",
               "BRANCH": "Hit",
-              "BLOCKABLE": true
+              "BLOCKABLE": true,
+              "BRANCH TARGET": "Verdant Jab Air Fin"
             },
             {
               "K_NAME": "VISUAL",
@@ -802,7 +830,8 @@
               "ATTACK_TYPE": "Melee",
               "BRANCH": "Hit",
               "BLOCKABLE": false,
-              "LAST HIT": -1
+              "LAST HIT": -1,
+              "BRANCH TARGET": "Verdant Jab Hold Fin"
             },
             {
               "K_NAME": "LOOP",
@@ -862,7 +891,8 @@
               "POSITION": "0, 0, 5",
               "ATTACK_TYPE": "Melee",
               "BRANCH": "Hit",
-              "BLOCKABLE": true
+              "BLOCKABLE": true,
+              "BRANCH TARGET": "Verdant Jab Double Fin"
             },
             {
               "K_NAME": "VISUAL",
@@ -887,6 +917,460 @@
               "CHECK": false
             }
           ]
+        },
+        "Verdant Jab Fin": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 2,
+              "VALUE": 2,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "STATE",
+              "STATE": "IFrame",
+              "TIME": 1.5,
+              "VALUE": 1.5,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                18
+              ],
+              "SPEED": 1.2,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789050001,
+              "TIME": 0.15,
+              "VOLUME": 1.8,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Medium",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "75, 214, 118",
+              "SIZE": 2,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "GRAB",
+              "BODY_PART": "HumanoidRootPart",
+              "BODY_PART2": "HumanoidRootPart",
+              "POSITION": "0, 0, 8",
+              "ROTATION": "0, 180, 0",
+              "TIME": 1,
+              "LAST HIT": 1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 8,
+              "STUN": 1,
+              "SIZE": "10, 10, 14",
+              "POSITION": "0, 0, 5",
+              "ATTACK_TYPE": "Melee",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.5,
+              "FORCE": "0, 35, 15",
+              "RAGDOLL": 0.8,
+              "TRUE RAGDOLL": true,
+              "FADE": 0.5,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789050002,
+              "TIME": 0.2,
+              "VOLUME": 2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Overlay",
+              "SIZE": 3,
+              "TIME": 0.3,
+              "OPACITY": 0.6,
+              "TEXTURE": 1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "75, 214, 118",
+              "SIZE": "30, 0",
+              "POSITION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Field of View",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            }
+          ]
+        },
+        "Verdant Jab Air Fin": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 1.5,
+              "VALUE": 1.5,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                18
+              ],
+              "SPEED": 1.5,
+              "FADE_IN": 0.05,
+              "FADE_OUT": 0.1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789060001,
+              "TIME": 0.1,
+              "VOLUME": 1.8,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Beams",
+              "COLOR": "75, 214, 118",
+              "TIME": 0.2,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 10,
+              "STUN": 0.8,
+              "SIZE": "10, 10, 14",
+              "POSITION": "0, 0, 6",
+              "ATTACK_TYPE": "Melee",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.6,
+              "FORCE": "0, 35, 20",
+              "RAGDOLL": 1,
+              "TRUE RAGDOLL": true,
+              "FADE": 0.6,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789060002,
+              "TIME": 0.2,
+              "VOLUME": 2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "75, 214, 118",
+              "SIZE": 2.5,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "75, 214, 118",
+              "SIZE": "40, 0",
+              "POSITION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Field of View",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            }
+          ]
+        },
+        "Verdant Jab Hold Fin": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 2,
+              "VALUE": 2,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "STATE",
+              "STATE": "IFrame",
+              "TIME": 1.5,
+              "VALUE": 1.5,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                18
+              ],
+              "SPEED": 1.2,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789060101,
+              "TIME": 0.15,
+              "VOLUME": 1.8,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Medium",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "81, 233, 128",
+              "SIZE": 2,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "GRAB",
+              "BODY_PART": "HumanoidRootPart",
+              "BODY_PART2": "HumanoidRootPart",
+              "POSITION": "0, 0, 8",
+              "ROTATION": "0, 180, 0",
+              "TIME": 1,
+              "LAST HIT": 1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 12,
+              "STUN": 1.3,
+              "SIZE": "10, 10, 14",
+              "POSITION": "0, 0, 5",
+              "ATTACK_TYPE": "Melee",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.5,
+              "FORCE": "0, 30, 15",
+              "RAGDOLL": 0.8,
+              "TRUE RAGDOLL": true,
+              "FADE": 0.5,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789060102,
+              "TIME": 0.2,
+              "VOLUME": 2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Overlay",
+              "SIZE": 3,
+              "TIME": 0.3,
+              "OPACITY": 0.6,
+              "TEXTURE": 1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "81, 233, 128",
+              "SIZE": "30, 0",
+              "POSITION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Field of View",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            }
+          ]
+        },
+        "Verdant Jab Double Fin": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 1.5,
+              "VALUE": 1.5,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                18
+              ],
+              "SPEED": 1.5,
+              "FADE_IN": 0.05,
+              "FADE_OUT": 0.1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789060201,
+              "TIME": 0.1,
+              "VOLUME": 1.8,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Beams",
+              "COLOR": "60, 173, 95",
+              "TIME": 0.2,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 9,
+              "STUN": 0.7,
+              "SIZE": "10, 10, 14",
+              "POSITION": "0, 0, 6",
+              "ATTACK_TYPE": "Melee",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.6,
+              "FORCE": "0, 30, 18",
+              "RAGDOLL": 1,
+              "TRUE RAGDOLL": true,
+              "FADE": 0.6,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789060202,
+              "TIME": 0.2,
+              "VOLUME": 2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "60, 173, 95",
+              "SIZE": 2.5,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "60, 173, 95",
+              "SIZE": "40, 0",
+              "POSITION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Field of View",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            }
+          ]
         }
       }
     },
@@ -894,6 +1378,33 @@
       "name": "Briar Hook",
       "slot": "MELEE",
       "line": [
+        {
+          "K_NAME": "TAG",
+          "TAG": "Air",
+          "CHECK": true,
+          "VALUE": 1,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Air"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Twice",
+          "CHECK": true,
+          "VALUE": 1,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Double"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Hold",
+          "CHECK": true,
+          "VALUE": 1,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Hold"
+        },
         {
           "K_NAME": "TAG",
           "TAG": "Air",
@@ -1024,7 +1535,7 @@
           "STUN": 0.97,
           "DEBREE": 0,
           "POSITION": "0, 0, 4",
-          "BRANCH TARGET": "Victim",
+          "BRANCH TARGET": "Briar Hook Fin",
           "HIT RAGDOLL": false,
           "CLEAR KNOCKBACK": false,
           "DAMAGE": 4,
@@ -1687,7 +2198,8 @@
               "POSITION": "0, -2, 3",
               "ATTACK_TYPE": "Melee",
               "BRANCH": "Hit",
-              "BLOCKABLE": true
+              "BLOCKABLE": true,
+              "BRANCH TARGET": "Briar Hook Air Fin"
             },
             {
               "K_NAME": "VISUAL",
@@ -1758,7 +2270,8 @@
               "ATTACK_TYPE": "Melee",
               "BRANCH": "Hit",
               "BLOCKABLE": false,
-              "LAST HIT": -1
+              "LAST HIT": -1,
+              "BRANCH TARGET": "Briar Hook Hold Fin"
             },
             {
               "K_NAME": "LOOP",
@@ -1818,7 +2331,8 @@
               "POSITION": "0, 0, 5",
               "ATTACK_TYPE": "Melee",
               "BRANCH": "Hit",
-              "BLOCKABLE": true
+              "BLOCKABLE": true,
+              "BRANCH TARGET": "Briar Hook Double Fin"
             },
             {
               "K_NAME": "VISUAL",
@@ -1843,6 +2357,460 @@
               "CHECK": false
             }
           ]
+        },
+        "Briar Hook Fin": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 2,
+              "VALUE": 2,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "STATE",
+              "STATE": "IFrame",
+              "TIME": 1.5,
+              "VALUE": 1.5,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                19
+              ],
+              "SPEED": 1.2,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789050101,
+              "TIME": 0.15,
+              "VOLUME": 1.8,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Medium",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "75, 214, 118",
+              "SIZE": 2,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "GRAB",
+              "BODY_PART": "HumanoidRootPart",
+              "BODY_PART2": "HumanoidRootPart",
+              "POSITION": "0, 0, 8",
+              "ROTATION": "0, 180, 0",
+              "TIME": 1,
+              "LAST HIT": 1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 9,
+              "STUN": 1.1,
+              "SIZE": "10, 10, 14",
+              "POSITION": "0, 0, 5",
+              "ATTACK_TYPE": "Melee",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.5,
+              "FORCE": "0, 40, 20",
+              "RAGDOLL": 0.8,
+              "TRUE RAGDOLL": true,
+              "FADE": 0.5,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789050102,
+              "TIME": 0.2,
+              "VOLUME": 2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Overlay",
+              "SIZE": 3,
+              "TIME": 0.3,
+              "OPACITY": 0.6,
+              "TEXTURE": 1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "75, 214, 118",
+              "SIZE": "30, 0",
+              "POSITION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Field of View",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            }
+          ]
+        },
+        "Briar Hook Air Fin": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 1.5,
+              "VALUE": 1.5,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                19
+              ],
+              "SPEED": 1.5,
+              "FADE_IN": 0.05,
+              "FADE_OUT": 0.1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789060301,
+              "TIME": 0.1,
+              "VOLUME": 1.8,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Beams",
+              "COLOR": "75, 214, 118",
+              "TIME": 0.2,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 11,
+              "STUN": 0.9,
+              "SIZE": "10, 10, 14",
+              "POSITION": "0, 0, 6",
+              "ATTACK_TYPE": "Melee",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.6,
+              "FORCE": "0, 38, 22",
+              "RAGDOLL": 1,
+              "TRUE RAGDOLL": true,
+              "FADE": 0.6,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789060302,
+              "TIME": 0.2,
+              "VOLUME": 2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "75, 214, 118",
+              "SIZE": 2.5,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "75, 214, 118",
+              "SIZE": "40, 0",
+              "POSITION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Field of View",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            }
+          ]
+        },
+        "Briar Hook Hold Fin": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 2,
+              "VALUE": 2,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "STATE",
+              "STATE": "IFrame",
+              "TIME": 1.5,
+              "VALUE": 1.5,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                19
+              ],
+              "SPEED": 1.2,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789060401,
+              "TIME": 0.15,
+              "VOLUME": 1.8,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Medium",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "81, 233, 128",
+              "SIZE": 2,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "GRAB",
+              "BODY_PART": "HumanoidRootPart",
+              "BODY_PART2": "HumanoidRootPart",
+              "POSITION": "0, 0, 8",
+              "ROTATION": "0, 180, 0",
+              "TIME": 1,
+              "LAST HIT": 1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 13,
+              "STUN": 1.4,
+              "SIZE": "10, 10, 14",
+              "POSITION": "0, 0, 5",
+              "ATTACK_TYPE": "Melee",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.5,
+              "FORCE": "0, 35, 18",
+              "RAGDOLL": 0.8,
+              "TRUE RAGDOLL": true,
+              "FADE": 0.5,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789060402,
+              "TIME": 0.2,
+              "VOLUME": 2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Overlay",
+              "SIZE": 3,
+              "TIME": 0.3,
+              "OPACITY": 0.6,
+              "TEXTURE": 1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "81, 233, 128",
+              "SIZE": "30, 0",
+              "POSITION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Field of View",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            }
+          ]
+        },
+        "Briar Hook Double Fin": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 1.5,
+              "VALUE": 1.5,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                19
+              ],
+              "SPEED": 1.5,
+              "FADE_IN": 0.05,
+              "FADE_OUT": 0.1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789060501,
+              "TIME": 0.1,
+              "VOLUME": 1.8,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Beams",
+              "COLOR": "60, 173, 95",
+              "TIME": 0.2,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 10,
+              "STUN": 0.8,
+              "SIZE": "10, 10, 14",
+              "POSITION": "0, 0, 6",
+              "ATTACK_TYPE": "Melee",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.6,
+              "FORCE": "0, 32, 20",
+              "RAGDOLL": 1,
+              "TRUE RAGDOLL": true,
+              "FADE": 0.6,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789060502,
+              "TIME": 0.2,
+              "VOLUME": 2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "60, 173, 95",
+              "SIZE": 2.5,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "60, 173, 95",
+              "SIZE": "40, 0",
+              "POSITION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Field of View",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            }
+          ]
         }
       }
     },
@@ -1850,6 +2818,33 @@
       "name": "Thorn Rip",
       "slot": "MELEE",
       "line": [
+        {
+          "K_NAME": "TAG",
+          "TAG": "Air",
+          "CHECK": true,
+          "VALUE": 1,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Air"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Twice",
+          "CHECK": true,
+          "VALUE": 1,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Double"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Hold",
+          "CHECK": true,
+          "VALUE": 1,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Hold"
+        },
         {
           "K_NAME": "TAG",
           "TAG": "Air",
@@ -1987,7 +2982,7 @@
           "CAN KILL": true,
           "BRANCH": "Hit",
           "ROTATION": "0, 0, 0",
-          "BRANCH TARGET": "Victim",
+          "BRANCH TARGET": "Thorn Rip Fin",
           "DAMAGE": 3,
           "K_NAME": "HITBOX",
           "360 BLOCK": false,
@@ -2618,7 +3613,8 @@
               "POSITION": "0, -2, 3",
               "ATTACK_TYPE": "Melee",
               "BRANCH": "Hit",
-              "BLOCKABLE": true
+              "BLOCKABLE": true,
+              "BRANCH TARGET": "Thorn Rip Air Fin"
             },
             {
               "K_NAME": "VISUAL",
@@ -2689,7 +3685,8 @@
               "ATTACK_TYPE": "Melee",
               "BRANCH": "Hit",
               "BLOCKABLE": false,
-              "LAST HIT": -1
+              "LAST HIT": -1,
+              "BRANCH TARGET": "Thorn Rip Hold Fin"
             },
             {
               "K_NAME": "LOOP",
@@ -2749,7 +3746,8 @@
               "POSITION": "0, 0, 5",
               "ATTACK_TYPE": "Melee",
               "BRANCH": "Hit",
-              "BLOCKABLE": true
+              "BLOCKABLE": true,
+              "BRANCH TARGET": "Thorn Rip Double Fin"
             },
             {
               "K_NAME": "VISUAL",
@@ -2774,6 +3772,431 @@
               "CHECK": false
             }
           ]
+        },
+        "Thorn Rip Fin": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 1.5,
+              "VALUE": 1.5,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                20
+              ],
+              "SPEED": 1.5,
+              "FADE_IN": 0.05,
+              "FADE_OUT": 0.1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789050201,
+              "TIME": 0.1,
+              "VOLUME": 1.8,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Beams",
+              "COLOR": "81, 233, 128",
+              "TIME": 0.2,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 10,
+              "STUN": 0.9,
+              "SIZE": "10, 10, 14",
+              "POSITION": "0, 0, 6",
+              "ATTACK_TYPE": "Melee",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.6,
+              "FORCE": "0, 45, 18",
+              "RAGDOLL": 1,
+              "TRUE RAGDOLL": true,
+              "FADE": 0.6,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789050202,
+              "TIME": 0.2,
+              "VOLUME": 2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "81, 233, 128",
+              "SIZE": 2.5,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "81, 233, 128",
+              "SIZE": "40, 0",
+              "POSITION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Field of View",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            }
+          ]
+        },
+        "Thorn Rip Air Fin": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 1.5,
+              "VALUE": 1.5,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                20
+              ],
+              "SPEED": 1.5,
+              "FADE_IN": 0.05,
+              "FADE_OUT": 0.1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789060601,
+              "TIME": 0.1,
+              "VOLUME": 1.8,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Beams",
+              "COLOR": "81, 233, 128",
+              "TIME": 0.2,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 12,
+              "STUN": 0.85,
+              "SIZE": "10, 10, 14",
+              "POSITION": "0, 0, 6",
+              "ATTACK_TYPE": "Melee",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.6,
+              "FORCE": "0, 40, 20",
+              "RAGDOLL": 1,
+              "TRUE RAGDOLL": true,
+              "FADE": 0.6,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789060602,
+              "TIME": 0.2,
+              "VOLUME": 2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "81, 233, 128",
+              "SIZE": 2.5,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "81, 233, 128",
+              "SIZE": "40, 0",
+              "POSITION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Field of View",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            }
+          ]
+        },
+        "Thorn Rip Hold Fin": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 2,
+              "VALUE": 2,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "STATE",
+              "STATE": "IFrame",
+              "TIME": 1.5,
+              "VALUE": 1.5,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                20
+              ],
+              "SPEED": 1.2,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789060701,
+              "TIME": 0.15,
+              "VOLUME": 1.8,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Medium",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "75, 214, 118",
+              "SIZE": 2,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "GRAB",
+              "BODY_PART": "HumanoidRootPart",
+              "BODY_PART2": "HumanoidRootPart",
+              "POSITION": "0, 0, 8",
+              "ROTATION": "0, 180, 0",
+              "TIME": 1,
+              "LAST HIT": 1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 14,
+              "STUN": 1.3,
+              "SIZE": "10, 10, 14",
+              "POSITION": "0, 0, 5",
+              "ATTACK_TYPE": "Melee",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.5,
+              "FORCE": "0, 35, 16",
+              "RAGDOLL": 0.8,
+              "TRUE RAGDOLL": true,
+              "FADE": 0.5,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789060702,
+              "TIME": 0.2,
+              "VOLUME": 2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Overlay",
+              "SIZE": 3,
+              "TIME": 0.3,
+              "OPACITY": 0.6,
+              "TEXTURE": 1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "75, 214, 118",
+              "SIZE": "30, 0",
+              "POSITION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Field of View",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            }
+          ]
+        },
+        "Thorn Rip Double Fin": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 1.5,
+              "VALUE": 1.5,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                20
+              ],
+              "SPEED": 1.5,
+              "FADE_IN": 0.05,
+              "FADE_OUT": 0.1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789060801,
+              "TIME": 0.1,
+              "VOLUME": 1.8,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Beams",
+              "COLOR": "60, 173, 95",
+              "TIME": 0.2,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 11,
+              "STUN": 0.75,
+              "SIZE": "10, 10, 14",
+              "POSITION": "0, 0, 6",
+              "ATTACK_TYPE": "Melee",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.6,
+              "FORCE": "0, 35, 18",
+              "RAGDOLL": 1,
+              "TRUE RAGDOLL": true,
+              "FADE": 0.6,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789060802,
+              "TIME": 0.2,
+              "VOLUME": 2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "60, 173, 95",
+              "SIZE": 2.5,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "60, 173, 95",
+              "SIZE": "40, 0",
+              "POSITION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Field of View",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            }
+          ]
         }
       }
     },
@@ -2781,6 +4204,33 @@
       "name": "Grove Slam",
       "slot": "MELEE",
       "line": [
+        {
+          "K_NAME": "TAG",
+          "TAG": "Air",
+          "CHECK": true,
+          "VALUE": 1,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Air"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Twice",
+          "CHECK": true,
+          "VALUE": 1,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Double"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Hold",
+          "CHECK": true,
+          "VALUE": 1,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Hold"
+        },
         {
           "K_NAME": "TAG",
           "TAG": "Air",
@@ -3678,7 +5128,7 @@
               "POSITION": "0, 0, 4",
               "IGNORE WAKEUP": true,
               "HIT RAGDOLL": false,
-              "BRANCH TARGET": "M4 Victim",
+              "BRANCH TARGET": "Grove Slam Fin",
               "LINK USER": 0,
               "STUN ANIM": false,
               "K_NAME": "HITBOX",
@@ -4709,7 +6159,8 @@
               "POSITION": "0, -2, 3",
               "ATTACK_TYPE": "Melee",
               "BRANCH": "M4 Hit",
-              "BLOCKABLE": true
+              "BLOCKABLE": true,
+              "BRANCH TARGET": "Grove Slam Air Fin"
             },
             {
               "K_NAME": "VISUAL",
@@ -4780,7 +6231,8 @@
               "ATTACK_TYPE": "Melee",
               "BRANCH": "M4 Hit",
               "BLOCKABLE": false,
-              "LAST HIT": -1
+              "LAST HIT": -1,
+              "BRANCH TARGET": "Grove Slam Hold Fin"
             },
             {
               "K_NAME": "LOOP",
@@ -4840,7 +6292,8 @@
               "POSITION": "0, 0, 5",
               "ATTACK_TYPE": "Melee",
               "BRANCH": "M4 Hit",
-              "BLOCKABLE": true
+              "BLOCKABLE": true,
+              "BRANCH TARGET": "Grove Slam Double Fin"
             },
             {
               "K_NAME": "VISUAL",
@@ -4863,6 +6316,431 @@
               "VALUE": 1,
               "TIME": 0.01,
               "CHECK": false
+            }
+          ]
+        },
+        "Grove Slam Fin": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 2,
+              "VALUE": 2,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                24
+              ],
+              "SPEED": 1,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789050301,
+              "TIME": 0.2,
+              "VOLUME": 2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "60, 173, 95",
+              "SIZE": 3,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.4,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 15,
+              "STUN": 1.5,
+              "SIZE": "14, 14, 18",
+              "POSITION": "0, 0, 6",
+              "ATTACK_TYPE": "Melee",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.4,
+              "FORCE": "0, -30, 0",
+              "RAGDOLL": 0.6,
+              "FADE": 0.4,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789050302,
+              "TIME": 0.15,
+              "VOLUME": 2.5,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Overlay",
+              "SIZE": 4,
+              "TIME": 0.3,
+              "OPACITY": 0.7,
+              "TEXTURE": 1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "60, 173, 95",
+              "SIZE": "50, 0",
+              "POSITION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Field of View",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            }
+          ]
+        },
+        "Grove Slam Air Fin": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 1.5,
+              "VALUE": 1.5,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                24
+              ],
+              "SPEED": 1.5,
+              "FADE_IN": 0.05,
+              "FADE_OUT": 0.1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789060901,
+              "TIME": 0.1,
+              "VOLUME": 1.8,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Beams",
+              "COLOR": "60, 173, 95",
+              "TIME": 0.2,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 13,
+              "STUN": 1,
+              "SIZE": "10, 10, 14",
+              "POSITION": "0, 0, 6",
+              "ATTACK_TYPE": "Melee",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.6,
+              "FORCE": "0, 42, 25",
+              "RAGDOLL": 1,
+              "TRUE RAGDOLL": true,
+              "FADE": 0.6,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789060902,
+              "TIME": 0.2,
+              "VOLUME": 2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "60, 173, 95",
+              "SIZE": 2.5,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "60, 173, 95",
+              "SIZE": "40, 0",
+              "POSITION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Field of View",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            }
+          ]
+        },
+        "Grove Slam Hold Fin": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 2,
+              "VALUE": 2,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "STATE",
+              "STATE": "IFrame",
+              "TIME": 1.5,
+              "VALUE": 1.5,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                24
+              ],
+              "SPEED": 1.2,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789061001,
+              "TIME": 0.15,
+              "VOLUME": 1.8,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Medium",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "75, 214, 118",
+              "SIZE": 2,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "GRAB",
+              "BODY_PART": "HumanoidRootPart",
+              "BODY_PART2": "HumanoidRootPart",
+              "POSITION": "0, 0, 8",
+              "ROTATION": "0, 180, 0",
+              "TIME": 1,
+              "LAST HIT": 1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 16,
+              "STUN": 1.5,
+              "SIZE": "10, 10, 14",
+              "POSITION": "0, 0, 5",
+              "ATTACK_TYPE": "Melee",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.5,
+              "FORCE": "0, 38, 20",
+              "RAGDOLL": 0.8,
+              "TRUE RAGDOLL": true,
+              "FADE": 0.5,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789061002,
+              "TIME": 0.2,
+              "VOLUME": 2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Overlay",
+              "SIZE": 3,
+              "TIME": 0.3,
+              "OPACITY": 0.6,
+              "TEXTURE": 1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "75, 214, 118",
+              "SIZE": "30, 0",
+              "POSITION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Field of View",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            }
+          ]
+        },
+        "Grove Slam Double Fin": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 1.5,
+              "VALUE": 1.5,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                24
+              ],
+              "SPEED": 1.5,
+              "FADE_IN": 0.05,
+              "FADE_OUT": 0.1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789061101,
+              "TIME": 0.1,
+              "VOLUME": 1.8,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Beams",
+              "COLOR": "81, 233, 128",
+              "TIME": 0.2,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 12,
+              "STUN": 0.9,
+              "SIZE": "10, 10, 14",
+              "POSITION": "0, 0, 6",
+              "ATTACK_TYPE": "Melee",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.6,
+              "FORCE": "0, 38, 22",
+              "RAGDOLL": 1,
+              "TRUE RAGDOLL": true,
+              "FADE": 0.6,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789061102,
+              "TIME": 0.2,
+              "VOLUME": 2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "81, 233, 128",
+              "SIZE": 2.5,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "81, 233, 128",
+              "SIZE": "40, 0",
+              "POSITION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Field of View",
+              "TIME": 0.3,
+              "LAST HIT": -1
             }
           ]
         }
@@ -23311,7 +25189,8 @@
           "ROTATION": "0, 0, 0",
           "STUN ANIM": true,
           "LINK USER": 0,
-          "BRANCH": "Hit"
+          "BRANCH": "Hit",
+          "BRANCH TARGET": "Verdant Rush Fin"
         },
         {
           "TIME": 0.5,
@@ -23565,7 +25444,8 @@
               "ATTACK_TYPE": "Melee",
               "BRANCH": "Hold Hit",
               "BLOCKABLE": false,
-              "LAST HIT": -1
+              "LAST HIT": -1,
+              "BRANCH TARGET": "Verdant Rush Hold Fin"
             },
             {
               "K_NAME": "LOOP",
@@ -23692,6 +25572,233 @@
               "TIME": 0.15
             }
           ]
+        },
+        "Verdant Rush Fin": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 1.5,
+              "VALUE": 1.5,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                18
+              ],
+              "SPEED": 1.5,
+              "FADE_IN": 0.05,
+              "FADE_OUT": 0.1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789051001,
+              "TIME": 0.1,
+              "VOLUME": 1.8,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Beams",
+              "COLOR": "75, 214, 118",
+              "TIME": 0.2,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 10,
+              "STUN": 1,
+              "SIZE": "10, 10, 14",
+              "POSITION": "0, 0, 6",
+              "ATTACK_TYPE": "Melee",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.6,
+              "FORCE": "0, 40, 20",
+              "RAGDOLL": 1,
+              "TRUE RAGDOLL": true,
+              "FADE": 0.6,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789051002,
+              "TIME": 0.2,
+              "VOLUME": 2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "75, 214, 118",
+              "SIZE": 2.5,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "75, 214, 118",
+              "SIZE": "40, 0",
+              "POSITION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Field of View",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            }
+          ]
+        },
+        "Verdant Rush Hold Fin": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 2,
+              "VALUE": 2,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "STATE",
+              "STATE": "IFrame",
+              "TIME": 1.5,
+              "VALUE": 1.5,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                18
+              ],
+              "SPEED": 1.2,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789062101,
+              "TIME": 0.15,
+              "VOLUME": 1.8,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Medium",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "81, 233, 128",
+              "SIZE": 2,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "GRAB",
+              "BODY_PART": "HumanoidRootPart",
+              "BODY_PART2": "HumanoidRootPart",
+              "POSITION": "0, 0, 8",
+              "ROTATION": "0, 180, 0",
+              "TIME": 1,
+              "LAST HIT": 1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 14,
+              "STUN": 1.2,
+              "SIZE": "10, 10, 14",
+              "POSITION": "0, 0, 5",
+              "ATTACK_TYPE": "Melee",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.5,
+              "FORCE": "0, 32, 18",
+              "RAGDOLL": 0.8,
+              "TRUE RAGDOLL": true,
+              "FADE": 0.5,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789062102,
+              "TIME": 0.2,
+              "VOLUME": 2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Overlay",
+              "SIZE": 3,
+              "TIME": 0.3,
+              "OPACITY": 0.6,
+              "TEXTURE": 1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "81, 233, 128",
+              "SIZE": "30, 0",
+              "POSITION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Field of View",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            }
+          ]
         }
       }
     },
@@ -23777,7 +25884,8 @@
           "CANCEL ENEMY": true,
           "K_NAME": "HITBOX",
           "SIZE": "8.5, 8.5, 10",
-          "BRANCH": "Hit"
+          "BRANCH": "Hit",
+          "BRANCH TARGET": "Thorn Surge Fin"
         },
         {
           "RELATIVE FROM BRANCH": true,
@@ -24012,7 +26120,8 @@
               "ATTACK_TYPE": "Melee",
               "BRANCH": "Hold Hit",
               "BLOCKABLE": false,
-              "LAST HIT": -1
+              "LAST HIT": -1,
+              "BRANCH TARGET": "Thorn Surge Hold Fin"
             },
             {
               "K_NAME": "LOOP",
@@ -24148,6 +26257,236 @@
               "TIME": 0.15
             }
           ]
+        },
+        "Thorn Surge Fin": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 2.5,
+              "VALUE": 2.5,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                19
+              ],
+              "SPEED": 1,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789051101,
+              "TIME": 0.15,
+              "VOLUME": 1.5,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "81, 233, 128",
+              "SIZE": 2,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3,
+              "OPACITY": 0.8,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 8,
+              "STUN": 0.8,
+              "SIZE": "8, 8, 12",
+              "POSITION": "0, 0, 5",
+              "ATTACK_TYPE": "Melee",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "LOOP",
+              "LOOP BACK": 4,
+              "LOOP AMOUNT": 4,
+              "HOLD": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789051102,
+              "TIME": 0.1,
+              "VOLUME": 1.2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "HPGIB",
+              "AMOUNT": 5,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.3,
+              "FORCE": "0, 20, 10",
+              "RAGDOLL": 0.5,
+              "FADE": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Medium",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "81, 233, 128",
+              "SIZE": "20, 0",
+              "POSITION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Field of View",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            }
+          ]
+        },
+        "Thorn Surge Hold Fin": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 2,
+              "VALUE": 2,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "STATE",
+              "STATE": "IFrame",
+              "TIME": 1.5,
+              "VALUE": 1.5,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                19
+              ],
+              "SPEED": 1.2,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789062401,
+              "TIME": 0.15,
+              "VOLUME": 1.8,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Medium",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "75, 214, 118",
+              "SIZE": 2,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "GRAB",
+              "BODY_PART": "HumanoidRootPart",
+              "BODY_PART2": "HumanoidRootPart",
+              "POSITION": "0, 0, 8",
+              "ROTATION": "0, 180, 0",
+              "TIME": 1,
+              "LAST HIT": 1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 13,
+              "STUN": 1.1,
+              "SIZE": "10, 10, 14",
+              "POSITION": "0, 0, 5",
+              "ATTACK_TYPE": "Melee",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.5,
+              "FORCE": "0, 35, 16",
+              "RAGDOLL": 0.8,
+              "TRUE RAGDOLL": true,
+              "FADE": 0.5,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789062402,
+              "TIME": 0.2,
+              "VOLUME": 2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Overlay",
+              "SIZE": 3,
+              "TIME": 0.3,
+              "OPACITY": 0.6,
+              "TEXTURE": 1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "75, 214, 118",
+              "SIZE": "30, 0",
+              "POSITION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Field of View",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            }
+          ]
         }
       }
     },
@@ -24233,7 +26572,8 @@
           "ROTATION": "0, 0, 0",
           "LINK USER": 0,
           "STUN ANIM": true,
-          "BRANCH": "Hit"
+          "BRANCH": "Hit",
+          "BRANCH TARGET": "Grove Shift Fin"
         },
         {
           "RELATIVE FROM BRANCH": false,
@@ -24443,7 +26783,8 @@
               "ATTACK_TYPE": "Melee",
               "BRANCH": "Hold Hit",
               "BLOCKABLE": false,
-              "LAST HIT": -1
+              "LAST HIT": -1,
+              "BRANCH TARGET": "Grove Shift Hold Fin"
             },
             {
               "K_NAME": "LOOP",
@@ -24579,6 +26920,262 @@
               "TIME": 0.15
             }
           ]
+        },
+        "Grove Shift Fin": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 2,
+              "VALUE": 2,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "STATE",
+              "STATE": "IFrame",
+              "TIME": 1.5,
+              "VALUE": 1.5,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                20
+              ],
+              "SPEED": 1.2,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789051201,
+              "TIME": 0.15,
+              "VOLUME": 1.8,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Medium",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "60, 173, 95",
+              "SIZE": 2,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "GRAB",
+              "BODY_PART": "HumanoidRootPart",
+              "BODY_PART2": "HumanoidRootPart",
+              "POSITION": "0, 0, 8",
+              "ROTATION": "0, 180, 0",
+              "TIME": 1,
+              "LAST HIT": 1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 11,
+              "STUN": 1.2,
+              "SIZE": "10, 10, 14",
+              "POSITION": "0, 0, 5",
+              "ATTACK_TYPE": "Melee",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.5,
+              "FORCE": "0, 35, 18",
+              "RAGDOLL": 0.8,
+              "TRUE RAGDOLL": true,
+              "FADE": 0.5,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789051202,
+              "TIME": 0.2,
+              "VOLUME": 2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Overlay",
+              "SIZE": 3,
+              "TIME": 0.3,
+              "OPACITY": 0.6,
+              "TEXTURE": 1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "60, 173, 95",
+              "SIZE": "30, 0",
+              "POSITION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Field of View",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            }
+          ]
+        },
+        "Grove Shift Hold Fin": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 2,
+              "VALUE": 2,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "STATE",
+              "STATE": "IFrame",
+              "TIME": 1.5,
+              "VALUE": 1.5,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                20
+              ],
+              "SPEED": 1.2,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789062701,
+              "TIME": 0.15,
+              "VOLUME": 1.8,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Medium",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "75, 214, 118",
+              "SIZE": 2,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "GRAB",
+              "BODY_PART": "HumanoidRootPart",
+              "BODY_PART2": "HumanoidRootPart",
+              "POSITION": "0, 0, 8",
+              "ROTATION": "0, 180, 0",
+              "TIME": 1,
+              "LAST HIT": 1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 14,
+              "STUN": 1.2,
+              "SIZE": "10, 10, 14",
+              "POSITION": "0, 0, 5",
+              "ATTACK_TYPE": "Melee",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.5,
+              "FORCE": "0, 34, 18",
+              "RAGDOLL": 0.8,
+              "TRUE RAGDOLL": true,
+              "FADE": 0.5,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789062702,
+              "TIME": 0.2,
+              "VOLUME": 2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Overlay",
+              "SIZE": 3,
+              "TIME": 0.3,
+              "OPACITY": 0.6,
+              "TEXTURE": 1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "75, 214, 118",
+              "SIZE": "30, 0",
+              "POSITION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Field of View",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            }
+          ]
         }
       }
     },
@@ -24663,7 +27260,8 @@
           "360 BLOCK": false,
           "CLEAR KNOCKBACK": false,
           "DAMAGE": 1e+38,
-          "BRANCH": "Hit"
+          "BRANCH": "Hit",
+          "BRANCH TARGET": "Rhízōma Rend Fin"
         },
         {
           "TIME": 6.5,
@@ -24897,7 +27495,8 @@
               "ATTACK_TYPE": "Melee",
               "BRANCH": "Hold Hit",
               "BLOCKABLE": false,
-              "LAST HIT": -1
+              "LAST HIT": -1,
+              "BRANCH TARGET": "Rhízōma Rend Hold Fin"
             },
             {
               "K_NAME": "LOOP",
@@ -25024,6 +27623,233 @@
               "TIME": 0.15
             }
           ]
+        },
+        "Rhízōma Rend Fin": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 2,
+              "VALUE": 2,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                24
+              ],
+              "SPEED": 1,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789051301,
+              "TIME": 0.2,
+              "VOLUME": 2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "75, 214, 118",
+              "SIZE": 3,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.4,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 13,
+              "STUN": 1.3,
+              "SIZE": "14, 14, 18",
+              "POSITION": "0, 0, 6",
+              "ATTACK_TYPE": "Melee",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.4,
+              "FORCE": "0, -25, 0",
+              "RAGDOLL": 0.6,
+              "FADE": 0.4,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789051302,
+              "TIME": 0.15,
+              "VOLUME": 2.5,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Overlay",
+              "SIZE": 4,
+              "TIME": 0.3,
+              "OPACITY": 0.7,
+              "TEXTURE": 1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "75, 214, 118",
+              "SIZE": "50, 0",
+              "POSITION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Field of View",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            }
+          ]
+        },
+        "Rhízōma Rend Hold Fin": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 2,
+              "VALUE": 2,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "STATE",
+              "STATE": "IFrame",
+              "TIME": 1.5,
+              "VALUE": 1.5,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                24
+              ],
+              "SPEED": 1.2,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789063001,
+              "TIME": 0.15,
+              "VOLUME": 1.8,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Medium",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "81, 233, 128",
+              "SIZE": 2,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "GRAB",
+              "BODY_PART": "HumanoidRootPart",
+              "BODY_PART2": "HumanoidRootPart",
+              "POSITION": "0, 0, 8",
+              "ROTATION": "0, 180, 0",
+              "TIME": 1,
+              "LAST HIT": 1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 15,
+              "STUN": 1.3,
+              "SIZE": "10, 10, 14",
+              "POSITION": "0, 0, 5",
+              "ATTACK_TYPE": "Melee",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.5,
+              "FORCE": "0, 36, 20",
+              "RAGDOLL": 0.8,
+              "TRUE RAGDOLL": true,
+              "FADE": 0.5,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789063002,
+              "TIME": 0.2,
+              "VOLUME": 2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Overlay",
+              "SIZE": 3,
+              "TIME": 0.3,
+              "OPACITY": 0.6,
+              "TEXTURE": 1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "81, 233, 128",
+              "SIZE": "30, 0",
+              "POSITION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Field of View",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            }
+          ]
         }
       }
     },
@@ -25105,7 +27931,8 @@
           "CANCEL ENEMY": true,
           "K_NAME": "HITBOX",
           "SIZE": "8.5, 8.5, 10",
-          "BRANCH": "Hit"
+          "BRANCH": "Hit",
+          "BRANCH TARGET": "Rebellion Slash Fin"
         },
         {
           "K_NAME": "WAIT",
@@ -25174,7 +28001,8 @@
               "CANCEL ENEMY": true,
               "K_NAME": "HITBOX",
               "SIZE": "8.5, 8.5, 10",
-              "BRANCH": "Hit"
+              "BRANCH": "Hit",
+              "BRANCH TARGET": "Rebellion Slash Air Fin"
             },
             {
               "K_NAME": "VISUAL",
@@ -25262,7 +28090,8 @@
               "K_NAME": "HITBOX",
               "SIZE": "12, 12, 16",
               "BRANCH": "Hit",
-              "LAST HIT": -1
+              "LAST HIT": -1,
+              "BRANCH TARGET": "Rebellion Slash Hold Fin"
             },
             {
               "K_NAME": "LOOP",
@@ -25344,7 +28173,8 @@
               "CANCEL ENEMY": true,
               "K_NAME": "HITBOX",
               "SIZE": "8.5, 8.5, 10",
-              "BRANCH": "Hit"
+              "BRANCH": "Hit",
+              "BRANCH TARGET": "Rebellion Slash Double Fin"
             },
             {
               "K_NAME": "VISUAL",
@@ -25406,6 +28236,460 @@
             {
               "K_NAME": "WAIT",
               "TIME": 0.15
+            }
+          ]
+        },
+        "Rebellion Slash Fin": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 2,
+              "VALUE": 2,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "STATE",
+              "STATE": "IFrame",
+              "TIME": 1.5,
+              "VALUE": 1.5,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                18
+              ],
+              "SPEED": 1.2,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789052001,
+              "TIME": 0.15,
+              "VOLUME": 1.8,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Medium",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "81, 233, 128",
+              "SIZE": 2,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "GRAB",
+              "BODY_PART": "HumanoidRootPart",
+              "BODY_PART2": "HumanoidRootPart",
+              "POSITION": "0, 0, 8",
+              "ROTATION": "0, 180, 0",
+              "TIME": 1,
+              "LAST HIT": 1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 12,
+              "STUN": 1.1,
+              "SIZE": "10, 10, 14",
+              "POSITION": "0, 0, 5",
+              "ATTACK_TYPE": "Melee",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.5,
+              "FORCE": "0, 40, 22",
+              "RAGDOLL": 0.8,
+              "TRUE RAGDOLL": true,
+              "FADE": 0.5,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789052002,
+              "TIME": 0.2,
+              "VOLUME": 2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Overlay",
+              "SIZE": 3,
+              "TIME": 0.3,
+              "OPACITY": 0.6,
+              "TEXTURE": 1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "81, 233, 128",
+              "SIZE": "30, 0",
+              "POSITION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Field of View",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            }
+          ]
+        },
+        "Rebellion Slash Air Fin": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 1.5,
+              "VALUE": 1.5,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                18
+              ],
+              "SPEED": 1.5,
+              "FADE_IN": 0.05,
+              "FADE_OUT": 0.1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789064001,
+              "TIME": 0.1,
+              "VOLUME": 1.8,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Beams",
+              "COLOR": "81, 233, 128",
+              "TIME": 0.2,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 13,
+              "STUN": 1,
+              "SIZE": "10, 10, 14",
+              "POSITION": "0, 0, 6",
+              "ATTACK_TYPE": "Melee",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.6,
+              "FORCE": "0, 38, 24",
+              "RAGDOLL": 1,
+              "TRUE RAGDOLL": true,
+              "FADE": 0.6,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789064002,
+              "TIME": 0.2,
+              "VOLUME": 2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "81, 233, 128",
+              "SIZE": 2.5,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "81, 233, 128",
+              "SIZE": "40, 0",
+              "POSITION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Field of View",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            }
+          ]
+        },
+        "Rebellion Slash Hold Fin": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 2,
+              "VALUE": 2,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "STATE",
+              "STATE": "IFrame",
+              "TIME": 1.5,
+              "VALUE": 1.5,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                18
+              ],
+              "SPEED": 1.2,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789064101,
+              "TIME": 0.15,
+              "VOLUME": 1.8,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Medium",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "75, 214, 118",
+              "SIZE": 2,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "GRAB",
+              "BODY_PART": "HumanoidRootPart",
+              "BODY_PART2": "HumanoidRootPart",
+              "POSITION": "0, 0, 8",
+              "ROTATION": "0, 180, 0",
+              "TIME": 1,
+              "LAST HIT": 1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 15,
+              "STUN": 1.3,
+              "SIZE": "10, 10, 14",
+              "POSITION": "0, 0, 5",
+              "ATTACK_TYPE": "Melee",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.5,
+              "FORCE": "0, 36, 20",
+              "RAGDOLL": 0.8,
+              "TRUE RAGDOLL": true,
+              "FADE": 0.5,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789064102,
+              "TIME": 0.2,
+              "VOLUME": 2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Overlay",
+              "SIZE": 3,
+              "TIME": 0.3,
+              "OPACITY": 0.6,
+              "TEXTURE": 1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "75, 214, 118",
+              "SIZE": "30, 0",
+              "POSITION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Field of View",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            }
+          ]
+        },
+        "Rebellion Slash Double Fin": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 1.5,
+              "VALUE": 1.5,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                18
+              ],
+              "SPEED": 1.5,
+              "FADE_IN": 0.05,
+              "FADE_OUT": 0.1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789064201,
+              "TIME": 0.1,
+              "VOLUME": 1.8,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Beams",
+              "COLOR": "60, 173, 95",
+              "TIME": 0.2,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 12,
+              "STUN": 0.9,
+              "SIZE": "10, 10, 14",
+              "POSITION": "0, 0, 6",
+              "ATTACK_TYPE": "Melee",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.6,
+              "FORCE": "0, 35, 22",
+              "RAGDOLL": 1,
+              "TRUE RAGDOLL": true,
+              "FADE": 0.6,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789064202,
+              "TIME": 0.2,
+              "VOLUME": 2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "60, 173, 95",
+              "SIZE": 2.5,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "60, 173, 95",
+              "SIZE": "40, 0",
+              "POSITION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Field of View",
+              "TIME": 0.3,
+              "LAST HIT": -1
             }
           ]
         }
@@ -25489,7 +28773,8 @@
           "ROTATION": "0, 0, 0",
           "LINK USER": 0,
           "STUN ANIM": true,
-          "BRANCH": "Hit"
+          "BRANCH": "Hit",
+          "BRANCH TARGET": "Trickster Dash Fin"
         },
         {
           "K_NAME": "WAIT",
@@ -25558,7 +28843,8 @@
               "ROTATION": "0, 0, 0",
               "LINK USER": 0,
               "STUN ANIM": true,
-              "BRANCH": "Hit"
+              "BRANCH": "Hit",
+              "BRANCH TARGET": "Trickster Dash Air Fin"
             },
             {
               "K_NAME": "VISUAL",
@@ -25646,7 +28932,8 @@
               "LINK USER": 0,
               "STUN ANIM": true,
               "BRANCH": "Hit",
-              "LAST HIT": -1
+              "LAST HIT": -1,
+              "BRANCH TARGET": "Trickster Dash Hold Fin"
             },
             {
               "K_NAME": "LOOP",
@@ -25728,7 +29015,8 @@
               "ROTATION": "0, 0, 0",
               "LINK USER": 0,
               "STUN ANIM": true,
-              "BRANCH": "Hit"
+              "BRANCH": "Hit",
+              "BRANCH TARGET": "Trickster Dash Double Fin"
             },
             {
               "K_NAME": "VISUAL",
@@ -25790,6 +29078,431 @@
             {
               "K_NAME": "WAIT",
               "TIME": 0.15
+            }
+          ]
+        },
+        "Trickster Dash Fin": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 1.5,
+              "VALUE": 1.5,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                8,
+                6
+              ],
+              "SPEED": 1.5,
+              "FADE_IN": 0.05,
+              "FADE_OUT": 0.1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789052101,
+              "TIME": 0.1,
+              "VOLUME": 1.8,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Beams",
+              "COLOR": "75, 214, 118",
+              "TIME": 0.2,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 8,
+              "STUN": 0.9,
+              "SIZE": "10, 10, 14",
+              "POSITION": "0, 0, 6",
+              "ATTACK_TYPE": "Melee",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.6,
+              "FORCE": "0, 35, 25",
+              "RAGDOLL": 1,
+              "TRUE RAGDOLL": true,
+              "FADE": 0.6,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789052102,
+              "TIME": 0.2,
+              "VOLUME": 2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "75, 214, 118",
+              "SIZE": 2.5,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "75, 214, 118",
+              "SIZE": "40, 0",
+              "POSITION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Field of View",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            }
+          ]
+        },
+        "Trickster Dash Air Fin": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 1.5,
+              "VALUE": 1.5,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                8,
+                6
+              ],
+              "SPEED": 1.5,
+              "FADE_IN": 0.05,
+              "FADE_OUT": 0.1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789064301,
+              "TIME": 0.1,
+              "VOLUME": 1.8,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Beams",
+              "COLOR": "75, 214, 118",
+              "TIME": 0.2,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 10,
+              "STUN": 0.8,
+              "SIZE": "10, 10, 14",
+              "POSITION": "0, 0, 6",
+              "ATTACK_TYPE": "Melee",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.6,
+              "FORCE": "0, 35, 28",
+              "RAGDOLL": 1,
+              "TRUE RAGDOLL": true,
+              "FADE": 0.6,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789064302,
+              "TIME": 0.2,
+              "VOLUME": 2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "75, 214, 118",
+              "SIZE": 2.5,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "75, 214, 118",
+              "SIZE": "40, 0",
+              "POSITION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Field of View",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            }
+          ]
+        },
+        "Trickster Dash Hold Fin": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 2,
+              "VALUE": 2,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "STATE",
+              "STATE": "IFrame",
+              "TIME": 1.5,
+              "VALUE": 1.5,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                8,
+                6
+              ],
+              "SPEED": 1.2,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789064401,
+              "TIME": 0.15,
+              "VOLUME": 1.8,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Medium",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "81, 233, 128",
+              "SIZE": 2,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "GRAB",
+              "BODY_PART": "HumanoidRootPart",
+              "BODY_PART2": "HumanoidRootPart",
+              "POSITION": "0, 0, 8",
+              "ROTATION": "0, 180, 0",
+              "TIME": 1,
+              "LAST HIT": 1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 12,
+              "STUN": 1.1,
+              "SIZE": "10, 10, 14",
+              "POSITION": "0, 0, 5",
+              "ATTACK_TYPE": "Melee",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.5,
+              "FORCE": "0, 32, 20",
+              "RAGDOLL": 0.8,
+              "TRUE RAGDOLL": true,
+              "FADE": 0.5,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789064402,
+              "TIME": 0.2,
+              "VOLUME": 2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Overlay",
+              "SIZE": 3,
+              "TIME": 0.3,
+              "OPACITY": 0.6,
+              "TEXTURE": 1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "81, 233, 128",
+              "SIZE": "30, 0",
+              "POSITION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Field of View",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            }
+          ]
+        },
+        "Trickster Dash Double Fin": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 1.5,
+              "VALUE": 1.5,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                8,
+                6
+              ],
+              "SPEED": 1.5,
+              "FADE_IN": 0.05,
+              "FADE_OUT": 0.1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789064501,
+              "TIME": 0.1,
+              "VOLUME": 1.8,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Beams",
+              "COLOR": "60, 173, 95",
+              "TIME": 0.2,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 9,
+              "STUN": 0.7,
+              "SIZE": "10, 10, 14",
+              "POSITION": "0, 0, 6",
+              "ATTACK_TYPE": "Melee",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.6,
+              "FORCE": "0, 30, 24",
+              "RAGDOLL": 1,
+              "TRUE RAGDOLL": true,
+              "FADE": 0.6,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789064502,
+              "TIME": 0.2,
+              "VOLUME": 2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "60, 173, 95",
+              "SIZE": 2.5,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "60, 173, 95",
+              "SIZE": "40, 0",
+              "POSITION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Field of View",
+              "TIME": 0.3,
+              "LAST HIT": -1
             }
           ]
         }
@@ -25865,7 +29578,8 @@
           "ROTATION": "0, 0, -8",
           "BRANCH FINISHER": "",
           "K_NAME": "HITBOX",
-          "BRANCH": "Hit"
+          "BRANCH": "Hit",
+          "BRANCH TARGET": "Swordmaster Combo Fin"
         },
         {
           "K_NAME": "WAIT",
@@ -25922,7 +29636,8 @@
               "ROTATION": "0, 0, -8",
               "BRANCH FINISHER": "",
               "K_NAME": "HITBOX",
-              "BRANCH": "Hit"
+              "BRANCH": "Hit",
+              "BRANCH TARGET": "Swordmaster Combo Air Fin"
             },
             {
               "K_NAME": "VISUAL",
@@ -26002,7 +29717,8 @@
               "BRANCH FINISHER": "",
               "K_NAME": "HITBOX",
               "BRANCH": "Hit",
-              "LAST HIT": -1
+              "LAST HIT": -1,
+              "BRANCH TARGET": "Swordmaster Combo Hold Fin"
             },
             {
               "K_NAME": "LOOP",
@@ -26072,7 +29788,8 @@
               "ROTATION": "0, 0, -8",
               "BRANCH FINISHER": "",
               "K_NAME": "HITBOX",
-              "BRANCH": "Hit"
+              "BRANCH": "Hit",
+              "BRANCH TARGET": "Swordmaster Combo Double Fin"
             },
             {
               "K_NAME": "VISUAL",
@@ -26134,6 +29851,434 @@
             {
               "K_NAME": "WAIT",
               "TIME": 0.15
+            }
+          ]
+        },
+        "Swordmaster Combo Fin": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 2.5,
+              "VALUE": 2.5,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                19
+              ],
+              "SPEED": 1,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789052201,
+              "TIME": 0.15,
+              "VOLUME": 1.5,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "60, 173, 95",
+              "SIZE": 2,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3,
+              "OPACITY": 0.8,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 9,
+              "STUN": 0.9,
+              "SIZE": "8, 8, 12",
+              "POSITION": "0, 0, 5",
+              "ATTACK_TYPE": "Melee",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "LOOP",
+              "LOOP BACK": 4,
+              "LOOP AMOUNT": 4,
+              "HOLD": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789052202,
+              "TIME": 0.1,
+              "VOLUME": 1.2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "HPGIB",
+              "AMOUNT": 5,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.3,
+              "FORCE": "0, 20, 10",
+              "RAGDOLL": 0.5,
+              "FADE": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Medium",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "60, 173, 95",
+              "SIZE": "20, 0",
+              "POSITION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Field of View",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            }
+          ]
+        },
+        "Swordmaster Combo Air Fin": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 1.5,
+              "VALUE": 1.5,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                19
+              ],
+              "SPEED": 1.5,
+              "FADE_IN": 0.05,
+              "FADE_OUT": 0.1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789064601,
+              "TIME": 0.1,
+              "VOLUME": 1.8,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Beams",
+              "COLOR": "60, 173, 95",
+              "TIME": 0.2,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 12,
+              "STUN": 0.9,
+              "SIZE": "10, 10, 14",
+              "POSITION": "0, 0, 6",
+              "ATTACK_TYPE": "Melee",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.6,
+              "FORCE": "0, 36, 22",
+              "RAGDOLL": 1,
+              "TRUE RAGDOLL": true,
+              "FADE": 0.6,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789064602,
+              "TIME": 0.2,
+              "VOLUME": 2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "60, 173, 95",
+              "SIZE": 2.5,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "60, 173, 95",
+              "SIZE": "40, 0",
+              "POSITION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Field of View",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            }
+          ]
+        },
+        "Swordmaster Combo Hold Fin": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 2,
+              "VALUE": 2,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "STATE",
+              "STATE": "IFrame",
+              "TIME": 1.5,
+              "VALUE": 1.5,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                19
+              ],
+              "SPEED": 1.2,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789064701,
+              "TIME": 0.15,
+              "VOLUME": 1.8,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Medium",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "75, 214, 118",
+              "SIZE": 2,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "GRAB",
+              "BODY_PART": "HumanoidRootPart",
+              "BODY_PART2": "HumanoidRootPart",
+              "POSITION": "0, 0, 8",
+              "ROTATION": "0, 180, 0",
+              "TIME": 1,
+              "LAST HIT": 1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 14,
+              "STUN": 1.2,
+              "SIZE": "10, 10, 14",
+              "POSITION": "0, 0, 5",
+              "ATTACK_TYPE": "Melee",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.5,
+              "FORCE": "0, 34, 18",
+              "RAGDOLL": 0.8,
+              "TRUE RAGDOLL": true,
+              "FADE": 0.5,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789064702,
+              "TIME": 0.2,
+              "VOLUME": 2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Overlay",
+              "SIZE": 3,
+              "TIME": 0.3,
+              "OPACITY": 0.6,
+              "TEXTURE": 1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "75, 214, 118",
+              "SIZE": "30, 0",
+              "POSITION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Field of View",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            }
+          ]
+        },
+        "Swordmaster Combo Double Fin": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 1.5,
+              "VALUE": 1.5,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                19
+              ],
+              "SPEED": 1.5,
+              "FADE_IN": 0.05,
+              "FADE_OUT": 0.1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789064801,
+              "TIME": 0.1,
+              "VOLUME": 1.8,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Beams",
+              "COLOR": "81, 233, 128",
+              "TIME": 0.2,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 11,
+              "STUN": 0.8,
+              "SIZE": "10, 10, 14",
+              "POSITION": "0, 0, 6",
+              "ATTACK_TYPE": "Melee",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.6,
+              "FORCE": "0, 32, 20",
+              "RAGDOLL": 1,
+              "TRUE RAGDOLL": true,
+              "FADE": 0.6,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789064802,
+              "TIME": 0.2,
+              "VOLUME": 2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "81, 233, 128",
+              "SIZE": 2.5,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "81, 233, 128",
+              "SIZE": "40, 0",
+              "POSITION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Field of View",
+              "TIME": 0.3,
+              "LAST HIT": -1
             }
           ]
         }
@@ -26216,7 +30361,8 @@
           "ROTATION": "0, 0, 0",
           "STUN ANIM": true,
           "LINK USER": 0,
-          "BRANCH": "Hit"
+          "BRANCH": "Hit",
+          "BRANCH TARGET": "Royalguard Barrier Fin"
         },
         {
           "K_NAME": "WAIT",
@@ -26279,7 +30425,8 @@
               "ROTATION": "0, 0, 0",
               "STUN ANIM": true,
               "LINK USER": 0,
-              "BRANCH": "Hit"
+              "BRANCH": "Hit",
+              "BRANCH TARGET": "Royalguard Barrier Air Fin"
             },
             {
               "K_NAME": "VISUAL",
@@ -26366,7 +30513,8 @@
               "STUN ANIM": true,
               "LINK USER": 0,
               "BRANCH": "Hit",
-              "LAST HIT": -1
+              "LAST HIT": -1,
+              "BRANCH TARGET": "Royalguard Barrier Hold Fin"
             },
             {
               "K_NAME": "LOOP",
@@ -26442,7 +30590,8 @@
               "ROTATION": "0, 0, 0",
               "STUN ANIM": true,
               "LINK USER": 0,
-              "BRANCH": "Hit"
+              "BRANCH": "Hit",
+              "BRANCH TARGET": "Royalguard Barrier Double Fin"
             },
             {
               "K_NAME": "VISUAL",
@@ -26504,6 +30653,431 @@
             {
               "K_NAME": "WAIT",
               "TIME": 0.15
+            }
+          ]
+        },
+        "Royalguard Barrier Fin": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 2,
+              "VALUE": 2,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                1,
+                14
+              ],
+              "SPEED": 1,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789052301,
+              "TIME": 0.2,
+              "VOLUME": 2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "75, 214, 118",
+              "SIZE": 3,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.4,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 11,
+              "STUN": 1.2,
+              "SIZE": "14, 14, 18",
+              "POSITION": "0, 0, 6",
+              "ATTACK_TYPE": "Melee",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.4,
+              "FORCE": "0, -28, 0",
+              "RAGDOLL": 0.6,
+              "FADE": 0.4,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789052302,
+              "TIME": 0.15,
+              "VOLUME": 2.5,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Overlay",
+              "SIZE": 4,
+              "TIME": 0.3,
+              "OPACITY": 0.7,
+              "TEXTURE": 1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "75, 214, 118",
+              "SIZE": "50, 0",
+              "POSITION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Field of View",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            }
+          ]
+        },
+        "Royalguard Barrier Air Fin": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 1.5,
+              "VALUE": 1.5,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                1,
+                14
+              ],
+              "SPEED": 1.5,
+              "FADE_IN": 0.05,
+              "FADE_OUT": 0.1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789064901,
+              "TIME": 0.1,
+              "VOLUME": 1.8,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Beams",
+              "COLOR": "75, 214, 118",
+              "TIME": 0.2,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 11,
+              "STUN": 0.9,
+              "SIZE": "10, 10, 14",
+              "POSITION": "0, 0, 6",
+              "ATTACK_TYPE": "Melee",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.6,
+              "FORCE": "0, 34, 20",
+              "RAGDOLL": 1,
+              "TRUE RAGDOLL": true,
+              "FADE": 0.6,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789064902,
+              "TIME": 0.2,
+              "VOLUME": 2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "75, 214, 118",
+              "SIZE": 2.5,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "75, 214, 118",
+              "SIZE": "40, 0",
+              "POSITION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Field of View",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            }
+          ]
+        },
+        "Royalguard Barrier Hold Fin": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 2,
+              "VALUE": 2,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "STATE",
+              "STATE": "IFrame",
+              "TIME": 1.5,
+              "VALUE": 1.5,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                1,
+                14
+              ],
+              "SPEED": 1.2,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789065001,
+              "TIME": 0.15,
+              "VOLUME": 1.8,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Medium",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "81, 233, 128",
+              "SIZE": 2,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "GRAB",
+              "BODY_PART": "HumanoidRootPart",
+              "BODY_PART2": "HumanoidRootPart",
+              "POSITION": "0, 0, 8",
+              "ROTATION": "0, 180, 0",
+              "TIME": 1,
+              "LAST HIT": 1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 13,
+              "STUN": 1.1,
+              "SIZE": "10, 10, 14",
+              "POSITION": "0, 0, 5",
+              "ATTACK_TYPE": "Melee",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.5,
+              "FORCE": "0, 32, 18",
+              "RAGDOLL": 0.8,
+              "TRUE RAGDOLL": true,
+              "FADE": 0.5,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789065002,
+              "TIME": 0.2,
+              "VOLUME": 2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Overlay",
+              "SIZE": 3,
+              "TIME": 0.3,
+              "OPACITY": 0.6,
+              "TEXTURE": 1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "81, 233, 128",
+              "SIZE": "30, 0",
+              "POSITION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Field of View",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            }
+          ]
+        },
+        "Royalguard Barrier Double Fin": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 1.5,
+              "VALUE": 1.5,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                1,
+                14
+              ],
+              "SPEED": 1.5,
+              "FADE_IN": 0.05,
+              "FADE_OUT": 0.1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789065101,
+              "TIME": 0.1,
+              "VOLUME": 1.8,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Beams",
+              "COLOR": "60, 173, 95",
+              "TIME": 0.2,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 10,
+              "STUN": 0.8,
+              "SIZE": "10, 10, 14",
+              "POSITION": "0, 0, 6",
+              "ATTACK_TYPE": "Melee",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.6,
+              "FORCE": "0, 30, 18",
+              "RAGDOLL": 1,
+              "TRUE RAGDOLL": true,
+              "FADE": 0.6,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789065102,
+              "TIME": 0.2,
+              "VOLUME": 2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "TIME": 0.2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "60, 173, 95",
+              "SIZE": 2.5,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3,
+              "OPACITY": 0.9,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "60, 173, 95",
+              "SIZE": "40, 0",
+              "POSITION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Field of View",
+              "TIME": 0.3,
+              "LAST HIT": -1
             }
           ]
         }
@@ -26822,7 +31396,8 @@
           "ATTACK_TYPE": "Melee",
           "BRANCH": "Execution Finish",
           "BLOCKABLE": false,
-          "LAST HIT": -1
+          "LAST HIT": -1,
+          "BRANCH TARGET": "Mega Finish"
         },
         {
           "K_NAME": "VELO",
@@ -26967,6 +31542,99 @@
             {
               "K_NAME": "WAIT",
               "TIME": 0.1
+            }
+          ]
+        },
+        "Mega Finish": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "STATE",
+              "STATE": "DirectionLock",
+              "TIME": 3,
+              "VALUE": 3,
+              "LAST HIT": -1,
+              "CHECK": false
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "TIME": 0.5,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Overlay",
+              "SIZE": 8,
+              "TIME": 0.5,
+              "OPACITY": 0.9,
+              "TEXTURE": 1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "81, 233, 128",
+              "SIZE": 5,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.5,
+              "OPACITY": 1,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "81, 233, 128",
+              "SIZE": "100, 0",
+              "POSITION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "84, 239, 131",
+              "SIZE": "60, 0",
+              "POSITION": "0, 0, 0",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789053001,
+              "TIME": 0.3,
+              "VOLUME": 3,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789053002,
+              "TIME": 0.2,
+              "VOLUME": 2,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.8,
+              "FORCE": "0, 70, 35",
+              "RAGDOLL": 1.2,
+              "TRUE RAGDOLL": true,
+              "FADE": 0.8,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Distortion",
+              "SIZE": 150,
+              "TIME": 0.5,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.5,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Field of View",
+              "TIME": 0.5,
+              "LAST HIT": -1
             }
           ]
         }
