@@ -28,11 +28,12 @@ export async function generateStaticParams() {
 }
 
 interface PageProps {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 export default async function CharacterDetailPage({ params }: PageProps) {
-  const { char, raw } = await loadCharacter(params.slug);
+  const { slug } = await params;
+  const { char, raw } = await loadCharacter(slug);
   if (!char) notFound();
 
   const build = buildCharacter(char);
@@ -82,7 +83,7 @@ export default async function CharacterDetailPage({ params }: PageProps) {
           </div>
         </div>
         <div className="char-header-actions">
-          <Link className="btn primary" href={`/studio?character=${params.slug}`}>⚡ Open in Studio</Link>
+          <Link className="btn primary" href={`/studio?character=${slug}`}>⚡ Open in Studio</Link>
         </div>
       </header>
 

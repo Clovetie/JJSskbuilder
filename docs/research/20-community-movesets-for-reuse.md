@@ -222,3 +222,24 @@ game's own editor writes it — a boolean toggle, never a string expression:
 - Do **not** emit `CHECK: true` without a `BRANCH` — a branchless check is a
   dead no-op (check outranks set). Clear/set-then-clear stances stay **SET**
   nodes (`SET: true, TIME: 0` then `SET: true, TIME: 1e38`), not checks.
+
+## Web-sourced mix for `verdant-calamity.json` (2026-12-24)
+
+A **new** green/nature character was assembled by editing existing community
+movesets and web-fetched assets — no moves invented from scratch.
+
+| Web source | Author / URL | What was edited in |
+| --- | --- | --- |
+| **Hanami Ultimate** (Vessel) | Discord share · [jjsbuilder.com/moveset-codes/hanami-ultimate/](https://jjsbuilder.com/moveset-codes/hanami-ultimate/) | Disaster-plants palette and motif: Root Swarm, Lasso, Surging Thorns, Bud Shot, Spikes Spear, Flower Field; root/thorn/petal finisher naming. |
+| **Disaster Plants (Hanami) official move & sound catalog** | [jjsbuilder.com/characters/hanami-jjs/](https://jjsbuilder.com/characters/hanami-jjs/) · [sound IDs](https://jjsbuilder.com/ids/sound-ids/?character=Hanami) | Move names + cooldowns (Root Swarm 16, Defense Response 18, Bud Shot / Special −4 s) and verified SFX `102970184623188`, `103290587422612`, `115026144285429`, `132548164020742`, `107077525770659`, `83883449987100`, `117000088170934`, `76363463402061`, `92699785397200`, `98476421854862`. |
+| **Hanami JJS VFX Preset** | TheNoob · [jjsbuilder.com/particle-vfx/hanami-vfx-preset/](https://jjsbuilder.com/particle-vfx/hanami-vfx-preset/) | Decoded plant `Mesh` visuals (`TEXTURE 120135523983185`, mesh IDs `75558328501499`, `138083297868363`, `88920433570197`, `103750917612025`, `85327065912737`, `85618029791241`, `118992833670740`, `98934999195671`, `80801295483616`), particle emitter `TEXTURE 16101308455`, SFX `70368862351097` / `115236945194905`, sage trail `172, 203, 163`. |
+| **JJS Skill Builder Variants / Branch guides** | [how-to-make-variants](https://jjsbuilder.com/guides/how-to-make-variants-in-jjs-skill-builder/) · [branch & hit-cancel](https://jjsbuilder.com/guides/jjs-skill-builder-branch-and-hit-cancel-guide/) · [wiki handbook](./17-skill-builder-wiki.md) | Branch hub with native `AIR` / `HOLD` gates, `LOOP HOLD` charge path, use-twice `HOLD FOR` / ready-tag variant grammar, ground/air/hold/double/finisher split. |
+| **Overdrive, Pre-Shinjuku, IZSeal, M1 Killer, Sekiro, Scorpion, Spider-Man, Dio** | rows 1–26 above · [Overdrive](https://jjsbuilder.com/moveset-codes/overdrive-jjs-moveset-code-depozz/) | Already-ported community mechanics reused by editing the shipped Chloē / Vessel / Double or Nothing / Ashborn blocks: Energized Rush confirm & ga3 grab ender, Discharge Barrage grab payoff, Detroit Impact carry, Vector Demolisher blink-grab, Atomic Release debris, Charged Uppercut true-ragdoll launch, Mikiri stomp, Scorpion free hit, Web Trap, time-stop beat. |
+
+**Edited structure:** 4 MELEE (JJS-accurate M1 framework), 24 SKILL =
+`3 stances × 4 keys × (base AWK | awakening AWK2)` with `Photosynthesis`
+clear-then-SET mode ladder, 1 SPECIAL, 1 AWAKENING (`Disaster Bloom`), 1 CHASE.
+Each SKILL keeps the five requested routes: ground (`Active`), aerial (`Air`,
+`AIR` Req), hold (`Hold`, `HOLD` Req + `LOOP HOLD`), double tap (`Double`,
+per-skill `<Skill>Ready` tag TIME 4 from row's use-twice pattern), and finisher
+(`Fin` at Bloom ≥ 4 plus `<Skill> [Air|Hold|Double] Fin` hit-confirm enders).
