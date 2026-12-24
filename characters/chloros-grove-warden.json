@@ -10,6 +10,33 @@
       "slot": "MELEE",
       "line": [
         {
+          "K_NAME": "TAG",
+          "TAG": "Air",
+          "CHECK": true,
+          "VALUE": 1,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Air"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Twice",
+          "CHECK": true,
+          "VALUE": 1,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Double"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Hold",
+          "CHECK": true,
+          "VALUE": 1,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Hold"
+        },
+        {
           "ADD/REMOVE": false,
           "TAG": "Mode",
           "SET": false,
@@ -666,6 +693,200 @@
             }
           ],
           "Req": []
+        },
+        "Air": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.05
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                18
+              ],
+              "SPEED": 1.3,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.15
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789020001,
+              "TIME": 0.1,
+              "VOLUME": 1.2
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.4,
+              "FORCE": "0, -8, 20",
+              "FADE": 0.4
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 4,
+              "STUN": 0.7,
+              "SIZE": "9, 9, 12",
+              "POSITION": "0, -2, 3",
+              "ATTACK_TYPE": "Melee",
+              "BRANCH": "Hit",
+              "BLOCKABLE": true
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "75, 216, 119",
+              "SIZE": 0.9,
+              "POSITION": "0, -2, 0",
+              "TIME": 0.2,
+              "OPACITY": 0.7
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Air",
+              "ADD/REMOVE": "Remove",
+              "SET": false,
+              "VALUE": 1,
+              "TIME": 0.01,
+              "CHECK": false
+            }
+          ]
+        },
+        "Hold": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.1
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                18
+              ],
+              "SPEED": 0.6,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789020100,
+              "TIME": 0.2,
+              "VOLUME": 1.5
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Glow",
+              "COLOR": "81, 233, 128",
+              "SIZE": 1.5,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.8,
+              "OPACITY": 0.7
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.5
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 7,
+              "STUN": 1.2,
+              "SIZE": "10, 10, 14",
+              "POSITION": "0, 0, 5",
+              "ATTACK_TYPE": "Melee",
+              "BRANCH": "Hit",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "LOOP",
+              "LOOP BACK": 5,
+              "LOOP AMOUNT": 2,
+              "HOLD": true
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Hold",
+              "ADD/REMOVE": "Remove",
+              "SET": false,
+              "VALUE": 1,
+              "TIME": 0.01,
+              "CHECK": false
+            }
+          ]
+        },
+        "Double": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.03
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                18
+              ],
+              "SPEED": 1.5,
+              "FADE_IN": 0.05,
+              "FADE_OUT": 0.1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789020200,
+              "TIME": 0.08,
+              "VOLUME": 1.3
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.2,
+              "FORCE": "0, 5, 10",
+              "FADE": 0.2
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 5,
+              "STUN": 0.6,
+              "SIZE": "9, 9, 11",
+              "POSITION": "0, 0, 5",
+              "ATTACK_TYPE": "Melee",
+              "BRANCH": "Hit",
+              "BLOCKABLE": true
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "78, 224, 123",
+              "SIZE": 0.9,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.15,
+              "OPACITY": 0.7
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.2
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Twice",
+              "ADD/REMOVE": "Remove",
+              "SET": false,
+              "VALUE": 1,
+              "TIME": 0.01,
+              "CHECK": false
+            }
+          ]
         }
       }
     },
@@ -673,6 +894,33 @@
       "name": "Briar Hook",
       "slot": "MELEE",
       "line": [
+        {
+          "K_NAME": "TAG",
+          "TAG": "Air",
+          "CHECK": true,
+          "VALUE": 1,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Air"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Twice",
+          "CHECK": true,
+          "VALUE": 1,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Double"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Hold",
+          "CHECK": true,
+          "VALUE": 1,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Hold"
+        },
         {
           "ADD/REMOVE": false,
           "TAG": "Mode",
@@ -1401,6 +1649,200 @@
             }
           ],
           "Req": []
+        },
+        "Air": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.05
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                19
+              ],
+              "SPEED": 1.3,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.15
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789020002,
+              "TIME": 0.1,
+              "VOLUME": 1.2
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.4,
+              "FORCE": "0, -6, 25",
+              "FADE": 0.4
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 5,
+              "STUN": 0.8,
+              "SIZE": "9, 9, 12",
+              "POSITION": "0, -2, 3",
+              "ATTACK_TYPE": "Melee",
+              "BRANCH": "Hit",
+              "BLOCKABLE": true
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "75, 216, 119",
+              "SIZE": 0.9,
+              "POSITION": "0, -2, 0",
+              "TIME": 0.2,
+              "OPACITY": 0.7
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Air",
+              "ADD/REMOVE": "Remove",
+              "SET": false,
+              "VALUE": 1,
+              "TIME": 0.01,
+              "CHECK": false
+            }
+          ]
+        },
+        "Hold": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.1
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                19
+              ],
+              "SPEED": 0.6,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789020101,
+              "TIME": 0.2,
+              "VOLUME": 1.5
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Glow",
+              "COLOR": "81, 233, 128",
+              "SIZE": 1.5,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.8,
+              "OPACITY": 0.7
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.5
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 8,
+              "STUN": 1.3,
+              "SIZE": "11, 11, 15",
+              "POSITION": "0, 0, 5",
+              "ATTACK_TYPE": "Melee",
+              "BRANCH": "Hit",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "LOOP",
+              "LOOP BACK": 5,
+              "LOOP AMOUNT": 2,
+              "HOLD": true
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Hold",
+              "ADD/REMOVE": "Remove",
+              "SET": false,
+              "VALUE": 1,
+              "TIME": 0.01,
+              "CHECK": false
+            }
+          ]
+        },
+        "Double": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.03
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                19
+              ],
+              "SPEED": 1.5,
+              "FADE_IN": 0.05,
+              "FADE_OUT": 0.1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789020201,
+              "TIME": 0.08,
+              "VOLUME": 1.3
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.2,
+              "FORCE": "0, 8, 15",
+              "FADE": 0.2
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 6,
+              "STUN": 0.7,
+              "SIZE": "9, 9, 11",
+              "POSITION": "0, 0, 5",
+              "ATTACK_TYPE": "Melee",
+              "BRANCH": "Hit",
+              "BLOCKABLE": true
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "78, 224, 123",
+              "SIZE": 0.9,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.15,
+              "OPACITY": 0.7
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.2
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Twice",
+              "ADD/REMOVE": "Remove",
+              "SET": false,
+              "VALUE": 1,
+              "TIME": 0.01,
+              "CHECK": false
+            }
+          ]
         }
       }
     },
@@ -1408,6 +1850,33 @@
       "name": "Thorn Rip",
       "slot": "MELEE",
       "line": [
+        {
+          "K_NAME": "TAG",
+          "TAG": "Air",
+          "CHECK": true,
+          "VALUE": 1,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Air"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Twice",
+          "CHECK": true,
+          "VALUE": 1,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Double"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Hold",
+          "CHECK": true,
+          "VALUE": 1,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Hold"
+        },
         {
           "ADD/REMOVE": false,
           "TAG": "Mode",
@@ -2111,6 +2580,200 @@
             }
           ],
           "Req": []
+        },
+        "Air": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.05
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                20
+              ],
+              "SPEED": 1.3,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.15
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789020003,
+              "TIME": 0.1,
+              "VOLUME": 1.2
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.4,
+              "FORCE": "0, -10, 18",
+              "FADE": 0.4
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 6,
+              "STUN": 0.75,
+              "SIZE": "9, 9, 12",
+              "POSITION": "0, -2, 3",
+              "ATTACK_TYPE": "Melee",
+              "BRANCH": "Hit",
+              "BLOCKABLE": true
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "75, 216, 119",
+              "SIZE": 0.9,
+              "POSITION": "0, -2, 0",
+              "TIME": 0.2,
+              "OPACITY": 0.7
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Air",
+              "ADD/REMOVE": "Remove",
+              "SET": false,
+              "VALUE": 1,
+              "TIME": 0.01,
+              "CHECK": false
+            }
+          ]
+        },
+        "Hold": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.1
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                20
+              ],
+              "SPEED": 0.6,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789020102,
+              "TIME": 0.2,
+              "VOLUME": 1.5
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Glow",
+              "COLOR": "81, 233, 128",
+              "SIZE": 1.5,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.8,
+              "OPACITY": 0.7
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.5
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 9,
+              "STUN": 1.1,
+              "SIZE": "12, 12, 16",
+              "POSITION": "0, 0, 5",
+              "ATTACK_TYPE": "Melee",
+              "BRANCH": "Hit",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "LOOP",
+              "LOOP BACK": 5,
+              "LOOP AMOUNT": 2,
+              "HOLD": true
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Hold",
+              "ADD/REMOVE": "Remove",
+              "SET": false,
+              "VALUE": 1,
+              "TIME": 0.01,
+              "CHECK": false
+            }
+          ]
+        },
+        "Double": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.03
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                20
+              ],
+              "SPEED": 1.5,
+              "FADE_IN": 0.05,
+              "FADE_OUT": 0.1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789020202,
+              "TIME": 0.08,
+              "VOLUME": 1.3
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.2,
+              "FORCE": "0, 6, 12",
+              "FADE": 0.2
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 7,
+              "STUN": 0.65,
+              "SIZE": "9, 9, 11",
+              "POSITION": "0, 0, 5",
+              "ATTACK_TYPE": "Melee",
+              "BRANCH": "Hit",
+              "BLOCKABLE": true
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "78, 224, 123",
+              "SIZE": 0.9,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.15,
+              "OPACITY": 0.7
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.2
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Twice",
+              "ADD/REMOVE": "Remove",
+              "SET": false,
+              "VALUE": 1,
+              "TIME": 0.01,
+              "CHECK": false
+            }
+          ]
         }
       }
     },
@@ -2118,6 +2781,33 @@
       "name": "Grove Slam",
       "slot": "MELEE",
       "line": [
+        {
+          "K_NAME": "TAG",
+          "TAG": "Air",
+          "CHECK": true,
+          "VALUE": 1,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Air"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Twice",
+          "CHECK": true,
+          "VALUE": 1,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Double"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Hold",
+          "CHECK": true,
+          "VALUE": 1,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Hold"
+        },
         {
           "K_NAME": "SFX",
           "ID": 123456789012345,
@@ -3981,6 +4671,200 @@
             }
           ],
           "Req": []
+        },
+        "Air": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.05
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                24
+              ],
+              "SPEED": 1.3,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.15
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789020004,
+              "TIME": 0.1,
+              "VOLUME": 1.2
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.4,
+              "FORCE": "0, -15, 30",
+              "FADE": 0.4
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 7,
+              "STUN": 0.9,
+              "SIZE": "9, 9, 12",
+              "POSITION": "0, -2, 3",
+              "ATTACK_TYPE": "Melee",
+              "BRANCH": "M4 Hit",
+              "BLOCKABLE": true
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "75, 216, 119",
+              "SIZE": 0.9,
+              "POSITION": "0, -2, 0",
+              "TIME": 0.2,
+              "OPACITY": 0.7
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Air",
+              "ADD/REMOVE": "Remove",
+              "SET": false,
+              "VALUE": 1,
+              "TIME": 0.01,
+              "CHECK": false
+            }
+          ]
+        },
+        "Hold": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.1
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                24
+              ],
+              "SPEED": 0.6,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789020103,
+              "TIME": 0.2,
+              "VOLUME": 1.5
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Glow",
+              "COLOR": "81, 233, 128",
+              "SIZE": 1.5,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.8,
+              "OPACITY": 0.7
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.5
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 11,
+              "STUN": 1.5,
+              "SIZE": "14, 14, 18",
+              "POSITION": "0, 0, 5",
+              "ATTACK_TYPE": "Melee",
+              "BRANCH": "M4 Hit",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "LOOP",
+              "LOOP BACK": 5,
+              "LOOP AMOUNT": 2,
+              "HOLD": true
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Hold",
+              "ADD/REMOVE": "Remove",
+              "SET": false,
+              "VALUE": 1,
+              "TIME": 0.01,
+              "CHECK": false
+            }
+          ]
+        },
+        "Double": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.03
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                24
+              ],
+              "SPEED": 1.5,
+              "FADE_IN": 0.05,
+              "FADE_OUT": 0.1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789020203,
+              "TIME": 0.08,
+              "VOLUME": 1.3
+            },
+            {
+              "K_NAME": "VELO",
+              "TIME": 0.2,
+              "FORCE": "0, 10, 20",
+              "FADE": 0.2
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 8,
+              "STUN": 0.8,
+              "SIZE": "9, 9, 11",
+              "POSITION": "0, 0, 5",
+              "ATTACK_TYPE": "Melee",
+              "BRANCH": "M4 Hit",
+              "BLOCKABLE": true
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "78, 224, 123",
+              "SIZE": 0.9,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.15,
+              "OPACITY": 0.7
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.2
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Twice",
+              "ADD/REMOVE": "Remove",
+              "SET": false,
+              "VALUE": 1,
+              "TIME": 0.01,
+              "CHECK": false
+            }
+          ]
         }
       }
     },
@@ -24138,6 +25022,1951 @@
             {
               "K_NAME": "WAIT",
               "TIME": 0.15
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Rebellion Slash",
+      "slot": "SKILL",
+      "key": 9,
+      "cooldown": 3,
+      "line": [
+        {
+          "K_NAME": "TAG",
+          "TAG": "Air",
+          "CHECK": true,
+          "VALUE": 1,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Air"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Twice",
+          "CHECK": true,
+          "VALUE": 1,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Double"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Hold",
+          "CHECK": true,
+          "VALUE": 1,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Hold"
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.05
+        },
+        {
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            13,
+            18
+          ],
+          "SPEED": 1,
+          "FADE_IN": 0.1,
+          "FADE_OUT": 0.1
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 123456789030009,
+          "TIME": 0.1,
+          "VOLUME": 1
+        },
+        {
+          "DAMAGE": 8,
+          "SINGLE TARGET": true,
+          "CAN KILL": false,
+          "BLOCKABLE": true,
+          "STUN ANIM": false,
+          "CLEAR KNOCKBACK": true,
+          "STUN": 0.8,
+          "DEBREE": 0,
+          "LINK USER": 0,
+          "POSITION": "0, 0, 6",
+          "ATTACK TYPE": "Melee",
+          "IGNORE WAKEUP": true,
+          "HIT RAGDOLL": false,
+          "PREVIEW": [
+            0,
+            15
+          ],
+          "360 BLOCK": true,
+          "ROTATION": "0, 0, 0",
+          "BRANCH FINISHER": "Hit.2",
+          "HIT USER": false,
+          "CANCEL ENEMY": true,
+          "K_NAME": "HITBOX",
+          "SIZE": "8.5, 8.5, 10",
+          "BRANCH": "Hit"
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.2
+        }
+      ],
+      "req": [],
+      "prop": [],
+      "branches": {
+        "Air": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.05
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                18
+              ],
+              "SPEED": 1.4,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.15
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789030109,
+              "TIME": 0.1,
+              "VOLUME": 1.2
+            },
+            {
+              "RELATIVE FROM BRANCH": true,
+              "TRACK": false,
+              "TIME": 0.4,
+              "TRUE RAGDOLL": false,
+              "FADE": 0.4,
+              "RAGDOLL": 0,
+              "K_NAME": "VELO",
+              "LAST HIT": -1,
+              "FORCE": "0, -10, 25"
+            },
+            {
+              "DAMAGE": 9,
+              "SINGLE TARGET": true,
+              "CAN KILL": false,
+              "BLOCKABLE": true,
+              "STUN ANIM": false,
+              "CLEAR KNOCKBACK": true,
+              "STUN": 0.7,
+              "DEBREE": 0,
+              "LINK USER": 0,
+              "POSITION": "0, 0, 6",
+              "ATTACK TYPE": "Melee",
+              "IGNORE WAKEUP": true,
+              "HIT RAGDOLL": false,
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "360 BLOCK": true,
+              "ROTATION": "0, 0, 0",
+              "BRANCH FINISHER": "Hit.2",
+              "HIT USER": false,
+              "CANCEL ENEMY": true,
+              "K_NAME": "HITBOX",
+              "SIZE": "8.5, 8.5, 10",
+              "BRANCH": "Hit"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "75, 216, 119",
+              "SIZE": 0.9,
+              "POSITION": "0, -2, 0",
+              "TIME": 0.2,
+              "OPACITY": 0.7
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Air",
+              "ADD/REMOVE": "Remove",
+              "SET": false,
+              "VALUE": 1,
+              "TIME": 0.01,
+              "CHECK": false
+            }
+          ]
+        },
+        "Hold": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.1
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                18
+              ],
+              "SPEED": 0.6,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789030209,
+              "TIME": 0.2,
+              "VOLUME": 1.5
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Glow",
+              "COLOR": "81, 233, 128",
+              "SIZE": 1.5,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.8,
+              "OPACITY": 0.7
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.5
+            },
+            {
+              "DAMAGE": 14,
+              "SINGLE TARGET": true,
+              "CAN KILL": false,
+              "BLOCKABLE": false,
+              "STUN ANIM": false,
+              "CLEAR KNOCKBACK": true,
+              "STUN": 1.3,
+              "DEBREE": 0,
+              "LINK USER": 0,
+              "POSITION": "0, 0, 6",
+              "ATTACK TYPE": "Melee",
+              "IGNORE WAKEUP": true,
+              "HIT RAGDOLL": false,
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "360 BLOCK": true,
+              "ROTATION": "0, 0, 0",
+              "BRANCH FINISHER": "Hit.2",
+              "HIT USER": false,
+              "CANCEL ENEMY": true,
+              "K_NAME": "HITBOX",
+              "SIZE": "12, 12, 16",
+              "BRANCH": "Hit",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "LOOP",
+              "LOOP BACK": 6,
+              "LOOP AMOUNT": 3,
+              "HOLD": true
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Hold",
+              "ADD/REMOVE": "Remove",
+              "SET": false,
+              "VALUE": 1,
+              "TIME": 0.01,
+              "CHECK": false
+            }
+          ]
+        },
+        "Double": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.03
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                18
+              ],
+              "SPEED": 1.5,
+              "FADE_IN": 0.05,
+              "FADE_OUT": 0.1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789030309,
+              "TIME": 0.08,
+              "VOLUME": 1.3
+            },
+            {
+              "RELATIVE FROM BRANCH": true,
+              "TRACK": false,
+              "TIME": 0.2,
+              "TRUE RAGDOLL": false,
+              "FADE": 0.2,
+              "RAGDOLL": 0,
+              "K_NAME": "VELO",
+              "LAST HIT": -1,
+              "FORCE": "0, 8, 18"
+            },
+            {
+              "DAMAGE": 10,
+              "SINGLE TARGET": true,
+              "CAN KILL": false,
+              "BLOCKABLE": true,
+              "STUN ANIM": false,
+              "CLEAR KNOCKBACK": true,
+              "STUN": 0.7,
+              "DEBREE": 0,
+              "LINK USER": 0,
+              "POSITION": "0, 0, 6",
+              "ATTACK TYPE": "Melee",
+              "IGNORE WAKEUP": true,
+              "HIT RAGDOLL": false,
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "360 BLOCK": true,
+              "ROTATION": "0, 0, 0",
+              "BRANCH FINISHER": "Hit.2",
+              "HIT USER": false,
+              "CANCEL ENEMY": true,
+              "K_NAME": "HITBOX",
+              "SIZE": "8.5, 8.5, 10",
+              "BRANCH": "Hit"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "78, 224, 123",
+              "SIZE": 0.9,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.15,
+              "OPACITY": 0.7
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.2
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Twice",
+              "ADD/REMOVE": "Remove",
+              "SET": false,
+              "VALUE": 1,
+              "TIME": 0.01,
+              "CHECK": false
+            }
+          ]
+        },
+        "Hit": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "73, 209, 115",
+              "SIZE": 1,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.2,
+              "OPACITY": 0.7
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789030409,
+              "TIME": 0.1,
+              "VOLUME": 1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.15
+            }
+          ]
+        },
+        "Blocked": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789030509,
+              "TIME": 0.1,
+              "VOLUME": 0.8
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.15
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Trickster Dash",
+      "slot": "SKILL",
+      "key": 10,
+      "cooldown": 2,
+      "line": [
+        {
+          "K_NAME": "TAG",
+          "TAG": "Air",
+          "CHECK": true,
+          "VALUE": 1,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Air"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Twice",
+          "CHECK": true,
+          "VALUE": 1,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Double"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Hold",
+          "CHECK": true,
+          "VALUE": 1,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Hold"
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.05
+        },
+        {
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            8,
+            6
+          ],
+          "SPEED": 1,
+          "FADE_IN": 0.1,
+          "FADE_OUT": 0.1
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 123456789030010,
+          "TIME": 0.1,
+          "VOLUME": 1
+        },
+        {
+          "SIZE": "8, 7, 12",
+          "SINGLE TARGET": false,
+          "CAN KILL": true,
+          "BLOCKABLE": true,
+          "ATTACK TYPE": "Melee",
+          "PREVIEW": [
+            0,
+            15
+          ],
+          "STUN": 0.5,
+          "DEBREE": 0,
+          "IGNORE WAKEUP": true,
+          "POSITION": "0, 0, 4.5",
+          "HIT USER": false,
+          "HIT RAGDOLL": false,
+          "BRANCH FINISHER": "C. FisCheck",
+          "360 BLOCK": false,
+          "K_NAME": "HITBOX",
+          "DAMAGE": 4,
+          "CANCEL ENEMY": true,
+          "CLEAR KNOCKBACK": false,
+          "ROTATION": "0, 0, 0",
+          "LINK USER": 0,
+          "STUN ANIM": true,
+          "BRANCH": "Hit"
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.2
+        }
+      ],
+      "req": [],
+      "prop": [],
+      "branches": {
+        "Air": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.05
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                8,
+                6
+              ],
+              "SPEED": 1.4,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.15
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789030110,
+              "TIME": 0.1,
+              "VOLUME": 1.2
+            },
+            {
+              "RELATIVE FROM BRANCH": false,
+              "TRACK": true,
+              "TIME": 0.4,
+              "TRUE RAGDOLL": false,
+              "FORCE": "0, 0, 45",
+              "RAGDOLL": 0,
+              "K_NAME": "VELO",
+              "LAST HIT": -1,
+              "FADE": 0.4
+            },
+            {
+              "SIZE": "8, 7, 12",
+              "SINGLE TARGET": false,
+              "CAN KILL": true,
+              "BLOCKABLE": true,
+              "ATTACK TYPE": "Melee",
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "STUN": 0.45,
+              "DEBREE": 0,
+              "IGNORE WAKEUP": true,
+              "POSITION": "0, 0, 4.5",
+              "HIT USER": false,
+              "HIT RAGDOLL": false,
+              "BRANCH FINISHER": "C. FisCheck",
+              "360 BLOCK": false,
+              "K_NAME": "HITBOX",
+              "DAMAGE": 5,
+              "CANCEL ENEMY": true,
+              "CLEAR KNOCKBACK": false,
+              "ROTATION": "0, 0, 0",
+              "LINK USER": 0,
+              "STUN ANIM": true,
+              "BRANCH": "Hit"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "75, 216, 119",
+              "SIZE": 0.9,
+              "POSITION": "0, -2, 0",
+              "TIME": 0.2,
+              "OPACITY": 0.7
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Air",
+              "ADD/REMOVE": "Remove",
+              "SET": false,
+              "VALUE": 1,
+              "TIME": 0.01,
+              "CHECK": false
+            }
+          ]
+        },
+        "Hold": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.1
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                8,
+                6
+              ],
+              "SPEED": 0.6,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789030210,
+              "TIME": 0.2,
+              "VOLUME": 1.5
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Glow",
+              "COLOR": "81, 233, 128",
+              "SIZE": 1.5,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.8,
+              "OPACITY": 0.7
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.5
+            },
+            {
+              "SIZE": "10, 10, 14",
+              "SINGLE TARGET": false,
+              "CAN KILL": true,
+              "BLOCKABLE": false,
+              "ATTACK TYPE": "Melee",
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "STUN": 0.9,
+              "DEBREE": 0,
+              "IGNORE WAKEUP": true,
+              "POSITION": "0, 0, 4.5",
+              "HIT USER": false,
+              "HIT RAGDOLL": false,
+              "BRANCH FINISHER": "C. FisCheck",
+              "360 BLOCK": false,
+              "K_NAME": "HITBOX",
+              "DAMAGE": 8,
+              "CANCEL ENEMY": true,
+              "CLEAR KNOCKBACK": false,
+              "ROTATION": "0, 0, 0",
+              "LINK USER": 0,
+              "STUN ANIM": true,
+              "BRANCH": "Hit",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "LOOP",
+              "LOOP BACK": 6,
+              "LOOP AMOUNT": 3,
+              "HOLD": true
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Hold",
+              "ADD/REMOVE": "Remove",
+              "SET": false,
+              "VALUE": 1,
+              "TIME": 0.01,
+              "CHECK": false
+            }
+          ]
+        },
+        "Double": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.03
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                8,
+                6
+              ],
+              "SPEED": 1.5,
+              "FADE_IN": 0.05,
+              "FADE_OUT": 0.1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789030310,
+              "TIME": 0.08,
+              "VOLUME": 1.3
+            },
+            {
+              "RELATIVE FROM BRANCH": false,
+              "TRACK": true,
+              "TIME": 0.2,
+              "TRUE RAGDOLL": false,
+              "FORCE": "0, 5, 30",
+              "RAGDOLL": 0,
+              "K_NAME": "VELO",
+              "LAST HIT": -1,
+              "FADE": 0.2
+            },
+            {
+              "SIZE": "8, 7, 12",
+              "SINGLE TARGET": false,
+              "CAN KILL": true,
+              "BLOCKABLE": true,
+              "ATTACK TYPE": "Melee",
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "STUN": 0.5,
+              "DEBREE": 0,
+              "IGNORE WAKEUP": true,
+              "POSITION": "0, 0, 4.5",
+              "HIT USER": false,
+              "HIT RAGDOLL": false,
+              "BRANCH FINISHER": "C. FisCheck",
+              "360 BLOCK": false,
+              "K_NAME": "HITBOX",
+              "DAMAGE": 6,
+              "CANCEL ENEMY": true,
+              "CLEAR KNOCKBACK": false,
+              "ROTATION": "0, 0, 0",
+              "LINK USER": 0,
+              "STUN ANIM": true,
+              "BRANCH": "Hit"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "78, 224, 123",
+              "SIZE": 0.9,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.15,
+              "OPACITY": 0.7
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.2
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Twice",
+              "ADD/REMOVE": "Remove",
+              "SET": false,
+              "VALUE": 1,
+              "TIME": 0.01,
+              "CHECK": false
+            }
+          ]
+        },
+        "Hit": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "73, 209, 115",
+              "SIZE": 1,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.2,
+              "OPACITY": 0.7
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789030410,
+              "TIME": 0.1,
+              "VOLUME": 1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.15
+            }
+          ]
+        },
+        "Blocked": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789030510,
+              "TIME": 0.1,
+              "VOLUME": 0.8
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.15
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Swordmaster Combo",
+      "slot": "SKILL",
+      "key": 11,
+      "cooldown": 4,
+      "line": [
+        {
+          "K_NAME": "TAG",
+          "TAG": "Air",
+          "CHECK": true,
+          "VALUE": 1,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Air"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Twice",
+          "CHECK": true,
+          "VALUE": 1,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Double"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Hold",
+          "CHECK": true,
+          "VALUE": 1,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Hold"
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.05
+        },
+        {
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            13,
+            19
+          ],
+          "SPEED": 1,
+          "FADE_IN": 0.1,
+          "FADE_OUT": 0.1
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 123456789030011,
+          "TIME": 0.1,
+          "VOLUME": 1
+        },
+        {
+          "SIZE": "55, 8, 125",
+          "SINGLE TARGET": false,
+          "BLOCKABLE": false,
+          "STUN ANIM": true,
+          "PREVIEW": [
+            0,
+            15
+          ],
+          "STUN": 0.7,
+          "DEBREE": -1.5,
+          "POSITION": "0, 0.7, 63",
+          "HIT RAGDOLL": true,
+          "DAMAGE": 6,
+          "ROTATION": "0, 0, -8",
+          "BRANCH FINISHER": "",
+          "K_NAME": "HITBOX",
+          "BRANCH": "Hit"
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.2
+        }
+      ],
+      "req": [],
+      "prop": [],
+      "branches": {
+        "Air": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.05
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                19
+              ],
+              "SPEED": 1.4,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.15
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789030111,
+              "TIME": 0.1,
+              "VOLUME": 1.2
+            },
+            {
+              "TIME": 0.4,
+              "K_NAME": "VELO",
+              "LAST HIT": 1,
+              "FORCE": "0, -8, 20",
+              "FADE": 0.4
+            },
+            {
+              "SIZE": "55, 8, 125",
+              "SINGLE TARGET": false,
+              "BLOCKABLE": false,
+              "STUN ANIM": true,
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "STUN": 0.65,
+              "DEBREE": -1.5,
+              "POSITION": "0, 0.7, 63",
+              "HIT RAGDOLL": true,
+              "DAMAGE": 7,
+              "ROTATION": "0, 0, -8",
+              "BRANCH FINISHER": "",
+              "K_NAME": "HITBOX",
+              "BRANCH": "Hit"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "75, 216, 119",
+              "SIZE": 0.9,
+              "POSITION": "0, -2, 0",
+              "TIME": 0.2,
+              "OPACITY": 0.7
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Air",
+              "ADD/REMOVE": "Remove",
+              "SET": false,
+              "VALUE": 1,
+              "TIME": 0.01,
+              "CHECK": false
+            }
+          ]
+        },
+        "Hold": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.1
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                19
+              ],
+              "SPEED": 0.6,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789030211,
+              "TIME": 0.2,
+              "VOLUME": 1.5
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Glow",
+              "COLOR": "81, 233, 128",
+              "SIZE": 1.5,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.8,
+              "OPACITY": 0.7
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.5
+            },
+            {
+              "SIZE": "11, 11, 15",
+              "SINGLE TARGET": false,
+              "BLOCKABLE": false,
+              "STUN ANIM": true,
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "STUN": 1.2,
+              "DEBREE": -1.5,
+              "POSITION": "0, 0.7, 63",
+              "HIT RAGDOLL": true,
+              "DAMAGE": 12,
+              "ROTATION": "0, 0, -8",
+              "BRANCH FINISHER": "",
+              "K_NAME": "HITBOX",
+              "BRANCH": "Hit",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "LOOP",
+              "LOOP BACK": 6,
+              "LOOP AMOUNT": 3,
+              "HOLD": true
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Hold",
+              "ADD/REMOVE": "Remove",
+              "SET": false,
+              "VALUE": 1,
+              "TIME": 0.01,
+              "CHECK": false
+            }
+          ]
+        },
+        "Double": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.03
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                19
+              ],
+              "SPEED": 1.5,
+              "FADE_IN": 0.05,
+              "FADE_OUT": 0.1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789030311,
+              "TIME": 0.08,
+              "VOLUME": 1.3
+            },
+            {
+              "TIME": 0.2,
+              "K_NAME": "VELO",
+              "LAST HIT": 1,
+              "FORCE": "0, 6, 15",
+              "FADE": 0.2
+            },
+            {
+              "SIZE": "55, 8, 125",
+              "SINGLE TARGET": false,
+              "BLOCKABLE": false,
+              "STUN ANIM": true,
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "STUN": 0.6,
+              "DEBREE": -1.5,
+              "POSITION": "0, 0.7, 63",
+              "HIT RAGDOLL": true,
+              "DAMAGE": 8,
+              "ROTATION": "0, 0, -8",
+              "BRANCH FINISHER": "",
+              "K_NAME": "HITBOX",
+              "BRANCH": "Hit"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "78, 224, 123",
+              "SIZE": 0.9,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.15,
+              "OPACITY": 0.7
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.2
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Twice",
+              "ADD/REMOVE": "Remove",
+              "SET": false,
+              "VALUE": 1,
+              "TIME": 0.01,
+              "CHECK": false
+            }
+          ]
+        },
+        "Hit": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "73, 209, 115",
+              "SIZE": 1,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.2,
+              "OPACITY": 0.7
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789030411,
+              "TIME": 0.1,
+              "VOLUME": 1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.15
+            }
+          ]
+        },
+        "Blocked": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789030511,
+              "TIME": 0.1,
+              "VOLUME": 0.8
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.15
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Royalguard Barrier",
+      "slot": "SKILL",
+      "key": 12,
+      "cooldown": 5,
+      "line": [
+        {
+          "K_NAME": "TAG",
+          "TAG": "Air",
+          "CHECK": true,
+          "VALUE": 1,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Air"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Twice",
+          "CHECK": true,
+          "VALUE": 1,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Double"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Hold",
+          "CHECK": true,
+          "VALUE": 1,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Hold"
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.05
+        },
+        {
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            1,
+            14
+          ],
+          "SPEED": 1,
+          "FADE_IN": 0.1,
+          "FADE_OUT": 0.1
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 123456789030012,
+          "TIME": 0.1,
+          "VOLUME": 1
+        },
+        {
+          "DAMAGE": 5,
+          "SINGLE TARGET": true,
+          "CAN KILL": true,
+          "BLOCKABLE": false,
+          "ATTACK TYPE": "Melee",
+          "PREVIEW": [
+            0,
+            15
+          ],
+          "STUN": 0.6,
+          "DEBREE": 0,
+          "HIT USER": false,
+          "POSITION": "0, -1, 4",
+          "IGNORE WAKEUP": true,
+          "HIT RAGDOLL": false,
+          "CLEAR KNOCKBACK": false,
+          "360 BLOCK": false,
+          "K_NAME": "HITBOX",
+          "CANCEL ENEMY": true,
+          "SIZE": "8, 10, 8",
+          "ROTATION": "0, 0, 0",
+          "STUN ANIM": true,
+          "LINK USER": 0,
+          "BRANCH": "Hit"
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.2
+        }
+      ],
+      "req": [],
+      "prop": [],
+      "branches": {
+        "Air": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.05
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                1,
+                14
+              ],
+              "SPEED": 1.4,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.15
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789030112,
+              "TIME": 0.1,
+              "VOLUME": 1.2
+            },
+            {
+              "TIME": 0.4,
+              "FORCE": "0, -5, 15",
+              "K_NAME": "VELO",
+              "FADE": 0.4
+            },
+            {
+              "DAMAGE": 6,
+              "SINGLE TARGET": true,
+              "CAN KILL": true,
+              "BLOCKABLE": false,
+              "ATTACK TYPE": "Melee",
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "STUN": 0.55,
+              "DEBREE": 0,
+              "HIT USER": false,
+              "POSITION": "0, -1, 4",
+              "IGNORE WAKEUP": true,
+              "HIT RAGDOLL": false,
+              "CLEAR KNOCKBACK": false,
+              "360 BLOCK": false,
+              "K_NAME": "HITBOX",
+              "CANCEL ENEMY": true,
+              "SIZE": "8, 10, 8",
+              "ROTATION": "0, 0, 0",
+              "STUN ANIM": true,
+              "LINK USER": 0,
+              "BRANCH": "Hit"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "75, 216, 119",
+              "SIZE": 0.9,
+              "POSITION": "0, -2, 0",
+              "TIME": 0.2,
+              "OPACITY": 0.7
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Air",
+              "ADD/REMOVE": "Remove",
+              "SET": false,
+              "VALUE": 1,
+              "TIME": 0.01,
+              "CHECK": false
+            }
+          ]
+        },
+        "Hold": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.1
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                1,
+                14
+              ],
+              "SPEED": 0.6,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789030212,
+              "TIME": 0.2,
+              "VOLUME": 1.5
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Glow",
+              "COLOR": "81, 233, 128",
+              "SIZE": 1.5,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.8,
+              "OPACITY": 0.7
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.5
+            },
+            {
+              "DAMAGE": 10,
+              "SINGLE TARGET": true,
+              "CAN KILL": true,
+              "BLOCKABLE": false,
+              "ATTACK TYPE": "Melee",
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "STUN": 1,
+              "DEBREE": 0,
+              "HIT USER": false,
+              "POSITION": "0, -1, 4",
+              "IGNORE WAKEUP": true,
+              "HIT RAGDOLL": false,
+              "CLEAR KNOCKBACK": false,
+              "360 BLOCK": false,
+              "K_NAME": "HITBOX",
+              "CANCEL ENEMY": true,
+              "SIZE": "12, 12, 16",
+              "ROTATION": "0, 0, 0",
+              "STUN ANIM": true,
+              "LINK USER": 0,
+              "BRANCH": "Hit",
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "LOOP",
+              "LOOP BACK": 6,
+              "LOOP AMOUNT": 3,
+              "HOLD": true
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Hold",
+              "ADD/REMOVE": "Remove",
+              "SET": false,
+              "VALUE": 1,
+              "TIME": 0.01,
+              "CHECK": false
+            }
+          ]
+        },
+        "Double": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.03
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                1,
+                14
+              ],
+              "SPEED": 1.5,
+              "FADE_IN": 0.05,
+              "FADE_OUT": 0.1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789030312,
+              "TIME": 0.08,
+              "VOLUME": 1.3
+            },
+            {
+              "TIME": 0.2,
+              "FORCE": "0, 4, 12",
+              "K_NAME": "VELO",
+              "FADE": 0.2
+            },
+            {
+              "DAMAGE": 7,
+              "SINGLE TARGET": true,
+              "CAN KILL": true,
+              "BLOCKABLE": false,
+              "ATTACK TYPE": "Melee",
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "STUN": 0.55,
+              "DEBREE": 0,
+              "HIT USER": false,
+              "POSITION": "0, -1, 4",
+              "IGNORE WAKEUP": true,
+              "HIT RAGDOLL": false,
+              "CLEAR KNOCKBACK": false,
+              "360 BLOCK": false,
+              "K_NAME": "HITBOX",
+              "CANCEL ENEMY": true,
+              "SIZE": "8, 10, 8",
+              "ROTATION": "0, 0, 0",
+              "STUN ANIM": true,
+              "LINK USER": 0,
+              "BRANCH": "Hit"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "78, 224, 123",
+              "SIZE": 0.9,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.15,
+              "OPACITY": 0.7
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.2
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Twice",
+              "ADD/REMOVE": "Remove",
+              "SET": false,
+              "VALUE": 1,
+              "TIME": 0.01,
+              "CHECK": false
+            }
+          ]
+        },
+        "Hit": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "73, 209, 115",
+              "SIZE": 1,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.2,
+              "OPACITY": 0.7
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789030412,
+              "TIME": 0.1,
+              "VOLUME": 1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.15
+            }
+          ]
+        },
+        "Blocked": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789030512,
+              "TIME": 0.1,
+              "VOLUME": 0.8
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.15
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Orlando Furioso",
+      "slot": "SPECIAL",
+      "cooldown": 30,
+      "line": [
+        {
+          "K_NAME": "STATE",
+          "TIME": 3,
+          "STATE": "DirectionLock"
+        },
+        {
+          "K_NAME": "STATE",
+          "TIME": 3,
+          "STATE": "Freeze"
+        },
+        {
+          "K_NAME": "ANIM",
+          "ANIM_USE": "Speedster",
+          "SPEED": 0.8,
+          "FADE_IN": 0.3,
+          "FADE_OUT": 0.2
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 123456789040001,
+          "TIME": 0.3,
+          "VOLUME": 2
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 123456789040002,
+          "TIME": 0.2,
+          "VOLUME": 1.5
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Shake Heavy",
+          "TIME": 0.5
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Overlay",
+          "SIZE": 4,
+          "TIME": 2,
+          "OPACITY": 0.7,
+          "TEXTURE": 1
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Screen Color",
+          "SIZE": 0.4,
+          "COLOR": "28, 79, 43",
+          "TIME": 0.2,
+          "OPACITY": 0.8
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Beams",
+          "COLOR": "71, 202, 111",
+          "TIME": 0.3,
+          "OPACITY": 0.9
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Field of View",
+          "TIME": 0.5
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Camera",
+          "POSITION": "0, 1.5, 5",
+          "TIME": 2
+        },
+        {
+          "K_NAME": "PARTICLE",
+          "COLOR": "73, 209, 115",
+          "SIZE": "50, 0",
+          "POSITION": "0, 0, 0"
+        },
+        {
+          "K_NAME": "PARTICLE",
+          "COLOR": "78, 223, 123",
+          "SIZE": "2",
+          "POSITION": "0, 0, 0"
+        },
+        {
+          "K_NAME": "VELO",
+          "TIME": 0.4,
+          "FORCE": "0, 0, 30",
+          "FADE": 0.4
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.3
+        },
+        {
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            13,
+            18
+          ],
+          "SPEED": 1.5,
+          "FADE_IN": 0.05,
+          "FADE_OUT": 0.05
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 123456789040003,
+          "TIME": 0.1,
+          "VOLUME": 1.5
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Beams",
+          "COLOR": "75, 216, 119",
+          "TIME": 0.15,
+          "OPACITY": 0.9
+        },
+        {
+          "K_NAME": "HITBOX",
+          "DAMAGE": 8,
+          "STUN": 0.3,
+          "SIZE": "10, 10, 14",
+          "POSITION": "0, 0, 5",
+          "ATTACK_TYPE": "Melee",
+          "BRANCH": "Execution",
+          "BLOCKABLE": false
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.15
+        },
+        {
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            13,
+            19
+          ],
+          "SPEED": 1.5,
+          "FADE_IN": 0.05,
+          "FADE_OUT": 0.05
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 123456789040004,
+          "TIME": 0.12,
+          "VOLUME": 1.8
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Shake Medium",
+          "TIME": 0.2
+        },
+        {
+          "K_NAME": "HITBOX",
+          "DAMAGE": 10,
+          "STUN": 0.4,
+          "SIZE": "12, 12, 16",
+          "POSITION": "0, 0, 4",
+          "ATTACK_TYPE": "Melee",
+          "BRANCH": "Execution",
+          "BLOCKABLE": false
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.15
+        },
+        {
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            13,
+            20
+          ],
+          "SPEED": 1.5,
+          "FADE_IN": 0.05,
+          "FADE_OUT": 0.05
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 123456789040005,
+          "TIME": 0.1,
+          "VOLUME": 1.6
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Beams",
+          "COLOR": "81, 233, 128",
+          "TIME": 0.15,
+          "OPACITY": 0.9
+        },
+        {
+          "K_NAME": "HITBOX",
+          "DAMAGE": 12,
+          "STUN": 0.5,
+          "SIZE": "12, 12, 18",
+          "POSITION": "0, 0, 6",
+          "ATTACK_TYPE": "Melee",
+          "BRANCH": "Execution",
+          "BLOCKABLE": false
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.15
+        },
+        {
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            13,
+            24
+          ],
+          "SPEED": 1.8,
+          "FADE_IN": 0.05,
+          "FADE_OUT": 0.05
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 123456789040006,
+          "TIME": 0.1,
+          "VOLUME": 1.7
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Energy Sparks",
+          "COLOR": "84, 239, 131",
+          "POSITION": "0, 0, 0",
+          "TIME": 0.2,
+          "OPACITY": 0.9
+        },
+        {
+          "K_NAME": "HITBOX",
+          "DAMAGE": 14,
+          "STUN": 0.6,
+          "SIZE": "14, 14, 20",
+          "POSITION": "0, 0, 7",
+          "ATTACK_TYPE": "Melee",
+          "BRANCH": "Execution",
+          "BLOCKABLE": false
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.2
+        },
+        {
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            8,
+            12
+          ],
+          "SPEED": 1.2,
+          "FADE_IN": 0.1,
+          "FADE_OUT": 0.3
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 123456789040007,
+          "TIME": 0.3,
+          "VOLUME": 2.5
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 123456789040008,
+          "TIME": 0.2,
+          "VOLUME": 2
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Shake Heavy",
+          "TIME": 0.4
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Overlay",
+          "SIZE": 5,
+          "TIME": 0.5,
+          "OPACITY": 0.8,
+          "TEXTURE": 1
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Circle Glow",
+          "COLOR": "84, 239, 131",
+          "SIZE": 3,
+          "POSITION": "0, 0, 0",
+          "TIME": 0.4,
+          "OPACITY": 1
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Distortion",
+          "SIZE": 100,
+          "TIME": 0.5
+        },
+        {
+          "K_NAME": "PARTICLE",
+          "COLOR": "78, 224, 123",
+          "SIZE": "80, 0",
+          "POSITION": "0, 0, 0"
+        },
+        {
+          "K_NAME": "PARTICLE",
+          "COLOR": "84, 239, 131",
+          "SIZE": "40, 0",
+          "POSITION": "0, 0, 0"
+        },
+        {
+          "K_NAME": "HITBOX",
+          "DAMAGE": 25,
+          "STUN": 2,
+          "SIZE": "20, 20, 25",
+          "POSITION": "0, 0, 10",
+          "ATTACK_TYPE": "Melee",
+          "BRANCH": "Execution Finish",
+          "BLOCKABLE": false,
+          "LAST HIT": -1
+        },
+        {
+          "K_NAME": "VELO",
+          "TIME": 0.5,
+          "FORCE": "0, 60, 30",
+          "RAGDOLL": 1,
+          "TRUE RAGDOLL": true,
+          "FADE": 0.5
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.5
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Overlay",
+          "SIZE": 5,
+          "TIME": 0.5,
+          "OPACITY": 0.5,
+          "TEXTURE": 1
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 123456789040009,
+          "TIME": 0.3,
+          "VOLUME": 1.5
+        },
+        {
+          "K_NAME": "ANIM",
+          "ANIM_USE": "Speedster",
+          "SPEED": 1,
+          "FADE_IN": 0.2,
+          "FADE_OUT": 0.5
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.3
+        },
+        {
+          "K_NAME": "VISUAL",
+          "EFFECT": "Field of View",
+          "TIME": 0.3
+        }
+      ],
+      "req": [],
+      "prop": [],
+      "branches": {
+        "Execution": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "78, 224, 123",
+              "SIZE": "15, 0",
+              "POSITION": "0, 0, 0"
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "75, 214, 118",
+              "SIZE": 1.5,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.1,
+              "OPACITY": 0.8
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789040100,
+              "TIME": 0.05,
+              "VOLUME": 1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.05
+            }
+          ]
+        },
+        "Execution Finish": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "TIME": 0.5
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Overlay",
+              "SIZE": 8,
+              "TIME": 0.5,
+              "OPACITY": 0.9,
+              "TEXTURE": 1
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "84, 239, 131",
+              "SIZE": 5,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.5,
+              "OPACITY": 1
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "81, 233, 128",
+              "SIZE": "100, 0",
+              "POSITION": "0, 0, 0"
+            },
+            {
+              "K_NAME": "PARTICLE",
+              "COLOR": "84, 239, 131",
+              "SIZE": "60, 0",
+              "POSITION": "0, 0, 0"
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789040200,
+              "TIME": 0.2,
+              "VOLUME": 3
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789040201,
+              "TIME": 0.15,
+              "VOLUME": 2
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.5
+            }
+          ]
+        },
+        "Blocked": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789040300,
+              "TIME": 0.1,
+              "VOLUME": 0.5
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.1
             }
           ]
         }
