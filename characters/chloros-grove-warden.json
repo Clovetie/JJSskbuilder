@@ -22345,6 +22345,1803 @@
       "extra": {
         "TOOL TIP": ""
       }
+    },
+    {
+      "name": "Verdant Rush",
+      "slot": "SKILL",
+      "key": 5,
+      "cooldown": 4,
+      "line": [
+        {
+          "K_NAME": "TAG",
+          "TAG": "Twice",
+          "CHECK": true,
+          "VALUE": 1,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Twice"
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.05
+        },
+        {
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            1,
+            1
+          ],
+          "SPEED": 1,
+          "FADE_IN": 0.1,
+          "FADE_OUT": 0.1
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 123456789012345,
+          "TIME": 0.1,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Mode",
+          "CHECK": true,
+          "VALUE": 2,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Toxos"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Mode",
+          "CHECK": true,
+          "VALUE": 3,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Dendron"
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.1
+        },
+        {
+          "DAMAGE": 20,
+          "SINGLE TARGET": true,
+          "CAN KILL": true,
+          "BLOCKABLE": false,
+          "ATTACK TYPE": "Melee",
+          "PREVIEW": [
+            0,
+            15
+          ],
+          "STUN": 1,
+          "DEBREE": 0,
+          "HIT USER": false,
+          "POSITION": "0, -1, 4",
+          "IGNORE WAKEUP": true,
+          "HIT RAGDOLL": false,
+          "CLEAR KNOCKBACK": false,
+          "360 BLOCK": false,
+          "K_NAME": "HITBOX",
+          "CANCEL ENEMY": true,
+          "SIZE": "8, 10, 8",
+          "ROTATION": "0, 0, 0",
+          "STUN ANIM": true,
+          "LINK USER": 0,
+          "BRANCH": "Hit"
+        },
+        {
+          "TIME": 0.5,
+          "FORCE": "0, 0, -10",
+          "K_NAME": "VELO"
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.2
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Twice",
+          "ADD/REMOVE": "Add",
+          "VALUE": 1,
+          "TIME": 5,
+          "CHECK": false
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.1
+        }
+      ],
+      "req": [],
+      "prop": [],
+      "branches": {
+        "Twice": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.05
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                18
+              ],
+              "SPEED": 1.2,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.15
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789012346,
+              "TIME": 0.1,
+              "VOLUME": 1.5
+            },
+            {
+              "DAMAGE": 8,
+              "SINGLE TARGET": true,
+              "CAN KILL": false,
+              "BLOCKABLE": false,
+              "STUN ANIM": false,
+              "CLEAR KNOCKBACK": true,
+              "STUN": 1,
+              "DEBREE": 0,
+              "LINK USER": 0,
+              "POSITION": "0, 0, 6",
+              "ATTACK TYPE": "Melee",
+              "IGNORE WAKEUP": true,
+              "HIT RAGDOLL": false,
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "360 BLOCK": true,
+              "ROTATION": "0, 0, 0",
+              "BRANCH FINISHER": "Hit.2",
+              "HIT USER": false,
+              "CANCEL ENEMY": true,
+              "K_NAME": "HITBOX",
+              "SIZE": "8.5, 8.5, 10",
+              "BRANCH": "Twice Hit"
+            },
+            {
+              "RELATIVE FROM BRANCH": true,
+              "TRACK": false,
+              "TIME": 0.3,
+              "TRUE RAGDOLL": true,
+              "FADE": false,
+              "RAGDOLL": 0.5,
+              "K_NAME": "VELO",
+              "LAST HIT": -1,
+              "FORCE": "0, 35, 0"
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Twice",
+              "ADD/REMOVE": "Remove",
+              "SET": false,
+              "VALUE": 1,
+              "TIME": 0.01,
+              "CHECK": false
+            }
+          ]
+        },
+        "Toxos": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789012347,
+              "TIME": 0.1,
+              "VOLUME": 1
+            },
+            {
+              "DAMAGE": 1,
+              "SPEED": 1,
+              "CANCEL ENEMY": true,
+              "BLOCKABLE": true,
+              "ID CHECK": true,
+              "ATTACK TYPE": "Melee",
+              "CONTINUE": false,
+              "CLEAR KNOCKBACK": false,
+              "FILTER INTERVAL": 1,
+              "STUN": 1,
+              "IGNORE WAKEUP": true,
+              "DEBREE": 0,
+              "CACHE": true,
+              "POSITION": "0, 0, 1",
+              "REFLECT COUNT": 0,
+              "CANCEL PROJECTILE": false,
+              "HIT RAGDOLL": false,
+              "STUN ANIM": false,
+              "TIME": 1,
+              "HIT USER": false,
+              "ROTATION": "0, 0, 0",
+              "SIZE": "6, 6, 6",
+              "CAN KILL": true,
+              "K_NAME": "PROJECTILE",
+              "PROJECTILE TAG": "vfx",
+              "360 BLOCK": false,
+              "AIM LAST HIT": -1,
+              "BRANCH": "Toxos Hit"
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3
+            }
+          ]
+        },
+        "Dendron": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789012348,
+              "TIME": 0.1,
+              "VOLUME": 1
+            },
+            {
+              "SIZE": "8, 7, 12",
+              "SINGLE TARGET": false,
+              "CAN KILL": true,
+              "BLOCKABLE": true,
+              "ATTACK TYPE": "Melee",
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "STUN": 1,
+              "DEBREE": 0,
+              "IGNORE WAKEUP": true,
+              "POSITION": "0, 0, 4.5",
+              "HIT USER": false,
+              "HIT RAGDOLL": false,
+              "BRANCH FINISHER": "C. FisCheck",
+              "360 BLOCK": false,
+              "K_NAME": "HITBOX",
+              "DAMAGE": 7,
+              "CANCEL ENEMY": true,
+              "CLEAR KNOCKBACK": false,
+              "ROTATION": "0, 0, 0",
+              "LINK USER": 0,
+              "STUN ANIM": true,
+              "BRANCH": "Dendron Hit"
+            },
+            {
+              "RELATIVE FROM BRANCH": false,
+              "TRACK": true,
+              "TIME": 0.1,
+              "TRUE RAGDOLL": false,
+              "FORCE": "0, 0, -0.1",
+              "RAGDOLL": 0,
+              "K_NAME": "VELO",
+              "LAST HIT": -1,
+              "FADE": false
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3
+            }
+          ]
+        },
+        "Hold": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.1
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                19
+              ],
+              "SPEED": 0.5,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789012349,
+              "TIME": 0.2,
+              "VOLUME": 1.2
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Glow",
+              "COLOR": "73, 209, 115",
+              "SIZE": 1,
+              "POSITION": "0, 0, 0",
+              "TIME": 1.5,
+              "OPACITY": 0.6
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.5
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 12,
+              "STUN": 1,
+              "SIZE": "12, 12, 16",
+              "POSITION": "0, 0, 6",
+              "ATTACK_TYPE": "Melee",
+              "BRANCH": "Hold Hit",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "LOOP",
+              "LOOP BACK": 5,
+              "LOOP AMOUNT": 3,
+              "HOLD": true
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3
+            }
+          ]
+        },
+        "Hit": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "78, 223, 123",
+              "SIZE": 1,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.2,
+              "OPACITY": 0.7
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789012350,
+              "TIME": 0.1,
+              "VOLUME": 1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.2
+            }
+          ]
+        },
+        "Twice Hit": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Glow",
+              "COLOR": "83, 238, 131",
+              "SIZE": 1.5,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3,
+              "OPACITY": 0.8
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789012351,
+              "TIME": 0.1,
+              "VOLUME": 1.5
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.2
+            }
+          ]
+        },
+        "Toxos Hit": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789012352,
+              "TIME": 0.1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.15
+            }
+          ]
+        },
+        "Dendron Hit": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789012353,
+              "TIME": 0.1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.15
+            }
+          ]
+        },
+        "Hold Hit": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "COLOR": "81, 232, 127",
+              "SIZE": 1,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789012354,
+              "TIME": 0.15,
+              "VOLUME": 2
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.2
+            }
+          ]
+        },
+        "Blocked": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789012355,
+              "TIME": 0.1,
+              "VOLUME": 0.8
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.15
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Thorn Surge",
+      "slot": "SKILL",
+      "key": 6,
+      "cooldown": 5,
+      "line": [
+        {
+          "K_NAME": "TAG",
+          "TAG": "Twice",
+          "CHECK": true,
+          "VALUE": 1,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Twice"
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.05
+        },
+        {
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            1,
+            1
+          ],
+          "SPEED": 1,
+          "FADE_IN": 0.1,
+          "FADE_OUT": 0.1
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 123456789012345,
+          "TIME": 0.1,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Mode",
+          "CHECK": true,
+          "VALUE": 2,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Toxos"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Mode",
+          "CHECK": true,
+          "VALUE": 3,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Dendron"
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.1
+        },
+        {
+          "DAMAGE": 6,
+          "SINGLE TARGET": true,
+          "CAN KILL": false,
+          "BLOCKABLE": true,
+          "STUN ANIM": false,
+          "CLEAR KNOCKBACK": true,
+          "STUN": 1,
+          "DEBREE": 0,
+          "LINK USER": 0,
+          "POSITION": "0, 0, 6",
+          "ATTACK TYPE": "Melee",
+          "IGNORE WAKEUP": true,
+          "HIT RAGDOLL": false,
+          "PREVIEW": [
+            0,
+            15
+          ],
+          "360 BLOCK": true,
+          "ROTATION": "0, 0, 0",
+          "BRANCH FINISHER": "Hit.2",
+          "HIT USER": false,
+          "CANCEL ENEMY": true,
+          "K_NAME": "HITBOX",
+          "SIZE": "8.5, 8.5, 10",
+          "BRANCH": "Hit"
+        },
+        {
+          "RELATIVE FROM BRANCH": true,
+          "TRACK": false,
+          "TIME": 0.3,
+          "TRUE RAGDOLL": false,
+          "FADE": false,
+          "RAGDOLL": 0,
+          "K_NAME": "VELO",
+          "LAST HIT": -1,
+          "FORCE": "0, 0, 60"
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.2
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Twice",
+          "ADD/REMOVE": "Add",
+          "VALUE": 1,
+          "TIME": 5,
+          "CHECK": false
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.1
+        }
+      ],
+      "req": [],
+      "prop": [],
+      "branches": {
+        "Twice": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.05
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                18
+              ],
+              "SPEED": 1.2,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.15
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789012346,
+              "TIME": 0.1,
+              "VOLUME": 1.5
+            },
+            {
+              "DAMAGE": 20,
+              "SINGLE TARGET": true,
+              "CAN KILL": true,
+              "BLOCKABLE": false,
+              "ATTACK TYPE": "Melee",
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "STUN": 1,
+              "DEBREE": 0,
+              "HIT USER": false,
+              "POSITION": "0, -1, 4",
+              "IGNORE WAKEUP": true,
+              "HIT RAGDOLL": false,
+              "CLEAR KNOCKBACK": false,
+              "360 BLOCK": false,
+              "K_NAME": "HITBOX",
+              "CANCEL ENEMY": true,
+              "SIZE": "8, 10, 8",
+              "ROTATION": "0, 0, 0",
+              "STUN ANIM": true,
+              "LINK USER": 0,
+              "BRANCH": "Twice Hit"
+            },
+            {
+              "TIME": 0.5,
+              "FORCE": "0, 35, 0",
+              "K_NAME": "VELO",
+              "RAGDOLL": 0.5,
+              "TRUE RAGDOLL": true
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Twice",
+              "ADD/REMOVE": "Remove",
+              "SET": false,
+              "VALUE": 1,
+              "TIME": 0.01,
+              "CHECK": false
+            }
+          ]
+        },
+        "Toxos": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789012347,
+              "TIME": 0.1,
+              "VOLUME": 1
+            },
+            {
+              "DAMAGE": 0.001,
+              "SPEED": 50,
+              "CAN KILL": false,
+              "BLOCKABLE": false,
+              "ATTACK TYPE": "Domain",
+              "CONTINUE": true,
+              "BRANCH COLLIDED": "crawl",
+              "STUN": 0,
+              "SIZE": "5, 5, 5",
+              "POSITION": "0, 0, 0.75",
+              "TIME": 0.05,
+              "CANCEL ENEMY": false,
+              "K_NAME": "PROJECTILE",
+              "BRANCH": "Toxos Hit"
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3
+            }
+          ]
+        },
+        "Dendron": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789012348,
+              "TIME": 0.1,
+              "VOLUME": 1
+            },
+            {
+              "SIZE": "12, 13, 1000",
+              "SINGLE TARGET": false,
+              "CAN KILL": true,
+              "BLOCKABLE": false,
+              "STUN ANIM": false,
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "STUN": 0.25,
+              "DEBREE": -2,
+              "ATTACK TYPE": "Domain",
+              "POSITION": "0, 0, 496",
+              "IGNORE WAKEUP": true,
+              "HIT RAGDOLL": true,
+              "LINK USER": 0,
+              "HIT USER": false,
+              "CANCEL ENEMY": true,
+              "K_NAME": "HITBOX",
+              "ROTATION": "0, 0, 0",
+              "360 BLOCK": false,
+              "CLEAR KNOCKBACK": false,
+              "DAMAGE": 1e+38,
+              "BRANCH": "Dendron Hit"
+            },
+            {
+              "TIME": 6.5,
+              "FORCE": "0, 0.01, 0",
+              "K_NAME": "VELO",
+              "FADE": true
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3
+            }
+          ]
+        },
+        "Hold": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.1
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                19
+              ],
+              "SPEED": 0.5,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789012349,
+              "TIME": 0.2,
+              "VOLUME": 1.2
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Glow",
+              "COLOR": "73, 209, 115",
+              "SIZE": 1,
+              "POSITION": "0, 0, 0",
+              "TIME": 1.5,
+              "OPACITY": 0.6
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.5
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 12,
+              "STUN": 1,
+              "SIZE": "12, 12, 16",
+              "POSITION": "0, 0, 6",
+              "ATTACK_TYPE": "Melee",
+              "BRANCH": "Hold Hit",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "LOOP",
+              "LOOP BACK": 5,
+              "LOOP AMOUNT": 3,
+              "HOLD": true
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3
+            }
+          ]
+        },
+        "Hit": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "78, 223, 123",
+              "SIZE": 1,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.2,
+              "OPACITY": 0.7
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789012350,
+              "TIME": 0.1,
+              "VOLUME": 1
+            },
+            {
+              "POSITION": "0, -1.5, 0",
+              "K_NAME": "GRAB",
+              "ROTATION": "-90, 180, 90",
+              "LAST HIT": 1,
+              "TIME": 0.49,
+              "BODY PART2": "HumanoidRootPart",
+              "BODY PART": "Right Arm"
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.2
+            }
+          ]
+        },
+        "Twice Hit": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Glow",
+              "COLOR": "83, 238, 131",
+              "SIZE": 1.5,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3,
+              "OPACITY": 0.8
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789012351,
+              "TIME": 0.1,
+              "VOLUME": 1.5
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.2
+            }
+          ]
+        },
+        "Toxos Hit": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789012352,
+              "TIME": 0.1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.15
+            }
+          ]
+        },
+        "Dendron Hit": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789012353,
+              "TIME": 0.1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.15
+            }
+          ]
+        },
+        "Hold Hit": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "COLOR": "81, 232, 127",
+              "SIZE": 1,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789012354,
+              "TIME": 0.15,
+              "VOLUME": 2
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.2
+            }
+          ]
+        },
+        "Blocked": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789012355,
+              "TIME": 0.1,
+              "VOLUME": 0.8
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.15
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Grove Shift",
+      "slot": "SKILL",
+      "key": 7,
+      "cooldown": 4,
+      "line": [
+        {
+          "K_NAME": "TAG",
+          "TAG": "Twice",
+          "CHECK": true,
+          "VALUE": 1,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Twice"
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.05
+        },
+        {
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            1,
+            1
+          ],
+          "SPEED": 1,
+          "FADE_IN": 0.1,
+          "FADE_OUT": 0.1
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 123456789012345,
+          "TIME": 0.1,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Mode",
+          "CHECK": true,
+          "VALUE": 2,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Toxos"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Mode",
+          "CHECK": true,
+          "VALUE": 3,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Dendron"
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.1
+        },
+        {
+          "SIZE": "8, 7, 12",
+          "SINGLE TARGET": false,
+          "CAN KILL": true,
+          "BLOCKABLE": true,
+          "ATTACK TYPE": "Melee",
+          "PREVIEW": [
+            0,
+            15
+          ],
+          "STUN": 1,
+          "DEBREE": 0,
+          "IGNORE WAKEUP": true,
+          "POSITION": "0, 0, 4.5",
+          "HIT USER": false,
+          "HIT RAGDOLL": false,
+          "BRANCH FINISHER": "C. FisCheck",
+          "360 BLOCK": false,
+          "K_NAME": "HITBOX",
+          "DAMAGE": 7,
+          "CANCEL ENEMY": true,
+          "CLEAR KNOCKBACK": false,
+          "ROTATION": "0, 0, 0",
+          "LINK USER": 0,
+          "STUN ANIM": true,
+          "BRANCH": "Hit"
+        },
+        {
+          "RELATIVE FROM BRANCH": false,
+          "TRACK": true,
+          "TIME": 0.1,
+          "TRUE RAGDOLL": false,
+          "FORCE": "0, 0, -0.1",
+          "RAGDOLL": 0,
+          "K_NAME": "VELO",
+          "LAST HIT": -1,
+          "FADE": false
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.2
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Twice",
+          "ADD/REMOVE": "Add",
+          "VALUE": 1,
+          "TIME": 5,
+          "CHECK": false
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.1
+        }
+      ],
+      "req": [],
+      "prop": [],
+      "branches": {
+        "Twice": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.05
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                18
+              ],
+              "SPEED": 1.2,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.15
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789012346,
+              "TIME": 0.1,
+              "VOLUME": 1.5
+            },
+            {
+              "SIZE": "9, 6, 9",
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "DAMAGE": 8,
+              "K_NAME": "HITBOX",
+              "STUN": 0.8,
+              "BRANCH": "Twice Hit",
+              "BLOCKABLE": false
+            },
+            {
+              "RELATIVE FROM BRANCH": false,
+              "TRACK": true,
+              "TIME": 0.5,
+              "TRUE RAGDOLL": true,
+              "FORCE": "0, 35, 0",
+              "RAGDOLL": 0.5,
+              "K_NAME": "VELO",
+              "LAST HIT": -1,
+              "FADE": true
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Twice",
+              "ADD/REMOVE": "Remove",
+              "SET": false,
+              "VALUE": 1,
+              "TIME": 0.01,
+              "CHECK": false
+            }
+          ]
+        },
+        "Toxos": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789012347,
+              "TIME": 0.1,
+              "VOLUME": 1
+            },
+            {
+              "K_NAME": "PROJECTILE",
+              "DAMAGE": 8,
+              "STUN": 0.5,
+              "SIZE": "6, 6, 6",
+              "SPEED": 40,
+              "TIME": 2,
+              "POSITION": "0, 0, 1",
+              "BRANCH": "Toxos Hit"
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3
+            }
+          ]
+        },
+        "Dendron": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789012348,
+              "TIME": 0.1,
+              "VOLUME": 1
+            },
+            {
+              "SIZE": "7.5, 7.5, 9",
+              "SINGLE TARGET": false,
+              "BLOCKABLE": false,
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "DEBREE": 2,
+              "POSITION": "0, 0, 4.5",
+              "HIT RAGDOLL": true,
+              "DAMAGE": 12,
+              "K_NAME": "HITBOX",
+              "STUN ANIM": true,
+              "BRANCH": "Dendron Hit",
+              "STUN": 0.8
+            },
+            {
+              "TRACK": true,
+              "TIME": 0.45,
+              "K_NAME": "VELO",
+              "FORCE": "0, 0.01, 65"
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3
+            }
+          ]
+        },
+        "Hold": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.1
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                19
+              ],
+              "SPEED": 0.5,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789012349,
+              "TIME": 0.2,
+              "VOLUME": 1.2
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Glow",
+              "COLOR": "73, 209, 115",
+              "SIZE": 1,
+              "POSITION": "0, 0, 0",
+              "TIME": 1.5,
+              "OPACITY": 0.6
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.5
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 12,
+              "STUN": 1,
+              "SIZE": "12, 12, 16",
+              "POSITION": "0, 0, 6",
+              "ATTACK_TYPE": "Melee",
+              "BRANCH": "Hold Hit",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "LOOP",
+              "LOOP BACK": 5,
+              "LOOP AMOUNT": 3,
+              "HOLD": true
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3
+            }
+          ]
+        },
+        "Hit": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "78, 223, 123",
+              "SIZE": 1,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.2,
+              "OPACITY": 0.7
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789012350,
+              "TIME": 0.1,
+              "VOLUME": 1
+            },
+            {
+              "POSITION": "0, 0, 0",
+              "LAST HIT": 1,
+              "K_NAME": "GRAB",
+              "BODY PART": "HumanoidRootPart",
+              "TIME": 0.39,
+              "BODY PART2": "HumanoidRootPart",
+              "ROTATION": "0, 0, 0"
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.2
+            }
+          ]
+        },
+        "Twice Hit": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Glow",
+              "COLOR": "83, 238, 131",
+              "SIZE": 1.5,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3,
+              "OPACITY": 0.8
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789012351,
+              "TIME": 0.1,
+              "VOLUME": 1.5
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.2
+            }
+          ]
+        },
+        "Toxos Hit": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789012352,
+              "TIME": 0.1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.15
+            }
+          ]
+        },
+        "Dendron Hit": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789012353,
+              "TIME": 0.1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.15
+            }
+          ]
+        },
+        "Hold Hit": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "COLOR": "81, 232, 127",
+              "SIZE": 1,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789012354,
+              "TIME": 0.15,
+              "VOLUME": 2
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.2
+            }
+          ]
+        },
+        "Blocked": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789012355,
+              "TIME": 0.1,
+              "VOLUME": 0.8
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.15
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Rhízōma Rend",
+      "slot": "SKILL",
+      "key": 8,
+      "cooldown": 6,
+      "line": [
+        {
+          "K_NAME": "TAG",
+          "TAG": "Twice",
+          "CHECK": true,
+          "VALUE": 1,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Twice"
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.05
+        },
+        {
+          "K_NAME": "ANIM",
+          "ANIM_USE": [
+            1,
+            1
+          ],
+          "SPEED": 1,
+          "FADE_IN": 0.1,
+          "FADE_OUT": 0.1
+        },
+        {
+          "K_NAME": "SFX",
+          "ID": 123456789012345,
+          "TIME": 0.1,
+          "VOLUME": 1
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Mode",
+          "CHECK": true,
+          "VALUE": 2,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Toxos"
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Mode",
+          "CHECK": true,
+          "VALUE": 3,
+          "SET": false,
+          "ADD/REMOVE": false,
+          "BRANCH": "Dendron"
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.1
+        },
+        {
+          "SIZE": "12, 13, 1000",
+          "SINGLE TARGET": false,
+          "CAN KILL": true,
+          "BLOCKABLE": false,
+          "STUN ANIM": false,
+          "PREVIEW": [
+            0,
+            15
+          ],
+          "STUN": 0.25,
+          "DEBREE": -2,
+          "ATTACK TYPE": "Domain",
+          "POSITION": "0, 0, 496",
+          "IGNORE WAKEUP": true,
+          "HIT RAGDOLL": true,
+          "LINK USER": 0,
+          "HIT USER": false,
+          "CANCEL ENEMY": true,
+          "K_NAME": "HITBOX",
+          "ROTATION": "0, 0, 0",
+          "360 BLOCK": false,
+          "CLEAR KNOCKBACK": false,
+          "DAMAGE": 1e+38,
+          "BRANCH": "Hit"
+        },
+        {
+          "TIME": 6.5,
+          "FORCE": "0, 0.01, 0",
+          "K_NAME": "VELO",
+          "FADE": true
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.2
+        },
+        {
+          "K_NAME": "TAG",
+          "TAG": "Twice",
+          "ADD/REMOVE": "Add",
+          "VALUE": 1,
+          "TIME": 5,
+          "CHECK": false
+        },
+        {
+          "K_NAME": "WAIT",
+          "TIME": 0.1
+        }
+      ],
+      "req": [],
+      "prop": [],
+      "branches": {
+        "Twice": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.05
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                18
+              ],
+              "SPEED": 1.2,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.15
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789012346,
+              "TIME": 0.1,
+              "VOLUME": 1.5
+            },
+            {
+              "SIZE": "50, 20, 50",
+              "SINGLE TARGET": false,
+              "CAN KILL": false,
+              "BLOCKABLE": false,
+              "ATTACK TYPE": "Explosion",
+              "CLEAR KNOCKBACK": true,
+              "STUN": 1,
+              "DEBREE": 0,
+              "LINK USER": 0,
+              "POSITION": "0, 0, 0",
+              "HIT RAGDOLL": true,
+              "IGNORE WAKEUP": true,
+              "DAMAGE": 8,
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "K_NAME": "HITBOX",
+              "CANCEL ENEMY": true,
+              "ROTATION": "0, 0, 0",
+              "360 BLOCK": true,
+              "STUN ANIM": true,
+              "HIT USER": false,
+              "BRANCH": "Twice Hit"
+            },
+            {
+              "RELATIVE FROM BRANCH": false,
+              "TRACK": true,
+              "TIME": 0.1,
+              "TRUE RAGDOLL": true,
+              "FORCE": "0, 35, 0",
+              "RAGDOLL": 0.5,
+              "K_NAME": "VELO",
+              "LAST HIT": -1,
+              "FADE": true
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3
+            },
+            {
+              "K_NAME": "TAG",
+              "TAG": "Twice",
+              "ADD/REMOVE": "Remove",
+              "SET": false,
+              "VALUE": 1,
+              "TIME": 0.01,
+              "CHECK": false
+            }
+          ]
+        },
+        "Toxos": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789012347,
+              "TIME": 0.1,
+              "VOLUME": 1
+            },
+            {
+              "K_NAME": "PROJECTILE",
+              "DAMAGE": 8,
+              "STUN": 0.5,
+              "SIZE": "6, 6, 6",
+              "SPEED": 40,
+              "TIME": 2,
+              "POSITION": "0, 0, 1",
+              "BRANCH": "Toxos Hit"
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3
+            }
+          ]
+        },
+        "Dendron": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789012348,
+              "TIME": 0.1,
+              "VOLUME": 1
+            },
+            {
+              "SIZE": "8, 7, 15",
+              "SINGLE TARGET": false,
+              "CAN KILL": true,
+              "BLOCKABLE": true,
+              "ATTACK TYPE": "Melee",
+              "PREVIEW": [
+                0,
+                15
+              ],
+              "STUN": 0.1,
+              "DEBREE": 0,
+              "LINK USER": 0,
+              "POSITION": "0, 0, 4",
+              "CANCEL ENEMY": true,
+              "IGNORE WAKEUP": true,
+              "HIT RAGDOLL": false,
+              "360 BLOCK": false,
+              "K_NAME": "HITBOX",
+              "STUN ANIM": false,
+              "DAMAGE": 4,
+              "CLEAR KNOCKBACK": true,
+              "ROTATION": "0, 0, 1.5",
+              "BRANCH FINISHER": "nil",
+              "HIT USER": false,
+              "BRANCH": "Dendron Hit"
+            },
+            {
+              "RELATIVE FROM BRANCH": false,
+              "TRACK": true,
+              "TIME": 0.75,
+              "TRUE RAGDOLL": false,
+              "FORCE": "0, 0, 55",
+              "RAGDOLL": 0,
+              "K_NAME": "VELO",
+              "LAST HIT": -1,
+              "FADE": true
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3
+            }
+          ]
+        },
+        "Hold": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.1
+            },
+            {
+              "K_NAME": "ANIM",
+              "ANIM_USE": [
+                13,
+                19
+              ],
+              "SPEED": 0.5,
+              "FADE_IN": 0.1,
+              "FADE_OUT": 0.1
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789012349,
+              "TIME": 0.2,
+              "VOLUME": 1.2
+            },
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Glow",
+              "COLOR": "73, 209, 115",
+              "SIZE": 1,
+              "POSITION": "0, 0, 0",
+              "TIME": 1.5,
+              "OPACITY": 0.6
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.5
+            },
+            {
+              "K_NAME": "HITBOX",
+              "DAMAGE": 12,
+              "STUN": 1,
+              "SIZE": "12, 12, 16",
+              "POSITION": "0, 0, 6",
+              "ATTACK_TYPE": "Melee",
+              "BRANCH": "Hold Hit",
+              "BLOCKABLE": false,
+              "LAST HIT": -1
+            },
+            {
+              "K_NAME": "LOOP",
+              "LOOP BACK": 5,
+              "LOOP AMOUNT": 3,
+              "HOLD": true
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.3
+            }
+          ]
+        },
+        "Hit": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Circle Glow",
+              "COLOR": "78, 223, 123",
+              "SIZE": 1,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.2,
+              "OPACITY": 0.7
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789012350,
+              "TIME": 0.1,
+              "VOLUME": 1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.2
+            }
+          ]
+        },
+        "Twice Hit": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Glow",
+              "COLOR": "83, 238, 131",
+              "SIZE": 1.5,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3,
+              "OPACITY": 0.8
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789012351,
+              "TIME": 0.1,
+              "VOLUME": 1.5
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.2
+            }
+          ]
+        },
+        "Toxos Hit": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789012352,
+              "TIME": 0.1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.15
+            }
+          ]
+        },
+        "Dendron Hit": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789012353,
+              "TIME": 0.1
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.15
+            }
+          ]
+        },
+        "Hold Hit": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "VISUAL",
+              "EFFECT": "Shake Heavy",
+              "COLOR": "81, 232, 127",
+              "SIZE": 1,
+              "POSITION": "0, 0, 0",
+              "TIME": 0.3
+            },
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789012354,
+              "TIME": 0.15,
+              "VOLUME": 2
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.2
+            }
+          ]
+        },
+        "Blocked": {
+          "Req": [],
+          "Line": [
+            {
+              "K_NAME": "SFX",
+              "ID": 123456789012355,
+              "TIME": 0.1,
+              "VOLUME": 0.8
+            },
+            {
+              "K_NAME": "WAIT",
+              "TIME": 0.15
+            }
+          ]
+        }
+      }
     }
   ]
 }
